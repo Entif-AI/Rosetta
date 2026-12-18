@@ -25,7 +25,7 @@ related:
   - entif.project.codito
 sourceRefs:
   - ETR-2026-06 IndraNet v0.5.0 manuscript
-  - ETR-2026-12 Unified Cognitive Architecture v0.5.8
+  - NTF-2026-12 Unified Cognitive Architecture v0.5.8
   - https://github.com/Entif-AI/IndraNet
 featured: true
 noindex: false
@@ -97,6 +97,6 @@ The current package specifies and simulates the contract around that idea. It do
 
 ## Evaluate the work
 
-Read [ETR-2026-06](/tags/research/2026/10/04/indranet-research/) for the physical-context proposition, architecture, use cases, source registry, and research agenda.
+Read <a href="https://entif.ai/tags/research/2026/10/04/indranet-research/" target="_blank">ETR-2026-06</a> for the physical-context proposition, architecture, use cases, source registry, and research agenda.
 
 [Inspect IndraNet on GitHub](https://github.com/Entif-AI/IndraNet) for the reference implementation, candidate Pack, deterministic fixtures, provenance notes, and open-work ledger.

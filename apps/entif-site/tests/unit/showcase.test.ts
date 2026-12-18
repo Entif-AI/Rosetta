@@ -20,6 +20,7 @@ const showcase: Showcase = page.showcase;
 const projectEntries: ContentSummary[] = [
   'rosetta',
   'bilqis',
+  'akasha',
   'codito',
   'indranet',
 ].map((slug) => ({
@@ -196,11 +197,12 @@ describe('Projects content admission', () => {
 });
 
 describe('public destination resolution', () => {
-  it('derives only four published project links and honors a repository base path', () => {
+  it('derives only five published project links and honors a repository base path', () => {
     const links = resolveShowcaseLinks(showcase, projectEntries, '/preview/');
     expect([...links.projects.keys()]).toEqual([
       'rosetta',
       'bilqis',
+      'akasha',
       'codito',
       'indranet',
     ]);

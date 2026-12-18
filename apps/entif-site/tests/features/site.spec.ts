@@ -318,6 +318,225 @@ test('published manuscripts retain scientific status and working figures', async
   }
 });
 
+const newPublicationRoutes = [
+  '/tags/research/2026/11/13/forget-me-not/',
+  '/tags/research/2026/12/09/aitrogenesis/',
+  '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/',
+  '/tags/research/2026/11/20/unified-cognitive-architecture/',
+  '/tags/research/2026/12/11/physics-of-a-soul/',
+];
+
+test('new publications use one template heading and reflow without prose hard breaks', async ({
+  page,
+}) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of newPublicationRoutes) {
+      await page.goto(route);
+      const entry = page.getByTestId('published-entry');
+      const body = page.getByTestId('published-entry-body');
+      await expect(page.getByTestId('published-entry-heading')).toHaveCount(1);
+      const entryHtml = await entry.innerHTML();
+      const bodyHtml = await body.innerHTML();
+      expect(entryHtml.match(/<h1(?:\s|>)/gi) ?? []).toHaveLength(1);
+      expect(entryHtml).not.toMatch(/<br(?:\s|>)/i);
+      expect(bodyHtml).not.toMatch(/<h1(?:\s|>)/i);
+      expect(bodyHtml).toMatch(/<h2(?:\s|>)/i);
+      await expect(body).not.toContainText(
+        /Published: (?:November|December) \d+, 2026/
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('publication contents lists each manuscript heading through the third section level', async ({
+  page,
+}) => {
+  for (const route of newPublicationRoutes) {
+    await page.goto(route);
+    const body = page.getByTestId('published-entry-body');
+    const contents = page.getByTestId('published-entry-contents');
+    await contents.getByTestId('published-entry-contents-toggle').click();
+    const bodyHtml = await body.innerHTML();
+    const expected = [
+      ...bodyHtml.matchAll(/<h([1-4])\b[^>]*\sid="([^"]+)"[^>]*>/g),
+    ].map((match) => match[2]);
+    const actual = await contents
+      .getByTestId(/^toc-/)
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')?.slice(1))
+      );
+    expect(actual).toEqual(expected);
+    expect(actual.length).toBeGreaterThan(20);
+    const lastLink = actual.at(-1);
+    if (!lastLink) throw new Error('Missing subsection anchor');
+    await contents.getByTestId(`toc-${lastLink}`).click();
+    await expect(page).toHaveURL(
+      (url) => decodeURIComponent(url.hash.slice(1)) === lastLink
+    );
+  }
+});
+
+test('inline citations fit the surrounding prose line height', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const trigger = page.getByTestId('research-citation-1-trigger');
+  await expect(trigger).toBeVisible();
+  const dimensions = await trigger.evaluate((element) => {
+    const paragraph = element.closest('p, li');
+    if (!paragraph) throw new Error('Missing citation prose');
+    return {
+      triggerHeight: element.getBoundingClientRect().height,
+      proseLineHeight: Number.parseFloat(
+        getComputedStyle(paragraph).lineHeight
+      ),
+    };
+  });
+  expect(dimensions.triggerHeight).toBeLessThanOrEqual(
+    dimensions.proseLineHeight + 1
+  );
+});
+
+test('research figures center both images and captions', async ({ page }) => {
+  for (const route of newPublicationRoutes.slice(0, 4)) {
+    await page.goto(route);
+    const figures = await page
+      .getByTestId('published-entry-body')
+      .evaluate((body) =>
+        Array.from(body.getElementsByTagName('figure')).map((figure) => {
+          const bounds = figure.getBoundingClientRect();
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          return {
+            captionAlignment: caption
+              ? getComputedStyle(caption).textAlign
+              : null,
+            offsets: Array.from(figure.getElementsByTagName('img')).map(
+              (image) => {
+                const imageBounds = image.getBoundingClientRect();
+                return Math.abs(
+                  imageBounds.left +
+                    imageBounds.width / 2 -
+                    (bounds.left + bounds.width / 2)
+                );
+              }
+            ),
+          };
+        })
+      );
+    expect(figures.length).toBeGreaterThan(0);
+    for (const figure of figures) {
+      expect(figure.captionAlignment).toBe('center');
+      for (const offset of figure.offsets)
+        expect(offset).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('Straight Flush separates consecutive figures and side-by-side captions', async ({
+  page,
+}) => {
+  await page.goto(
+    '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/'
+  );
+  const spacing = await page
+    .getByTestId('published-entry-body')
+    .evaluate((body) =>
+      Array.from(body.getElementsByTagName('figure'))
+        .slice(0, 5)
+        .map((figure) => {
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          const image = figure.getElementsByTagName('img').item(0);
+          if (!caption || !image) throw new Error('Missing figure or caption');
+          return {
+            gap:
+              caption.getBoundingClientRect().top -
+              image.getBoundingClientRect().bottom,
+            afterCaption: Number.parseFloat(
+              getComputedStyle(caption).marginBlockEnd
+            ),
+          };
+        })
+    );
+  expect(spacing).toHaveLength(5);
+  for (const row of spacing.slice(0, 3))
+    expect(row.afterCaption).toBeGreaterThanOrEqual(16);
+  for (const row of spacing.slice(3)) expect(row.gap).toBeGreaterThanOrEqual(8);
+});
+
+test('quoted chat turns preserve spacing between paragraphs', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const gaps = await page.getByTestId('published-entry-body').evaluate((body) =>
+    Array.from(body.getElementsByTagName('blockquote')).flatMap((quote) =>
+      Array.from(quote.children).flatMap((paragraph) => {
+        const previous = paragraph.previousElementSibling;
+        if (paragraph.tagName !== 'P' || previous?.tagName !== 'P') return [];
+        return [
+          paragraph.getBoundingClientRect().top -
+            previous.getBoundingClientRect().bottom,
+        ];
+      })
+    )
+  );
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(Math.min(...gaps)).toBeGreaterThan(0);
+  const quotedLyrics = await page
+    .getByTestId('published-entry-body')
+    .evaluate(
+      (body) =>
+        Array.from(body.getElementsByTagName('blockquote')).filter((quote) =>
+          quote.textContent?.includes('You built it high, you built it hollow')
+        ).length
+    );
+  expect(quotedLyrics).toBe(2);
+});
+
+test('Prepaying Semantics leaves title and publication metadata to the template', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/09/11/prepaying-semantics/');
+  const body = page.getByTestId('published-entry-body');
+  await expect(page.getByTestId('published-entry-heading')).toHaveText(
+    'Prepaying Semantics is Cheaper'
+  );
+  const html = await body.innerHTML();
+  expect(html).not.toMatch(/<h1(?:\s|>)/i);
+  await expect(body).not.toContainText('ETR-2026-05 | Research draft');
+  await expect(body).not.toContainText('Status: Not published');
+  await expect(page.getByTestId('published-entry-metadata')).toContainText(
+    'Independent review pending'
+  );
+});
+
+test('each new research paper opens a source popover and jumps to its reference', async ({
+  page,
+}) => {
+  const firstKeys = ['X001', 'P08', 'R001', 'S-BRAVO', '0'];
+  for (const [index, route] of newPublicationRoutes.entries()) {
+    await page.goto(route);
+    const trigger = page.getByTestId('research-citation-1-trigger');
+    const panel = page.getByTestId('research-citation-1-panel');
+    await trigger.focus();
+    await expect(panel).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const reference = page.getByTestId(
+      `research-citation-1-reference-${firstKeys[index]}`
+    );
+    const href = await reference.getAttribute('href');
+    expect(href).toMatch(/^#research-source-/);
+    if (!href) throw new Error('Missing citation destination');
+    await expect(page.getByTestId(href.slice(1))).toHaveCount(1);
+    await reference.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(panel).not.toBeVisible();
+  }
+});
+
 test('IndraNet publication shell owns the title and all figures render', async ({
   page,
 }) => {

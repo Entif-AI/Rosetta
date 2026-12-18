@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { copy } from '../lib/copy';
-import type { ContentCardData } from '../lib/content';
+import { formatPublicationDate, type ContentCardData } from '../lib/content';
 import { getContentCardArtwork } from '../lib/content-card-art';
 
 interface Props {
@@ -65,7 +65,7 @@ const actionLabel =
     {
       card.published && card.kind !== 'project' && (
         <h3 class="lede" data-test-id={`${testId}-date`}>
-          {card.published.toDateString()}
+          {formatPublicationDate(card.published)}
         </h3>
       )
     }

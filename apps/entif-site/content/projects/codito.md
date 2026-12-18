@@ -21,8 +21,10 @@ related:
   - entif.project.rosetta
   - entif.project.bilqis
   - entif.project.indranet
+  - entif.project.akasha
+  - entif.research.unified-cognitive-architecture
 sourceRefs:
-  - ETR-2026-12 Unified Cognitive Architecture v0.5.8
+  - NTF-2026-12 Unified Cognitive Architecture v0.5.9
   - https://github.com/Entif-AI/Codito
 featured: true
 noindex: false
@@ -34,7 +36,7 @@ noindex: false
 
 Codito is the experimental reference workspace for the **connective tissue** of Entif AI's Unified Cognitive Architecture.
 
-Rosetta preserves what an artifact means and where it came from. Bilqis investigates whether explicit meaning can be made cheaper to learn. GNOSIS makes dependencies and reusable computation explicit. Akasha preserves admitted persistent state. OMoC recruits the capabilities a task actually needs. Guard controls admission to consequential effects. Swarm Gnosis moves useful cognition across participants. IndraNet gives those participants a relational fabric.
+Rosetta preserves what an artifact means and where it came from. Bilqis investigates whether explicit meaning can be made cheaper to learn. GNOSIS makes dependencies and reusable computation explicit. [Akasha](/projects/akasha/) preserves admitted persistent state. OMoC recruits the capabilities a task actually needs. Guard controls admission to consequential effects. Swarm Gnosis moves useful cognition across participants. IndraNet gives those participants a relational fabric.
 
 Codito asks what has to exist **between** those systems so they compose into one inspectable cognitive episode instead of a pile of clever subsystems passing prose to one another.
 
@@ -64,6 +66,18 @@ The resulting atlas can record or help expose:
 - and which disagreements are factual, semantic, criterial, or authority-based rather than merely "low confidence."
 
 The atlas is not a second truth system. Its durable identities and interoperable artifacts remain subordinate to the applicable Rosetta authority.
+
+## From correspondence to an inspectable control plane
+
+The <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">Unified Cognitive Architecture (NTF-2026-12)</a> describes Codito as both a metacognitive atlas and a control-plane perspective across the architecture. Its purpose is to make the relationships among heterogeneous cognitive artifacts and operators navigable and composable without transferring their ownership into Codito.
+
+A collegiate research process can propose conjectures, construct counterfactuals, expose contradictions, and correct conflated concepts. The atlas distinguishes relationships from equivalence and keeps disagreement explicit. Making evaluation criteria inspectable lets software and people determine which contributions cohere, which remain disputed, and which must be reconsidered.
+
+### Cognitive capital and context compilation
+
+A reusable computation is more than its output: it carries the dependencies, evidence and validity conditions under which reuse is justified. GNOSIS can propagate changes along those dependencies; Akasha preserves admitted memory and correction history. A compiled context (a Tapestry in the architecture) can expose a task-relevant subset of that state while preserving a route back to evidence rather than treating a summary as new authority.
+
+OMoC contributes a task constitution and decomposition into eligible operators: deterministic functions, bounded learned operators, specialists, general models, simulators and people. The task, its evidence, and the authority to act determine the composition, not an assumption that every operation requires a language model.
 
 ## The orchestration surface
 
@@ -108,7 +122,7 @@ Those experiments can inform later Rosetta Packs, Profiles, schemas, or governan
 
 ## Current status
 
-Codito is research software. The current executable baseline is a finite demonstrative model extracted from earlier ETR-2026-12 production work. The current **conceptual framing** follows the v0.5.8 Unified Cognitive Architecture; that does not imply the reference code was regenerated wholesale from the new manuscript.
+Codito is research software. The current executable baseline is a finite demonstrative model extracted from earlier <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">NTF-2026-12</a> production work. The current **conceptual framing** follows the v0.5.9 Unified Cognitive Architecture; that does not imply the reference code was regenerated wholesale from the new manuscript.
 
 The baseline contains 55 deterministic unit tests with no runtime dependencies beyond Python 3.10 or newer. They cover:
 
@@ -122,6 +136,10 @@ The baseline contains 55 deterministic unit tests with no runtime dependencies b
 - intent-bound idempotency and stale-executor fencing.
 
 A passing test establishes only the property exercised by that test. It does not establish production safety, benchmark savings, model-learning efficacy, distributed consistency, or Rosetta conformance.
+
+## What would establish the architecture’s value?
+
+The published report proposes comparisons that measure total cost, latency, correctness and the overhead of maintaining reusable results. Controlled upstream changes should reveal whether the system reuses valid work, recomputes affected work, and propagates evidence or admission changes without unnecessarily invalidating independent results. Inheritance tests must also measure preservation of provenance, uncertainty, and limits rather than task accuracy alone. These are experimental questions, not performance claims.
 
 ## Evaluate the work
 
