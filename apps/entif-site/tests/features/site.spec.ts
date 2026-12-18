@@ -365,7 +365,7 @@ test('publication contents lists each manuscript heading through the third secti
       ...bodyHtml.matchAll(/<h([1-4])\b[^>]*\sid="([^"]+)"[^>]*>/g),
     ].map((match) => match[2]);
     const actual = await contents
-      .getByRole('link')
+      .getByTestId(/^toc-/)
       .evaluateAll((links) =>
         links.map((link) => link.getAttribute('href')?.slice(1))
       );

@@ -8,7 +8,14 @@
   'status': 'published',
   'published': '2026-12-18',
   'authors': ['Crates McDade'],
-  'tags': ['research', 'ai', 'systemic-risk', 'governance'],
+  'tags':
+    [
+      'research',
+      'agentic-carrington-event',
+      'systemic-risk',
+      'governance',
+      'ai',
+    ],
   'projects': [],
   'routeTag': 'research',
   'report': 'NTF-2026-11',

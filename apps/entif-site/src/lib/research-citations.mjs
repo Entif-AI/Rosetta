@@ -144,7 +144,7 @@ export function rehypeResearchCitations() {
         const input = child.value;
         // Full bracket groups share one panel. For mixed groups containing direct
         // Entif links, keep the authored separators and wrap only external keys.
-        for (const part of input.split(/(\[[^\[\]]+\]|\[|\])/g)) {
+        for (const part of input.split(/(\[[^[\]]+\]|\[|\])/g)) {
           if (!part) continue;
           if (part.startsWith('[') && part.endsWith(']')) {
             const tokens = part.slice(1, -1).split(/\s*[,;]\s*/);
