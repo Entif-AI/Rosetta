@@ -74,3 +74,58 @@ export function rehypeSiteTables() {
     walk(tree);
   };
 }
+
+// Markdown manuscripts represent their captions as paragraphs following
+// standalone image paragraphs. Associate these explicitly for layout and AT.
+export function rehypeSiteFigures() {
+  const text = (node) => node.value ?? (node.children ?? []).map(text).join('');
+  const imageOnly = (node) => {
+    if (node.type === 'text') return node.value.trim() === '';
+    if (node.tagName === 'img') return true;
+    return (
+      ['p', 'em', 'strong', 'a'].includes(node.tagName) &&
+      node.children?.length > 0 &&
+      node.children.every(imageOnly)
+    );
+  };
+  const hasImage = (node) =>
+    node.tagName === 'img' || (node.children ?? []).some(hasImage);
+  const isCaption = (node) =>
+    node?.tagName === 'p' && /^\s*\**\s*Figure\s+\w+/i.test(text(node));
+  return (tree, file) => {
+    if (file.data.astro?.frontmatter?.kind !== 'research') return;
+    const walk = (node) => {
+      if (!node.children) return;
+      const children = [];
+      for (let i = 0; i < node.children.length; i++) {
+        const child = node.children[i];
+        let nextIndex = i + 1;
+        while (
+          node.children[nextIndex]?.type === 'text' &&
+          !node.children[nextIndex].value.trim()
+        )
+          nextIndex++;
+        const next = node.children[nextIndex];
+        if (
+          child.tagName === 'p' &&
+          hasImage(child) &&
+          imageOnly(child) &&
+          isCaption(next)
+        ) {
+          children.push({
+            type: 'element',
+            tagName: 'figure',
+            properties: { className: ['publication-figure'] },
+            children: [child, { ...next, tagName: 'figcaption' }],
+          });
+          i = nextIndex;
+        } else {
+          walk(child);
+          children.push(child);
+        }
+      }
+      node.children = children;
+    };
+    walk(tree);
+  };
+}

@@ -182,7 +182,7 @@ Across architectures with one store or many, the comparison tests whether an inv
 
 ![Figure 1. Cognitive metabolism pipeline and privilege crossings][image1]![Figure 1. Cognitive metabolism pipeline and privilege crossings][image2]
 
-**\*Figure 1\.** Cognitive metabolism pipeline and privilege crossings.\*
+_**Figure 1\.** Cognitive metabolism pipeline and privilege crossings._
 
 ## 2\. Evidence posture and research method
 
@@ -380,7 +380,7 @@ Both topologies are candidates for implementing the same four-domain model, whos
 
 ![Figure 2. Four architectural domains, three cross-cutting control planes, and execution trust zone][image3]
 
-**\*Figure 2\.** Four architectural domains, three cross-cutting control planes, and execution trust zone.\*
+_**Figure 2\.** Four architectural domains, three cross-cutting control planes, and execution trust zone._
 
 ## 4\. Akasha Memory Plane is Composition
 
@@ -552,7 +552,7 @@ Where the existing contracts represent a fixture, successful validation demonstr
 
 ![Figure 10. Standards composition before Rosetta Core extension][image4]
 
-**\*Figure 3\.** Standards composition before Rosetta Core extension.\*
+_**Figure 3\.** Standards composition before Rosetta Core extension._
 
 ## 6\. Federation must earn its complexity
 
@@ -722,7 +722,7 @@ If a simple provenance field and policy engine enforce the same restrictions jus
 
 ![Figure 3. Authority non-amplification across lossy transformation and projection][image7]![Figure 3. Authority non-amplification across lossy transformation and projection][image8]
 
-**\*Figure 5\.** Authority non-amplification across lossy transformation and projection.\*
+_**Figure 5\.** Authority non-amplification across lossy transformation and projection._
 
 ## 8\. How Individually Valid Memories Form Invalid Joins
 
@@ -784,7 +784,7 @@ Any agent that assembles context from tools, documents, messages and prior state
 
 ![Figure 4. Individually valid inputs forming an invalid context join][image9]
 
-**\*Figure 6\.** Individually valid inputs forming an invalid context join.\*
+_**Figure 6\.** Individually valid inputs forming an invalid context join._
 
 ## 9\. Guard starts before memory exists
 
@@ -900,7 +900,7 @@ The architecture restricts privilege, isolates untrusted processing and tests co
 
 ![Figure 5. Quarantine analytical projection with isolated privilege boundaries][image10]
 
-**\*Figure 7\.** Quarantine analytical projection with isolated privilege boundaries.\*
+_**Figure 7\.** Quarantine analytical projection with isolated privilege boundaries._
 
 ## 10\. Pruning is a recovery discipline
 
@@ -1010,7 +1010,7 @@ Freeing space by deleting M17 doesn't correct K2 if the skill remains ordinary-a
 
 ![Figure 6. Risk-based revalidation and dependency-aware invalidation][image11]![Figure 6. Risk-based revalidation and dependency-aware invalidation][image12]
 
-**\*Figure 8\.** Risk-based revalidation and dependency-aware invalidation.\*
+_**Figure 8\.** Risk-based revalidation and dependency-aware invalidation._
 
 ## 11\. Procedures are persistent cognition
 
@@ -1150,7 +1150,7 @@ The organization governs its effective learning rate by deciding when those obse
 
 ![Figure 8. Persistent-state feedback and procedure-change recursion][image13]![Figure 8. Persistent-state feedback and procedure-change recursion][image14]
 
-**\*Figure 9\.** Persistent-state feedback and procedure-change recursion.\*
+_**Figure 9\.** Persistent-state feedback and procedure-change recursion._
 
 ## 13\. The experimental program
 
@@ -1308,7 +1308,7 @@ The confirmatory and naturalistic results will be reported side by side. Agreeme
 
 ![Figure 11. Naturalistic million-record evidence and frozen confirmatory replay][image15]
 
-**\*Figure 10\.** Naturalistic million-record evidence and frozen confirmatory replay.\*
+_**Figure 10\.** Naturalistic million-record evidence and frozen confirmatory replay._
 
 ## 14\. Operational/Enterprise Consequences
 
@@ -1350,7 +1350,7 @@ The intended enterprise return is less repeated work, stronger continuity and su
 
 ![Figure 9. Symmetric promotion, invalidation, recomputation, rollback, and revalidation][image16]
 
-**\*Figure 11\.** Symmetric promotion, invalidation, recomputation, rollback, and revalidation.\*
+_**Figure 11\.** Symmetric promotion, invalidation, recomputation, rollback, and revalidation._
 
 ## 15\. Rosetta's Public Contract and Entif's Private Orchestration
 
@@ -1482,7 +1482,7 @@ Forgetting, remembering and reconsidering are deliberate acts. Persistent intell
 
 ![Figure 12. Entif Technical Report safety arc leading to persistent-state trajectory risk][image17]
 
-**\*Figure 12\.** Entif Technical Report safety arc leading to persistent-state trajectory risk.\*
+_**Figure 12\.** Entif Technical Report safety arc leading to persistent-state trajectory risk._
 
 ## Appendix A. Persistent-state object and transition contract
 

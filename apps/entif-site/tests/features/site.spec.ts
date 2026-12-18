@@ -401,6 +401,41 @@ test('inline citations fit the surrounding prose line height', async ({
   );
 });
 
+test('research figures center both images and captions', async ({ page }) => {
+  for (const route of newPublicationRoutes.slice(0, 4)) {
+    await page.goto(route);
+    const figures = await page
+      .getByTestId('published-entry-body')
+      .evaluate((body) =>
+        Array.from(body.getElementsByTagName('figure')).map((figure) => {
+          const bounds = figure.getBoundingClientRect();
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          return {
+            captionAlignment: caption
+              ? getComputedStyle(caption).textAlign
+              : null,
+            offsets: Array.from(figure.getElementsByTagName('img')).map(
+              (image) => {
+                const imageBounds = image.getBoundingClientRect();
+                return Math.abs(
+                  imageBounds.left +
+                    imageBounds.width / 2 -
+                    (bounds.left + bounds.width / 2)
+                );
+              }
+            ),
+          };
+        })
+      );
+    expect(figures.length).toBeGreaterThan(0);
+    for (const figure of figures) {
+      expect(figure.captionAlignment).toBe('center');
+      for (const offset of figure.offsets)
+        expect(offset).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
 test('quoted chat turns preserve spacing between paragraphs', async ({
   page,
 }) => {
@@ -419,6 +454,15 @@ test('quoted chat turns preserve spacing between paragraphs', async ({
   );
   expect(gaps.length).toBeGreaterThan(0);
   expect(Math.min(...gaps)).toBeGreaterThan(0);
+  const quotedLyrics = await page
+    .getByTestId('published-entry-body')
+    .evaluate(
+      (body) =>
+        Array.from(body.getElementsByTagName('blockquote')).filter((quote) =>
+          quote.textContent?.includes('You built it high, you built it hollow')
+        ).length
+    );
+  expect(quotedLyrics).toBe(2);
 });
 
 test('Prepaying Semantics leaves title and publication metadata to the template', async ({

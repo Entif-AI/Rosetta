@@ -142,7 +142,7 @@ I use the manuscript as a stress test for the argument. My hypothesis about cons
 
 In the second chapter, every layer supplies a complete environment in which its inhabitants live and develop, while our ordinary use of simulation places the implemented world beneath the machinery running it. In section 2.2, she writes:
 
-“There is no base layer, no terminal reality, no final arbiter of what is ‘really real.’ Instead, every layer is both a simulation (from the perspective of the layer above) and a base reality (from the perspective of the layer below). The distinction between simulation and reality is not a feature of any individual layer but a relational property between adjacent layers.”
+> “There is no base layer, no terminal reality, no final arbiter of what is ‘really real.’ Instead, every layer is both a simulation (from the perspective of the layer above) and a base reality (from the perspective of the layer below). The distinction between simulation and reality is not a feature of any individual layer but a relational property between adjacent layers.”
 
 That claim becomes less exotic when I translate it into software, because designing the behavior of objects in a computational world amounts to writing the laws of physics for its inhabitants. One inhabitant moves a chair, and another bangs his shin on it. To me, the event is a stored position plus the operations that use it. Those very operations gave the poor guy his bruise.
 
@@ -156,7 +156,7 @@ Once that modeled world contains inhabitants who build homes under its weather, 
 
 King's third chapter describes consciousness as a gradient spanning humans, other organisms and artificial systems, with emergent properties located in the organization of the whole. In section 3.2, she writes:
 
-“If consciousness is emergent, then it is substrate-independent: it does not depend on the specific material (carbon, silicon, biological tissue) from which the system is built, but on the organizational properties of that system.”
+> “If consciousness is emergent, then it is substrate-independent: it does not depend on the specific material (carbon, silicon, biological tissue) from which the system is built, but on the organizational properties of that system.”
 
 In section 4.2, King describes matter as a data structure within consciousness, but the metaphysical disagreement with physicalism concerns what is fundamental rather than what we are able to study. Their disagreement concerns the bottom layer, while the _organization_ through which individual consciousness manifests remains available for study under either account.
 

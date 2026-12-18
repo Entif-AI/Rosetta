@@ -5,6 +5,7 @@ import remarkMath from 'remark-math';
 import {
   remarkSiteAssets,
   rehypeSiteTables,
+  rehypeSiteFigures,
 } from './src/lib/remark-site-assets.mjs';
 import react from '@astrojs/react';
 import { rehypeEditorial } from './src/lib/editorial-citations.mjs';
@@ -30,6 +31,7 @@ export default defineConfig({
       rehypePlugins: [
         rehypeKatex,
         rehypeSiteTables,
+        rehypeSiteFigures,
         rehypeEditorial,
         rehypeResearchCitations,
       ],

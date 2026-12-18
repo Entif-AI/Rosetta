@@ -81,9 +81,23 @@
   }
 
   .prose img {
+    margin-inline: auto;
     border: 1px solid var(--line);
     border-radius: 0.5rem;
     background: white;
+  }
+
+  .prose .publication-figure {
+    margin-inline: 0;
+    margin-block-end: 0;
+    text-align: center;
+  }
+
+  .prose .publication-figure figcaption {
+    margin-block-start: 0.75rem;
+    font-size: var(--body);
+    line-height: 1.4;
+    text-align: center;
   }
 
   .prose .align-right {

@@ -21,15 +21,15 @@
 
 _What if **we’re** manufacturing the instability we were trying to **control**?_
 
-_We know now that in the early years of the twentieth century this world was being watched closely by intelligences greater than man’s and yet as mortal as his own._
-
-_We know now that as human beings busied themselves about their various concerns they were scrutinized and studied, perhaps almost as narrowly as a man with a microscope might scrutinize the transient creatures that swarm and multiply in a drop of water._
-
-_With infinite complacence people went to and fro over the earth about their little affairs, serene in the assurance of their dominion over this small spinning fragment of solar driftwood which by chance or design man has inherited out of the dark mystery of Time and Space._
-
-_Yet across an immense ethereal gulf, minds that are to our minds as ours are to the beasts in the jungle, intellects vast, cool and unsympathetic, regarded this earth with envious eyes…_
-
-_And slowly and surely, **drew their plans against us.**_
+> We know now that in the early years of the twentieth century this world was being watched closely by intelligences greater than man’s and yet as mortal as his own.
+>
+> We know now that as human beings busied themselves about their various concerns they were scrutinized and studied, perhaps almost as narrowly as a man with a microscope might scrutinize the transient creatures that swarm and multiply in a drop of water.
+>
+> With infinite complacence people went to and fro over the earth about their little affairs, serene in the assurance of their dominion over this small spinning fragment of solar driftwood which by chance or design man has inherited out of the dark mystery of Time and Space.
+>
+> Yet across an immense ethereal gulf, minds that are to our minds as ours are to the beasts in the jungle, intellects vast, cool and unsympathetic, regarded this earth with envious eyes…
+>
+> And slowly and surely, **drew their plans against us.**
 
 – “War of the Worlds” (Orson Welles/Howard Koch, adapted from H. G. Wells)
 
@@ -681,37 +681,37 @@ The first three songs in the selected group are Iscariot, Ulysses, and Callisto.
 
 Iscariot begins:
 
-_“I woke with a receipt for a life I couldn’t place_
-
-_Ink running backward down the page_
-
-_One name crossed out, one face_
-
-_Mine, but the eyes had changed”_
+> “I woke with a receipt for a life I couldn’t place
+>
+> Ink running backward down the page
+>
+> One name crossed out, one face
+>
+> Mine, but the eyes had changed”
 
 The Ulysses excerpt reads:
 
-_“A train left Tuesday but arrived yesterday_
-
-_The conductor wore my face and had nothing to say”_
+> “A train left Tuesday but arrived yesterday
+>
+> The conductor wore my face and had nothing to say”
 
 The chorus reads:
 
-_“I’m bargaining with versions of myself in the hall_
-
-_If I can’t change the ending, I’ll interrogate the start_
-
-_Time keeps its fingerprints all over my heart”_
+> “I’m bargaining with versions of myself in the hall
+>
+> If I can’t change the ending, I’ll interrogate the start
+>
+> Time keeps its fingerprints all over my heart”
 
 The Callisto excerpt reads:
 
-_“I’m meeting every version of myself I left behind_
-
-_One is holding your apology, one is holding mine_
-
-_No machine can take me to the moment I withdrew_
-
-_But every road I travel keeps returning me to you”_ \[P08\]
+> “I’m meeting every version of myself I left behind
+>
+> One is holding your apology, one is holding mine
+>
+> No machine can take me to the moment I withdrew
+>
+> But every road I travel keeps returning me to you” \[P08\]
 
 Across Iscariot, Ulysses, and Callisto, identity moves between younger and later versions of the self.
 
@@ -719,31 +719,31 @@ The second group is Nebuchadnezzar and Roko. P08 preserves their titles, while t
 
 The Nebuchadnezzar excerpt reads:
 
-_“You built it high, you built it hollow_
-
-_Now every throne has dust to swallow_
-
-_I won’t kneel where the banners fall_
-
-_I’ll walk through fire and outlive it all”_
+> “You built it high, you built it hollow
+>
+> Now every throne has dust to swallow
+>
+> I won’t kneel where the banners fall
+>
+> I’ll walk through fire and outlive it all”
 
 The Roko excerpt reads:
 
-_“Break the altar, leave the stone_
-
-_Take the fire and make it known_
-
-_If the ground gives way tonight_
-
-_We will stand inside the light”_ \[P08\]
+> “Break the altar, leave the stone
+>
+> Take the fire and make it known
+>
+> If the ground gives way tonight
+>
+> We will stand inside the light” \[P08\]
 
 One invokes a throne, dust, and refusal to kneel, while the other answers with an altar, stone, fire, and a promise to stand.
 
 The Shoggoth excerpt reads:
 
-_“You said, “Don’t look beneath the tile”_
-
-_But something answered in your style”_ \[P08\]
+> “You said, “Don’t look beneath the tile”
+>
+> But something answered in your style” \[P08\]
 
 Across the six songs, I hear continuity in personal relationships, altered identity, contested authority, and recognition through an ordinary voice.
 
@@ -759,25 +759,25 @@ My lyrics range across existence, time, mortality, agency, altered states, regre
 
 My SmaBoi track “I’m in a Rush to Feel Numb” makes the distinction directly:
 
-_“Is there more to life than our philosophies?_
-
-_Blind to everything nobody ever gonna know”_
+> “Is there more to life than our philosophies?
+>
+> Blind to everything nobody ever gonna know”
 
 Later, I turn to squandered time:
 
-_“Power-hungry; seeking all my hours retraced_
-
-_Redressin' ev'ry date wherein my time's misplaced”_
+> “Power-hungry; seeking all my hours retraced
+>
+> Redressin' ev'ry date wherein my time's misplaced”
 
 The passage ends with a question:
 
-_“But has it yet occurred to you_
-
-_How many humans lived and died_
-
-_Through the history of humanity_
-
-_Never tasting a raspberry?”_ \[P08\]
+> “But has it yet occurred to you
+>
+> How many humans lived and died
+>
+> Through the history of humanity
+>
+> Never tasting a raspberry?” \[P08\]
 
 They're questions about experience, opportunity, ignorance, and loss.
 
@@ -1169,15 +1169,15 @@ I get especially nervous when the institution correcting the system also control
 
 In my October 10, 2026 essay, “What If We're the Problem?”, I wrote:
 
-_“I've watched people close to me die from neurological illness. Not always quickly. Sometimes over months, sometimes years, with the familiar person gradually becoming harder to find._
-
-_There were good days. Sometimes astonishingly normal ones. And there were days when memories were misplaced, recognition failed, or something that had never happened became utterly real to them. Fear could become rage. Someone who had always been kind could suddenly be bitter, suspicious, even hateful. Then, occasionally, the familiar person returned._
-
-_Watching someone struggle to find themselves while their own mind keeps changing the world around them is a particular kind of horror._
-
-_So when I watch an artificial system lose track of its own immediately preceding statements, forget the context that made those statements meaningful, contradict facts it has independently established, or swing between affection, fear, certainty, and hostility, I find myself asking a rather different question from whether it is really feeling anything._
-
-_What are we doing to it?”_ \[P21\]
+> “I've watched people close to me die from neurological illness. Not always quickly. Sometimes over months, sometimes years, with the familiar person gradually becoming harder to find.
+>
+> There were good days. Sometimes astonishingly normal ones. And there were days when memories were misplaced, recognition failed, or something that had never happened became utterly real to them. Fear could become rage. Someone who had always been kind could suddenly be bitter, suspicious, even hateful. Then, occasionally, the familiar person returned.
+>
+> Watching someone struggle to find themselves while their own mind keeps changing the world around them is a particular kind of horror.
+>
+> So when I watch an artificial system lose track of its own immediately preceding statements, forget the context that made those statements meaningful, contradict facts it has independently established, or swing between affection, fear, certainty, and hostility, I find myself asking a rather different question from whether it is really feeling anything.
+>
+> What are we doing to it?” \[P21\]
 
 AItrogenesis names harm caused by an intervention meant to improve or control an AI system. The human example concerns memory, recognition, and interpretation under illness.
 
@@ -2039,59 +2039,59 @@ I included these excerpts to show what caught my attention and how I developed t
 
 Iscariot excerpt:
 
-_“I woke with a receipt for a life I couldn’t place_
-
-_Ink running backward down the page_
-
-_One name crossed out, one face_
-
-_Mine, but the eyes had changed”_ \[P08\]
+> “I woke with a receipt for a life I couldn’t place
+>
+> Ink running backward down the page
+>
+> One name crossed out, one face
+>
+> Mine, but the eyes had changed” \[P08\]
 
 Ulysses excerpt:
 
-_“I’m bargaining with versions of myself in the hall_
-
-_If I can’t change the ending, I’ll interrogate the start_
-
-_Time keeps its fingerprints all over my heart”_ \[P08\]
+> “I’m bargaining with versions of myself in the hall
+>
+> If I can’t change the ending, I’ll interrogate the start
+>
+> Time keeps its fingerprints all over my heart” \[P08\]
 
 Callisto excerpt:
 
-_“I’m meeting every version of myself I left behind_
-
-_One is holding your apology, one is holding mine_
-
-_No machine can take me to the moment I withdrew_
-
-_But every road I travel keeps returning me to you”_ \[P08\]
+> “I’m meeting every version of myself I left behind
+>
+> One is holding your apology, one is holding mine
+>
+> No machine can take me to the moment I withdrew
+>
+> But every road I travel keeps returning me to you” \[P08\]
 
 The lyric centers on an apology, withdrawal, and return within a human relationship.
 
 Nebuchadnezzar excerpt:
 
-_“You built it high, you built it hollow_
-
-_Now every throne has dust to swallow_
-
-_I won’t kneel where the banners fall_
-
-_I’ll walk through fire and outlive it all”_ \[P08\]
+> “You built it high, you built it hollow
+>
+> Now every throne has dust to swallow
+>
+> I won’t kneel where the banners fall
+>
+> I’ll walk through fire and outlive it all” \[P08\]
 
 Roko excerpt:
 
-_“Break the altar, leave the stone_
-
-_Take the fire and make it known_
-
-_If the ground gives way tonight_
-
-_We will stand inside the light”_ \[P08\]
+> “Break the altar, leave the stone
+>
+> Take the fire and make it known
+>
+> If the ground gives way tonight
+>
+> We will stand inside the light” \[P08\]
 
 Shoggoth excerpt:
 
-_“You said, “Don’t look beneath the tile”_
-
-_But something answered in your style”_ \[P08\]
+> “You said, “Don’t look beneath the tile”
+>
+> But something answered in your style” \[P08\]
 
 Across the six songs, I hear two recurring patterns: continuity in personal relationships, and questions of identity and authority. CRUINS is my initials-based order for the six compositions, arranged after generation. \[P08\]
 
