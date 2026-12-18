@@ -1384,4 +1384,4 @@ References [26]-[28], [56], and [61] document antecedent Entif/Rosetta design, g
 
 [60] DeepSeek-AI et al. "DeepSeek-OCR: Contexts Optical Compression." arXiv:2510.18234, 2025. Source: [<u>https://arxiv.org/abs/2510.18234</u>](https://arxiv.org/abs/2510.18234) Inspection: optical-context-compression concept used only as motivation for a separate comparative codec experiment.
 
-[61] Entif.AI. "Unified Cognitive Architecture." NTF-2026-12, v0.5.7 (historical edition), 2026. Project-lineage architecture source. Inspection: current sections on semantic constitution, prepaying meaning, compiled Tapestries, cognitive inheritance, federation, weakest-sufficient-tier routing, and reusable cognitive capital consulted.
+[61] Entif.AI. "Unified Cognitive Architecture." <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">NTF-2026-12</a>, v0.5.7 (historical edition), 2026. Project-lineage architecture source. Inspection: current sections on semantic constitution, prepaying meaning, compiled Tapestries, cognitive inheritance, federation, weakest-sufficient-tier routing, and reusable cognitive capital consulted.

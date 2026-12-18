@@ -6,7 +6,7 @@
   'description': 'Governed cognitive metabolism, federated agentic memory, and persistent-state safety, with an experimental program for correction and authority.',
   'kind': 'research',
   'status': 'published',
-  'published': '2026-12-18',
+  'published': '2026-11-13',
   'authors': ['Crates McDade'],
   'tags': ['research', 'agentic-memory', 'persistent-state', 'governance'],
   'projects': ['akasha', 'rosetta'],
@@ -27,6 +27,7 @@
 Crates McDade
 
 Entif.AI Publication **NTF-2026-09**  
+Published: November 13, 2026  
 Evidence cutoff: September 18, 2026
 
 Research posture: systems-and-safety synthesis, architecture proposal, and preregistered experimental program.
@@ -95,15 +96,15 @@ A model misreads a conversation. Its summary carries the error into a profile, g
 
 Once an agent retrieves the erroneous state and acts on it, the results may influence later changes to procedure. Following that lineage through retrieval and correction brings together problems addressed in earlier Entif Technical Reports.
 
-ETR-2026-01 distinguished source observations, generated interpretations, retrieved material, receipts and other forms of evidence. It treated correction propagation and stale semantic memory as measurable problems \[ETR-01\].
+<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-2026-01</a> distinguished source observations, generated interpretations, retrieved material, receipts and other forms of evidence. It treated correction propagation and stale semantic memory as measurable problems \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-01</a>\].
 
 Where might we be able to catch the scent of an elusive rogue AI agent?
 
 The first two places I'd be watching like a hawk are where info changes hands between processes, and any blind spots where our logs are lacking, thus leaving shadowy corners in which to hide.
 
-ETR-2026-02 separated watermarking, steganography, subliminal learning and broader monitoring failures as distinct mechanisms \[ETR-02\].
+<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">ETR-2026-02</a> separated watermarking, steganography, subliminal learning and broader monitoring failures as distinct mechanisms \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">ETR-02</a>\].
 
-ETR-2026-03 described a human-directed recursive feedback process in AI development \[ETR-03\].
+<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-2026-03</a> described a human-directed recursive feedback process in AI development \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-03</a>\].
 
 As information undergoes transformation, capability may survive even as provenance, authority ordering, scope, exceptions, uncertainty, correction state and process fidelity degrade, a problem examined in NTF-2026-16 \[NTF-16\].
 
@@ -133,7 +134,7 @@ The recurrence describes feedback within a human-directed organization. A mistak
 
 If the organization records that observation as memory without accounting for the part played by the mistaken premise, the original error enters the next decision cycle and influences later updates to procedure.
 
-Greater competence at acting on a mistaken premise does nothing by itself to establish the premise's validity. ETR-2026-07 made a related institutional argument: an optimizer grows more competent while the objective it optimizes remains defective \[ETR-07\]. We have to judge the validity of the state or objective separately from the optimizer's power.
+Greater competence at acting on a mistaken premise does nothing by itself to establish the premise's validity. <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-2026-07</a> made a related institutional argument: an optimizer grows more competent while the objective it optimizes remains defective \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-07</a>\]. We have to judge the validity of the state or objective separately from the optimizer's power.
 
 An erroneous answer from a stateless invocation that leaves no persistent effects does not propagate through later stored state. A stateful organization that retains the error, transforms it, promotes it and routes later work through it creates descendants. The error has acquired causal persistence: correcting the original record does not by itself correct its descendants.
 
@@ -1111,7 +1112,7 @@ The recurrence model describes how a transition function becomes state in its ow
 
 If the optimizer, evidence, evaluator and promotion authority share one feedback loop, the organization has little independent basis for correcting it.
 
-This construction extends ETR-2026-03.. It also operationalizes ETR-2026-07’s warning: more powerful optimization accelerates the _wrong_ objective \[ETR-07\].
+This construction extends <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-2026-03</a>. It also operationalizes <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-2026-07</a>’s warning: more powerful optimization accelerates the _wrong_ objective \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-07</a>\].
 
 _i.e._ A biased evaluator or stale memory-policy metric supplies a defective objective.
 
@@ -1431,7 +1432,7 @@ The proposed provider, federation, quarantine, revalidation, recovery and self-i
 
 Researchers must declare the comparisons and criteria before running the experiments and retain them when reporting the results.
 
-The feedback loops under investigation retain human authorization and bounded automation. Autonomous recursive self-improvement falls outside the claims. ETR-2026-07 contributes a normative political-economic argument, while NTF-2026-16 develops a distillation hypothesis; neither establishes a universal technical cause in NTF-2026-09.
+The feedback loops under investigation retain human authorization and bounded automation. Autonomous recursive self-improvement falls outside the claims. <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-2026-07</a> contributes a normative political-economic argument, while NTF-2026-16 develops a distillation hypothesis; neither establishes a universal technical cause in NTF-2026-09.
 
 Federation still has to compete with unified context and memory substrates. The author's naturalistic Hindsight corpus, reported to contain more than a million records, supplies exploratory evidence; claims about source content must resolve to the underlying records.
 
@@ -2021,13 +2022,13 @@ References use stable project and source IDs. The evidence ledger and source reg
 
 ## Entif Technical Report lineage
 
-- **\[ETR-01\]** _Babel Fish for AGI’s Alien Mind_, ETR-2026-01 v0.5.2.
+- **\[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-01</a>\]** <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank"><em>Babel Fish for AGI’s Alien Mind</em></a>, <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-2026-01</a> v0.5.2.
 
-- **\[ETR-02\]** _The Cost of Learning Too Late_, ETR-2026-02 rev. 1.6.
+- **\[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">ETR-02</a>\]** <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank"><em>The Cost of Learning Too Late</em></a>, <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">ETR-2026-02</a> rev. 1.6.
 
-- **\[ETR-03\]** _After the Inflection_, ETR-2026-03 review draft 0.1.
+- **\[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-03</a>\]** <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-2026-03</a> v0.1 (historical edition).
 
-- **\[ETR-07\]** _Accelerating the Dystopia_, ETR-2026-07 publication lineage.
+- **\[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-07</a>\]** <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-2026-07</a> publication lineage.
 
 - **\[NTF-16\]** _Downstream Dangers of Distillation_, NTF-2026-16 research lineage.
 

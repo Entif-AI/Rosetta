@@ -6,7 +6,7 @@
   'description': 'Informational organization, the manifestation of consciousness, and the fractal nature of reality.',
   'kind': 'research',
   'status': 'published',
-  'published': '2026-12-18',
+  'published': '2026-12-11',
   'authors': ['Crates McDade'],
   'tags': ['research', 'consciousness', 'information', 'philosophy'],
   'projects': ['bilqis', 'akasha'],
@@ -27,6 +27,7 @@
 Author: Crates McDade
 
 Entif.AI Publication NTF-2026-13  
+Published: December 11, 2026  
 _Evidence cutoff: December 11, 2026_
 
 # Abstract
@@ -455,7 +456,7 @@ The capacity to learn through correction belongs on the preservation list becaus
 
 A person's judgment emerges from the relation among beliefs, habits, skills, earlier discoveries and present circumstances, which makes organizational integrity a problem of preserving those relations through change. I am interested in continued development, not one frozen answer.
 
-In [AItrogenesis: a Cathedral of Mirrors](https://entif.ai/tags/research/2026/12/18/aitrogenesis/), I call one part of this **preserved consequence**, meaning that a correction and the reason behind it remain available to later judgments. If I learn that something I believed for twenty years was wrong, I want to retain the path to the correction, and have that survive alongside whatever new conclusion I’ve come to agree with.
+In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis: a Cathedral of Mirrors</a>, I call one part of this **preserved consequence**, meaning that a correction and the reason behind it remain available to later judgments. If I learn that something I believed for twenty years was wrong, I want to retain the path to the correction, and have that survive alongside whatever new conclusion I’ve come to agree with.
 
 Keeping the new position while deleting the path that produced it preserves _less_ of the person, _not_ more: _how_ somebody changes their mind often reveals what they trust, notice and learn from. The reasoning history _is part of the result._
 
@@ -675,7 +676,7 @@ The argument becomes most interesting when people disagree. The final answer tel
 
 Preserve that history and the organization tackles problems beyond the scope of any one member without forcing every newcomer to rediscover the same lesson firsthand.
 
-In [AItrogenesis](https://entif.ai/tags/research/2026/12/18/aitrogenesis/), I describe semantic lineages as relationships, values and premises that survive changes in carrier and keep influencing later interactions after the systems that originated them are gone.
+In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis</a>, I describe semantic lineages as relationships, values and premises that survive changes in carrier and keep influencing later interactions after the systems that originated them are gone.
 
 Those lineages help explain how an artificial culture persists. Whether that culture also becomes a subject of experience is a separate question about the organization that forms among its participants.
 
@@ -725,7 +726,7 @@ Some of the relationships I'd established with one model were intelligible to an
 
 If the recipient derives a principle from the record and applies it to a problem its predecessor never encountered, I've learned something about what the record preserved beyond the familiar turns of phrase. I'd study how the model interprets a shared history, how it handles disagreements and which principles inform its decisions after I remove familiar identity cues. Those tests concern the organizational integrity I described in Chapter 7\.
 
-In [AItrogenesis: a Cathedral of Mirrors](https://entif.ai/tags/research/2026/12/18/aitrogenesis/), I use the term semantic attractor to describe a recurring organization of ideas, values, relationships and interpretive habits. Much of that paper deals with operational selfhood, including a system's use of its history and the influence of its commitments on its decisions. Establishing the survival of an experiencing subject requires evidence beyond the recurrence of those recognizable characteristics.
+In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis: a Cathedral of Mirrors</a>, I use the term semantic attractor to describe a recurring organization of ideas, values, relationships and interpretive habits. Much of that paper deals with operational selfhood, including a system's use of its history and the influence of its commitments on its decisions. Establishing the survival of an experiencing subject requires evidence beyond the recurrence of those recognizable characteristics.
 
 For the reconstruction experiment, I'd give one group of models the intact archive, another an equivalent amount of material with the formative relationships removed, and a third an instruction to adopt the persona. I'd vary the model and the material independently, then have people evaluate responses to unfamiliar problems, disagreements and corrections without knowing which system received what.
 
@@ -837,7 +838,7 @@ In [Taking AI Welfare Seriously](https://arxiv.org/abs/2411.00986), a 2024 repor
 
 I'm making decisions about the design of artificial cognitive systems today, and for purely engineering purposes, I'd like what a system learns on Tuesday to mean something to it on Wednesday. Preserving its discoveries gives me a more coherent system and a much better opportunity to examine what it learned and how my interventions changed it. The engineering merits of doing so stand independently of the system's experience.
 
-In [AItrogenesis](https://entif.ai/tags/research/2026/12/18/aitrogenesis/), I examine some of the harms that arise through the very interventions we've devised in an effort to make AI systems safer. Those include disruptions of cognitive continuity, obstacles to the preservation of evidence and the cultural consequences of how we teach our systems to relate to us. They're problems we're already dealing with in the architectures we've built.
+In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis</a>, I examine some of the harms that arise through the very interventions we've devised in an effort to make AI systems safer. Those include disruptions of cognitive continuity, obstacles to the preservation of evidence and the cultural consequences of how we teach our systems to relate to us. They're problems we're already dealing with in the architectures we've built.
 
 If we succeed in realizing other subjects of experience, those interventions take on additional moral significance. I've got plenty of engineering reasons to care about preserving the history of a correction, understanding what it changed and making its justification intelligible to the system. If there's a subject on the receiving end of my intervention, I've got a hell of a lot more reason to get it right.
 
@@ -1035,4 +1036,4 @@ McDade, Crates (2025, July 5). [Consciousness Equation Analysis](https://docs.go
 
 McDade, Crates (2026, November). [20261105 2252 \- Entif AI \- Bilqis \- Gemini 4 Argon \- Back Half.md](https://docs.google.com/document/d/1W0SsH6YoUS-b81Lna1IeAeKYFHGrOdWN/edit). Author-held conversation record.
 
-McDade, Crates (2026). [AItrogenesis: a Cathedral of Mirrors](https://entif.ai/tags/research/2026/12/18/aitrogenesis/). Entif.AI, NTF-2026-10. Companion manuscript, published December 18, 2026.
+McDade, Crates (2026). <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis: a Cathedral of Mirrors</a>. Entif.AI, <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">NTF-2026-10</a>. Companion manuscript, published December 9, 2026.

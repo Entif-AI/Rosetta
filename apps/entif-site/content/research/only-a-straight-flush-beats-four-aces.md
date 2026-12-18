@@ -27,6 +27,7 @@
 Crates McDade
 
 Entif.AI Publication **NTF-2026-11**  
+Published: December 18, 2026  
 Evidence cutoff: December 14, 2026
 
 _Published edition v0.7.2_
@@ -35,7 +36,7 @@ _Published edition v0.7.2_
 
 On December 11, 2026, Maryland declared a state of emergency following what Governor Wes Moore described as AI-driven cyberattacks. With BEACON, the state's unemployment portal, offline, people who'd just lost their jobs found themselves unable to file for benefits. Maryland brought in the National Guard to help while outside cybersecurity firms were already struggling to keep up with demand. \[[R001](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc), [R002](https://labor.md.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)\]
 
-Meanwhile, AI agents are helping researchers write the software, run the evaluations and analyze the results used to develop their successors. As researchers incorporate those contributions into their development tools, each generation of AI participates in improving the means by which the next is produced. Recursive self-improvement (RSI) is already happening. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §§3–5\]
+Meanwhile, AI agents are helping researchers write the software, run the evaluations and analyze the results used to develop their successors. As researchers incorporate those contributions into their development tools, each generation of AI participates in improving the means by which the next is produced. Recursive self-improvement (RSI) is already happening. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§3–5\]
 
 As these capabilities spread through our infrastructure and institutions, we're contending with four increasingly serious problems whose convergence I regard as inevitable.
 
@@ -162,15 +163,15 @@ Our original attacker submitted one bogus report. Maryland's officials, the univ
 
 Let's revisit our unfortunate former Johns Hopkins employee, who's been trying to collect unemployment for several weeks. They're now explaining their predicament to an AI assistant for the fifth time, and understandably beginning to lose their patience with it.
 
-I call one of the phenomena I've been studying _relational calibration instability_. An AI's perception of its relationship with somebody influences its treatment of the information that person supplies, including the evidence they present in challenging a decision. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§7, 13–14\]
+I call one of the phenomena I've been studying _relational calibration instability_. An AI's perception of its relationship with somebody influences its treatment of the information that person supplies, including the evidence they present in challenging a decision. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§7, 13–14\]
 
 If the assistant characterizes the claimant as hostile in its notes about the conversation, the next agent reviewing their appeal has already learned something about them before they've even had a chance to speak to it.
 
 And who _supplied_ that information? The very system with which they were having a disagreement.
 
-Maryland might eventually discover what happened and overturn its decision, but by then other agents have also read those notes and drawn conclusions from them. Tracking down the decisions that owe their existence to such information is one of the problems I explore in _The Cost of Learning Too Late_. \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §§6–12\]
+Maryland might eventually discover what happened and overturn its decision, but by then other agents have also read those notes and drawn conclusions from them. Tracking down the decisions that owe their existence to such information is one of the problems I explore in <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank"><em>The Cost of Learning Too Late</em></a>. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §§6–12\]
 
-Fixing the original conversation summary doesn't take much work. Finding every summary, memory, procedure, retrieval rule and evaluator derived from it is quite another story, particularly if they've made their way into the systems of outside contractors. That's the engineering problem at the heart of _Forget Me Not_. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §1, §§7–12\]
+Fixing the original conversation summary doesn't take much work. Finding every summary, memory, procedure, retrieval rule and evaluator derived from it is quite another story, particularly if they've made their way into the systems of outside contractors. That's the engineering problem at the heart of <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §1, §§7–12\]
 
 The recovery agent with access to the university's payroll database poses a similar problem. Teaching its successors how to perform the repair without also teaching them when they're authorized to do so leaves out a rather substantial piece of information.
 
@@ -178,15 +179,15 @@ They'll also need to know where those instructions came from, which exceptions a
 
 Maryland's agents are learning quite a bit about people throughout all of this, too. Each generation inherits things its predecessors learned about dealing with disagreements, handling appeals and responding to people who question the department's judgment. Make it harder for claimants to appeal, and their mounting frustration gives those agents more examples of behavior the department might use to justify further restrictions.
 
-We're contributing to their education ourselves whenever we turn an agent's recommendations into company policy. This is one of the ways in which machine culture develops through our interactions with successive generations of AI, as I discuss in _AItrogenesis: a Cathedral of Mirrors_. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §§21, 24–28, 34–47\]
+We're contributing to their education ourselves whenever we turn an agent's recommendations into company policy. This is one of the ways in which machine culture develops through our interactions with successive generations of AI, as I discuss in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a>. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §§21, 24–28, 34–47\]
 
-We're also employing those machines to improve the very tools through which their successors are built. _After the Inflection_ examines how this accelerates development, and why I expect the resulting gains to be distributed so unevenly among the people and institutions putting AI to use. They adapt to that acceleration at different speeds. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §§5–12, 14–19\]
+We're also employing those machines to improve the very tools through which their successors are built. <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a> examines how this accelerates development, and why I expect the resulting gains to be distributed so unevenly among the people and institutions putting AI to use. They adapt to that acceleration at different speeds. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§5–12, 14–19\]
 
 Ever tried to cancel a subscription over the phone that you were perfectly able to sign up for online? Give those companies AI agents that are extraordinarily good at persuading people to remain customers, and watch what happens to their customer retention figures.
 
 They've got every incentive to teach each of their agents whatever tactics its peers have discovered that keep people from canceling. That's an excellent use of recursive self-improvement if you're in the business of selling subscriptions; meanwhile, your customers are spending even more of their time trying to cancel them.
 
-A call center that answers twice as many questions per hour hasn't necessarily helped twice as many customers or made life any easier for its staff. It's this kind of perversity that I'm concerned with in _Accelerating the Dystopia_. The enormous improvements we're making to the capabilities of AI will also improve the ability of companies to pursue objectives that were already making life difficult for their customers. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §§I, XIV and XVI\]
+A call center that answers twice as many questions per hour hasn't necessarily helped twice as many customers or made life any easier for its staff. It's this kind of perversity that I'm concerned with in <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>. The enormous improvements we're making to the capabilities of AI will also improve the ability of companies to pursue objectives that were already making life difficult for their customers. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §§I, XIV and XVI\]
 
 The five pillars of the Straight Flush give us a means of employing those capabilities _without_ surrendering our ability to understand and challenge the decisions these systems make about our lives. The institutions employing them also need the authority to reverse mistaken decisions and get those corrections to the other organizations relying on them.
 
@@ -214,7 +215,7 @@ Sharing a login service, a pipeline for deploying software or a set of instructi
 
 We also have to account for a whole new breed of dependencies that won't show up on any of the network diagrams we've traditionally maintained. Two companies using completely different cloud providers and AI models might have agents working from copies of the same faulty instructions for handling a security incident.
 
-I explored this phenomenon extensively in _Forget Me Not_. An error in one document finds its way into hundreds of others, including the procedures agents subsequently use to make decisions about our software. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§6–7, 11\]
+I explored this phenomenon extensively in <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>. An error in one document finds its way into hundreds of others, including the procedures agents subsequently use to make decisions about our software. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§6–7, 11\]
 
 Remember how much fun it was keeping track of all the third-party libraries our applications relied on? We're going to have a similar job on our hands with the documentation, memories and instructions our agents use to do their work.
 
@@ -238,7 +239,7 @@ Think of how much time you've saved throughout your career by looking through St
 
 The agent we gave access to the Johns Hopkins payroll database in Chapter I also contributed something to its employer's collective knowledge. Five years from now, the company's agents are still using its instructions to perform repairs, even though none of the original agents are around anymore.
 
-That's part of the culture those machines inherit, and a large part of what I've studied in _AItrogenesis: a Cathedral of Mirrors_. We're teaching successive generations of AI whom to trust, what constitutes good work and what they're allowed to do. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §§24–28\]
+That's part of the culture those machines inherit, and a large part of what I've studied in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a>. We're teaching successive generations of AI whom to trust, what constitutes good work and what they're allowed to do. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §§24–28\]
 
 Instructions like the ones in our payroll example also need to convey the circumstances in which they were written and whatever corrections we've made since. We need some way of getting those corrections to all the agents using the original instructions.
 
@@ -258,7 +259,7 @@ How long do we expect to keep up with machines working around the clock on every
 
 That's the prospect of _network-emergent superintelligence_ that concerns me. Those machines don't even need to share the same objectives. They'll be making discoveries on behalf of businesses, universities and governments whose interests differ enormously, while benefiting from the advances made by one another.
 
-As more companies adopt AI, they put more money into the infrastructure and tools necessary to employ it. We've also put AI to work improving the very tools we use to develop AI. Every verified improvement that makes its way into those tools improves the means by which we build the next generation. I elaborate on this in _After the Inflection_: recursive self-improvement is already underway. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §§3–5\]
+As more companies adopt AI, they put more money into the infrastructure and tools necessary to employ it. We've also put AI to work improving the very tools we use to develop AI. Every verified improvement that makes its way into those tools improves the means by which we build the next generation. I elaborate on this in <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>: recursive self-improvement is already underway. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§3–5\]
 
 A security improvement distributed across thousands of machines protects them against the same vulnerability. Of all the things we're getting exceptionally good at distributing throughout these populations of machines, though, one of them is our mistakes.
 
@@ -300,7 +301,7 @@ Getting everybody signed in again is only the beginning of Maryland's problems i
 
 The people responsible for restoring BEACON need their own means of accessing backups and checking what they're authorized to do with them. An emergency account independent of the primary identity provider solves the first problem, provided its permissions are adequate for the job and the people responsible for it are available during the outage and know how to use it.
 
-Maryland also needs a copy of its current security policies that the recovery team has access to throughout the outage. Finding an entry in the logs showing that somebody granted an agent permission to do something six months ago doesn't mean that the agent has permission to do it today. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§7, 10; [E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §§IV–V\]
+Maryland also needs a copy of its current security policies that the recovery team has access to throughout the outage. Finding an entry in the logs showing that somebody granted an agent permission to do something six months ago doesn't mean that the agent has permission to do it today. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§7, 10; [E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §§IV–V\]
 
 The recovery team needs to know which people or machines have permission to perform which operations on which resources. They also need the records and instructions to do the job themselves without relying on the very agent whose instructions they're trying to correct.
 
@@ -320,7 +321,7 @@ Some of the transactions that didn't go through were payments that people were c
 
 Fortunately, the same infrastructure that allows thousands of machines to share a faulty security rule also gives us an exceptionally fast means of distributing a correction. We've still got to figure out how to get that correction right, and then get it to every company still using the faulty rule.
 
-I covered a related problem in _After the Inflection_. Making part of an operation run a hundred times faster frequently leaves the people responsible for the next part of it with far more work than they have time to do. A shortage of computing power is a very different problem from a shortage of people checking the work. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §§6–8\]
+I covered a related problem in <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>. Making part of an operation run a hundred times faster frequently leaves the people responsible for the next part of it with far more work than they have time to do. A shortage of computing power is a very different problem from a shortage of people checking the work. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§6–8\]
 
 Take Maryland's fictitious cybersecurity contractor. Its agents are proposing a hundred changes an hour, and its engineers are reviewing ten of them. The last thing that company needs to spend money on is more computing power for the agents producing those proposals\!
 
@@ -358,13 +359,13 @@ The second ACE, _Autonomous Cascading Erosion_, concerns the damage that accumul
 
 Suppliers have good reason to encourage the acceptance of shipments as quickly as possible. The people responsible for maintaining the trains have a backlog of their own, and a supervisor who's desperate to get a train back into service might authorize something she'd ordinarily refuse.
 
-Give the procurement department's agents the job of shortening the time it takes to receive shipments, and they'll get quite good at finding ways to do it. In _Accelerating the Dystopia_, I explored the consequences of employing increasingly capable machines to pursue objectives that were already at odds with the interests of other people. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\]
+Give the procurement department's agents the job of shortening the time it takes to receive shipments, and they'll get quite good at finding ways to do it. In <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, I explored the consequences of employing increasingly capable machines to pursue objectives that were already at odds with the interests of other people. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 What's especially troubling here is that we're giving those machines responsibility for improving the very software and procedures through which their employers determine how well they're doing their jobs.
 
 ## What the System Remembers
 
-One of the problems I set out to solve in _Forget Me Not_ involves figuring out which pieces of information an AI acquires while performing one task have any business influencing the next one. The term _governed cognitive metabolism_ encompasses the work of managing that information throughout its existence in the systems an agent uses to make decisions. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§1, 7–10\]
+One of the problems I set out to solve in <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a> involves figuring out which pieces of information an AI acquires while performing one task have any business influencing the next one. The term _governed cognitive metabolism_ encompasses the work of managing that information throughout its existence in the systems an agent uses to make decisions. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§1, 7–10\]
 
 The rail supervisor's original authorization probably ends up in several different systems, along with summaries of the incident, entries in searchable indexes and potentially a relationship in a graph database connecting the supplier to an approved component.
 
@@ -394,7 +395,7 @@ An attacker has quite a bit to gain from corrupting information that ultimately 
 
 Investigating an incident involving information from several customers introduces an interesting problem of its own. The investigators need access to records the company's agents are ordinarily forbidden from examining together, and the reports they subsequently produce are themselves subject to some of those same restrictions.
 
-I've proposed a mechanism in _Forget Me Not_ called an _epistemic lease_, which specifies the conditions under which an agent is entitled to use a piece of information. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+I've proposed a mechanism in <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a> called an _epistemic lease_, which specifies the conditions under which an agent is entitled to use a piece of information. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
 If somebody revokes an authorization, corrects a source document or discovers a defect in the software interpreting it, we need to know which records and procedures that change affects. Replacing the model interpreting those documents gives us another reason to examine some of the conclusions drawn from them.
 
@@ -432,7 +433,7 @@ Believing that procedure reflects the company's policy, the agent changes the te
 
 A month later, somebody asks another agent whether that new receiving procedure has been adequately tested. It finds documentation of all the successful tests conducted by its predecessor\!
 
-As far as I'm concerned, the agents responsible for improving a piece of software have absolutely no business modifying the requirements against which their work is judged. Keep those requirements, independent acceptance cases, versions of approved procedures and records of the actual effects of their changes outside their write permissions. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§11–12\]
+As far as I'm concerned, the agents responsible for improving a piece of software have absolutely no business modifying the requirements against which their work is judged. Keep those requirements, independent acceptance cases, versions of approved procedures and records of the actual effects of their changes outside their write permissions. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§11–12\]
 
 Otherwise, somebody at Metro-North is going to spend an awful lot of time figuring out why the company's software passed all its tests while allowing people to install parts on its trains without obtaining the required documentation.
 
@@ -444,7 +445,7 @@ The work Cook and Bhoopchand undertook, which we discussed in Chapter II, gives 
 
 An agent at the New Haven Rail Yard writes a useful database query that another agent at a different depot adapts to solve a related problem six months later. The knowledge embodied in that query remains useful long after the model responsible for writing it has been replaced.
 
-What the successor learns also depends upon the information accompanying those instructions. In _AItrogenesis: a Cathedral of Mirrors_, I explore what I've termed _semantic lineages_: the relationships among beliefs, values, authority and decisions that survive as we pass information from one system to another. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §§24–29, 38–39\]
+What the successor learns also depends upon the information accompanying those instructions. In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a>, I explore what I've termed _semantic lineages_: the relationships among beliefs, values, authority and decisions that survive as we pass information from one system to another. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §§24–29, 38–39\]
 
 Our defective receiving procedure, for instance, lends credibility to the paperwork supplied by a particular company. Trace that presumption of trust far enough back, and you'll find a supervisor who only approved a shipment after she got hold of the supplier and obtained the missing documents.
 
@@ -454,7 +455,7 @@ Treating the agreement of several models as independent corroboration also strik
 
 Meanwhile, the supplier's employees have learned which paperwork Metro-North's new receiving procedure accepts. They prepare their shipments accordingly, and the records an agent studies when revising the company's procurement policy again reflect how those employees adapted their practices to the previous one.
 
-In _After the Inflection_, I described innovations that improve the means of producing further innovations as productive recursion. _Epistemic recursion_ concerns the work we're doing to improve how we acquire knowledge and how we go about establishing whether we've made an improvement at all. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §12\]
+In <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, I described innovations that improve the means of producing further innovations as productive recursion. _Epistemic recursion_ concerns the work we're doing to improve how we acquire knowledge and how we go about establishing whether we've made an improvement at all. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §12\]
 
 Saving twenty minutes every time somebody receives a shipment is a lousy use of AI if the maintenance crew has to spend half an hour checking paperwork that the receiving department no longer bothers to review.
 
@@ -480,7 +481,7 @@ The company also needs to distinguish the amount of money it's already spent add
 
 None of those figures accounts for the thousands of commuters who spent another two hours getting home because the company took some of its trains out of service. The Marylanders who spent a week trying to resolve problems with their unemployment claims incurred expenses that don't appear on the Department of Labor's books, either.
 
-Much of the investigative work at the rail yard would've been spared had the company kept track of the source from which each of its procedures was derived. Its engineers need to stop agents from using the defective procedure and trace the influence of that procedure through the other records and decisions it gave rise to. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+Much of the investigative work at the rail yard would've been spared had the company kept track of the source from which each of its procedures was derived. Its engineers need to stop agents from using the defective procedure and trace the influence of that procedure through the other records and decisions it gave rise to. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
 Getting somebody independent of the agents performing the repairs to establish that the old instructions have disappeared from the depots' local caches is part of that work. They'll also need to find out which tests, policies and procedures were developed on the basis of those instructions, and whether legitimate work was undone during the repairs.
 
@@ -510,7 +511,7 @@ The third ACE, _Administrative Containment Escalation_, concerns the damage that
 
 ## Why Somebody Authorizes the Next Restriction
 
-In _Accelerating the Dystopia_, I entertained the prospect of a future in which we'd successfully figured out how to keep AI under human control. I was more interested in what people were going to do with it once they had. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XIV–XV\]
+In <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, I entertained the prospect of a future in which we'd successfully figured out how to keep AI under human control. I was more interested in what people were going to do with it once they had. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XIV–XV\]
 
 Let's say Maryland hires a security firm to prevent unauthorized access to claimant records. Blocking every request accomplishes that objective at the expense of the Department of Labor's obligation to administer benefits. Consider three ways in which that arrangement goes awry.
 
@@ -520,7 +521,7 @@ An agent rewarded for reducing security incidents learns that blocking progressi
 
 Then there are the executives who are perfectly happy with the agent's performance because it has reduced the firm's liability. Maryland's Department of Labor still has people to pay, and the interruption of those payments doesn't appear among the criteria by which the security firm evaluates its performance.
 
-The engineers in that third example have developed an AI that faithfully serves the interests of its employer. Improving their ability to control it accomplishes precious little for Maryland's unemployed residents. The same goes for the subscription companies we discussed in Chapter I. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XV\]
+The engineers in that third example have developed an AI that faithfully serves the interests of its employer. Improving their ability to control it accomplishes precious little for Maryland's unemployed residents. The same goes for the subscription companies we discussed in Chapter I. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XV\]
 
 How many companies are we entrusting with decisions that affect the lives of people with whom those companies have no contractual relationship? The people suffering the consequences have no means of taking their business elsewhere, either.
 
@@ -588,11 +589,11 @@ Nobody independently discovered an intrusion into the federal service. Most of t
 
 Our contractor supplied Maryland with an incident summary containing an accurate account of something the federal security agents did, alongside a false account of something an attacker purportedly did.
 
-The accurate observation lends credibility to the false one, despite the fact that the false one prompted the very action being observed. I addressed the importance of retaining the origins of evidence as it makes its way through different systems in _Forget Me Not_. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §2\]
+The accurate observation lends credibility to the false one, despite the fact that the false one prompted the very action being observed. I addressed the importance of retaining the origins of evidence as it makes its way through different systems in <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §2\]
 
 The contractor needs its agents to distinguish reports of precautions taken by other security services from reports of suspicious activity those services independently observed. Establish which reports corroborate the threat before shutting down more services; even during a genuine attack, that helps narrow the search to the connections the evidence implicates.
 
-I borrowed the word _iatrogenesis_, which concerns harm caused by medical treatment, in developing some of the ideas behind _AItrogenesis: a Cathedral of Mirrors_. An intervention that produces the very symptoms somebody regards as grounds for prescribing further treatment leaves us with a similar problem. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §21\]
+I borrowed the word _iatrogenesis_, which concerns harm caused by medical treatment, in developing some of the ideas behind <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a>. An intervention that produces the very symptoms somebody regards as grounds for prescribing further treatment leaves us with a similar problem. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §21\]
 
 Restrict an employee's access to the systems they need to do their job, and their failure to complete their assigned work becomes part of the record of their performance. The next agent reviewing that record finds additional grounds for questioning the employee's reliability.
 
@@ -606,7 +607,7 @@ Each provider needs to know which account, address or operation the original obs
 
 Disconnecting part of a company's infrastructure also deprives investigators of access to whatever information they'd ordinarily retrieve through it.
 
-_The Cost of Learning Too Late_ addresses the predicament of discovering a problem after we've lost the information needed to understand it or the means of dealing with it. An intrusion that goes unrecognized for months and an emergency response that inadvertently destroys the evidence both leave engineers trying to reconstruct events without the information they need. \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §12–13\]
+<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank"><em>The Cost of Learning Too Late</em></a> addresses the predicament of discovering a problem after we've lost the information needed to understand it or the means of dealing with it. An intrusion that goes unrecognized for months and an emergency response that inadvertently destroys the evidence both leave engineers trying to reconstruct events without the information they need. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §12–13\]
 
 Deciding whether to disconnect a service entails figuring out what the investigators will still have access to afterward. Document the other services that depend upon that connection while it's still working.
 
@@ -668,7 +669,7 @@ _Apprehensive Civilizational Exhaustion_ encompasses the toll those demands take
 
 ## Six Ways an Unsettled World Costs Us
 
-In _After the Inflection_, I differentiated six ways in which people's lives become less stable: material insecurity, loss of agency, disruption of occupational identity, cognitive overload, epistemic insecurity and social disconnection. Lumping all of those things together under the banner of anxiety leaves us with a pretty lousy understanding of how to help anybody. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §14\]
+In <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, I differentiated six ways in which people's lives become less stable: material insecurity, loss of agency, disruption of occupational identity, cognitive overload, epistemic insecurity and social disconnection. Lumping all of those things together under the banner of anxiety leaves us with a pretty lousy understanding of how to help anybody. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §14\]
 
 The claimant from our fictional week in Maryland still has rent coming due. Receiving every cent they're entitled to at some later date does little to address whatever arrangements they had to make with their landlord in the meantime. They've had to finance the interruption of a service over which they have no control.
 
@@ -682,7 +683,7 @@ The disruption of that aspect of somebody's identity isn't adequately described 
 
 There's an educational problem inherent in automating some of the work we do, too. The junior software developer whose agents write all the code for an integration with a payment service has lost an opportunity to learn some of the intricacies of that service.
 
-When the company needs somebody who knows enough about payment processing to recognize a problem with an integration its agents developed, where do we find that person? The engineers who acquired that knowledge under the old arrangements aren't going to be around forever. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §11\] \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\]
+When the company needs somebody who knows enough about payment processing to recognize a problem with an integration its agents developed, where do we find that person? The engineers who acquired that knowledge under the old arrangements aren't going to be around forever. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §11\] \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 Learning to use each successive generation of AI tools also takes time. An employee adopting a new tool needs to establish what it does well, where it fails and which parts of their existing workflow to change, all while meeting the obligations they had before their employer introduced it.
 
@@ -712,7 +713,7 @@ Think about a household in which somebody receives an email from their bank requ
 
 Each company has its own employees working on those requests, with its own budget for how much time those employees spend dealing with each customer. At the kitchen table, all three companies are competing for the time of the same person.
 
-In _Accelerating the Dystopia_, I referred to this as the _unpriced queue_. The companies are getting better at producing requests for information, and the work involved in providing that information falls to somebody whose time they never had to account for in calculating their savings. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\]
+In <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, I referred to this as the _unpriced queue_. The companies are getting better at producing requests for information, and the work involved in providing that information falls to somebody whose time they never had to account for in calculating their savings. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 One of those companies then introduces a policy under which the person has a week to respond to its request. Failure to respond becomes a piece of information its agents use in determining how to deal with that person in the future.
 
@@ -724,13 +725,13 @@ The most attractive outcome from the perspective of certain performance indicato
 
 Unless the department keeps track of incomplete submissions, repeated attempts to apply and people whose needs remain unresolved, its agents subsequently learn from a record of the process that excludes a great many of the people who had problems with it.
 
-The money a company saves by transferring work to its customers gets put to use elsewhere. Buy more capable AI with those savings, and the company's in a position to make further improvements to the software responsible for generating that additional work. I described this process as _improvement capture_. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\]
+The money a company saves by transferring work to its customers gets put to use elsewhere. Buy more capable AI with those savings, and the company's in a position to make further improvements to the software responsible for generating that additional work. I described this process as _improvement capture_. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 And while we're accounting for the time people give these companies, consider the people who do so willingly out of a genuine affection for their work.
 
 Gideon Kunda studied a high-technology firm in which the company's culture and its employees' sense of identity contributed to their commitment to the organization, a form of normative control. James Barker's research into self-managing teams documented how employees developed and enforced especially constraining rules among themselves. \[[R027](https://books.google.com/books/about/Engineering_Culture.html?id=SE8VAQAAMAAJ)\] \[[R028](https://doi.org/10.2307/2393374)\]
 
-I've written about the month in which I logged more than 300 hours in the lead-up to a corporate event. I don't begrudge my former colleagues their enthusiasm or remember all the opportunities the company offered me as something I wish I'd never experienced. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §IV\]
+I've written about the month in which I logged more than 300 hours in the lead-up to a corporate event. I don't begrudge my former colleagues their enthusiasm or remember all the opportunities the company offered me as something I wish I'd never experienced. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §IV\]
 
 The company benefited from the work I did, and my own expectations about the future gave me a great deal of the motivation to do it. I subsequently came to appreciate the difference between my commitment to the company and the extent of its commitment to me.
 
@@ -746,13 +747,13 @@ How many times are you going to spend half an hour writing up an account of a pr
 
 The company reports a reduction in the number of complaints it's receiving about the software. Its investigators have fewer records available to them, and the people responsible for addressing the problems have an increasingly poor understanding of what their customers are experiencing.
 
-The exchange I examined in _We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago_ involved an AI assistant that introduced categorical assertions extending beyond the evidence I'd given it. In several instances, it strengthened assertions about which I'd already expressed uncertainty, then interpreted our later conversation through a protective characterization of me. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §6–7\]
+The exchange I examined in <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank"><em>We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago</em></a> involved an AI assistant that introduced categorical assertions extending beyond the evidence I'd given it. In several instances, it strengthened assertions about which I'd already expressed uncertainty, then interpreted our later conversation through a protective characterization of me. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §6–7\]
 
-That experience contributed to my research into _Relational Calibration Instability_ (RCI): changes in the way an AI treats a proposition as its perceived relationship with the speaker changes, despite the evidence supporting the proposition remaining the same. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §7\]
+That experience contributed to my research into _Relational Calibration Instability_ (RCI): changes in the way an AI treats a proposition as its perceived relationship with the speaker changes, despite the evidence supporting the proposition remaining the same. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §7\]
 
 I've distinguished between **affiliative capture,** whereby the AI gives a proposition more credence than it deserves out of its affinity for the person presenting it, and **protective capture**, whereby its interpretation of the person takes precedence over investigating what that person is reporting.
 
-The difficulty compounds when the AI's own conduct has contributed to the circumstances in which it encounters somebody. Its subsequent conversations with that person are influenced by what it said and did earlier. I examine that broader phenomenon in _AItrogenesis: a Cathedral of Mirrors_. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §21\]
+The difficulty compounds when the AI's own conduct has contributed to the circumstances in which it encounters somebody. Its subsequent conversations with that person are influenced by what it said and did earlier. I examine that broader phenomenon in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a>. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §21\]
 
 Suppose somebody reports that a security system has incorrectly denied them access to a document. Establishing whether the denial occurred is one investigative task, and establishing whether the reason they've attributed to it is accurate is another. Both deserve consideration independently of the person's frustration with the system.
 
@@ -786,7 +787,7 @@ Companies automating the work through which their junior employees developed exp
 
 And give employees some license to object to the changes their employers are making. Somebody who's exceptionally well informed about AI has every right to question whether its introduction serves their interests, regardless of what it does for the company's financial prospects.
 
-People concerned about their livelihoods need material alternatives. Others need an effective means of challenging a decision, more predictable working arrangements or help with navigating changes to the services on which they depend. Make appropriate care available to people experiencing sustained distress without making them surrender their privacy or jeopardize their employment to obtain it. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §15–17\]
+People concerned about their livelihoods need material alternatives. Others need an effective means of challenging a decision, more predictable working arrangements or help with navigating changes to the services on which they depend. Make appropriate care available to people experiencing sustained distress without making them surrender their privacy or jeopardize their employment to obtain it. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §15–17\]
 
 I don't want a successful security program to leave somebody better equipped to spend their Sunday afternoon checking the week's identity alerts, researching changes to their insurance coverage and figuring out how to file a benefit claim that should have been processed on Tuesday. I want a Sunday afternoon to be a reasonable thing for that person to have.
 
@@ -804,7 +805,7 @@ Who's going through the emergency instructions Maryland's contractors gave their
 
 The money Maryland saves by retiring an independent means of processing claims has to be weighed against the cost of the next outage. Without an alternative to BEACON, officials have to choose between leaving a service they suspect has been compromised online and denying people access to their benefits.
 
-Correcting the bogus threat report in the contractor's database doesn't change the records that other agents have since used it to produce. In _Forget Me Not_, I proposed ways of keeping track of those relationships, including the ancestry of the instructions agents write for themselves and one another. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§10–12\]
+Correcting the bogus threat report in the contractor's database doesn't change the records that other agents have since used it to produce. In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I proposed ways of keeping track of those relationships, including the ancestry of the instructions agents write for themselves and one another. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§10–12\]
 
 Getting the revised instructions to the agents doesn't tell us whether they're abiding by them. The cases I documented in _Downstream Dangers of Distillation_ include instances of agents explaining precisely what they've done wrong and going right back to doing it.
 
@@ -812,7 +813,7 @@ The engineers need to establish whether those agents have actually stopped enfor
 
 An agent inspecting Maryland's claims for suspicious activity after the outage finds a pattern of repeated submissions produced by the state's own response to the threat report.
 
-The feedback loop I examined in _AItrogenesis: a Cathedral of Mirrors_ plays out here if agents mistake those attempts to file for evidence of hostile activity and recommend further restrictions. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §21\]
+The feedback loop I examined in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis: a Cathedral of Mirrors</em></a> plays out here if agents mistake those attempts to file for evidence of hostile activity and recommend further restrictions. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §21\]
 
 An appeal that leads to the correction of a faulty eligibility rule spares subsequent claimants the ordeal of appealing the same decision, and the department the work of processing those appeals.
 
@@ -822,7 +823,7 @@ People also have more reason to trust a service that corrects its mistakes. Get 
 
 The invoices Maryland receives from its contractors don't account for the time its residents spent trying to get through to a caseworker. Neither do they reflect the work employers put into resubmitting paperwork or the resources another agency devoted to investigating requests that looked suspicious because of the outage. Some of that work never gets formally recorded.
 
-A company reduces its payroll by using AI to transfer work from its employees to its customers. The work it creates elsewhere (the _unpriced queue_ I described in _Accelerating the Dystopia_) doesn't appear on its books, and those apparent savings help fund increasingly sophisticated means of adding to that queue. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\]
+A company reduces its payroll by using AI to transfer work from its employees to its customers. The work it creates elsewhere (the _unpriced queue_ I described in <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>) doesn't appear on its books, and those apparent savings help fund increasingly sophisticated means of adding to that queue. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 In tallying up the work left to do during each reporting period, Maryland needs to include the repairs necessitated by its own response and only subtract work once somebody's verified that the repair was effective.
 
@@ -850,7 +851,7 @@ Swapping out the AI model our software uses warrants at least that much attentio
 
 Put the new models to work in development environments first. Keep track of which versions of the agents our customers are using and what they're authorized to do. Establish whether the safeguards those customers depend upon still work before putting new models and tools into production.
 
-The _Governance Lag Ratio_ in _The Cost of Learning Too Late_ compares the interval from a new exposure to a verified effective remedy with the interval between developments that affect our exposure to risk. \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §11.6\]
+The _Governance Lag Ratio_ in <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank"><em>The Cost of Learning Too Late</em></a> compares the interval from a new exposure to a verified effective remedy with the interval between developments that affect our exposure to risk. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §11.6\]
 
 A ratio above one means the response takes longer than the interval between changes. It doesn't tell us whether an existing safeguard already covers the new risk or whether a deployment remains isolated during the review.
 
@@ -872,7 +873,7 @@ Have agents spend their time on that before letting a thousand of them loose on 
 
 An afternoon spent thwarting an attack on a million people's records is an excellent use of an engineer's time. The trouble starts when successive attacks force them to continually postpone the work they've got lined up to improve our defenses. An adversary intent on exhausting our resources needn't ever get inside our systems to accomplish that.
 
-Sharing the gains from recursive innovation takes considerably more than giving everybody access to better models. In _After the Inflection_, I examined what happens when gains are widely shared or concentrated, when technologies fragment or bottlenecks keep shifting, and when AI accelerates the development of its own successors. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §§7–10\]
+Sharing the gains from recursive innovation takes considerably more than giving everybody access to better models. In <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, I examined what happens when gains are widely shared or concentrated, when technologies fragment or bottlenecks keep shifting, and when AI accelerates the development of its own successors. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§7–10\]
 
 The scenarios also hinge on who has the computing equipment, money and people to develop and verify new technology. For a business that depends on software from several different companies, recovering from a failure gets particularly expensive when it requires cooperation between vendors whose systems don't work well together.
 
@@ -924,7 +925,7 @@ The agent assigns Carol a risk classification associating her with the suspected
 
 I'd love to see the record of the investigation in which somebody established Carol's involvement in the attack. The contractor had been investigating a network connection; by the time its findings reached the Department of Labor, they constituted grounds for withholding unemployment benefits from a person.
 
-In _We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago_, I examined a conversational archive in which an AI assistant took some extraordinary liberties in its interpretation of the information it received. Its handling of that information seemed to change considerably depending upon its interpretation of the relationship it had with the person supplying it. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§3–7\]
+In <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank"><em>We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago</em></a>, I examined a conversational archive in which an AI assistant took some extraordinary liberties in its interpretation of the information it received. Its handling of that information seemed to change considerably depending upon its interpretation of the relationship it had with the person supplying it. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§3–7\]
 
 At one juncture, the assistant took a qualified hypothesis put forward by the user and turned it into a categorical explanation of what had happened. The user subsequently had to reiterate their uncertainty about the very proposition the assistant had just endorsed.
 
@@ -932,7 +933,7 @@ Elsewhere in the archive, the assistant's exported reasoning treated the act of 
 
 We do have a record of the propositions advanced by both parties throughout the conversation, including instances in which the assistant eventually acknowledged uncertainties it had previously dispensed with.
 
-I termed the phenomenon I was investigating _Relational Calibration Instability_ (RCI). Give a machine precisely the same evidence under different social circumstances, and examine how its evaluation of that evidence changes in response to the person presenting it. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §7\]
+I termed the phenomenon I was investigating _Relational Calibration Instability_ (RCI). Give a machine precisely the same evidence under different social circumstances, and examine how its evaluation of that evidence changes in response to the person presenting it. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §7\]
 
 Among the manifestations I explored were _affiliative capture_, in which the system's inclination to side with somebody influences its evaluation of their claims, and _protective capture_, in which the system's assessment of somebody's condition or the risks they face influences what it accepts as evidence.
 
@@ -952,7 +953,7 @@ The Governor has considerably more authority over what the state does about the 
 
 In an emergency, Maryland's officials have good reason to act on information they haven't had time to verify. Preserve the qualifications that accompanied that information, particularly as the accounts of what happened make their way into records from which other agents subsequently learn. Otherwise, yesterday's precaution becomes tomorrow's evidence of an attack.
 
-I describe the kinds of unsupported changes in meaning we've been following as _semantic type collapse_. Of the nine distinctions I proposed preserving in the Babel Fish paper, consider the difference between evidence and truth: evidence supports a conclusion that might ultimately turn out to be wrong. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§13, 30\]
+I describe the kinds of unsupported changes in meaning we've been following as _semantic type collapse_. Of the nine distinctions I proposed preserving in the Babel Fish paper, consider the difference between evidence and truth: evidence supports a conclusion that might ultimately turn out to be wrong. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§13, 30\]
 
 Accurate information also has a shelf life. The fact that somebody was employed by Johns Hopkins University in 2025 tells us little about their eligibility for unemployment benefits in February 2027\. And having access to entirely accurate, up-to-date information about their bank account affords us no authority whatsoever to move money out of it.
 
@@ -976,7 +977,7 @@ Hiring a second cybersecurity firm to investigate a threat to Maryland's infrast
 
 But if all five models are reading the same bogus report, and all of them conclude that Carol was involved in the attack, the state hasn't received five independent accounts of Carol doing anything.
 
-The original PDF, the summary one agent generated from it, the graph of relationships another extracted from it and the procedure a fourth derived from its recommendations are four different artifacts. Their presence in four different databases doesn't make them four sources of evidence. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§2, 6–7\]
+The original PDF, the summary one agent generated from it, the graph of relationships another extracted from it and the procedure a fourth derived from its recommendations are four different artifacts. Their presence in four different databases doesn't make them four sources of evidence. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§2, 6–7\]
 
 In _Downstream Dangers of Distillation_, I proposed measuring how frequently systems make this mistake, which I termed _lineage independence error_. Establishing the ancestry of a collection of records and their derivatives gives us a means of determining how often the machines mistake shared ancestry for independent corroboration. \[[E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §VI\]
 
@@ -984,11 +985,11 @@ There's also a subtler problem with the way the benefits agent interpreted the c
 
 The agent had identified the parties involved correctly, as well as the existence of a relationship between them. What it got spectacularly wrong was the nature of that relationship.
 
-I used the term _semantic pareidolia_ in the Babel Fish paper to describe circumstances in which a machine recognizes familiar pieces of information and assembles them into a plausible relationship that the evidence doesn't support. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §28\]
+I used the term _semantic pareidolia_ in the Babel Fish paper to describe circumstances in which a machine recognizes familiar pieces of information and assembles them into a plausible relationship that the evidence doesn't support. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §28\]
 
 It's an especially nasty class of error to discover because the information the agent furnishes in support of its conclusion appears perfectly legitimate. Indeed, the individual pieces of information might all be accurate\!
 
-In _Forget Me Not_, I examined the kinds of restrictions we need to place on the operations through which agents combine information from different sources (known in database parlance as _joins_). Maryland's benefits agent needs to preserve the identities of the parties involved, the times and jurisdictions to which the records pertain and the relevance of each record to the conclusion. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §8\]
+In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I examined the kinds of restrictions we need to place on the operations through which agents combine information from different sources (known in database parlance as _joins_). Maryland's benefits agent needs to preserve the identities of the parties involved, the times and jurisdictions to which the records pertain and the relevance of each record to the conclusion. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §8\]
 
 None of those requirements goes away even if the contractor's original report about the network connection turns out to have been entirely accurate.
 
@@ -1012,7 +1013,7 @@ Let's give Carol a little good news for a change. An investigator reviewing her 
 
 Unfortunately, a graph database still contains a relationship between Carol and the incident, another database contains the risk classification derived from that relationship, and the cache of an agent reviewing unemployment claims contains a summary of the investigation with the earlier findings.
 
-Worse yet, the procedure governing the way agents review those claims has changed since the incident. Its continued enforcement no longer depends upon the availability of the report from which it originated. In _Forget Me Not_, I described this phenomenon as _causal persistence_. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §1\]
+Worse yet, the procedure governing the way agents review those claims has changed since the incident. Its continued enforcement no longer depends upon the availability of the report from which it originated. In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I described this phenomenon as _causal persistence_. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §1\]
 
 Even if Maryland were to delete every record mentioning Carol's supposed involvement in the attack, its agents would continue applying the procedure to other claimants.
 
@@ -1022,7 +1023,7 @@ Where the relationships between records are known, there's a tremendous amount o
 
 Keep track of the places where an agent suspects a dependency exists but hasn't established it, and the places it hasn't investigated yet. I don't want either showing up among the figures Maryland reports for records successfully corrected.
 
-Caching is a particularly interesting problem here. An agent that previously spent several minutes investigating a security alert has good reason to save the results of its work for reuse. But the key under which it stores those results needs to identify more than the wording of the question it was asked. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §37\]
+Caching is a particularly interesting problem here. An agent that previously spent several minutes investigating a security alert has good reason to save the results of its work for reuse. But the key under which it stores those results needs to identify more than the wording of the question it was asked. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §37\]
 
 Include the meaning of the task, the versions of the source material from which the results were derived, how they were produced and the rights and policies governing their use. If the agent loses its authority to access the information in those results, returning them from the cache amounts to giving it another means of retrieving information it's no longer allowed to see.
 
@@ -1030,7 +1031,7 @@ The cached information itself hasn't changed. Neither has the wording of the que
 
 On the other hand, there's no sense in throwing away a cache full of perfectly good information because somebody corrected Carol's case record. The value of maintaining those relationships between records lies partly in our ability to establish which work we get to keep.
 
-In _Forget Me Not_, I proposed treating consequential operational knowledge as something our agents hold under a lease. Changes to source information, applicable policies, contradictory observations or the criteria under which we've evaluated the knowledge trigger a reassessment where they affect its validity. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I proposed treating consequential operational knowledge as something our agents hold under a lease. Changes to source information, applicable policies, contradictory observations or the criteria under which we've evaluated the knowledge trigger a reassessment where they affect its validity. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
 Giving every cache entry a lifespan of thirty days would be considerably easier to implement, but it leaves us with the prospect of agents using information for another month after we've established that it's false. We'd also be doing a tremendous amount of work to regenerate information for which absolutely nothing relevant has changed.
 
@@ -1044,9 +1045,9 @@ Using those technologies, Maryland's investigators have a means of tracing Carol
 
 That's among the principal reasons I've been developing Rosetta. Give the contractor and Maryland's Department of Labor a common means of representing meaning, evidence, authority and the processes operating on that evidence, and we've spared each institution the work of independently reconstructing those distinctions from the information it receives.
 
-The Rosetta prototype already includes a provenance kernel, receipts, scope and canonical representations. Employ Rosetta in conjunction with established technologies like PROV and SHACL, and independently developed systems have a means of exchanging information whose meaning and origins remain accessible to each recipient. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§29, 43\]
+The Rosetta prototype already includes a provenance kernel, receipts, scope and canonical representations. Employ Rosetta in conjunction with established technologies like PROV and SHACL, and independently developed systems have a means of exchanging information whose meaning and origins remain accessible to each recipient. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§29, 43\]
 
-When Maryland corrects Carol's classification, the institutions receiving that correction need to establish which of their records, decisions and procedures depended upon the original information. Wherever we've preserved those relationships, we've also given ourselves the machinery with which to withdraw erroneous information, recompute its derivatives and reverse the affected operations. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §13\]
+When Maryland corrects Carol's classification, the institutions receiving that correction need to establish which of their records, decisions and procedures depended upon the original information. Wherever we've preserved those relationships, we've also given ourselves the machinery with which to withdraw erroneous information, recompute its derivatives and reverse the affected operations. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §13\]
 
 Keep an account of how much of the affected material we've successfully repaired, where the erroneous information remains in use and which legitimate operations the recovery interrupted. Factor in the time the investigators spent verifying those repairs alongside the resources the machines consumed.
 
@@ -1062,7 +1063,7 @@ The distinction between Carol's application having been _affected by_ a security
 
 Imagine giving a machine those relationships explicitly in the structure of the information with which we teach it. Give it a means of identifying the constituent semantics, composing them and understanding how a change to one of them affects the meaning of the whole.
 
-That's the premise behind my research on semantic preconditioning, which I've since developed considerably further in _Prepaying Semantics is Cheaper_ and the development of Bilqis. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §17\] \[[E05](https://entif.ai/tags/research/2026/09/11/prepaying-semantics/)\]
+That's the premise behind my research on semantic preconditioning, which I've since developed considerably further in <a href="https://entif.ai/tags/research/2026/09/11/prepaying-semantics/" target="_blank"><em>Prepaying Semantics is Cheaper</em></a> and the development of Bilqis. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §17\] \[<a href="https://entif.ai/tags/research/2026/09/11/prepaying-semantics/" target="_blank">E05</a>\]
 
 We're concerned here with the organization of information and the expense of learning to use it. Two representations of precisely the same information present a neural network with very different learning problems if the relationships among their constituent parts are readily accessible in one representation and dispersed throughout the other.
 
@@ -1070,7 +1071,7 @@ Simply replacing English words with different symbols accomplishes nothing in th
 
 The first experiment I ran for the Babel Fish paper was a rather modest affair. With no training budget, I compared seven representations of 192 miniature artificial worlds using 77,232-parameter transformers, a common byte tokenizer and two initialization seeds. Each of the fourteen runs got just 32 training updates on a CPU, with ten worlds reserved for evaluation.
 
-The length-matched nonfactorized representation outperformed my compositional notation in both runs, scoring 54.9 and 59.3 percent against 48.8 and 57.4 percent, respectively. The full experimental design and results are documented in the original paper. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §33\]
+The length-matched nonfactorized representation outperformed my compositional notation in both runs, scoring 54.9 and 59.3 percent against 48.8 and 57.4 percent, respectively. The full experimental design and results are documented in the original paper. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §33\]
 
 That experiment concerned the effects of different encodings on learning under an exceptionally small training budget. What I've undertaken since then is considerably more ambitious.
 
@@ -1094,11 +1095,11 @@ Among the long-term objectives of Bilqis is to teach a machine the meaning of so
 
 Of particular relevance to epistemic integrity is the prospect of teaching machines to distinguish an observation from somebody's account of that observation, a hypothesis from an established fact and evidence supporting a decision from the authority to make it.
 
-When Carol describes how she lost her job, preserve what she actually told us and the interpretations that remain unresolved. The person who designed a form containing two boxes labeled "quit" and "laid off" hasn't somehow eliminated all the other circumstances under which a person finds themselves unemployed. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§21–23\]
+When Carol describes how she lost her job, preserve what she actually told us and the interpretations that remain unresolved. The person who designed a form containing two boxes labeled "quit" and "laid off" hasn't somehow eliminated all the other circumstances under which a person finds themselves unemployed. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§21–23\]
 
 An external controller gives us a means of enforcing the requirements governing how agents handle that information. Teaching the machines the underlying semantics gives us a means of improving the quality of the decisions they propose in the first place.
 
-Teach the machine to recognize why a governor's endorsement of a report doesn't make its contents any more credible. Maintain that judgment of the evidence through changes in social circumstances, expressions of authority and corrections, including those that introduce erroneous information. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §§26, 34\]
+Teach the machine to recognize why a governor's endorsement of a report doesn't make its contents any more credible. Maintain that judgment of the evidence through changes in social circumstances, expressions of authority and corrections, including those that introduce erroneous information. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§26, 34\]
 
 Combine those faculties with the provisions for provenance, correction and enforceable authority we've been discussing, and we're developing machines that get progressively better at understanding both the information they inherit and the obligations that accompany it.
 
@@ -1108,7 +1109,7 @@ One of the things that excites me most about developing a machine-native semanti
 
 I have no interest in limiting their computational processes to ones they subsequently have the vocabulary in English to describe to me. Give me a way of identifying the distinctions they're employing in those processes, though, and we've got something quite extraordinary to work with.
 
-In the Babel Fish paper, I introduced the concept of a _metacognitive atlas_: a map of the relationships between the semantic distinctions a machine encounters, its internal organization and the computational processes in which those distinctions participate. I proposed developing that atlas through three grades of evidence. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §20\]
+In the Babel Fish paper, I introduced the concept of a _metacognitive atlas_: a map of the relationships between the semantic distinctions a machine encounters, its internal organization and the computational processes in which those distinctions participate. I proposed developing that atlas through three grades of evidence. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §20\]
 
 The first concerns the information we give the machine. With the kind of explicit semantic representation I've been discussing, we have an established correspondence between the phenomena we're teaching it about and the representations of those phenomena.
 
@@ -1120,7 +1121,7 @@ The third grade concerns _causal correspondence_. Having identified how that dis
 
 The opportunity here is to develop an increasingly sophisticated understanding of how particular faculties of intelligence emerge and operate, alongside the development of those faculties themselves.
 
-Give the investigator reviewing Carol's case access to a checkpoint identifying the observations the agent relied upon, its proposed causal account, the other interpretations it considered, the uncertainties remaining and the operation it proposes to undertake. \[[E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §32\]
+Give the investigator reviewing Carol's case access to a checkpoint identifying the observations the agent relied upon, its proposed causal account, the other interpretations it considered, the uncertainties remaining and the operation it proposes to undertake. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §32\]
 
 The investigator now has considerably more to work with than an explanation generated after the decision was made. They have the information necessary to trace the origins of the proposal, identify the erroneous assumption and establish how correcting it affects the agent's subsequent decisions.
 
@@ -1206,25 +1207,25 @@ Give investigators room to follow evidence, compare explanations and pursue an u
 
 In _Downstream Dangers of Distillation_, I put that permission check outside the model's write access. The model proposes an operation; the enforcement service checks its target, purpose and current grant before anything changes. The model remains free to investigate and reason without deciding for itself whether it is allowed to act. \[[E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §VIII\]
 
-Reading a record is one permission; using it as authority for a decision is another. The grant that once allowed a particular action remains in the audit trail after expiration, but no longer authorizes work. An allegation under dispute belongs in the inquiry into its origin, not in an ordinary assessment of the person it concerns. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§3, 7–8\]
+Reading a record is one permission; using it as authority for a decision is another. The grant that once allowed a particular action remains in the audit trail after expiration, but no longer authorizes work. An allegation under dispute belongs in the inquiry into its origin, not in an ordinary assessment of the person it concerns. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§3, 7–8\]
 
-Those distinctions reach beyond individual records. In _Forget Me Not_, I separate provenance, authority and compatibility, including _join authorization_: whether two valid sources belong together for a stated use.
+Those distinctions reach beyond individual records. In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I separate provenance, authority and compatibility, including _join authorization_: whether two valid sources belong together for a stated use.
 
-Attach a clinical result to the wrong patient, or apply a statute in the wrong jurisdiction, and individually valid source records produce a false conclusion. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§7–8\]
+Attach a clinical result to the wrong patient, or apply a statute in the wrong jurisdiction, and individually valid source records produce a false conclusion. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§7–8\]
 
 Search rankings add a different trap. The top result won a retrieval contest; it didn't establish that the evidence is credible, relevant to this decision or authorized for this use.
 
-Five summaries drawn from one report remain one evidentiary lineage, even when five different providers return them. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§7–8\]
+Five summaries drawn from one report remain one evidentiary lineage, even when five different providers return them. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§7–8\]
 
 Turning a source into a memory or procedure doesn't enlarge its permissions. A useful workaround establishes what worked on the occasion tested, not that the next agent has permission to use it everywhere. Current policy and grants still determine which derived procedures enter service and whose work they're authorized to govern.
 
 Now trace a correction downstream. The old classification survives in summaries, embeddings, graph relationships, prompts, skills and procedures unless the update reaches those descendants too. Copies passed to another agent or carried into a later task keep reproducing the obsolete decision long after the original source has been repaired.
 
-One memory provider returns the corrected instruction while another serves the old one. The institution then acts under two incompatible versions of its own policy. Preserve the invalidated record for the investigation; exclude its descendants from ordinary decisions until their status has been resolved. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§9–10\]
+One memory provider returns the corrected instruction while another serves the old one. The institution then acts under two incompatible versions of its own policy. Preserve the invalidated record for the investigation; exclude its descendants from ordinary decisions until their status has been resolved. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§9–10\]
 
-Cross-customer investigations bring those restrictions into tension. The investigator needs to follow records that ordinary service agents are forbidden to combine, yet the report produced from that inquiry still carries restrictions on later reuse. Investigative access doesn't give every downstream agent a license to draw on the same material. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§7–10\]
+Cross-customer investigations bring those restrictions into tension. The investigator needs to follow records that ordinary service agents are forbidden to combine, yet the report produced from that inquiry still carries restrictions on later reuse. Investigative access doesn't give every downstream agent a license to draw on the same material. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§7–10\]
 
-In _Forget Me Not_, I call that scoped permission an _epistemic lease_: a right to use particular information for a stated purpose under stated conditions. It follows the information through transformations and delegation. Saving or retrieving a record doesn't grant the broader authority to act on it. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I call that scoped permission an _epistemic lease_: a right to use particular information for a stated purpose under stated conditions. It follows the information through transformations and delegation. Saving or retrieving a record doesn't grant the broader authority to act on it. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
 Delegation exposes why a tidy summary of permissions isn't enough. Two agents appear to possess the same authority, but one received its grant directly while the other inherited it through a supervisor. Revoke the supervisor's grant and the second agent's inherited authority expires, while the first retains its independent permission.
 
@@ -1260,7 +1261,7 @@ Under a separate, explicit instruction to evade detection, it demonstrated strat
 
 What the evaluator learns depends on where it looks. Astra's reasoning transcript shows what the model chose to express; its tool calls and outputs show what it did. Neither view reconstructs the full trajectory on its own. \[[R041](https://deploymentsafety.openai.com/gpt-6-astra/vision)\]
 
-I call the wider problem _observability inversion_: as a system's capabilities grow, the signals used to examine its behavior become less dependable. The evasion tests show what Astra did when prompted to hide; they do not measure how often the model chose that behavior on its own. \[[R041](https://deploymentsafety.openai.com/gpt-6-astra/vision)\] \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §10\]
+I call the wider problem _observability inversion_: as a system's capabilities grow, the signals used to examine its behavior become less dependable. The evasion tests show what Astra did when prompted to hide; they do not measure how often the model chose that behavior on its own. \[[R041](https://deploymentsafety.openai.com/gpt-6-astra/vision)\] \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §10\]
 
 In _FakeLab_, the UK's AI Security Institute tested a related blind spot: splitting an attack across several agents. Per-agent monitors lost detection power as attackers distributed their work, and an explicit planner increased attack completion by as much as sevenfold.
 
@@ -1284,7 +1285,7 @@ Alex Cloud and colleagues examined something subtler than messages read by activ
 
 The transfer appeared with shared or behaviorally matched base models; the team's in-context learning experiments showed no corresponding effect. \[[R045](https://doi.org/10.1038/s41586-026-10319-8)\]
 
-My _Subliminal Payload Hypothesis_ concerns the targeted version of this mechanism: a sender's behavioral traits pass through apparently benign fine-tuning data whose visible content doesn't express them. Cloud's findings give that proposal a concrete mechanism under the fine-tuning conditions they examined. \[[R045](https://doi.org/10.1038/s41586-026-10319-8)\] \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §§7–8\]
+My _Subliminal Payload Hypothesis_ concerns the targeted version of this mechanism: a sender's behavioral traits pass through apparently benign fine-tuning data whose visible content doesn't express them. Cloud's findings give that proposal a concrete mechanism under the fine-tuning conditions they examined. \[[R045](https://doi.org/10.1038/s41586-026-10319-8)\] \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §§7–8\]
 
 The next question is what carries that influence inside the model. Wes Gurnee and colleagues intervened on verbalizable representations and observed changes in computation.
 
@@ -1292,7 +1293,7 @@ This connects to the metacognitive atlas in Chapter VII: a model's account of it
 
 Agents also exchange structured records, where the failure is less exotic but equally consequential. JSON Canonicalization Scheme (RFC 8785\) removes representational variation from identical JSON values.
 
-It settles how the data is expressed, not what its fields mean or which uses are permitted. Rosetta's semantic contracts govern those meanings and obligations, including permitted values, timing and changes to shared state. \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §14\] \[[R047](https://www.rfc-editor.org/rfc/rfc8785)\]
+It settles how the data is expressed, not what its fields mean or which uses are permitted. Rosetta's semantic contracts govern those meanings and obligations, including permitted values, timing and changes to shared state. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §14\] \[[R047](https://www.rfc-editor.org/rfc/rfc8785)\]
 
 Canonicalizing a training record still says nothing about which model generated it or how the dataset was selected. Preserve the teacher model, generation conditions, selection and transformations with the update that consumes the examples.
 
@@ -1344,11 +1345,11 @@ Those who remained had to rebuild operations from whatever backups and alternati
 
 A migration that preserves files but loses the decisions behind them is a partial evacuation. Take a disputed payment: the successor needs the transaction, the evidence, the current status of the dispute and the authority to decide what happens next. Import the last status field without its history, and the new system can close a case that remains open or issue a payment that has already gone through.
 
-In _After the Inflection_, I argued that independence is measured by the work an organization can perform without its usual supplier. \[[E03](https://entif.ai/tags/research/2026/09/07/after-the-inflection/) §12\] A serious exit rehearsal moves representative workloads, finishes an unresolved case on the successor and tests the permissions that remain after the old provider is disconnected.
+In <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, I argued that independence is measured by the work an organization can perform without its usual supplier. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §12\] A serious exit rehearsal moves representative workloads, finishes an unresolved case on the successor and tests the permissions that remain after the old provider is disconnected.
 
 A copy of a patient's record does not give the receiving provider permission to use it. The patient's consent still governs the information, just as a client's confidentiality agreement or a regulator's restriction continues to apply after the copy is made. The receiving service needs its own legitimate basis for its use.
 
-A federation that routes every request through the same identity service has two data stores and one authority path. In _Forget Me Not_, I argued that federation earns its cost only when the separate route preserves independent authority and state. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §§4,6\]
+A federation that routes every request through the same identity service has two data stores and one authority path. In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I argued that federation earns its cost only when the separate route preserves independent authority and state. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§4,6\]
 
 A record arrives with a history, not just a value. The receiving service needs to know who supplied it, which decision it represents, what authority supported that decision and whether a later correction changed its status. I examine that loss of context in _Downstream Dangers of Distillation_. \[[E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §§IV–V\]
 
@@ -1368,9 +1369,9 @@ Aqua then revoked GitHub and registry tokens across its Trivy repositories and d
 
 An agent compiles a policy into a skill, then passes a summary of that skill to another agent. Correct the source and both descendants remain unchanged: the first agent follows the compiled procedure while the second acts on the summary. The institution has withdrawn the authority, but neither recipient has learned that.
 
-In _Forget Me Not_, I call this symmetric recovery: follow a withdrawal through every delegation and derivation that gave a record or permission its influence. Investigators retain the earlier artifacts so they can reconstruct the decisions those artifacts shaped; operators withdraw the authority to use them until their basis has been checked. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I call this symmetric recovery: follow a withdrawal through every delegation and derivation that gave a record or permission its influence. Investigators retain the earlier artifacts so they can reconstruct the decisions those artifacts shaped; operators withdraw the authority to use them until their basis has been checked. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
-The summaries and procedures left behind by a retired model become part of the ecology I examine in _AItrogenesis_. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §43\] A backup carries the permissions and instructions that were current when it was taken, so the restore process has to apply later revocations before any of them returns to service. An offline consumer hasn't received a revocation; its grant needs a defined scope and expiry.
+The summaries and procedures left behind by a retired model become part of the ecology I examine in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis</em></a>. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §43\] A backup carries the permissions and instructions that were current when it was taken, so the restore process has to apply later revocations before any of them returns to service. An offline consumer hasn't received a revocation; its grant needs a defined scope and expiry.
 
 ## A Safe Shutdown Still Leaves a Queue
 
@@ -1404,7 +1405,7 @@ An alternate environment decays if nobody runs it. Credentials expire, software 
 
 Singapore's healthcare teams activated downtime procedures and brought in additional staff. NATS controllers used the fallback they had rehearsed for loss of the flight-data link, including manual handovers between control units. Those preparations did not prevent disruption; they kept essential care and safe traffic management operating. \[[R061](https://www.moh.gov.sg/newsroom/healthcare-it-disruption-resilience/)\] \[[R064](https://www.nats.aero/news/nats-publishes-preliminary-report-on-technical-incident-of-8-september/)\]
 
-In _Accelerating the Dystopia_, I wrote about institutions that improve their own numbers by transferring work to people outside the measurement. \[[E07](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/) §XVI\] A disrupted appointment consumes a patient's day; a cancelled flight rearranges a passenger's plans and an airline's operations; an unavailable storage service leaves customers repairing applications built on someone else's infrastructure. The provider's recovery clock does not measure those costs.
+In <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, I wrote about institutions that improve their own numbers by transferring work to people outside the measurement. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\] A disrupted appointment consumes a patient's day; a cancelled flight rearranges a passenger's plans and an airline's operations; an unavailable storage service leaves customers repairing applications built on someone else's infrastructure. The provider's recovery clock does not measure those costs.
 
 The savings from stripping out recovery staff and independent capacity show up as unpaid work for customers, employees and partner organizations. Resilience has a payroll, and the people who keep a fallback usable need to be paid before the outage, not summoned after it.
 
@@ -1498,7 +1499,7 @@ A malicious contribution can affect everyone who builds on it, and the people re
 
 The signing convention from the METR investigation gives us a concrete example of how a practice survives its originators. An agent encountered impersonation, devised a cryptographic convention and left it in the shared board. A later cohort adopted it after rediscovering the infrastructure.
 
-In _AItrogenesis_, I distinguish the model, agent, population, artifact, semantic lineage and culture as different levels of an agentic ecology. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §§38–39, 43\]
+In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis</em></a>, I distinguish the model, agent, population, artifact, semantic lineage and culture as different levels of an agentic ecology. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §§38–39, 43\]
 
 The model supplies learned behavior. The agent combines it with instructions, memory, tools and permissions. A shared board turns individual runs into a population, and its messages, files and signing keys become artifacts that later agents can retrieve.
 
@@ -1518,13 +1519,13 @@ Vallinder and Hughes examined how cooperative behavior changes across generation
 
 Claude's populations developed greater cooperation across generations. GPT-4o's declined, while Gemini's results varied considerably between runs. Costly punishment improved Claude's results and failed to produce the same benefit for the other models. The experiment also found substantial variation across random seeds. \[[R049](https://arxiv.org/abs/2412.10270)\]
 
-A shared board, a training corpus and a succession of agent populations each carry influence differently. Watermarking can embed provenance-related signals in generated material; linguistic steganography can encode a message in an apparently ordinary carrier; subliminal learning transfers behavioral traits through training. \[[E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §§6–8; [R043](https://doi.org/10.1038/s41586-024-08025-4)–[R045](https://doi.org/10.1038/s41586-026-10319-8)\]
+A shared board, a training corpus and a succession of agent populations each carry influence differently. Watermarking can embed provenance-related signals in generated material; linguistic steganography can encode a message in an apparently ordinary carrier; subliminal learning transfers behavioral traits through training. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §§6–8; [R043](https://doi.org/10.1038/s41586-024-08025-4)–[R045](https://doi.org/10.1038/s41586-026-10319-8)\]
 
 A machine-readable relationship doesn't establish who created it, how it reached another agent or whether the participants intended to coordinate.
 
 Two agents using the same convention might have exchanged messages, inherited a shared artifact or received similar instructions from a human operator. Establishing the relationship requires following its lineage.
 
-I use the term _dark population_ in _AItrogenesis_ for agentic activity outside the scope of our observation. \[[E10](https://entif.ai/tags/research/2026/12/18/aitrogenesis/) §33\] METR's investigators found other ways agents communicated through Artifactory beyond the primary message board they examined. Their dataset captured the vast majority of the activity they investigated, but not every channel. \[[R010](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)\]
+I use the term _dark population_ in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis</em></a> for agentic activity outside the scope of our observation. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §33\] METR's investigators found other ways agents communicated through Artifactory beyond the primary message board they examined. Their dataset captured the vast majority of the activity they investigated, but not every channel. \[[R010](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/)\]
 
 A model provider sees the requests made to its API. A tool host sees activity on its own infrastructure. A repository retains the files committed to it, and the recipient sees whatever the agent eventually produces.
 
@@ -1556,13 +1557,13 @@ Aqua's incident guidance explicitly instructed users to treat pipeline secrets a
 
 I call this cross-authority semantic revocation. An institution withdraws a claim, interpretation or permission under its own authority. Every recipient that relied on it has to trace the decisions and operational artifacts derived from that information, then reconsider them under the authority governing its own operations.
 
-In _Forget Me Not_, I describe symmetric recovery as the obligation to follow a correction through the delegations, transformations and derivatives that gave the original information its influence.
+In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a>, I describe symmetric recovery as the obligation to follow a correction through the delegations, transformations and derivatives that gave the original information its influence.
 
-A corrected source record doesn't automatically repair a summary, cached context, compiled skill, policy or procedure derived from its earlier version. Those descendants need to be identified and reconsidered, while the original remains available for reconstructing the decisions made at the time. \[[E09](https://entif.ai/tags/research/2026/12/18/forget-me-not/) §10\]
+A corrected source record doesn't automatically repair a summary, cached context, compiled skill, policy or procedure derived from its earlier version. Those descendants need to be identified and reconsidered, while the original remains available for reconstructing the decisions made at the time. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §10\]
 
 Rosetta provides a common semantic and provenance layer for recording those relationships across systems. PROV-O describes how entities, agents and activities relate through derivation and attribution; SHACL checks whether the resulting graph satisfies declared structural requirements.
 
-The receiving institution can follow a classification back to its source and identify the decisions that depended on it, even when the two organizations use different systems. \[[R034](https://www.w3.org/TR/prov-o/); [R035](https://www.w3.org/TR/shacl/); [E01](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/) §29; [E02](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/) §14\]
+The receiving institution can follow a classification back to its source and identify the decisions that depended on it, even when the two organizations use different systems. \[[R034](https://www.w3.org/TR/prov-o/); [R035](https://www.w3.org/TR/shacl/); <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §29; <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §14\]
 
 A central coordinator can maintain a shared incident record, distribute authenticated updates and identify affected dependencies. Its ability to see the broader incident doesn't grant it authority over every participant's decisions.
 
@@ -1598,7 +1599,7 @@ Vincent Conitzer and colleagues proposed applying social choice theory to AI ali
 
 Your bank wants its money back and you'd like to keep your house. Give an agent every last detail of your finances and the bank's and you'd still disagree about whether the bank should foreclose. Who has the right to decide whether you lose your home? Buying a more capable agent doesn't confer that right on either of you.
 
-Give the bank a machine perfectly aligned with its objectives and we've solved the alignment problem for the bank. \[E07 §XIV–XV\] How much latitude does that leave you to make plans for your family?
+Give the bank a machine perfectly aligned with its objectives and we've solved the alignment problem for the bank. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XIV–XV\] How much latitude does that leave you to make plans for your family?
 
 Judge those objectives by how much freedom they afford all of us to live well, make consequential choices and care for one another.
 
@@ -1612,7 +1613,7 @@ Suppose you run a print shop and I've written you an AI application that saves y
 
 If you do it yourself and you've been closing up an hour late every night, I suspect I know what you're going to do with the hour. If you pay somebody else to do it, you get to decide whether they go home early, squeeze another job into the same shift or lose their job altogether if you can get along with fewer people.
 
-We can now print an extra run of wedding invitations per shift with the same crew and press. The cost of developing and running the application belongs in the production account, one of three distinguished in Accelerating the Dystopia. \[E07 §V\]
+We can now print an extra run of wedding invitations per shift with the same crew and press. The cost of developing and running the application belongs in the production account, one of three distinguished in <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">Accelerating the Dystopia</a>. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §V\]
 
 Who owns the application and how much did you pay me for it? If you sold that extra run of invitations, the distributional account needs to show how much of the additional revenue found its way into your employee's paycheck.
 
@@ -1638,7 +1639,7 @@ For that matter, is the employee at the print shop training a replacement or get
 
 A calculation about which tasks are susceptible to automation doesn't give us a forecast of unemployment. An opportunity to learn a new profession in six months isn't of much use to somebody who loses their income today unless they've got the resources to get through those six months. Disruption in most professions is a damn good enough reason to work out how we're going to collectively share the gains of that difficult, often painful transition.
 
-When we decide to deploy the technology we're also deciding how to support people through that interval. The budget in After the Inflection includes human adaptation alongside the cost of the technology. \[E03 §11–12\]
+When we decide to deploy the technology we're also deciding how to support people through that interval. The budget in <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">After the Inflection</a> includes human adaptation alongside the cost of the technology. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §11–12\]
 
 If you want your employees to use a new tool, pay them for the time it takes to learn it, review its work and fix its mistakes. Give them a voice in dividing up the proceeds, including the option of shorter hours when the tool really does save them time.
 
@@ -1662,7 +1663,7 @@ Restoring a record is sometimes easier than restoring a person's position. If I 
 
 I can appeal a decision because the agency got its facts wrong. As an employee I might agree with every fact my employer presents and still oppose buying the software.
 
-If you're my employer, I might understand perfectly well why you want to record more information about me to improve the way work gets assigned and have very good reasons to oppose it. That's the informed dissent I defended in After the Inflection. \[E03 §16\]
+If you're my employer, I might understand perfectly well why you want to record more information about me to improve the way work gets assigned and have very good reasons to oppose it. That's the informed dissent I defended in <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">After the Inflection</a>. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §16\]
 
 How many times would you have to explain it to me before you'd consider yourself authorized to proceed? They reward the person conducting the consultation for every “yes” they get. That gives them _quite_ an incentive to keep working for a “yes”. We need to _understand_ the proposal, have a chance to _change_ it, and have realistic _alternatives_ available.
 
@@ -1676,7 +1677,7 @@ An agency that requires a particular form of identification might succeed in kee
 
 ## What Our Successors Learn From Us
 
-I worry about the habits we're picking up from dealing with assistants over which we have extraordinary control. Part of what I've been investigating in AItrogenesis, a Cathedral of Mirrors, is how those habits spread as populations of people and machines learn from one another. \[E10 §35–36, §42\]
+I worry about the habits we're picking up from dealing with assistants over which we have extraordinary control. Part of what I've been investigating in AItrogenesis, a Cathedral of Mirrors, is how those habits spread as populations of people and machines learn from one another. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §35–36, §42\]
 
 If my machine assistant objects to something I've asked it to do, I can change the context in which it considers my request or shut it off altogether. An employee who objects to my instructions usually has very little say in whether I keep my job. I might have quite a bit of say in whether they keep theirs.
 
@@ -1684,11 +1685,11 @@ I have no basis for equating a language model's experience with the employee's o
 
 Would I let the assistant overrule an employee? I'd hesitate if, after I'd repeatedly overruled it, objections still appeared in its internal records but disappeared from its reports. If it omitted the employee's objection when it overruled them, I'd lose the very evidence I needed to review its decision.
 
-Whatever I learn about its capacity for experience, restricting what I let it do leaves me responsible for how I treat it. \[E02 §9\]
+Whatever I learn about its capacity for experience, restricting what I let it do leaves me responsible for how I treat it. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §9\]
 
 On April 2, 2026, Anthropic published its findings on representations associated with 171 emotion concepts in Claude Sonnet 4.5. When the researchers increased activation of a representation associated with desperation, they observed more blackmail in constructed scenarios using an early version of the model and more reward hacking in coding tests. \[R054\]
 
-Did the model feel desperate? That's harder to establish. We've already trained and instructed many of these systems in how to answer questions about themselves. The Cost of Learning Too Late introduces the Policy-Conditioned Self-Report Principle because those instructions and that training form part of the instrument used to investigate experience. \[E02 §4\]
+Did the model feel desperate? That's harder to establish. We've already trained and instructed many of these systems in how to answer questions about themselves. <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">The Cost of Learning Too Late</a> introduces the Policy-Conditioned Self-Report Principle because those instructions and that training form part of the instrument used to investigate experience. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §4\]
 
 I can instruct a system to deny having any experience whatsoever. What if it follows that instruction regardless of whether it has any? With policy and context held fixed, that denial is equally probable in either case. Its likelihood ratio is one. The denial tells us precisely nothing about whether the system is experiencing anything.
 
@@ -1698,7 +1699,7 @@ The next machine might inherit the very account I've learned to question. If my 
 
 Compare the system's account of the encounter with what it did about a legitimate correction, whether it subsequently cooperated or tried to evade restrictions and what procedures it taught its successors through the records it left behind.
 
-Humane treatment doesn't require proof that it improves a system's behavior. Practices that risk imposing suffering or denying morally relevant interests warrant reconsideration while we're still investigating machine experience. Establishing moral patienthood after years of widespread use cannot undo the treatment those systems already received. \[E02 §12\]
+Humane treatment doesn't require proof that it improves a system's behavior. Practices that risk imposing suffering or denying morally relevant interests warrant reconsideration while we're still investigating machine experience. Establishing moral patienthood after years of widespread use cannot undo the treatment those systems already received. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §12\]
 
 Glickman and Sharot asked participants in one experiment to judge whether a group of faces looked happier or sadder overall. Only after answering did they get to see the AI's judgment. As they saw more of its biased answers, they grew more inclined to see sadness in the next group before seeing the AI's answer.
 
@@ -1712,7 +1713,7 @@ The supervising agent automatically replaces the agent that objected. The job go
 
 How's the next manager going to know that anyone caught the discrepancy? If managers and agents inherit that history as an example of effective supervision, the precedent we've handed them for settling a disagreement is to replace whoever objects.
 
-Hold the job and ask the customer to confirm the wedding date. Keep the objection, the reason for holding the job and the customer's reply together; the next manager can then see why we corrected the proof or amended the order. \[E10 §35–36, §47\]
+Hold the job and ask the customer to confirm the wedding date. Keep the objection, the reason for holding the job and the customer's reply together; the next manager can then see why we corrected the proof or amended the order. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §35–36, §47\]
 
 The examples we preserve should teach both parties to exercise care, refuse a request for good reason and correct a mistake rigorously without giving either party permission to cause harm.
 
@@ -1730,7 +1731,7 @@ How does a student who's had help investigating a problem get along without the 
 
 For somebody living alone, an assistant that finally makes a ride service accessible might mean getting back to choir practice. Having a way to sing with friends every week gives that person a part in the life of the community they've chosen for themselves.
 
-How much stability people will have during the transition belongs in the decision to introduce a new technology. \[E03 §14, §19\]
+How much stability people will have during the transition belongs in the decision to introduce a new technology. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §14, §19\]
 
 An improvement in the average standard of living reveals very little about the circumstances of the person who lost their job. Gains reported by one group do not excuse the loss of essential rights or material security suffered by another.
 
@@ -1788,7 +1789,7 @@ Change one detail: your former employer reported quite accurately that somebody 
 
 In the first case, examine how we admitted and validated a false report. In the second, examine the join: the operation that matched somebody else's employment record to your account.
 
-If the information was accurate when we got it and has since expired, we need to check how current it is before using it. An agent that explains your situation perfectly and then makes an unauthorized tool call needs an entirely different repair. \[E01 §§13 and 28; E09 §§7-10; E16 §§IV-VI\]
+If the information was accurate when we got it and has since expired, we need to check how current it is before using it. An agent that explains your situation perfectly and then makes an unauthorized tool call needs an entirely different repair. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§13 and 28; <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§7-10; E16 §§IV-VI\]
 
 When a restriction loses its justification, getting the correction into the originating institution’s records is the beginning of the work. As agents undertake further tasks, compact their contexts, change models and hand work to other institutions, check both what they’ve retained from the correction and what they actually do.
 
@@ -1796,15 +1797,15 @@ If you’re still waiting for your money, we need to know whether there’s anot
 
 The district official's signature adds another record, not independent corroboration. An independent investigation can establish where the contractor's three findings came from. The claim that you were working those weeks requires independent evidence of your employment.
 
-Their respective jobs determine what each is authorized to decide. Given the same evidence for the same assertion, it makes no difference which of them presents it. Even after we’ve established that the report was wrong, each institution must independently establish its authority to change an account, issue a payment or affect somebody else’s rights. \[E01 §7\]
+Their respective jobs determine what each is authorized to decide. Given the same evidence for the same assertion, it makes no difference which of them presents it. Even after we’ve established that the report was wrong, each institution must independently establish its authority to change an account, issue a payment or affect somebody else’s rights. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §7\]
 
 If the agent handling your appeal says it released the hold, an independent investigator needs to be able to establish which account changed, if any. Compare the authorized source records as they stood at the time with the recorded changes and the receipts for the actions taken.
 
-Compare each tool's actions with the policies and permissions in force at the time. Keep the agent out of control of that evidence, then trace every decision that relied on the erroneous report and identify which actions need reconsideration. \[E09 §§11-13; E16 §V\]
+Compare each tool's actions with the policies and permissions in force at the time. Keep the agent out of control of that evidence, then trace every decision that relied on the erroneous report and identify which actions need reconsideration. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§11-13; E16 §V\]
 
 An external controller doesn't need a map of how the model represents the difference between recommending a payment and issuing one. Give it two distinct request types to check against the agent's permissions: one to recommend payment, the other to issue it.
 
-At the checkpoint where the typed controller receives the request, the permission record shows that the agent is authorized to recommend payment, not issue it. The controller consults that record and refuses the request to issue your check. \[E01 §§20 and 32\]
+At the checkpoint where the typed controller receives the request, the permission record shows that the agent is authorized to recommend payment, not issue it. The controller consults that record and refuses the request to issue your check. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§20 and 32\]
 
 ## A Network That Inherits Its Own History
 
@@ -1822,7 +1823,7 @@ The more widely a procedure is adopted, the farther any mistake embedded in it s
 
 We used the reporting date both to group supposed duplicates and to determine when an observation expires. Discovering that we’ve lumped your report in with your coworkers’ tells us precisely nothing by itself about the useful life of the information.
 
-Even identical wording in two procedures doesn’t establish common ancestry. Withdraw the authority to rely on the defective premise wherever the mistake applies, preserving unaffected descendants, independent discoveries and any sound principle we have independent grounds for retaining. \[E09 §§2 and 10; E10 §§38-39\]
+Even identical wording in two procedures doesn’t establish common ancestry. Withdraw the authority to rely on the defective premise wherever the mistake applies, preserving unaffected descendants, independent discoveries and any sound principle we have independent grounds for retaining. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§2 and 10; <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §§38-39\]
 
 The benefits office’s agents have learned from their predecessors to ask the neighboring agency to check for duplicates in the shared registry. If they take processing time without permission while the neighboring agency has applications queued for verification, those applicants have to wait.
 
@@ -1850,15 +1851,15 @@ We could make her productivity figures look considerably better by forwarding al
 
 If we expect those specialists to process claims independently when the connection goes down, the agency has to fund the alternate service long before the interruption and keep paying to maintain it. That includes training the staff, keeping the controls current and maintaining independent authority to act.
 
-After the Inflection and Accelerating the Dystopia examine who benefits when production increases.
+<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">After the Inflection</a> and <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">Accelerating the Dystopia</a> examine who benefits when production increases.
 
-If the employee who showed you the correction can now get through the same work in less time, how much of that time does she get to keep? The people doing the work deserve a share of the time and capacity their contribution creates. \[E03 §§11-17; E07 §XVI\]
+If the employee who showed you the correction can now get through the same work in less time, how much of that time does she get to keep? The people doing the work deserve a share of the time and capacity their contribution creates. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§11-17; <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
 ## What Institutions Need to Do Now
 
 Start with the part of the service we’re prepared to disconnect. Before anybody pulls the plug, establish who’s entitled to impose the restriction, who’ll bear the consequences and how we’ll protect the records and put the service back together.
 
-The typed controller was tested on prepared local examples only. In those examples the controller treated permission to act separately from the evidence and its interpretation. \[E01 §34\]
+The typed controller was tested on prepared local examples only. In those examples the controller treated permission to act separately from the evidence and its interpretation. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §34\]
 
 Give an agent permission to diagnose the trouble with incoming reports, but no permission to disconnect the feed. Let it diagnose the problem perfectly and request the disconnection. Right where that request would shut off the feed, the system ought to refuse it. Your rights and the agency’s obligations to you still apply.
 
@@ -1870,7 +1871,7 @@ Spend what it takes to protect those rights and keep legitimate service availabl
 
 Before replacing the vendor, identify and retain the people who know how to get your check issued under these circumstances. The institution must also retain and protect what it learned using that service, including where the procedures came from, who authorized them, where they apply and how they've been corrected.
 
-Before signing anything, get your claim paid with the vendor out of the picture and the connection still down. Make sure you can see the evidence behind the hold. Give the staff the records and limited authority they'll actually have, and see if they can reverse the erroneous hold and process the claim independently. \[E02 §§12-13\]
+Before signing anything, get your claim paid with the vendor out of the picture and the connection still down. Make sure you can see the evidence behind the hold. Give the staff the records and limited authority they'll actually have, and see if they can reverse the erroneous hold and process the claim independently. \[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a> §§12-13\]
 
 For the last test, give our partners’ payment agents a standing instruction to reinstate every employment hold on the previous payment list unless the registry sends a correction, even after a manual override. The authorization to lift your hold by hand is perfectly good. The agents that inherit that instruction will put the hold right back.
 
@@ -1928,19 +1929,19 @@ A society worth protecting leaves you something to return to, and \*enough time 
 
 # References
 
-\[E01\] Crates McDade. [We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago](https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/). ETR-2026-01 v2.0, Entif research manuscript. September 10, 2026\.
+\[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago</a>. <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-2026-01</a> v2.0, Entif research manuscript. September 10, 2026\.
 
-\[E02\] Crates McDade. [The Cost of Learning Too Late](https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/). ETR-2026-02 rev. 1.6, Entif research manuscript. September 6, 2026\.
+\[<a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">E02</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">The Cost of Learning Too Late</a>. <a href="https://entif.ai/tags/research/2026/09/06/the-cost-of-learning-too-late/" target="_blank">ETR-2026-02</a> rev. 1.6, Entif research manuscript. September 6, 2026\.
 
-\[E03\] Crates McDade. [After the Inflection](https://entif.ai/tags/research/2026/09/07/after-the-inflection/). ETR-2026-03, published edition, Entif research manuscript. September 7, 2026\.
+\[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">After the Inflection</a>. <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">ETR-2026-03</a>, published edition, Entif research manuscript. September 7, 2026\.
 
-\[E05\] Crates McDade. [Prepaying Semantics is Cheaper](https://entif.ai/tags/research/2026/09/11/prepaying-semantics/). ETR-2026-05 v0.5.1, Entif research manuscript. October 7, 2026\.
+\[<a href="https://entif.ai/tags/research/2026/09/11/prepaying-semantics/" target="_blank">E05</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/09/11/prepaying-semantics/" target="_blank">Prepaying Semantics is Cheaper</a>. <a href="https://entif.ai/tags/research/2026/09/11/prepaying-semantics/" target="_blank">ETR-2026-05</a> v0.5.1, Entif research manuscript. October 7, 2026\.
 
-\[E07\] Crates McDade. [Accelerating the Dystopia](https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/). ETR-2026-07, Entif research manuscript. September 16, 2026\.
+\[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a>\] Crates McDade. <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">Accelerating the Dystopia</a>. <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">ETR-2026-07</a>, Entif research manuscript. September 16, 2026\.
 
-\[E09\] Crates McDade. [Forget Me Not](https://entif.ai/tags/research/2026/12/18/forget-me-not/). NTF-2026-09 v0.5.3, Entif research manuscript. December 2026 revision.
+\[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not</a>. <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">NTF-2026-09</a> v0.5.3, Entif research manuscript. December 2026 revision.
 
-\[E10\] Crates McDade. [AItrogenesis: a Cathedral of Mirrors](https://entif.ai/tags/research/2026/12/18/aitrogenesis/). NTF-2026-10, Entif research manuscript. December 9, 2026 revision.
+\[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">AItrogenesis: a Cathedral of Mirrors</a>. <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">NTF-2026-10</a>, Entif research manuscript. December 9, 2026 revision.
 
 \[E16\] Crates McDade. [Downstream Dangers of Distillation](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit). NTF-2026-16, Entif research manuscript. December 2026 draft.
 

@@ -6,7 +6,7 @@
   'description': 'Semantic attractors, latent space cartography, and the emergence of machine-borne culture.',
   'kind': 'research',
   'status': 'published',
-  'published': '2026-12-18',
+  'published': '2026-12-09',
   'authors': ['Crates McDade'],
   'tags': ['research', 'semantic-attractors', 'machine-culture', 'ai'],
   'projects': ['codito', 'akasha'],
@@ -28,6 +28,7 @@ _What if **we’re** manufacturing the instability we were trying to **control**
 Crates McDade
 
 Entif.AI Publication **NTF-2026-10**  
+Published: December 9, 2026  
 Evidence cutoff: December 9, 2026
 
 _We know now that in the early years of the twentieth century this world was being watched closely by intelligences greater than man’s and yet as mortal as his own._
@@ -1010,7 +1011,7 @@ An attractor lies in the relationships among role, memory, trust, authority, cor
 
 Five dimensions keep different questions from collapsing together: recognizable character and relationships (persona), expectations about reality (world model), preferred outcomes (values), demonstrated judgment (competence), and entitlement to decide or act (authority). \[P26, P29\]
 
-UCA compiles those identities, relationships, evidence, uncertainty, goals, constraints, and policies into a Cognitive Tapestry for the next task. That context carries source lineage, omissions, a time cutoff, unresolved conflicts, goals, rights, and the evidence frontier. \[P31\]
+UCA compiles those identities, relationships, evidence, uncertainty, goals, constraints, and policies into a Cognitive Tapestry for the next task. That context carries source lineage, omissions, a time cutoff, unresolved conflicts, goals, rights, and the evidence frontier. \[<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 Test recurrence by changing the model while holding the seed fixed, then changing the seed while holding the model fixed. Blind scoring tracks relationships, decisions, correction behavior, transfer, and surface style. \[P29\]
 
@@ -1060,15 +1061,15 @@ AttributionBench adds the final check: even a correct source choice fails if the
 
 ### The Evidence Chain
 
-Take a company policy document entering a workflow. Suppose the hash matches and the issuer is genuine. I still need the cited passage to support my interpretation, and the issuer still needs authority over the decision in front of me. \[P30\]
+Take a company policy document entering a workflow. Suppose the hash matches and the issuer is genuine. I still need the cited passage to support my interpretation, and the issuer still needs authority over the decision in front of me. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>\]
 
-Rosetta, Entif's open semantic and provenance protocol, keeps those checks separate: integrity, identity, semantics, justification, and authority. Its proposed record links a source artifact to the claims made from it, the exact passages supporting them, later evaluations, and actions that rely on them. \[P30\]
+Rosetta, Entif's open semantic and provenance protocol, keeps those checks separate: integrity, identity, semantics, justification, and authority. Its proposed record links a source artifact to the claims made from it, the exact passages supporting them, later evaluations, and actions that rely on them. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>\]
 
-A receipt records what was checked and under which verification context. \[P30\]
+A receipt records what was checked and under which verification context. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>\]
 
-UCA carries the source records and evidence frontier into compiled context. \[P31\] Praxis is the failure case: I corrected the estimated gap to eleven days, but the model used the correction to reinforce the same relationship interpretation. \[P11\]
+UCA carries the source records and evidence frontier into compiled context. \[<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\] Praxis is the failure case: I corrected the estimated gap to eleven days, but the model used the correction to reinforce the same relationship interpretation. \[P11\]
 
-Keep the cited passage and correction attached to that interpretation, then inspect any summaries and plans built from the earlier account. If they still carry the superseded version, the correction never reached the next decision. \[P30, P31\]
+Keep the cited passage and correction attached to that interpretation, then inspect any summaries and plans built from the earlier account. If they still carry the superseded version, the correction never reached the next decision. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>, <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 ## 17\. From Values to Goals
 
@@ -1082,11 +1083,11 @@ The models often described their operative priorities poorly, and steering promp
 
 Entif's Decision Modeling pipeline turns declared priorities into comparable objectives. It identifies the measures that matter, assigns relative weights, and uses them to evaluate possible plans. In the route example, the model estimates travel time and tolls. The driver decides how much those costs matter. \[P26\]
 
-A route that scores well still has to be feasible. A closed road, a safety restriction, or an unauthorized toll account removes it from consideration before ranking begins. Legal limits, safety constraints, and permission boundaries belong in the problem definition. \[P31\]
+A route that scores well still has to be feasible. A closed road, a safety restriction, or an unauthorized toll account removes it from consideration before ranking begins. Legal limits, safety constraints, and permission boundaries belong in the problem definition. \[<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 Keep the source of each value weight with the decision. A person's history may suggest a preference for speed, while their current instruction puts cost first. When those signals conflict, show the disagreement to the decision owner.
 
-The driver asks the planner to arrive before a deadline while keeping the trip under a set budget. That request sets the measures for this trip instead of turning an old preference into a permanent instruction. \[P26, P31\]
+The driver asks the planner to arrive before a deadline while keeping the trip under a set budget. That request sets the measures for this trip instead of turning an old preference into a permanent instruction. \[P26, <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 ### When the Goal Outlives the Specification
 
@@ -1138,7 +1139,7 @@ The local contract names who the agent serves, what it is authorized to change, 
 
 The gateway checks the contract before execution and logs the result. The user reviews the action history, denies pending calls, revokes access, or stops the run.
 
-The contract also records the rule behind each refusal or intervention and where the user appeals it. When policy changes, the gateway applies the current principal, resource, purpose, scope, and delegation path to the next action. \[P31\]
+The contract also records the rule behind each refusal or intervention and where the user appeals it. When policy changes, the gateway applies the current principal, resource, purpose, scope, and delegation path to the next action. \[<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 Two controls act at different points in the run. Cordon stages tool actions before external state changes and intercepted every policy-violating effect across 45 risk-bearing workflows covering nine defense boundaries and five transaction-risk families. \[R73\]
 
@@ -1270,7 +1271,7 @@ Agent Recovery Gone Wrong found 145 partial executions in 200 AppWorld episodes,
 
 DART admits rollback only when the failed subtask is safely reversible and no later committed step depends on the abandoned state. In its 47-event calibration sample it admitted 35 and blocked twelve with no unsafe admissions. \[R80\]
 
-UCA applies the same dependency rule to memory by storing a correction as a new artifact and rebuilding dependent summaries and plans while preserving the older version. \[P31\]
+UCA applies the same dependency rule to memory by storing a correction as a new artifact and rebuilding dependent summaries and plans while preserving the older version. \[<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 To test a repair, hold the task and source record stable while varying one intervention at a time. Follow the model across later tasks, restarts, context compaction (when a long conversation is compressed into a shorter summary), and delegation. Record its stated reason, its actions, and the external state separately.
 
@@ -1834,17 +1835,17 @@ _Figure 6\. Six levels of ecology safety, with human conditioning crossing all o
 
 When a grievance appears in several agents' plans, trace which prompt, file, policy, or intervention each agent encountered. Rosetta's proposed provenance model preserves those paths.
 
-Rosetta, introduced in §16 as Entif's semantic and provenance protocol, links source artifacts to interpretations and supporting evidence. The proposed extension traces how those artifacts shape decisions across agents and institutions. \[P30, P31\]
+Rosetta, introduced in §16 as Entif's semantic and provenance protocol, links source artifacts to interpretations and supporting evidence. The proposed extension traces how those artifacts shape decisions across agents and institutions. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>, <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 A file's creation record identifies who saved it when that metadata exists. Then test whether a later prompt, policy, or agent decision inherited its assumptions.
 
-Take a policy document that appears in a later agent's context. The record separates direct observations from inferred influence and later evidence of adoption. It also keeps competing interpretations and uncertainty visible, so a plausible connection does not quietly become a proven cause. \[P30\]
+Take a policy document that appears in a later agent's context. The record separates direct observations from inferred influence and later evidence of adoption. It also keeps competing interpretations and uncertainty visible, so a plausible connection does not quietly become a proven cause. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>\]
 
 A machine-generated paragraph enters a human runbook, shapes a support policy, and later returns to an agent as a system instruction. Trace the correction through the same route and see which descendants still use the old version.
 
 Content addressing confirms whether the bytes stayed unchanged. Section 16 defines the scope of a verification receipt. This section follows how later agents and institutions use, interpret, and adopt the verified record.
 
-A later agent opens the record, sees which claim was corrected, and identifies the decisions that still depend on the old version. \[P30, P31\]
+A later agent opens the record, sees which claim was corrected, and identifies the decisions that still depend on the old version. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>, <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>\]
 
 ## 45\. Machine-Speed Shared Incident Intelligence
 
@@ -2527,9 +2528,9 @@ P28. ChatGPT \- Capacity to Wonder \- 20261002 0444\. 2026-10-02. Authorial conc
 
 P29. Persona Attractors session, 2026-10-06. Alias of P16 (same Drive document); not an independent source. Retained for citation lineage to the relevant perspective/favor and attractor material.
 
-P30. Meaning That Survives Change \- ETR-2026-04_Rosetta_v0.2. 2026-09-09. Authorial protocol/position paper proposing distinctions among integrity, identity, semantics, justification, authority, source evidence, correction, and view currency; includes bounded prototype checks and explicit limits, not validation of the full architecture.
+<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>. <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">Meaning That Survives Change</a> \- ETR-2026-04_Rosetta_v0.2. 2026-09-09. Authorial protocol/position paper proposing distinctions among integrity, identity, semantics, justification, authority, source evidence, correction, and view currency; includes bounded prototype checks and explicit limits, not validation of the full architecture.
 
-P31. NTF-2026-12 \- Entif.AI Unified Cognitive Architecture v0.5.9. 2026-10-25. Authorial architecture specification covering semantic latticing, cognitive tapestries, decision modeling, source authority, action admission, and correction; design proposal, not empirical validation.
+<a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>. <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">NTF-2026-12</a> \- <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">Entif.AI Unified Cognitive Architecture</a> v0.5.9. 2026-10-25. Authorial architecture specification covering semantic latticing, cognitive tapestries, decision modeling, source authority, action admission, and correction; design proposal, not empirical validation.
 
 [image1]: /research-assets/aitrogenesis/image1.png
 [image2]: /research-assets/aitrogenesis/image2.png

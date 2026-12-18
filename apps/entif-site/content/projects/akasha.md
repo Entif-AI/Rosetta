@@ -59,5 +59,5 @@ Akasha is an active research and engineering project. Its proposed experiments d
 
 There is no public Akasha source repository at present. Explore the research:
 
-- [Forget Me Not: Akasha’s Memory Plane (NTF-2026-09)](/tags/research/2026/12/18/forget-me-not/)
-- [Entif.AI Unified Cognitive Architecture (NTF-2026-12)](/tags/research/2026/12/18/unified-cognitive-architecture/)
+- <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not: Akasha’s Memory Plane (NTF-2026-09)</a>
+- <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">Entif.AI Unified Cognitive Architecture (NTF-2026-12)</a>

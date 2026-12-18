@@ -69,7 +69,7 @@ The atlas is not a second truth system. Its durable identities and interoperable
 
 ## From correspondence to an inspectable control plane
 
-The [Unified Cognitive Architecture (NTF-2026-12)](/tags/research/2026/12/18/unified-cognitive-architecture/) describes Codito as both a metacognitive atlas and a control-plane perspective across the architecture. Its purpose is to make the relationships among heterogeneous cognitive artifacts and operators navigable and composable without transferring their ownership into Codito.
+The <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">Unified Cognitive Architecture (NTF-2026-12)</a> describes Codito as both a metacognitive atlas and a control-plane perspective across the architecture. Its purpose is to make the relationships among heterogeneous cognitive artifacts and operators navigable and composable without transferring their ownership into Codito.
 
 A collegiate research process can propose conjectures, construct counterfactuals, expose contradictions, and correct conflated concepts. The atlas distinguishes relationships from equivalence and keeps disagreement explicit. Making evaluation criteria inspectable lets software and people determine which contributions cohere, which remain disputed, and which must be reconsidered.
 
@@ -122,7 +122,7 @@ Those experiments can inform later Rosetta Packs, Profiles, schemas, or governan
 
 ## Current status
 
-Codito is research software. The current executable baseline is a finite demonstrative model extracted from earlier NTF-2026-12 production work. The current **conceptual framing** follows the v0.5.9 Unified Cognitive Architecture; that does not imply the reference code was regenerated wholesale from the new manuscript.
+Codito is research software. The current executable baseline is a finite demonstrative model extracted from earlier <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">NTF-2026-12</a> production work. The current **conceptual framing** follows the v0.5.9 Unified Cognitive Architecture; that does not imply the reference code was regenerated wholesale from the new manuscript.
 
 The baseline contains 55 deterministic unit tests with no runtime dependencies beyond Python 3.10 or newer. They cover:
 
