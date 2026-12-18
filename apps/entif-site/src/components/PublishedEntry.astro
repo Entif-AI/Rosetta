@@ -1,5 +1,6 @@
 ---
 import { copy } from '../lib/copy';
+import '../styles/editorial/citations.css';
 import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentCard from './ContentCard.astro';
@@ -199,3 +200,8 @@ const isProject = entry.data.kind === 'project';
     )
   }
 </BaseLayout>
+
+<script>
+  import { enhanceCitations } from '../scripts/editorial-citations';
+  enhanceCitations();
+</script>

@@ -892,6 +892,8 @@ Brown, Tom B., et al. (2020). [Language Models Are Few-Shot Learners](https://ar
 
 Butlin, Patrick, et al. (2026; first published online 2025). [Identifying indicators of consciousness in AI systems](https://pubmed.ncbi.nlm.nih.gov/41219038/). Trends in Cognitive Sciences.
 
+Chalmers, David J. (n.d.). [Consciousness (author website)](https://consc.net/consciousness/).
+
 Chalmers, David J. (1995). [Facing Up to the Problem of Consciousness](https://www.consc.net/papers/facing.pdf). Journal of Consciousness Studies, 2(3), 200–219.
 
 Chalmers, David J. (2014). [Mind Uploading: A Philosophical Analysis](https://www.consc.net/papers/uploading.pdf). In Russell Blackford and Damien Broderick (eds.), Intelligence Unbound: The Future of Uploaded and Machine Minds, 102–118. Wiley-Blackwell.

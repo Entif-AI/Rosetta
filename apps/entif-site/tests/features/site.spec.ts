@@ -352,6 +352,30 @@ test('new publications use one template heading and reflow without prose hard br
   }
 });
 
+test('each new research paper opens a source popover and jumps to its reference', async ({
+  page,
+}) => {
+  const firstKeys = ['X001', 'P08', 'R001', 'S-BRAVO', '0'];
+  for (const [index, route] of newPublicationRoutes.entries()) {
+    await page.goto(route);
+    const trigger = page.getByTestId('research-citation-1-trigger');
+    const panel = page.getByTestId('research-citation-1-panel');
+    await trigger.focus();
+    await expect(panel).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const reference = page.getByTestId(
+      `research-citation-1-reference-${firstKeys[index]}`
+    );
+    const href = await reference.getAttribute('href');
+    expect(href).toMatch(/^#research-source-/);
+    if (!href) throw new Error('Missing citation destination');
+    await expect(page.getByTestId(href.slice(1))).toHaveCount(1);
+    await reference.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(panel).not.toBeVisible();
+  }
+});
+
 test('IndraNet publication shell owns the title and all figures render', async ({
   page,
 }) => {

@@ -8,6 +8,7 @@ import {
 } from './src/lib/remark-site-assets.mjs';
 import react from '@astrojs/react';
 import { rehypeEditorial } from './src/lib/editorial-citations.mjs';
+import { rehypeResearchCitations } from './src/lib/research-citations.mjs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
@@ -26,7 +27,12 @@ export default defineConfig({
         [remarkMath, { singleDollarTextMath: false }],
         remarkSiteAssets,
       ],
-      rehypePlugins: [rehypeKatex, rehypeSiteTables, rehypeEditorial],
+      rehypePlugins: [
+        rehypeKatex,
+        rehypeSiteTables,
+        rehypeEditorial,
+        rehypeResearchCitations,
+      ],
     }),
   },
   integrations: [

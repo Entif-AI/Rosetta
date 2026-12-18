@@ -62,3 +62,14 @@
     display: inline !important;
   }
 }
+
+/* Research prose can cite a full source title rather than a short key. */
+.article-body .editorial-citation > button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.article-body [id^='research-source-'] {
+  scroll-margin-block: 1rem;
+}
