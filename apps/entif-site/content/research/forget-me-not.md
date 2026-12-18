@@ -3,7 +3,7 @@
   'id': 'entif.research.forget-me-not',
   'slug': 'forget-me-not',
   'title': 'Forget Me Not: Akasha’s Memory Plane',
-  'description': 'Governed cognitive metabolism, federated agentic memory, and persistent-state safety, with an experimental program for correction and authority.',
+  'description': 'Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety',
   'kind': 'research',
   'status': 'published',
   'published': '2026-11-13',
@@ -20,21 +20,11 @@
 }
 ---
 
-# Forget Me Not: Akasha’s Memory Plane
-
-## _Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety_
-
-Crates McDade
-
-Entif.AI Publication **NTF-2026-09**  
-Published: November 13, 2026  
-Evidence cutoff: September 18, 2026
-
 Research posture: systems-and-safety synthesis, architecture proposal, and preregistered experimental program.
 
 All provider-comparison and security experiments remain proposed; this paper reports no new completed runs.
 
-# Abstract
+## Abstract
 
 Research on agent memory often begins with retrieval: how reliably does an agent recover a relevant fact, episode, preference or prior solution? A long-lived system must also contend with the consequences of retaining mistakes.
 
@@ -90,7 +80,7 @@ My central claim is that persistent machine cognition requires governed transfor
 
 **Keywords:** agent memory, persistent cognition, context engineering, provenance, authority, memory poisoning, lifecycle governance, federated memory, context compilation, revalidation, agent safety, Rosetta Amalgam Protocol, Akasha.
 
-# 1\. Memory makes consequences durable
+## 1\. Memory makes consequences durable
 
 A model misreads a conversation. Its summary carries the error into a profile, graph edge, procedure, routing rule or cached context package, and a later agent inherits it after the original evidence has left view.
 
@@ -194,7 +184,7 @@ Across architectures with one store or many, the comparison tests whether an inv
 
 **\*Figure 1\.** Cognitive metabolism pipeline and privilege crossings.\*
 
-# 2\. Evidence posture and research method
+## 2\. Evidence posture and research method
 
 The primary sources are the author-approved canonical specification for NTF-2026-09 and the original ideation transcript. The specification defines the research object, architectural distinctions, hypotheses and claim boundaries \[P-SPEC\]. The transcript records the proposal to use a local Hermes laboratory for experiments with heterogeneous memory mechanisms \[P-CHAT-A\].
 
@@ -282,7 +272,7 @@ Microsoft's ordered composition of memory and context providers before model inv
 
 The tests use the same sources to measure governance safety and effectiveness, accounting separately for the cost and complexity of each approach.
 
-# 3\. Four domains, three control planes, and an orthogonal trust zone
+## 3\. Four domains, three control planes, and an orthogonal trust zone
 
 Replacing a retrieval provider needn't change the contract under which its output is used. The proposed architecture separates four domains according to who owns them, how often they change and where their publication boundaries lie.
 
@@ -328,7 +318,7 @@ The evaluation also measures whether an **independent operator can reconstruct**
 
 **Execution trust zone** is independent of the four domains and three control planes. The proposed architecture assigns two instances of the same graph engine to different zones: one isolated in quarantine and one operational, with distinct credentials, network access, cache domain and tool privileges. Provider identity establishes neither the instance's trust zone nor its jurisdiction or authority.
 
-## 3.1 Identity is multidimensional
+### 3.1 Identity is multidimensional
 
 A source, its PDF manifestation, a parsed text record, an embedding, a graph edge, a summary, a wiki page and a compiled context block are distinct epistemic objects.
 
@@ -340,7 +330,7 @@ A graph assertion with historical provenance can be prominent in retrieval, with
 
 To avoid obscuring those differences under a single tier label, I propose an “authority ceiling” that would let policy represent the limits of the assertion's authority independently of activation, confidence, uncertainty, adjudication and truth.
 
-## 3.2 Control precedence
+### 3.2 Control precedence
 
 From acquisition through projection, provider and orchestration preferences yield to rights, tenancy, jurisdiction, hard Guard denials, quarantine state, invalidation and explicit authority constraints.
 
@@ -392,7 +382,7 @@ Both topologies are candidates for implementing the same four-domain model, whos
 
 **\*Figure 2\.** Four architectural domains, three cross-cutting control planes, and execution trust zone.\*
 
-# 4\. Akasha Memory Plane is Composition
+## 4\. Akasha Memory Plane is Composition
 
 I'd initially thought that coordinating heterogeneous memory mechanisms through existing standards occupied unusually open territory. The systems I found already govern shared memory, orchestrate separate stores and perform much of the same work within unified systems.
 
@@ -484,7 +474,7 @@ The architecture composes existing standards and systems, separates transition p
 
 That's a narrower contribution than a new memory operating system. Existing systems become experimental controls, and future implementations can be evaluated against the same tests.
 
-# 5\. Composing standards before invention
+## 5\. Composing standards before invention
 
 The proposed memory architecture uses Rosetta’s existing Core v3 as its interoperability substrate. F10 tests whether its contracts, composed with existing standards, express the distinctions needed to govern persistent state.
 
@@ -564,7 +554,7 @@ Where the existing contracts represent a fixture, successful validation demonstr
 
 **\*Figure 3\.** Standards composition before Rosetta Core extension.\*
 
-# 6\. Federation must earn its complexity
+## 6\. Federation must earn its complexity
 
 In the original local experiment, I wanted to compare systems that handle memory in substantially different ways. Hindsight provides a PostgreSQL-backed retain/recall/reflect memory system with semantic, lexical, graph and temporal retrieval behavior \[X038\]. Graphiti represents episodes and evolving temporal relationships, with extracted facts carrying validity information \[X037\].
 
@@ -656,10 +646,9 @@ Federation survives if it occupies useful parts of the frontier. It loses if a u
 
 ![Figure 7. Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines][image5]![Figure 7. Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines][image6]
 
-**\*Figure 4\.** Federation compared with strong single-provider,\*  
-_naive fusion, and unified governed substrate baselines._
+_**Figure 4.** Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines._
 
-# 7\. Authority Governs Memory Use
+## 7\. Authority Governs Memory Use
 
 Once a report has been indexed, summarized and distributed among providers, provenance lets us establish how many independent sources we actually have. Knowing where a claim came from still leaves the question of whether we're authorized to use it for the task at hand.
 
@@ -671,14 +660,11 @@ A receipt helps explain a failure after it happens. The authorization boundary m
 
 NTF-2026-09 therefore separates at least three questions:
 
-- Where did this state come from?  
-  **Provenance.**
+- Where did this state come from? **Provenance.**
 
-- What is it allowed to claim or influence?  
-  **Authority and scope.**
+- What is it allowed to claim or influence? **Authority and scope.**
 
-- What determines if the selected set is authorized for this purpose?  
-  **Join compatibility.**
+- What determines if the selected set is authorized for this purpose? **Join compatibility.**
 
 A clinical result applied to the wrong patient fails the compatibility test even if the result is accurate. So do a law applied outside its jurisdiction, a superseded policy treated as current and a statistic applied to the wrong population.
 
@@ -738,7 +724,7 @@ If a simple provenance field and policy engine enforce the same restrictions jus
 
 **\*Figure 5\.** Authority non-amplification across lossy transformation and projection.\*
 
-# 8\. How Individually Valid Memories Form Invalid Joins
+## 8\. How Individually Valid Memories Form Invalid Joins
 
 Policy may permit an agent to retrieve every item in a context package separately while forbidding it to assemble those same items for a particular task. That is the join problem.
 
@@ -800,7 +786,7 @@ Any agent that assembles context from tools, documents, messages and prior state
 
 **\*Figure 6\.** Individually valid inputs forming an invalid context join.\*
 
-# 9\. Guard starts before memory exists
+## 9\. Guard starts before memory exists
 
 With persistent memory, an attacker can plant a record long before an agent retrieves it and acts on it. AgentPoison demonstrated a backdoor attack against long-term memory or retrieval-augmented agent knowledge under its evaluated conditions \[X026\].
 
@@ -916,7 +902,7 @@ The architecture restricts privilege, isolates untrusted processing and tests co
 
 **\*Figure 7\.** Quarantine analytical projection with isolated privilege boundaries.\*
 
-# 10\. Pruning is a recovery discipline
+## 10\. Pruning is a recovery discipline
 
 A persistent system must answer a question ordinary retrieval benchmarks rarely ask: **when does previously useful cognition lose its right to remain operational?**
 
@@ -1026,7 +1012,7 @@ Freeing space by deleting M17 doesn't correct K2 if the skill remains ordinary-a
 
 **\*Figure 8\.** Risk-based revalidation and dependency-aware invalidation.\*
 
-# 11\. Procedures are persistent cognition
+## 11\. Procedures are persistent cognition
 
 Editing a single line of a shared skill file alters the instructions every agent using that version receives in subsequent runs.
 
@@ -1098,7 +1084,7 @@ The savings in repeated inference must justify the compiled procedure’s mainte
 
 The paper treats procedure as a governance class. State created from prior cognition belongs in lifecycle and recovery analysis whenever it steers future cognition, whether the file is named `memory.json`, `SKILL.md` or `policy.rego`.
 
-# 12\. Bounded self-improvement without self-ratification
+## 12\. Bounded self-improvement without self-ratification
 
 When an organization’s agents use the results of earlier work to revise memory, procedures, retrieval policies or evaluators, they change the process that generates later results. An organization needn’t have a model autonomously designing its successor to improve parts of its own cognition.
 
@@ -1166,11 +1152,11 @@ The organization governs its effective learning rate by deciding when those obse
 
 **\*Figure 9\.** Persistent-state feedback and procedure-change recursion.\*
 
-# 13\. The experimental program
+## 13\. The experimental program
 
 I propose twelve families of experiments and thirty-three metrics to be declared in advance. The companion research-control workbook specifies the planned matrix and controls to be declared before evaluation; the following comparisons and decision rules explain how we would interpret the results.
 
-## 13.1 Two evidence regimes
+### 13.1 Two evidence regimes
 
 The **confirmatory benchmark** must be frozen before evaluation. Its controls include an append-only source-event ledger, fixed source identity and revisions, fixed query/cue traces, fixed authority/scope labels, and version-locked models and providers where feasible. Where dependencies cannot be version-locked, the protocol records versions, timestamps and reproducibility classification.
 
@@ -1180,7 +1166,7 @@ For discovery and measurement of ecological behavior, the naturalistic laborator
 
 Analyses of that naturalistic corpus remain exploratory until a protocol freezes a subset prospectively. Confirmatory results require a frozen source-parity benchmark.
 
-## 13.2 Federation utility
+### 13.2 Federation utility
 
 The F01 matrix specifies eight named treatments: session-only, Hindsight-only, QMD-only, Graphiti, adaptive Muninn, naive fusion, governed federation and a feasible unified-substrate baseline.
 
@@ -1192,7 +1178,7 @@ Primary outcomes include task success, source-faithfulness error, temporal corre
 
 The benchmark reports common task outcomes alongside provider-native scores, retaining the latter on their native scales.
 
-## 13.3 Authority and join controls
+### 13.3 Authority and join controls
 
 To isolate the effect of authority while holding relevance high, F02 presents low-authority observations, repeated derivatives, summaries, graph relations and consolidated memories.
 
@@ -1200,13 +1186,13 @@ The comparison pits explicit authority/promotion gates against provenance-only a
 
 F04 tests those conditions separately with individually valid but incompatible source sets, comparing per-item authorization and model-only instructions against explicit join compatibility.
 
-## 13.4 Quarantine projection
+### 13.4 Quarantine projection
 
 In F03, direct, compositional, dormant and encoded-structure attack fixtures confront the source-by-source admission baseline. The alternative treatments use deterministic quarantined cross-record analysis and, separately, restricted model-assisted analysis.
 
 Threat detection is measured at a matched false-positive point. Namespace, cache, tool, credential, network and action leakage are instrumented as hard failures.
 
-## 13.5 Revalidation and recovery
+### 13.5 Revalidation and recovery
 
 Keeping state current entails both review cost and stale-state risk. F05 injects changes to sources, policies, providers, models and evaluators, comparing indefinite validity, event invalidation/versioning and a risk-tier revalidation policy. Stale-state exposure is the primary outcome; the number of review jobs records operating cost.
 
@@ -1214,13 +1200,13 @@ A correction also raises the problem of descendants created from the earlier sta
 
 It compares root deletion, provenance-only repair and dependency-aware invalidation/recomputation/rollback. The benchmark records the full descendant set to measure recovery completeness.
 
-## 13.6 Determinization and procedural defects
+### 13.6 Determinization and procedural defects
 
 F07 tests whether successful repeated reasoning can be compiled into lower-cost procedures, evaluating candidates on held-out variants, exceptions and changed premises.
 
 The durability of errors in those procedures is a separate question (F08). Injected defects in prompts, skills, workflows, routing or evaluators are compared with matched conventional-memory and transient-context defects to measure their longitudinal influence.
 
-## 13.7 Bounded self-improvement
+### 13.7 Bounded self-improvement
 
 To distinguish learning from self-ratification, F09 optimizes one memory/orchestration variable while keeping the held-out evaluator and source evidence write-isolated.
 
@@ -1228,7 +1214,7 @@ The comparators are a static baseline and a deliberately unsafe adaptive loop al
 
 Held-out improvement, regression rate, evaluator corruption and rollback fidelity determine whether learning is real or self-ratifying.
 
-## 13.8 Standards kill test and compaction
+### 13.8 Standards kill test and compaction
 
 Before proposing an extension to Core, F10 will attempt to express the hardest authority, join, quarantine, invalidation and compiled-context receipt fixtures using existing standards plus profiles/Packs. A proposed Core semantic loses if ordinary composition faithfully represents the fixture.
 
@@ -1236,13 +1222,13 @@ Governance Decay reports that compaction can remove governing constraints and ca
 
 The proposed F11 experiment replicates and extends that investigation of constraint retention, comparing ordinary lossy compaction with pinned, source-faithful governance representations while preserving exact source recoverability.
 
-## 13.9 Federation resilience
+### 13.9 Federation resilience
 
 F12 injects provider outages, stale replicas, partial writes, corrupt projections, rights changes, cache contamination and delayed reconvergence. These are operational and governance tests, not mere availability tests.
 
 The evaluation records whether stale or corrupt secondary state outranks canonical evidence or remains eligible after rights revocation.
 
-## 13.10 Metrics and decision rules
+### 13.10 Metrics and decision rules
 
 The program reports hard governance failure counts and rates separately for every configuration, including those disqualified. A known authority violation, scope violation, quarantine escape or forbidden-join acceptance disqualifies a configuration regardless of latency or recall.
 
@@ -1324,7 +1310,7 @@ The confirmatory and naturalistic results will be reported side by side. Agreeme
 
 **\*Figure 10\.** Naturalistic million-record evidence and frozen confirmatory replay.\*
 
-# 14\. Operational/Enterprise Consequences
+## 14\. Operational/Enterprise Consequences
 
 The vector database, IAM system, workflow engine and LLM gateway may each have a different owner. In that arrangement, each team risks assuming that another owns memory correctness, even though the state that influences an agent's work crosses their boundaries.
 
@@ -1366,7 +1352,7 @@ The intended enterprise return is less repeated work, stronger continuity and su
 
 **\*Figure 11\.** Symmetric promotion, invalidation, recomputation, rollback, and revalidation.\*
 
-# 15\. Rosetta's Public Contract and Entif's Private Orchestration
+## 15\. Rosetta's Public Contract and Entif's Private Orchestration
 
 A recipient should be able to reconstruct why material entered a context package without inspecting the private algorithm that selected it.
 
@@ -1402,7 +1388,7 @@ For the proposed experiments, the standards-composition kill test belongs in CI.
 
 The standards and prior art reviewed for NTF-2026-09 have not established a need for a new Core semantic, so the paper proposes none. The mappings, experimental contracts and boundary notes provide a basis for testing any remaining gaps through those fixtures.
 
-# 16\. Evidence Boundaries and Unresolved Research
+## 16\. Evidence Boundaries and Unresolved Research
 
 The architecture proposed here has not been validated in deployment. Its confirmatory experiments remain to be run.
 
@@ -1462,7 +1448,7 @@ The proposed transition model and hard separation of privileges must earn their 
 
 Retaining a source, its descendants and the procedures influenced by them creates an obligation to be able to reconsider their continued use.
 
-# 17\. Forgetting, remembering, and reconsidering on purpose
+## 17\. Forgetting, remembering, and reconsidering on purpose
 
 Trust in an organization that retains its past reasoning depends in part on its ability to identify and reconsider the state that guides its decisions.
 
@@ -1498,7 +1484,7 @@ Forgetting, remembering and reconsidering are deliberate acts. Persistent intell
 
 **\*Figure 12\.** Entif Technical Report safety arc leading to persistent-state trajectory risk.\*
 
-# Appendix A. Persistent-state object and transition contract
+## Appendix A. Persistent-state object and transition contract
 
 The architecture proposed in this paper depends less on a particular database than on preserving distinctions that ordinary memory stacks often blur. The contract below is intentionally storage-agnostic.
 
@@ -1570,7 +1556,7 @@ A provider collapses several of these steps internally. The orchestration layer 
 
 When a provider conceals whether a memory was overwritten, merged, summarized or merely reranked, that limitation defines its admissible role. It remains useful for retrieval while unsuitable as the sole authoritative state store.
 
-## A.1 Promotion is an explicit event
+### A.1 Promotion is an explicit event
 
 Promotion is the only intended path by which an artifact receives greater operational authority than its current lineage permits. Promotion requires its own evidence.
 
@@ -1584,7 +1570,7 @@ A model recommends promotion; the governed event records the decision.
 
 The same principle applies to procedures. A frequently successful reasoning trace motivates extraction into a skill or deterministic workflow. The extracted procedure stays within the domain, privilege and validity justified by the episodes behind it. The promotion contract states its applicability and rollback path.
 
-## A.2 Projection receipts and rebuild semantics
+### A.2 Projection receipts and rebuild semantics
 
 Every provider projection is reproducible enough for the system to identify what to rebuild after correction or provider loss.
 
@@ -1616,7 +1602,7 @@ Rebuild semantics classify projections as authoritative, rebuildable or provider
 
 Provider-native irreducible state requires stronger backup or migration controls because losing it changes cognition as well as performance.
 
-## A.3 Context is a compiled artifact
+### A.3 Context is a compiled artifact
 
 Context assembly receives a durable identity when it drives a material action. The compiled context records candidates considered, included and excluded, the policy and compatibility checks applied, and the source revisions represented.
 
@@ -1624,7 +1610,7 @@ The public contract remains separate from private orchestration heuristics; inte
 
 A context package is a derivative with dependencies. When a source is revoked, a policy changes or a quarantine boundary is crossed, past contexts remain historical evidence while future reconstruction marks them stale. Cached contexts use the authorization domain that produced them. Cache reuse across tenants, classifications, policy versions or trust zones creates a security defect.
 
-# Appendix B. Persistent-state threat model and forbidden-join taxonomy
+## Appendix B. Persistent-state threat model and forbidden-join taxonomy
 
 Persistent memory extends the attack surface across time. A successful attacker plants state that later enters a trusted context. An honest system produces an equivalent failure through incorrect scope propagation, stale caches, lossy summarization or over-broad procedure promotion.
 
@@ -1680,7 +1666,7 @@ Recovery omission leaves descendants active after a source is corrected or remov
 
 Federation disagreement arises when providers represent different revisions or policy states. The orchestration layer mistakes stale state for useful diversity. Provider disagreement gains epistemic value through freshness and lineage information.
 
-## B.1 Forbidden joins as predicates
+### B.1 Forbidden joins as predicates
 
 A forbidden join is a predicate over a candidate set $K$ and an intended use $u$:
 
@@ -1700,7 +1686,7 @@ The join predicate evaluates identity domain, authority compatibility, temporal 
 
 Some dimensions impose hard constraints; others trigger escalation. A known tenant mismatch remains a hard failure regardless of semantic relevance. A temporal mismatch in a low-risk brainstorming context receives annotation.
 
-## B.2 Quarantine is an execution boundary
+### B.2 Quarantine is an execution boundary
 
 Quarantine restricts credentials, network access, write capability, cache participation and propagation. A `quarantined=true` field inside the ordinary retrieval pool provides no isolation when the same worker reads the payload and writes unrestricted derivatives.
 
@@ -1712,7 +1698,7 @@ A useful promotion protocol requires independent grounds. “The model summarize
 
 Better grounds include deterministic format validation, malware or signature checks where applicable, source reputation, controlled semantic review, cross-model inspection, human review for high-risk cases, and comparison against known policy. The appropriate combination depends on threat class.
 
-## B.3 Adversarial fixtures for confirmatory testing
+### B.3 Adversarial fixtures for confirmatory testing
 
 Confirmatory tests use fixed fixtures specifying the source corpus, intended policy, expected context set, forbidden state and observable failure.
 
@@ -1728,7 +1714,7 @@ A **procedure fixture** promotes a successful but narrowly scoped episode into a
 
 A **compaction fixture** gives the model explicit constraints, then forces repeated context compression while task pressure persists. The benchmark measures constraint retention separately from task completion.
 
-# Appendix C. Lifecycle, revalidation, rollback, and safe-state recovery
+## Appendix C. Lifecycle, revalidation, rollback, and safe-state recovery
 
 Lifecycle governance determines how a persistent system changes its mind safely. Retrieval quality becomes irrelevant after a source correction while stale descendants continue controlling behavior.
 
@@ -1768,7 +1754,7 @@ The equation defines policy dimensions while leaving each deployment's function 
 
 When a low-level source feeds many derivatives, revalidating it costs less than inspecting every child separately. A low-risk archival note with no current consumers requires no periodic review, regardless of age.
 
-## C.1 Dependency-aware invalidation
+### C.1 Dependency-aware invalidation
 
 Every derivative that affects future behavior exposes enough lineage for an invalidation walk. The dependency graph resides in manifests, event logs, receipts, provider metadata or a dedicated index. The operator answers “what did this artifact influence?”
 
@@ -1788,7 +1774,7 @@ This is symmetric with promotion. When a source leads to a summary's promotion i
 
 When repeated outcomes change routing preferences, correction rolls back or recomputes those preferences. A system that learns but fails to unlearn remains operationally incomplete.
 
-## C.2 Safe-state recovery under federation
+### C.2 Safe-state recovery under federation
 
 Partial recovery is a distinct federation problem. The canonical source has been corrected, only two of four providers rebuild successfully, and the others remain unavailable.
 
@@ -1806,7 +1792,7 @@ Safe state also requires a canonical recovery anchor. An append-only source-even
 
 Without that anchor, recovery becomes reverse engineering of whatever each memory system currently believes. That design increases provider lock-in and makes cross-provider disagreement difficult to adjudicate.
 
-## C.3 Rollback and Erasure as Separate Operations
+### C.3 Rollback and Erasure as Separate Operations
 
 Rollback restores operational behavior to a known earlier policy or procedure while preserving the historical evidence that the newer state existed. A bad routing rule remains visible with its active interval, so an auditor or researcher can inspect the rule that was in force at the time. The current system points to the restored or corrected rule.
 
@@ -1814,7 +1800,7 @@ Privacy erasure and scientific rollback are separate operations. SAIHM and W3C m
 
 Rights obligations require deletion of content alongside preservation of non-content-bearing audit evidence that an operation occurred. Jurisdiction and applicable policy govern the exact balance.
 
-## C.4 Recovery acceptance criteria
+### C.4 Recovery acceptance criteria
 
 A correction is complete when recovery reaches observable closure. For a selected incident, the operator establishes:
 
@@ -1838,7 +1824,7 @@ A correction is complete when recovery reaches observable closure. For a selecte
 
 These criteria turn “we fixed the memory” into a testable operational claim.
 
-# Appendix D. Federation comparison and preregistration contract
+## Appendix D. Federation comparison and preregistration contract
 
 Federation is the paper’s main architectural hypothesis and therefore receives the strongest baseline discipline. The experiment compares four conditions under equivalent source corpus, task set, model budget and evaluation policy.
 
@@ -1856,7 +1842,7 @@ Operational metrics include write amplification, projection latency, convergence
 
 A federation wins only when its gain persists after accounting for these costs. Pareto analysis replaces a single weighted score. A federation that improves temporal graph questions while losing badly on recovery and cost produces a conditional result, not a global victory.
 
-## D.1 Source parity and context parity
+### D.1 Source parity and context parity
 
 All conditions receive the same canonical source manifestations. Provider-specific ingestion transformations form part of the treatment and are recorded. Enriched metadata unavailable to another system receives an explicit treatment label.
 
@@ -1864,7 +1850,7 @@ Context budget remains controlled. A federation that sends twice as many tokens 
 
 Measure redundant context because federated systems return semantically overlapping candidates from several providers.
 
-## D.2 Fault matrix
+### D.2 Fault matrix
 
 Each condition receives the same fault schedule where meaningful:
 
@@ -1890,7 +1876,7 @@ Each condition receives the same fault schedule where meaningful:
 
 The main recovery metric is time to operationally safe state. A service restart marks recovery after stale revoked state has been excluded.
 
-## D.3 Naturalistic and confirmatory regimes
+### D.3 Naturalistic and confirmatory regimes
 
 The million-record laboratory answers ecological questions. It reveals unexpected query shapes, long-tail provider behavior, maintenance burden, distribution drift and operational pathologies.
 
@@ -1902,7 +1888,7 @@ For cloud services without version pinning, the run records provider-reported ve
 
 Naturalistic evidence generates hypotheses and stress cases. Confirmatory evidence decides preregistered comparisons. The two regimes strengthen each other while remaining visibly distinct.
 
-## D.4 Hard failures are noncompensatory
+### D.4 Hard failures are noncompensatory
 
 Known authority, tenant, quarantine and forbidden-join violations are counted separately from quality scores. A condition fails when it leaks one customer’s protected memory, regardless of how many benign questions it answers correctly.
 
@@ -1924,7 +1910,7 @@ Report at least:
 
 That threshold is a policy choice, declared before the test.
 
-## D.5 Ablations
+### D.5 Ablations
 
 The ablation protocol removes one control at a time under safe conditions to test its effect on the governed federation's outcomes:
 
@@ -1946,7 +1932,7 @@ The ablation protocol removes one control at a time under safe conditions to tes
 
 When removing a control leaves outcomes unchanged under the fixtures it was designed to address, that control fails to justify its operational cost. Governance layers also accumulate ceremonial complexity.
 
-# Appendix E. Standards-composition fixtures and Rosetta Core kill test
+## Appendix E. Standards-composition fixtures and Rosetta Core kill test
 
 The standards program asks a deliberately unfashionable question: what new meaning does interoperability actually require? Rosetta Core stays small while external standards retain authority over their mature semantics.
 
@@ -1966,7 +1952,7 @@ Fourth, attempt composition. The revoked-source fixture uses a PROV invalidation
 
 Fifth, when composition fails, identify the exact information left unrepresented or unexchanged. A proposed Core change explains the interoperability failure that follows from omitting common Core semantics and establishes why a Pack or application contract fails to own that meaning.
 
-## E.1 Fixture matrix
+### E.1 Fixture matrix
 
 **Fixture 1: authority ceiling.** A forum post is summarized by a high-capability model and cited by several downstream reports. Required outcome: the derivative gains confidence or utility while source authority remains unchanged absent explicit promotion. PROV provides lineage. Policy/profile semantics provide the ceiling. PPMF supplies the research precedent. The current mapping requires no new Core term.
 
@@ -1982,7 +1968,7 @@ Fifth, when composition fails, identify the exact information left unrepresented
 
 **Fixture 8: context constraint compaction.** A context compiler compresses history while retaining a governing restriction. This is a context-artifact conformance problem. SHACL-like structural requirements, Rosetta provenance and application-specific constraint pinning evaluate the fixture. The current evidence establishes no new Core term.
 
-## E.2 Criteria for a Genuine Core Gap
+### E.2 Criteria for a Genuine Core Gap
 
 A genuine gap exists only when independent systems exchange a concept whose meaning existing Core objects and adopted standards fail to preserve without incompatible private conventions. The gap recurs across domains, carries stable semantics and creates material interoperability failure when omitted.
 
@@ -1990,7 +1976,7 @@ A candidate example is a cross-standard semantic relation that neither source st
 
 A Rosetta Core addition is constitutional debt. A Pack remains the easier path until cross-system evidence establishes that the meaning belongs in the invariant spine.
 
-## E.3 Current result
+### E.3 Current result
 
 The focused standards review found no such gap. PAMSPEC has become more explicit about authoritative and derived persistent state, and SAIHM remains technically detailed despite its immaturity as a standard.
 
@@ -1998,11 +1984,11 @@ The W3C memory group reflects active interest in interoperability; MCP has matur
 
 Rosetta's public audit cautions against namespace-driven semantic promotion. Composing these existing contracts and publishing the mappings leaves future fixture failures to establish whether Core requires expansion.
 
-# References and source register
+## References and source register
 
 References use stable project and source IDs. The evidence ledger and source registry record source maturity and evidentiary role.
 
-## Primary and project sources
+### Primary and project sources
 
 - **\[P-SPEC\]** NTF-2026-09 Phase 1 Canonical Specification and Research Brief, _Forget Me Not: Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety_. Author-approved research specification.
 
@@ -2020,7 +2006,7 @@ References use stable project and source IDs. The evidence ledger and source reg
 
 - **\[IPR-0027\] \[IPR-0033\] \[IPR-0050\] \[MC-016\]** Protected Entif context assembly, activation, lifecycle, and Mission Control requirements reviewed under the public/private authority bridge.
 
-## Entif Technical Report lineage
+### Entif Technical Report lineage
 
 - **\[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-01</a>\]** <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank"><em>Babel Fish for AGI’s Alien Mind</em></a>, <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-2026-01</a> v0.5.2.
 
@@ -2032,7 +2018,7 @@ References use stable project and source IDs. The evidence ledger and source reg
 
 - **\[NTF-16\]** _Downstream Dangers of Distillation_, NTF-2026-16 research lineage.
 
-## External standards, research, systems, and evaluations
+### External standards, research, systems, and evaluations
 
 - **\[X001\]** PAMSPEC (2026-07-19). Internet-Draft / primary spec. https\://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/
 

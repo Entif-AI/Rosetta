@@ -318,6 +318,40 @@ test('published manuscripts retain scientific status and working figures', async
   }
 });
 
+const newPublicationRoutes = [
+  '/tags/research/2026/11/13/forget-me-not/',
+  '/tags/research/2026/12/09/aitrogenesis/',
+  '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/',
+  '/tags/research/2026/11/20/unified-cognitive-architecture/',
+  '/tags/research/2026/12/11/physics-of-a-soul/',
+];
+
+test('new publications use one template heading and reflow without prose hard breaks', async ({
+  page,
+}) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of newPublicationRoutes) {
+      await page.goto(route);
+      const entry = page.getByTestId('published-entry');
+      const body = page.getByTestId('published-entry-body');
+      await expect(page.getByTestId('published-entry-heading')).toHaveCount(1);
+      const entryHtml = await entry.innerHTML();
+      const bodyHtml = await body.innerHTML();
+      expect(entryHtml.match(/<h1(?:\s|>)/gi) ?? []).toHaveLength(1);
+      expect(entryHtml).not.toMatch(/<br(?:\s|>)/i);
+      expect(bodyHtml).not.toMatch(/<h1(?:\s|>)/i);
+      expect(bodyHtml).toMatch(/<h2(?:\s|>)/i);
+      await expect(body).not.toContainText(
+        /Published: (?:November|December) \d+, 2026/
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
 test('IndraNet publication shell owns the title and all figures render', async ({
   page,
 }) => {

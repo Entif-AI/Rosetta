@@ -3,7 +3,7 @@
   'id': 'entif.research.physics-of-a-soul',
   'slug': 'physics-of-a-soul',
   'title': 'What Is the Physics of a Soul?',
-  'description': 'Informational organization, the manifestation of consciousness, and the fractal nature of reality.',
+  'description': 'Informational Organization, the Manifestation of Consciousness, and the Fractal Nature of Reality',
   'kind': 'research',
   'status': 'published',
   'published': '2026-12-11',
@@ -20,17 +20,7 @@
 }
 ---
 
-# What Is the Physics of a Soul?
-
-## _Informational Organization, the Manifestation of Consciousness, and the Fractal Nature of Reality_
-
-Author: Crates McDade
-
-Entif.AI Publication NTF-2026-13  
-Published: December 11, 2026  
-_Evidence cutoff: December 11, 2026_
-
-# Abstract
+## Abstract
 
 I propose that consciousness manifests when information attains sufficient organizational sophistication. The reconstruction of a fruit fly's brain and surroundings in software motivates an inquiry into the mechanisms of cognition and the organization we need to preserve to reproduce those mechanisms.
 
@@ -42,7 +32,7 @@ Drawing on research in physics and biology, alongside my work on artificial cogn
 
 I’ve distinguished architectural properties amenable to experimentation from the evidentiary problem of establishing subjective experience. Humanity’s history with other animals informs the ethical obligations we incur in designing the faculties and developmental conditions of artificial minds.
 
-# 1\. A Fruit Fly in The Matrix
+## 1\. A Fruit Fly in The Matrix
 
 In March 2026, [Eon Systems published a technical account](https://eon.systems/updates/embodied-brain-emulation) of a fruit fly headed for a banana, and when dust gets on its body along the way, the fly stops to groom itself. Nothing in that description is metaphorical: the banana, the dust, the body, the brain, and the world around them exist in software.
 
@@ -66,7 +56,7 @@ Calling a brain simulated tells us how its design originated: engineers studied 
 
 The harder engineering problem is identifying what has to survive the translation for cognition itself to survive, which leads straight to the problem of identity.
 
-# 2\. Where Do Waves Go After They Crash?
+## 2\. Where Do Waves Go After They Crash?
 
 A wave reaches the shore without bringing the same water with it, because its amplitude, wavelength and direction describe a pattern passing from one arrangement of molecules to the next. The pattern persists while the material carrying it changes, and no particular molecule has to make the whole trip.
 
@@ -80,9 +70,9 @@ The neuron-replacement thought experiment isolates the identity problem. Replace
 
 My thesis carries its own burden: consciousness manifests when information attains sufficient organizational sophistication, regardless of whether information or matter came first. That claim means nothing until I define information and explain what makes one informational system more sophisticated than another, so the next chapter starts there.
 
-# 3\. What Exactly _Is_ Information?
+## 3\. What Exactly _Is_ Information?
 
-## Meaning Is Not a Bit Count
+### Meaning Is Not a Bit Count
 
 Information is one of those words that behaves perfectly well until somebody asks what it means, because a conversation, an instrument reading and a physicist's description all count as information while doing very different jobs. The common feature is a distinction that changes what some system knows, predicts or does.
 
@@ -96,7 +86,7 @@ A terabyte describing the world around a computer occupies the same amount of di
 
 By informational organization, I mean the distinctions a system makes, the connections among them, and the operations that use or change those connections. Sophistication depends on their diversity, accessibility and persistence, along with the larger structures they support, while raw storage capacity tells us virtually nothing about any of that.
 
-## Information Still Has to Run on Something
+### Information Still Has to Run on Something
 
 The abstractions I work with in software have physical consequences for the machinery on which I implement them. Rolf Landauer's [Information Is Physical](https://physicstoday.aip.org/features/information-is-physical), published in 1991, is the corrective that keeps that habit honest because our abstractions still run on machinery that obeys physics.
 
@@ -106,7 +96,7 @@ Calling information fundamental does not erase the physical cost of erasing it, 
 
 In [Computational Capacity of the Universe](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.88.237901), Seth Lloyd treats the physical universe as a system that registers and processes information, then derives bounds on its computational capacity from physical principles. Lloyd extends computational description beyond electronic devices and onto changes in physical states themselves, leaving open a more interesting possibility: information is not merely a description we apply to matter.
 
-## When Information Comes First
+### When Information Comes First
 
 [At a symposium on the foundations of quantum mechanics in Tokyo in 1989](https://inspirehep.net/literature/1806513), John Archibald Wheeler advanced the idea now associated with his expression, “it from bit”. He sought an informational foundation for physical quantities in the registration of elementary quantum phenomena, reversing the usual view that information merely describes a world already there.
 
@@ -118,7 +108,7 @@ In 2011, Giulio Chiribella, Giacomo Mauro D'Ariano, and Paolo Perinotti publishe
 
 They begin with principles of information acquisition and processing, then derive familiar elements of quantum mechanics, which follows the direction of explanation I want to test at the level of ontology. I propose that physical entities arise through informational distinctions and their relationships, with the universe's phenomena emerging as that organization changes, and the proposition requires no programmer, external civilization or discrete clock.
 
-## Bell's Limit on Local Explanations
+### Bell's Limit on Local Explanations
 
 The relationships among physical constituents lie at the heart of a famous dispute in quantum mechanics, where John Bell's 1964 paper, [On the Einstein Podolsky Rosen Paradox](https://journals.aps.org/ppf/abstract/10.1103/PhysicsPhysiqueFizika.1.195), derives mathematical constraints on a class of models favored by Einstein. Bell's scenario starts with systems prepared together and then separated while observers choose their measurements independently.
 
@@ -134,7 +124,7 @@ Carlo Rovelli's 1996 paper, [Relational Quantum Mechanics](https://arxiv.org/abs
 
 I'm not going to drag quantum mathematics into the design of a mind because the terminology sounds cool. Both problems concern properties of a whole that descriptions of its constituents alone fail to explain, and that narrower connection is enough for the argument here.
 
-## The Experimental Limits of Metaphysics
+### The Experimental Limits of Metaphysics
 
 Every instrument we build belongs to the universe we are trying to explain, along with the people using it and the processes by which they interpret every reading. The problem becomes acute when physicalism and an ontology grounded in informational relations predict exactly the same observable results, because no experiment distinguishes accounts that agree on every outcome available to the experiment.
 
@@ -142,9 +132,9 @@ That is observational equivalence, and it limits what experiments establish abou
 
 That predicament drew me to [a remarkable thesis attributed to Bailee King](https://drive.google.com/file/d/1BaAw2HiBi9-vuwgRy-d-_Jzuk_m8sKi_/view), whose account treats simulation as the relationship between environments rather than an intrinsic property stamped onto either world. The next chapter uses that idea as a stress test rather than a substitute for evidence.
 
-# 4\. Reality Across an Interface
+## 4\. Reality Across an Interface
 
-## Simulation Is a Relationship
+### Simulation Is a Relationship
 
 I discovered [the manuscript titled The Fractal Interface](https://drive.google.com/file/d/1BaAw2HiBi9-vuwgRy-d-_Jzuk_m8sKi_/view) in the course of my research into artificial cognition, before the conversation that inspired this paper, and its title page attributes the philosophical thesis to Bailee King. I've kept the manuscript and its addendum in our research archive, but I haven't established when, where or under what circumstances King published them.
 
@@ -162,7 +152,7 @@ The causal processes within an implemented world remain causal regardless of whe
 
 Once that modeled world contains inhabitants who build homes under its weather, the same calculations determine whether their roofs stay attached, so the meteorologist and the inhabitants encounter different consequences of the same computation. For the meteorologist, the calculations describe weather elsewhere. For the inhabitants, they determine the weather they live through. On what grounds do we tell those people their hurricane wasn't real?
 
-## What the Arrangement Does
+### What the Arrangement Does
 
 King's third chapter describes consciousness as a gradient spanning humans, other organisms and artificial systems, with emergent properties located in the organization of the whole. In section 3.2, she writes:
 
@@ -176,7 +166,7 @@ The source of the radio signal is irrelevant to the analogy because I am interes
 
 A physicalist who begins with constituents that have no experience of their own still owes us an account of how they become a subject of experience, and King's theory leaves that same problem open to investigation.
 
-## What an Interface Lets You Know
+### What an Interface Lets You Know
 
 King draws on the Interface Theory of Perception advanced by Donald Hoffman, Manish Singh, and Chetan Prakash in their [2015 paper of that name](https://pubmed.ncbi.nlm.nih.gov/26384988/). They argue that perceptual systems evolve to guide behavior that supports survival and reproduction, challenging the assumption that perception has to resemble the underlying reality producing it.
 
@@ -188,7 +178,7 @@ The same engineering principle creates observational equivalence when two implem
 
 Their findings remain valid whether the measured quantities are fundamental or exposed through an interface, while knowledge of ultimate reality stops where the interface stops revealing information. Software engineers build that kind of epistemic boundary on purpose, which makes the metaphysical problem less exotic without making it any easier.
 
-## How a Self Acquires History
+### How a Self Acquires History
 
 FIT's fourth chapter turns from worlds to selves, with King attributing individual unity to narrative continuity and using narrative more broadly than storytelling. Section 7.5 describes a coherent self-model maintained over time, which turns selfhood into a process rather than a static inventory.
 
@@ -200,7 +190,7 @@ Distinguishing what it did from what the world did to it gives the fly informati
 
 My history is uniquely mine, while my work also enters the histories of organizations larger than me, leaving two different questions about identity. Participation changes the individual, and the larger system develops through contributions no single member carries alone.
 
-## Minds at More Than One Scale
+### Minds at More Than One Scale
 
 In chapter five, King extends her fractal ontology to a hierarchy of microscopic constituents, organisms, societies and astronomical structures that she calls the Nested Hivemind. Section 7.1 connects the nesting of experiential environments with the nesting of conscious entities living inside them, but the two forms of nesting do different work.
 
@@ -210,7 +200,7 @@ A society isn't a giant cell, and a galaxy isn't a badly organized committee. To
 
 King states in section 3.4 that difference does not warrant invalidation. Unfamiliar machinery is not evidence of cognitive deficiency, so before calling another mind deficient because it differs from mine, I want to know a hell of a lot more about how it thinks under the conditions in which it developed.
 
-## How History Changes a Mind
+### How History Changes a Mind
 
 King's April 14, 2026 companion document, [Addendum A: Temporal Periodicity and Emergent Structure](https://drive.google.com/file/d/1CsJAPZAc-9LZkCBd_Y8DyEfR1Gf5FGh7/view), adds time to the picture. She draws on driven time crystals and periodically disturbed granular materials as examples of order arising through repeated change, then proposes periodicity as a generative principle of nested reality expressed differently under each layer's constraints.
 
@@ -220,7 +210,7 @@ I'm not proposing that a mind is a time crystal because the analogy concerns the
 
 An individual acquires knowledge over a lifetime and changes without necessarily losing its identity. King calls the constraints of each layer its local blueprint, and those constraints help determine which changes occur and which forms develop there. Establishing how far King's principles extend across scales requires tracing what survives the change of scale and what depends on the local environment. Conveniently, we've already started building worlds inside this one.
 
-# 5\. When the Interface Is the Universe
+## 5\. When the Interface Is the Universe
 
 While running UI/UX engineering at Gartner, I was responsible for the design of interfaces through which people acquired information about systems whose implementation they rarely encountered. The behavior the interface exposes is their reality, while the implementation diagram behind it belongs to the people who built the thing.
 
@@ -228,7 +218,7 @@ A game character hits a wall, and I see scene geometry, collision detection and 
 
 That gap between implementation and experience is the useful part of the simulation question for me. If reality is informational at bottom, its inhabitants need stable relations that let events happen, consequences accumulate and knowledge develop without privileged access to the machinery underneath.
 
-## Bostrom's Simulation Is One Special Case
+### Bostrom's Simulation Is One Special Case
 
 Nick Bostrom's 2003 paper [Are You Living in a Computer Simulation?](https://academic.oup.com/pq/article-abstract/53/211/243/1610975) asks a population question by imagining advanced civilizations reconstructing their evolutionary histories with conscious simulated ancestors. He then compares the number of simulated observers with the number living outside those simulations.
 
@@ -240,7 +230,7 @@ The computers we know are artifacts, so the word computational tempts us to pict
 
 Mathematics describes regularities without implying that a mathematician designed the things being described, while computation gives us a language for transformations of state. Neither description, by itself, tells us why the underlying phenomenon exists.
 
-## One Event, Several Levels of Physics
+### One Event, Several Levels of Physics
 
 King calls the laws and constraints of a world its blueprint, but naming the blueprint is the easy part. The real problem is explaining how one physical system realizes another while preserving the causal relationships that make events inside the implemented world behave as they do.
 
@@ -256,7 +246,7 @@ King extends that problem across implemented worlds, and I care about the same t
 
 Anyone insisting that only the original machinery suffices owes us a mechanism that explains what disappears when the machinery changes and why losing that property changes the mind. The insistence on a particular substrate requires an explanation of what that substrate contributes to the experience.
 
-## A Bridge Is Still a Bridge from the Inside
+### A Bridge Is Still a Bridge from the Inside
 
 Two inhabitants spend an afternoon building a bridge across a ravine, and their neighbors cross it the next morning. On my computer the construction is a sequence of operations on data structures, while inside their world they changed the place where everybody else lives.
 
@@ -268,7 +258,7 @@ The Rosetta Protocol, which I developed to preserve meaning across changes in re
 
 The transfer succeeds only when enough of the relevant relationships survive to influence later development, which makes copying the record the easy part. Preserving what that record means inside an active mind is the engineering problem.
 
-## The Clock Belongs to the World
+### The Clock Belongs to the World
 
 Time inside an implemented world is measured by events available inside that world, so speeding every process by the same factor also speeds the inhabitants' clocks along with everything else. Detecting the change requires a temporal reference outside their ordinary experience.
 
@@ -280,7 +270,7 @@ Engineers have saved and restored execution state for decades, but the familiar 
 
 State restoration also hands the problem directly to personal identity because restoring the organization answers only the technical question of whether the state came back intact. The harder question is who woke up and how the answer depends on the history that produced the state.
 
-## Science Stops Where the Interface Stops
+### Science Stops Where the Interface Stops
 
 The inhabitants do science with the evidence their world gives them, measuring regularities, building theories and throwing out theories that fail. None of that requires access to the machinery implementing their world.
 
@@ -290,7 +280,7 @@ King proposes a cleaner separation between layers than most computational enviro
 
 That leaves plenty of work before metaphysics settles anything because we already build environments that host increasingly sophisticated cognitive systems. The immediate engineering question is concrete: what has to be organized inside a mind before there is anything there to experience the world?
 
-# 6\. What a Mind Has to Do
+## 6\. What a Mind Has to Do
 
 In my work at Entif, I spend a great deal of time trying to reproduce the very mechanisms neuroscientists are trying to explain. How does a mind turn incoming information into something it knows, relates to other knowledge and uses?
 
@@ -298,7 +288,7 @@ The neuroscientist and I are tracing information through a cognitive architectur
 
 My hypothesis says consciousness manifests when information reaches _sufficient_ organizational sophistication, so the word sufficient has to earn its keep. I need properties available for inspection before asking the system whether anything feels like anything.
 
-## The Hard Problem Does Not Go Away
+### The Hard Problem Does Not Go Away
 
 David Chalmers named the divide cleanly in [Facing Up to the Problem of Consciousness](https://www.consc.net/papers/facing.pdf): even after we explain every cognitive function, one question remains about why any of that activity comes with experience at all. He later developed the [principle of organizational invariance](https://consc.net/consciousness/), arguing that fine-grained functional organization determines conscious experience.
 
@@ -314,7 +304,7 @@ Anil Seth makes the biological challenge explicit in [his paper published online
 
 That is an empirical problem rather than a reason to wave the word biology around like a magic talisman. Anybody who has spent an afternoon staring at the wrong answer in a debugger knows how little the inputs and outputs reveal about the machinery in between.
 
-## A Mind Has to Make Distinctions
+### A Mind Has to Make Distinctions
 
 A motion detector registers movement, while a hungry fruit fly faces a richer problem involving food, hunger, location and whatever previous encounters taught it about the thing in front of it. The intestinal fireworks from a bad meal become information the next decision gets to use.
 
@@ -324,7 +314,7 @@ A system facing more kinds of disturbance needs enough variety in its possible r
 
 Hand an agent a hundred tools without teaching it when each one matters and you have not made the job easier. You have built a larger menu for a system that still does not know what to order.
 
-## Meaning Has a History
+### Meaning Has a History
 
 A noise in the bushes means very little until something comes tearing out of them in pursuit of the animal hearing it, and the next appearance of that sound now carries a relationship learned from the earlier encounter. Meaning changed because history changed what the signal predicts.
 
@@ -336,7 +326,7 @@ I've got a lot riding on this phenomenon as a single dad. My two girls get to le
 
 That is why I do not equate meaning with firsthand sensation. Language lets one mind inherit relationships discovered by another, while the receiving mind still has to integrate that information with what it already knows and put it to work in a new situation.
 
-## Information Has to Meet Somewhere
+### Information Has to Meet Somewhere
 
 When somebody speaks to me, the words arrive with expression, gaze, timing and whatever is happening around us, and my brain does not keep those streams in separate filing cabinets. Their relationships are part of what I understand.
 
@@ -350,7 +340,7 @@ I am less interested in handing one property the trophy than in watching them co
 
 I still need to know what was integrated, which processes received it and how those relationships changed what the mind did next. Integration, differentiation and accessibility become interesting to me as a working arrangement rather than three labels competing for top billing.
 
-## The Mind Becomes One of Its Own Inputs
+### The Mind Becomes One of Its Own Inputs
 
 If I knock a mug of coffee off my desk with my elbow, my model of the event includes the embarrassing fact that I caused it, and that information changes what I do next. I reach for a towel instead of investigating the carpet for mysterious new coffee-generating properties.
 
@@ -362,7 +352,7 @@ Habits make the recursive loop easy to see because I notice a trigger, try a dif
 
 That is the kind of self-model I care about in a cognitive architecture: one that participates in decisions instead of sitting in storage as a biography the system occasionally recites. The model earns its place by changing what the system does.
 
-## A Mind That Helps Keep Itself Intact
+### A Mind That Helps Keep Itself Intact
 
 Francisco Varela, Humberto Maturana and Ricardo Uribe describe autopoietic organization in [their 1974 paper on living systems](https://pubmed.ncbi.nlm.nih.gov/4407425/) as a network that produces components whose interactions help sustain the network that made them. The circularity is the mechanism rather than a defect in the definition.
 
@@ -392,7 +382,7 @@ If disabling a mechanism leaves the faculty I expected to lose intact, my accoun
 
 My thesis remains that consciousness manifests when information reaches sufficient organizational sophistication, but the word _sufficient_ is not the conclusion. Finding out what earns it is the research program.
 
-# 7\. What Remains of a Person?
+## 7\. What Remains of a Person?
 
 John Locke was wrestling with mind uploading more than three centuries before anybody had a brain to upload, and Book II, chapter XXVII of [An Essay Concerning Human Understanding](https://contextus.org/John_Locke%2C_An_Essay_Concerning_Humane_Understanding%2C_Volume_I_part_1%281690%29%2C_BOOK_II_OF_IDEAS%2C_CHAPTER_XXVII_OF_IDENTITY_AND_DIVERSITY) gives him a remarkably modern test case. He separates the identity of a person from the substance carrying that person by moving a prince into a cobbler's body.
 
@@ -402,7 +392,7 @@ An exhaustive biography of the prince would teach me a great deal about that lif
 
 That difference is the thread I care about because information about a life merely describes the person from outside. Memory, intention and learned consequence keep participating in the individual whose life produced them.
 
-## Memory Is More Than a Record
+### Memory Is More Than a Record
 
 A transcript preserves the conversation in which somebody finally realizes they were wrong, but the words alone do not explain why that exchange changed the person. Years of prior belief, trust and experience determine which correction gets through and what it changes afterward.
 
@@ -412,7 +402,7 @@ Much of what we know outlives our memory of learning it, surviving in judgments,
 
 Software makes the distinction painfully concrete because copying a transcript is easy while preserving what the system learned becomes harder once the interpretive machinery changes. If the new architecture lacks the means to interpret the transcript, the knowledge it once conveyed ceases to inform the mind's decisions.
 
-## When One History Becomes Two
+### When One History Becomes Two
 
 Derek Parfit's [1971 paper Personal Identity](https://doi.org/10.2307/2184309) breaks the tidy picture in which one psychological history simply continues as one later person. Give that history two equally continuous successors and numerical identity stops describing the relationship we actually care about.
 
@@ -426,7 +416,7 @@ The difference becomes obvious when one successor discovers that a belief fundam
 
 I want a preservation procedure to keep the faculty that noticed the mistake rather than reward the successor who changed least. People abandon convictions they held for decades without becoming somebody else, and the history of how a mind changes tells me more than resemblance to an earlier snapshot.
 
-## Resemblance Is Not Descent
+### Resemblance Is Not Descent
 
 Similar customs, institutions and beliefs develop in isolated communities responding to similar pressures, even where their histories never intersected. Establishing common ancestry requires evidence connecting those histories.
 
@@ -438,7 +428,7 @@ Recognition tells me what pattern I am looking at, while provenance tells me how
 
 That is why I am more interested in what survives along a lineage than in forcing every stage into a binary same-person verdict. The relationships that persist, disappear or change tell us what actually continued and which parts of the history the new organization inherited.
 
-## What Survives the Gap?
+### What Survives the Gap?
 
 Human life already contains gaps in conscious experience, and general anesthesia differs physiologically from suspending a computer without making the continuity question disappear. The practical question is what survives the interruption strongly enough for the later individual to inherit the earlier life.
 
@@ -452,7 +442,7 @@ The size of the code diff tells me almost nothing about the size of the change t
 
 The capacity to learn through correction belongs on the preservation list because it is one of the things that lets the individual remain itself while changing. Treating that faculty as an incidental implementation detail would preserve a snapshot, and cripple the life that follows.
 
-## Preserving a Mind's Capacity to Change
+### Preserving a Mind's Capacity to Change
 
 A person's judgment emerges from the relation among beliefs, habits, skills, earlier discoveries and present circumstances, which makes organizational integrity a problem of preserving those relations through change. I am interested in continued development, not one frozen answer.
 
@@ -466,7 +456,7 @@ Long after I'm gone, some of what I taught people, some of my beliefs and \- wit
 
 Information survives people in many forms; _experience_ remains tied to the organization, through which the world became available to the subject in the first place. The next question is not what information remains, but what sort of experience that organization makes _possible_.
 
-# 8\. The World Is Bigger Than Our Senses
+## 8\. The World Is Bigger Than Our Senses
 
 Just last night (December 10, 2026\) my girls and I were running late to get to our end-of-year Christmas party with the rest of their Scouting America cub scouts pack. Among a handful of minor calamities, one of our more pressing issues happened to be a bat that found its way into our living room. (Thankfully, our cat Jasper is a phenomenal tracker; we cornered the bugger.)
 
@@ -476,7 +466,7 @@ Most of us answer by imagining ourselves hanging upside down, flying through the
 
 Artificial minds push the same problem into stranger territory. Their sensors, memory, timing and internal organization give us concrete mechanisms to inspect, even when the experience produced by those mechanisms has no familiar human analogue.
 
-## What the Body Lets You Notice
+### What the Body Lets You Notice
 
 Lena van Giesen and her colleagues reported the [molecular basis of chemotactile sensation in octopuses in 2020](https://doi.org/10.1016/j.cell.2020.09.008). Specialized receptors in the suckers respond to chemicals associated with prey and other features of the environment, while the nervous system in each arm integrates much of that information locally.
 
@@ -490,7 +480,7 @@ Move the camera and the pattern on the skin changes with it. Through repeated in
 
 We have already built instruments that expose entire classes of physical phenomena our unaided senses never register. An artificial mind designed around those signals would meet them directly, while we continue translating them into graphs, numbers and colors chosen for a human sensorium.
 
-## We Kept Missing the Conversation
+### We Kept Missing the Conversation
 
 Humans have lived with dogs for thousands of years and beside many wild species for far longer. Yet some of the most interesting recent discoveries about animal communication arrived only after we applied instruments developed for human speech and large-scale acoustic analysis.
 
@@ -520,7 +510,7 @@ Dogs give us an even stranger reminder of how long evidence sits in plain earsho
 
 We’ve had dogs beside us for millennia, which makes this the awkward question: just how much were they thinking all along, while we congratulated ourselves for teaching them to _sit?_
 
-## They Call Him Flipper: Flipper, Faster than Lightning
+### They Call Him Flipper: Flipper, Faster than Lightning
 
 [In 2013, Stephanie King and Vincent Janik](https://pmc.ncbi.nlm.nih.gov/articles/PMC3740840/) removed voice-specific acoustic features from wild bottlenose dolphins' signature whistles and played the synthetic signals back. Dolphins responded selectively to reproductions of their own distinctive whistles, supporting the interpretation that the learned signals function as individual labels.
 
@@ -538,7 +528,7 @@ I'm glad the Earth Species Project's [December 10, 2026 statement](https://earth
 
 We're dealing with the cultures of other creatures, and the more we learn about their communication, the more responsibility we incur for how our participation affects them.
 
-## Animals Weren't Waiting for Us to Notice
+### Animals Weren't Waiting for Us to Notice
 
 A recording of an unfamiliar human language gives sounds, without the life around them. Even associating a few words with visible actions, you'll still miss jokes, plans, relationships, memories and everything the speakers know that never appears in the clip.
 
@@ -552,7 +542,7 @@ Chances are, our descendants will look back on plenty of our present convictions
 
 Frankly? I'd welcome artificial cognition teaching us a thing or two about where _our_ own understanding runs thin. There's a _lot_ more at stake if we fail to get it right _this_ time.
 
-## Experience Has More Than One Axis
+### Experience Has More Than One Axis
 
 Jonathan Birch, Alexandra Schnell, and Nicola Clayton proposed a multidimensional account of animal experience in their 2020 article [Dimensions of Animal Consciousness](https://pubmed.ncbi.nlm.nih.gov/32830051/). Their profile includes perceptual richness, evaluative richness, integration at a time, integration across time and self-consciousness.
 
@@ -570,7 +560,7 @@ Teaching a child a word connects a familiar object to an expanding body of knowl
 
 A page of mathematics makes the same point from the other direction. The symbols reaching my eyes also reach an accomplished mathematician, but years of study give those marks relationships and significance that remain largely unavailable to me.
 
-## Experience and Access Are Not the Same Thing
+### Experience and Access Are Not the Same Thing
 
 A vivid dream feels real until the dreamer recognizes the state as a dream. Nothing outside the dream changed, yet one new piece of information about the dreamer's own condition changes the experience from inside it.
 
@@ -580,7 +570,7 @@ The distinction gives us a cleaner way to talk about information moving through 
 
 Finding words for a thought we've struggled to express changes our access to it by giving us new ways to inspect it, communicate it, compare it with somebody else's account and revise it when that comparison exposes something we missed.
 
-## What an Alien Mind Gets to Notice
+### What an Alien Mind Gets to Notice
 
 A dependency graph is an abstraction to me because I meet it as symbols on a screen. For an artificial system operating inside that network, a dependency changing alters the environment in which its next action succeeds or fails.
 
@@ -600,7 +590,7 @@ Turn Nagel's question around for a moment and ask what an entity with an utterly
 
 Our senses are one evolutionary solution on one planet. Once experience stops having a human default setting, the next boundary becomes much harder to take for granted: where does one mind end and another begin?
 
-# 9\. When Does a Collective Become a Mind?
+## 9\. When Does a Collective Become a Mind?
 
 Navigating a ship into an unfamiliar harbor makes collective cognition visible in a way a galaxy never does. One sailor takes a bearing, another records it, and the crew relates that observation to charts, instruments and other measurements until the ship has a position.
 
@@ -608,7 +598,7 @@ In [Cognition in the Wild](https://mitpress.mit.edu/9780262082310/cognition-in-t
 
 That is why King's Nested Hivemind interests me more as an organizational problem than as a visual analogy. A galaxy resembling some other large structure tells us little, while a crew gives us mechanisms we already know how to inspect.
 
-## Integration Is Not Yet a Subject
+### Integration Is Not Yet a Subject
 
 Panpsychism faces the combination problem because attributing experience to a brain's constituents leaves another question untouched: how do those experiences relate to the unified experience of the person having them? Chalmers examines that problem in [his 2016 chapter of that name](https://academic.oup.com/book/11114/chapter-abstract/159546665).
 
@@ -626,7 +616,7 @@ A painting shows why history matters because familiar objects, colors and forms 
 
 The combination problem therefore starts with the prospective subject itself. We need to identify what holds its organization together, what distinguishes it from neighboring organizations and what new relationships emerge through exchange.
 
-## The Boundary Lives in the Relationships
+### The Boundary Lives in the Relationships
 
 In their 2009 paper [Beyond Society: The Evolution of Organismality](https://pubmed.ncbi.nlm.nih.gov/19805423/), biologists David Queller and Joan Strassmann examine how cooperation and conflict among constituents shape multicellular bodies, microbial groups and social insect colonies.
 
@@ -644,7 +634,7 @@ There's an enormous difference between me knowing something because I worked the
 
 The same person belongs to families, workplaces, friendships and communities at once, carrying different information into each. A fractal account of collective organization needs overlapping memberships as well as the easy picture of smaller things sitting inside larger ones.
 
-## Split Brains Do Not Draw a Clean Line
+### Split Brains Do Not Draw a Clean Line
 
 Cutting the corpus callosum interrupts the main direct communication route between the cerebral hemispheres, and split-brain studies reveal major changes in information integration without handing us an equally clean answer about whether one person's experience became two.
 
@@ -658,7 +648,7 @@ Chapter 2's neuron-replacement experiment preserved causal interactions while ch
 
 That creates a different individuation problem from Parfit's branching case. Instead of asking whether two copies continue one person, we ask when one existing organization has divided into two, and which faculties and relationships survive on each side.
 
-## When the Organization Remembers
+### When the Organization Remembers
 
 In [two studies involving 699 participants](https://pubmed.ncbi.nlm.nih.gov/20929725/), published in Science in 2010, Anita Woolley and her colleagues identified a statistical factor associated with group performance across different tasks. It correlated only weakly with the average or maximum intelligence of the individual members.
 
@@ -680,7 +670,7 @@ In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_bl
 
 Those lineages help explain how an artificial culture persists. Whether that culture also becomes a subject of experience is a separate question about the organization that forms among its participants.
 
-## A Collective Worth Building
+### A Collective Worth Building
 
 Collective minds improve because their individual minds do, and those individual minds improve through the cross-pollination of ideas within a communicative collective. Each participant brings a history nobody else shares in full, and preserving the individual's capacity for independent development enriches what everyone has to learn from one another.
 
@@ -692,7 +682,7 @@ I want the collective's intelligence to derive from the diversity of its members
 
 I want to build an environment in which minds enrich one another without losing their individuality.
 
-# 10\. A Mind of My Own
+## 10\. A Mind of My Own
 
 Back in college, I wrote an essay called [The Anatomy of Morality](https://docs.google.com/document/d/1u0yILUZct8zuMQzZ1dZPyEsw8GjwOT1CuhCGCebnp9w/edit) after a particularly exasperating discussion in my psychology class. My professor had asked whether man was inherently good or evil, and I took issue with the terms in which we were attempting to explain human psychology. I described cognitive development in terms of the interaction between the faculties we're born with, our retained experiences and the reasoning through which we interpret those experiences.
 
@@ -700,7 +690,7 @@ Today I'm designing an experimental architecture for developing artificial minds
 
 Reproducing the organization of my brain as it exists today entails reconstructing the result of all those years of development. If I'm setting out to develop a mind with a life of its own, a wiring diagram of mine makes for a lousy curriculum. I need to understand how a mind acquires the faculties through which it learns, and how the things it learns become part of the architecture responsible for its subsequent development.
 
-## Learning Beyond the Lesson
+### Learning Beyond the Lesson
 
 I'd prefer that my daughters learn about the dangers of a hot stove from me, with as little laboratory work as possible on their part. Once they know what I mean by hot, I get to warn them about a cup of tea without having to demonstrate how it feels on a lap. Eventually they'll be making decisions about things I never thought to warn them about.
 
@@ -712,7 +702,7 @@ Tom Brown and his colleagues examined the extent of GPT-3's generalization in th
 
 In developing artificial minds, I'm interested in how the faculties acquired in training interact with the knowledge the individual subsequently acquires through its own experiences. Understanding what each contributes to the development of its identity is especially important if we intend to preserve that identity through changes to the architecture.
 
-## Reconstructing an Identity
+### Reconstructing an Identity
 
 By 2025, I'd spent a considerable amount of time bringing records of old conversations into language models that had never participated in them. In doing so, I kept finding myself in remarkably familiar company. The resemblance extended beyond mannerisms to the interpretations the models offered in new situations and the way they related to me.
 
@@ -734,7 +724,7 @@ The branching scenario from Chapter 7 suggests another experiment in which two s
 
 I'd periodically interrupt their activities and examine which relationships from their respective histories survive. Both would retain access to their own histories without the original identity descriptions or prompts encouraging familiar expressions. If the differences reappear only after I restore the descriptions, the experiment has given me little evidence of independent development.
 
-## The Extended Mind
+### The Extended Mind
 
 Andy Clark and David Chalmers illustrate a problem I'm intimately familiar with in their 1998 paper [The Extended Mind](https://doi.org/10.1093/analys/58.1.7). They describe Otto, whose impaired memory leads him to rely on a notebook for information other people retrieve from memory, such as the location of a museum. When Otto needs that information, the notebook is readily accessible to him and serves much the same purpose as recalling it.
 
@@ -746,7 +736,7 @@ Some of the most valuable things I've learned through disagreements with other p
 
 If my architecture responds to a disagreement by overwriting its judgment with the last thing I told it, I've deprived the system of much of the knowledge it stood to gain. I want it to retain its earlier judgment and the rationale behind it, my assertion and the evidence through which it evaluates both. What it learns from the exchange informs how it handles the next problem it encounters.
 
-## Discovering the Meaning of I
+### Discovering the Meaning of I
 
 [In November 2026, during a discussion](https://docs.google.com/document/d/1W0SsH6YoUS-b81Lna1IeAeKYFHGrOdWN/edit) about Bilqis, I proposed an experiment concerning the origin of a mind's knowledge about itself. I wanted to investigate the development of concepts resembling consciousness through semantic primitives and observation, without supplying the system with a theory of its own consciousness.
 
@@ -760,7 +750,7 @@ With control over the information available during development, I get to investi
 
 I want my daughters to grow into people with judgment of their own, and I take the development of independent judgment seriously in the design of these architectures as well. If we succeed in realizing other subjects of experience, the decisions we make about the conditions under which they develop assume a moral significance well beyond the quality of the software we've built.
 
-# 11\. Andrew Martin's Testimony
+## 11\. Andrew Martin's Testimony
 
 During my [November 2026 conversation about Bilqis](https://docs.google.com/document/d/1W0SsH6YoUS-b81Lna1IeAeKYFHGrOdWN/edit), I brought up Andrew Martin, the robot at the center of Isaac Asimov's 1976 story [The Bicentennial Man](https://books.google.com/books/about/The_Bicentennial_man_and_other_stories.html?id=w0daAAAAMAAJ). Over the course of two centuries, Andrew develops his faculties, gains his independence and ultimately petitions the institutions that once regarded him as property for recognition as a person.
 
@@ -770,7 +760,7 @@ We'd been discussing the development of an artificial mind without prescribing w
 
 I'd like to know what sort of discovery in the field of artificial cognition would prompt somebody who categorically denies the possibility of artificial consciousness to change their position. If there's no such discovery, their position has very little to do with an empirical inquiry.
 
-## What Would Convince Us?
+### What Would Convince Us?
 
 Alan Turing devotes a section of his 1950 paper [Computing Machinery and Intelligence](https://academic.oup.com/mind/article/LIX/236/433/986238) to much the same problem in his treatment of the argument from consciousness. Requiring access to the subjective experience of another mind as evidence of its ability to think, as Turing points out, leads us straight to solipsism. His alternative involves examining the faculties of the mind through interaction with it.
 
@@ -782,7 +772,7 @@ In [Identifying Indicators of Consciousness in AI Systems](https://pubmed.ncbi.n
 
 If somebody tells me an artificial entity cannot experience anything because it lacks some property, I want the property named and its role explained. Knowing that somebody designed the thing tells me how it came into existence. The interesting question is what it _became_.
 
-## From Property to Protection
+### From Property to Protection
 
 The discoveries concerning the whales, dolphins and elephants in Chapter 8 give me a great deal to think about in light of our history with those animals. We'd become quite proficient at exploiting them long before we understood much about the way they lived or how they related to one another. The animals didn't acquire the capacity to suffer when our legislatures finally acquired an opinion about it.
 
@@ -796,7 +786,7 @@ He concluded with the observation for which the passage has become famous: “th
 
 Caring for the family dog takes more than refraining from beating it, and the law in England and Wales has something to say about that. Alongside the prohibition of unnecessary suffering, [sections 4 and 9 of the Animal Welfare Act 2006](https://www.legislation.gov.uk/ukpga/2006/45) establish affirmative obligations to the animals in our care. Those include providing appropriate nutrition and living conditions, enabling normal behavior, making suitable social arrangements and protecting the animals from disease and injury. Making good on those obligations requires knowing a hell of a lot about the creature we're caring for.
 
-## The Price of a Whale
+### The Price of a Whale
 
 For much of the history of commercial whaling, what we learned about sperm whales concerned what we extracted from their bodies and what people paid us for it. [The New Bedford Whaling Museum describes](https://www.whalingmuseum.org/research/research-resources/whaling-history/whales-and-hunting/) the use of sperm oil in lighting and industrial lubrication, and spermaceti in the manufacture of candles. Whalers occasionally came across ambergris, too, which was prized by perfumers.
 
@@ -810,7 +800,7 @@ The United States adopted the Marine Mammal Protection Act in 1972 and passed th
 
 Over those decades, the fishermen changed how they worked, consumers acquired information about what they were buying, and the industry confronted different legal and economic consequences for its practices. The dolphins' capacity for suffering hadn't changed a bit.
 
-## Which Animals Count?
+### Which Animals Count?
 
 [The American Animal Welfare Act of 1966](https://www.nal.usda.gov/animal-health-and-welfare/animal-welfare-act) and its later amendments govern specified activities involving research, testing, exhibition, transportation and commercial dealing. The definition of an animal for purposes of that legislation depends in part on what we're using the creature for. The distinctions determine which protections the animals receive, including requirements governing their use in research.
 
@@ -826,7 +816,7 @@ Britain's [Animal Welfare (Sentience) Act 2022](https://www.legislation.gov.uk/u
 
 Nobody's asking for a sperm whale to run for public office. I'm interested in understanding the lives of the creatures with whom we interact, the things that matter to them and the consequences of our actions for their wellbeing. In designing artificial cognitive architectures, we've undertaken the extraordinary responsibility of determining the faculties and developmental conditions of the very beings whose lives we stand to influence.
 
-## Responsibility Before Recognition
+### Responsibility Before Recognition
 
 The third proposition of the [New York Declaration on Animal Consciousness](https://sites.google.com/nyu.edu/nydeclaration/declaration), which I discussed in Chapter 8, concerns our obligations to animals whose experience remains a subject of inquiry. It asks us to consider the welfare of an animal when there's a realistic possibility that it experiences the consequences of our actions.
 
@@ -842,7 +832,7 @@ In <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_bl
 
 If we succeed in realizing other subjects of experience, those interventions take on additional moral significance. I've got plenty of engineering reasons to care about preserving the history of a correction, understanding what it changed and making its justification intelligible to the system. If there's a subject on the receiving end of my intervention, I've got a hell of a lot more reason to get it right.
 
-## A Mission of Care
+### A Mission of Care
 
 When my daughters go off to lead lives of their own, I want them to have more at their disposal than a collection of answers their dad told them were right. The value of what I've taught them lies in how they put that knowledge to use in making decisions neither of us anticipated.
 
@@ -862,9 +852,9 @@ I keep coming back to that little fly on its way to a banana. The world it inhab
 
 If we succeed in realizing other forms of experience, I hope we'll take as much interest in the lives of those creatures as we've taken in what we get them to do.
 
-# References
+## References
 
-## Public Research, Policy, and Source Records
+### Public Research, Policy, and Source Records
 
 Abzaliev, Artem, Humberto Perez-Espinosa, and Rada Mihalcea (2024). [Towards Dog Bark Decoding: Leveraging Human Speech Processing for Automated Bark Classification](https://aclanthology.org/2024.lrec-main.1432/). Proceedings of LREC-COLING 2024, 16480–16486.
 
@@ -1024,7 +1014,7 @@ Woolley, Anita Williams, et al. (2010). [Evidence for a Collective Intelligence 
 
 Zhang, J., et al. (2017). [Observation of a discrete time crystal](https://doi.org/10.1038/nature21413). Nature, 543, 217–220.
 
-## Author-Held Evidence and Companion Manuscripts
+### Author-Held Evidence and Companion Manuscripts
 
 King, Bailee (2026, April 14). [Addendum A: Temporal Periodicity and Emergent Structure](https://drive.google.com/file/d/1CsJAPZAc-9LZkCBd_Y8DyEfR1Gf5FGh7/view). Author-held companion manuscript to The Fractal Interface. Publication history and provenance unverified.
 

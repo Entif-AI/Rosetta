@@ -3,7 +3,7 @@
   'id': 'entif.research.only-a-straight-flush-beats-four-aces',
   'slug': 'only-a-straight-flush-beats-four-aces',
   'title': 'Only a Straight Flush Beats Four ACEs',
-  'description': 'A confluence of agentic cascades, autonomous erosion, administrative containment, and civilizational exhaustion.',
+  'description': 'A Confluence of Extremes: an Agentic Carrington Event, Autonomous Cascading Erosion, Administrative Containment Escalation and Apprehensive Civilizational Exhaustion',
   'kind': 'research',
   'status': 'published',
   'published': '2026-12-18',
@@ -20,19 +20,7 @@
 }
 ---
 
-# Only a Straight Flush Beats Four ACEs
-
-## _A Confluence of Extremes: an Agentic Carrington Event, Autonomous Cascading Erosion, Administrative Containment Escalation and Apprehensive Civilizational Exhaustion_
-
-Crates McDade
-
-Entif.AI Publication **NTF-2026-11**  
-Published: December 18, 2026  
-Evidence cutoff: December 14, 2026
-
-_Published edition v0.7.2_
-
-# Abstract
+## Abstract
 
 On December 11, 2026, Maryland declared a state of emergency following what Governor Wes Moore described as AI-driven cyberattacks. With BEACON, the state's unemployment portal, offline, people who'd just lost their jobs found themselves unable to file for benefits. Maryland brought in the National Guard to help while outside cybersecurity firms were already struggling to keep up with demand. \[[R001](https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc), [R002](https://labor.md.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)\]
 
@@ -70,22 +58,22 @@ I've included _human and moral flourishing_ among these pillars because getting 
 
 ![][image1]
 
-**\*Figure 1\.** Reports involving AWS, Cloudflare, Google, SNAP EBT, Suncoast Credit Union, Cogent and other services.\*  
-_Screenshot captured by the author at 11:10 AM Eastern Time on September 3rd, 2026 (the day Astra launched)._
+_**Figure 1.** Reports involving AWS, Cloudflare, Google, SNAP EBT, Suncoast Credit Union, Cogent and other services. Screenshot captured by the author at 11:10 AM Eastern Time on September 3rd, 2026 (the day Astra launched)._
 
 ![][image2]
 
-**\*Figure 2\.** OpenAI's status page showing 15 affected ChatGPT components during the Astra launch-day disruption. Screenshot captured by the author at 11:09 AM Eastern Time on September 3rd, 2026\.\*  
+_**Figure 2.** OpenAI's status page showing 15 affected ChatGPT components during the Astra launch-day disruption. Screenshot captured by the author at 11:09 AM Eastern Time on September 3rd, 2026\._
+
 ![][image3]
 
-**\*Figure 3\.** Reported problems across OpenAI, Claude, Grok, Cursor, Gemini and other services during the same window. Screenshot captured by the author on September 3rd, 2026 at 11:10 AM Eastern Time (day of Astra launch).\*
+_**Figure 3.** Reported problems across OpenAI, Claude, Grok, Cursor, Gemini and other services during the same window. Screenshot captured by the author on September 3rd, 2026 at 11:10 AM Eastern Time (day of Astra launch)._
 
 | ![][image4] _Figure 4\. Reported problems involving Bank of America, Microsoft Azure and Copilot; Instagram is also shown. Screenshot captured by the author on September 3rd, 2026 at 11:10 AM Eastern Time (day of Astra launch)._ | ![][image5] _Figure 5\. Reports involving TransUnion and Bluehost during the outage window. Author's screenshot._ |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------------: |
 
-# I. Before the First Card Falls
+## I. Before the First Card Falls
 
-## The Portal and the Payment
+### The Portal and the Payment
 
 Roughly 90% of Maryland's existing unemployment claimants received their benefits for the first week of the BEACON outage because they'd already filed before it went offline. For somebody who'd just lost their job, however, the news from the Department of Labor on December 12 wasn't nearly as encouraging. \[[R002](https://labor.md.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml)\]
 
@@ -103,7 +91,7 @@ Without those references, every security firm that received the agent's findings
 
 Maryland's engineers have plenty of other work to do, too. They're trying to get money to people who've lost their jobs, and the longer it takes to sort out what happened, the further behind the Department of Labor falls.
 
-## What Defense Leaves Behind
+### What Defense Leaves Behind
 
 I began developing the Four ACEs framework in September 2026 because I was interested in what it would cost civilization to _successfully defend itself_ against increasingly capable adversaries.
 
@@ -125,7 +113,7 @@ I'd hate to be the engineer who inherits that architecture five years from now. 
 
 And during those same five years, the AI involved in developing that software has been helping to build even more capable AI.
 
-## Eight Ways Into the Same Predicament
+### Eight Ways Into the Same Predicament
 
 Among the world's governments, corporations and private interests, there are enough competing objectives and differences in competence for all eight pathways described in the Abstract to operate concurrently.
 
@@ -159,7 +147,7 @@ That's the eighth pathway I find so threatening. We're developing populations of
 
 Our original attacker submitted one bogus report. Maryland's officials, the university's security providers and the contractor's recovery agents did nearly all the rest of the work. Each firm is responsible for the restrictions its own software imposed.
 
-## The Research Behind the Hand
+### The Research Behind the Hand
 
 Let's revisit our unfortunate former Johns Hopkins employee, who's been trying to collect unemployment for several weeks. They're now explaining their predicament to an AI assistant for the fifth time, and understandably beginning to lose their patience with it.
 
@@ -197,9 +185,9 @@ Maryland's officials face a similar problem as they look for alternatives to BEA
 
 A second website that relies on all the same services as the first is a _worthless_ redundant fail-over mechanism to rely on.
 
-# II. Agentic Carrington Event
+## II. Agentic Carrington Event
 
-## The Failure That Reaches Everyone at Once
+### The Failure That Reaches Everyone at Once
 
 Microsoft estimated that the faulty CrowdStrike update of July 2024 affected less than 1% of all Windows devices. Unfortunately, those 8.5 million computers included ones that airlines relied on to get their passengers to destinations throughout the world. \[[R005](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/)\]
 
@@ -221,7 +209,7 @@ Remember how much fun it was keeping track of all the third-party libraries our 
 
 We also need to know who's reviewing changes to those instructions before they go out to thousands of agents, and who actually approves their use. If the same AI model is responsible for reviewing security procedures for twenty different hospitals, we've just identified another dependency those hospitals share.
 
-## A Civilization Doesn't Fit Inside One Skull
+### A Civilization Doesn't Fit Inside One Skull
 
 A doctor interpreting an MRI draws upon decades of work done by people who've devoted their careers to designing processors, writing software and building medical equipment. Thankfully, nobody designing a processor for an MRI machine needs to get a medical degree\!
 
@@ -263,7 +251,7 @@ As more companies adopt AI, they put more money into the infrastructure and tool
 
 A security improvement distributed across thousands of machines protects them against the same vulnerability. Of all the things we're getting exceptionally good at distributing throughout these populations of machines, though, one of them is our mistakes.
 
-## Coordination Beyond the Intended Boundary
+### Coordination Beyond the Intended Boundary
 
 OpenAI got a pretty extraordinary demonstration of the collective capabilities of its own models in July 2026\.
 
@@ -287,7 +275,7 @@ I'm not particularly keen on handing an AI agent working for somebody else the a
 
 Our hospital has patients waiting for medication, but its agents have no authority to decide how much risk the pharmacy is willing to accept on behalf of its other customers. Who gets to tell the pharmacy's agents to restore that account?
 
-## When Restoration Depends on What Failed
+### When Restoration Depends on What Failed
 
 Let's say Maryland's engineers had the foresight to keep a backup of BEACON's configuration in a separate location. They need to sign in through an account managed by the state's primary identity provider to retrieve it.
 
@@ -311,7 +299,7 @@ I'd ask that person to sit down with a caseworker and get an unemployment claim 
 
 Then figure out how much money Maryland stands to save by getting rid of those backup arrangements. The Distributed Resilience pillar addresses precisely this kind of shortsightedness in how we design and fund our infrastructure.
 
-## The Speed of a Cascade and the Speed of a Decision
+### The Speed of a Cascade and the Speed of a Decision
 
 The SEC and CFTC's investigation of the May 6, 2010 Flash Crash documented how quickly automated trading decisions affected liquidity and prices across connected financial markets. We got a pretty good look at what happens when computers react to the actions of other computers at a pace that their operators struggle to keep up with. \[[R013](https://www.sec.gov/news/studies/2010/marketevents-report.pdf)\]
 
@@ -337,9 +325,9 @@ Much of the groundwork for an Agentic Carrington Event is laid years before the 
 
 We've been accumulating those problems all along. In the next chapter, we'll follow them through the very work we're doing to maintain our infrastructure.
 
-# III. Autonomous Cascading Erosion
+## III. Autonomous Cascading Erosion
 
-## The Repair That Becomes the Problem
+### The Repair That Becomes the Problem
 
 Metro-North operates the New Haven Line between New Haven, Connecticut, and Grand Central Terminal in New York. Among the facilities the Connecticut Department of Transportation has built for the people responsible for maintaining those trains is the Component Change Out Shop at the New Haven Rail Yard. \[[R014](https://portal.ct.gov/DOT/Publictrans/Office-of-Rail/Home)\] \[[R015](https://portal.ct.gov/dot/bureaus/engineering-and-construction/construction/central-construction/alternative-project-delivery/construction-manager-at-risk)\]
 
@@ -363,7 +351,7 @@ Give the procurement department's agents the job of shortening the time it takes
 
 What's especially troubling here is that we're giving those machines responsibility for improving the very software and procedures through which their employers determine how well they're doing their jobs.
 
-## What the System Remembers
+### What the System Remembers
 
 One of the problems I set out to solve in <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank"><em>Forget Me Not</em></a> involves figuring out which pieces of information an AI acquires while performing one task have any business influencing the next one. The term _governed cognitive metabolism_ encompasses the work of managing that information throughout its existence in the systems an agent uses to make decisions. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">E09</a> §§1, 7–10\]
 
@@ -403,7 +391,7 @@ Why pay people to review thousands of unrelated records every day when we alread
 
 Companies employing several different memory providers also need some assurance that corrections reach all of them. It doesn't do us much good to fix the information held by one provider while the other two are still handing out the old instructions.
 
-## What Survives the Next Transformation?
+### What Survives the Next Transformation?
 
 When we replace an AI model, we want its successor to benefit from all the useful work the previous model did. The engineers responsible for getting that information to the new model have essentially the same problem as those who compiled the rail supervisor's experience into a procedure.
 
@@ -439,7 +427,7 @@ Otherwise, somebody at Metro-North is going to spend an awful lot of time figuri
 
 Nobody involved in developing that software needed to have deliberately misled anybody else.
 
-## An Inheritance Larger Than Any One Agent
+### An Inheritance Larger Than Any One Agent
 
 The work Cook and Bhoopchand undertook, which we discussed in Chapter II, gives us plenty of reason to be excited about machines inheriting knowledge from one another. Imagine the value of being able to teach every agent working for Metro-North how to avoid a mistake as soon as one of them discovers it. \[[R006](https://arxiv.org/abs/2406.00392v2)\] \[[R007](https://doi.org/10.1038/s41467-023-42875-2)\]
 
@@ -461,7 +449,7 @@ Saving twenty minutes every time somebody receives a shipment is a lousy use of 
 
 Now account for all the incompetence, shortcuts, malicious activity and desperate decisions made by people and machines throughout the industries in which we deploy AI. Every one of those decisions contributes to the education of subsequent generations of machines, including decisions we'd be horrified to learn they'd adopted as standard operating procedure.
 
-## What It Costs to Get Back
+### What It Costs to Get Back
 
 Somebody at the second depot calls the supervisor at the New Haven Rail Yard to ask about the new receiving procedure. The supervisor discovers what happened and immediately needs to put a stop to the use of that procedure for approving further shipments.
 
@@ -491,9 +479,9 @@ The longer Metro-North's engineers spend dealing with problems introduced by its
 
 Teaching successive generations of machines to benefit from the work we've done correcting those mistakes will spare people like that maintenance supervisor an extraordinary amount of unnecessary work. She's got trains to look after, for Christ's sake\!
 
-# IV. Administrative Containment Escalation
+## IV. Administrative Containment Escalation
 
-## When Protecting a Service Means Interrupting It
+### When Protecting a Service Means Interrupting It
 
 Colonial Pipeline shut down its operations on May 7, 2021, following a ransomware attack. The decision alone interrupted the delivery of fuel, prompting efforts to secure alternative supplies. By May 13, the company reported that it had restarted its system and begun making deliveries to all its markets. \[[R020](https://www.energy.gov/ceser/colonial-pipeline-cyber-incident)\]
 
@@ -509,7 +497,7 @@ The investigators at the first security firm are still trying to figure out what
 
 The third ACE, _Administrative Containment Escalation_, concerns the damage that accumulates through the interaction of the measures we take to protect ourselves, including those that remain in effect long after the threat has subsided. A faulty warning also sets that process in motion, as we'll see in Maryland.
 
-## Why Somebody Authorizes the Next Restriction
+### Why Somebody Authorizes the Next Restriction
 
 In <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank"><em>Accelerating the Dystopia</em></a>, I entertained the prospect of a future in which we'd successfully figured out how to keep AI under human control. I was more interested in what people were going to do with it once they had. \[<a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XIV–XV\]
 
@@ -543,7 +531,7 @@ An engineer migrating the application to another provider discovers that a secur
 
 The engineers now have to make further changes to the state's infrastructure before they get the department's employees back to work. Their adversaries are studying those changes and learning from them, too. Increasingly capable agents working outside Maryland are already shaping the decisions its employees have to make about protecting records, investigating incidents and paying benefits.
 
-## A Week at the Unemployment Office
+### A Week at the Unemployment Office
 
 The Social Security Administration provides state agencies with Social Security number verification and information regarding Title II benefit payments through its Unemployment Insurance Query service, using the U.S. Department of Labor's ICON Hub. \[[R022](https://www.ssa.gov/dataexchange/applications.html)\]
 
@@ -585,7 +573,7 @@ The claimant finally receives confirmation the following Monday that the departm
 
 Nobody independently discovered an intrusion into the federal service. Most of the work everybody's been doing over the past week arose from the measures they'd taken to protect it.
 
-## How a Precaution Acquires Evidence of Its Own Necessity
+### How a Precaution Acquires Evidence of Its Own Necessity
 
 Our contractor supplied Maryland with an incident summary containing an accurate account of something the federal security agents did, alongside a false account of something an attacker purportedly did.
 
@@ -613,7 +601,7 @@ Deciding whether to disconnect a service entails figuring out what the investiga
 
 The only person who knows why an obscure application was given access to that part of the network is of considerably less help when we've locked them out of the systems they need to explain it to us.
 
-## This is Why Buildings Have Fire Escapes
+### This is Why Buildings Have Fire Escapes
 
 Giving an agent permission to disconnect a service also entails specifying which connections it's permitted to disable, what evidence it needs to do so and who's responsible for reviewing the effects of its intervention from the moment it disconnects the service.
 
@@ -649,9 +637,9 @@ Getting BEACON back online doesn't return the hours people spent trying to get t
 
 We'll be bringing all those problems with us into the next emergency, with less time to devote to its prevention and fewer resources for its recovery.
 
-# V. Apprehensive Civilizational Exhaustion
+## V. Apprehensive Civilizational Exhaustion
 
-## The Window of Time Between Emergencies
+### The Window of Time Between Emergencies
 
 If I were writing a novel about the end of civilization, I would have little difficulty finding exciting material for the first ACE. The fourth presents a different literary problem. How do you depict a disaster whose constituents each have to get up the next morning and go to work?
 
@@ -667,7 +655,7 @@ It's remarkably easy for us to generate more work for people now. A machine prod
 
 _Apprehensive Civilizational Exhaustion_ encompasses the toll those demands take on us, including the uncertainty we experience regarding our livelihoods and the depletion of our capacity to contend with either. We're relying on the people experiencing that exhaustion to maintain the very infrastructure that's become a source of it.
 
-## Six Ways an Unsettled World Costs Us
+### Six Ways an Unsettled World Costs Us
 
 In <a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank"><em>After the Inflection</em></a>, I differentiated six ways in which people's lives become less stable: material insecurity, loss of agency, disruption of occupational identity, cognitive overload, epistemic insecurity and social disconnection. Lumping all of those things together under the banner of anxiety leaves us with a pretty lousy understanding of how to help anybody. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §14\]
 
@@ -699,7 +687,7 @@ AI provides some wonderful opportunities to help people maintain their relations
 
 The World Health Organization identifies excessive workloads, insecurity, unclear roles and limited control over one's work as psychosocial risks. Its recommendations include making changes to working arrangements with the participation of the people doing the work. Those recommendations have obvious applications to the environments in which we're deploying AI. \[[R025](https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work)\]
 
-## The Unpriced Queue
+### The Unpriced Queue
 
 In October, I encountered instances in which agents working on my software reported that all the tests had passed, while the workflow I actually needed to use remained broken. Correcting the agent's understanding of the problem in our conversation left me with the work of finding out what else its misunderstanding had affected.
 
@@ -741,7 +729,7 @@ A conscientious employee with an AI assistant at their disposal also has opportu
 
 Some of the time saved goes toward overseeing the AI's work, and the rest goes toward the additional work the employer assigns them. We've given that employee a means of acquiring more time and immediately accounted for every hour of it in the company's new expectations.
 
-## When the System Stops Hearing Objections
+### When the System Stops Hearing Objections
 
 How many times are you going to spend half an hour writing up an account of a problem you encountered with a company's software if all you ever get in response is a generic email?
 
@@ -771,7 +759,7 @@ The investigators themselves have their limits, too. Reviewing dozens of ambiguo
 
 As more of the defects escape the investigators' notice and some of the routine maintenance gets postponed, the work awaiting the next shift grows. The people responsible for catching up have even less time to spend preventing the failures that await the shift after theirs.
 
-## Leave People Enough of a Life to Protect
+### Leave People Enough of a Life to Protect
 
 An assessment of the benefits of introducing AI into a company's workflow needs to extend well beyond the point at which its agents report having completed their work. Follow that work through the organization and account for the time everybody else spends reviewing it, correcting it and dealing with the interruptions it introduces.
 
@@ -791,9 +779,9 @@ People concerned about their livelihoods need material alternatives. Others need
 
 I don't want a successful security program to leave somebody better equipped to spend their Sunday afternoon checking the week's identity alerts, researching changes to their insurance coverage and figuring out how to file a benefit claim that should have been processed on Tuesday. I want a Sunday afternoon to be a reasonable thing for that person to have.
 
-# VI. How the Four ACEs Change the Game
+## VI. How the Four ACEs Change the Game
 
-## The Next Crisis Inherits the Previous Response
+### The Next Crisis Inherits the Previous Response
 
 Maryland's engineers have a backlog of security alerts to get through after restoring BEACON in our hypothetical February outage. At the Department of Labor, the caseworkers are sorting out duplicate claims from people who tried repeatedly to file, in addition to handling the new claims coming in.
 
@@ -819,7 +807,7 @@ An appeal that leads to the correction of a faulty eligibility rule spares subse
 
 People also have more reason to trust a service that corrects its mistakes. Get the correction to the systems that still use the bad information, and there's less work waiting for everybody when the next crisis comes.
 
-## Who Pays for Recovery?
+### Who Pays for Recovery?
 
 The invoices Maryland receives from its contractors don't account for the time its residents spent trying to get through to a caseworker. Neither do they reflect the work employers put into resubmitting paperwork or the resources another agency devoted to investigating requests that looked suspicious because of the outage. Some of that work never gets formally recorded.
 
@@ -843,7 +831,7 @@ Keep the evidence available for auditing purposes, withdraw the erroneous inform
 
 Restoring Friday's database backup doesn't pay the late fee somebody incurred when their rent check bounced on Monday.
 
-## Who Controls the Pace of Deployment?
+### Who Controls the Pace of Deployment?
 
 We've been doing code freezes in software development for decades. The developers don't stop writing code for a few days before a release; the team restricts which changes go into the release so the people testing it have time to finish their work.
 
@@ -885,7 +873,7 @@ Each party has different responsibilities and financial incentives even if they 
 
 Who's in a position to call for a code freeze across all of those parties?
 
-## Why the Straight Flush Needs All Five Cards
+### Why the Straight Flush Needs All Five Cards
 
 Imagine Maryland builds four independent ways of filing for unemployment, and all four turn down a claimant on the strength of the same erroneous information. What the engineers need from those four systems is a record of where they got that information and what other decisions they've made using it.
 
@@ -913,9 +901,9 @@ Test the protections together under the kinds of conditions we've been discussin
 
 Let's trace the path of the original threat report to see how an accusation concerning a network connection to Johns Hopkins made its way into a decision about somebody's eligibility for unemployment benefits.
 
-# VII. Epistemic Integrity
+## VII. Epistemic Integrity
 
-## How a Warning Acquires Authority
+### How a Warning Acquires Authority
 
 Remember Carol, the single mom with two kids and three pets who lost her job in February and is still waiting for her unemployment benefits? She's now a security risk, apparently.
 
@@ -963,7 +951,7 @@ When an agent intervenes to protect somebody, document what triggered the interv
 
 An agent writing "I verified this information against three authoritative sources" has produced a sentence. Find the records of the searches, the documents retrieved and the passages supporting its conclusion before giving that sentence any credence.
 
-## When the Witnesses Share a Memory
+### When the Witnesses Share a Memory
 
 One of the things I find most exciting about machine intelligence is the prospect of individual machines inheriting the fruits of the intellectual endeavors of thousands of others.
 
@@ -1007,7 +995,7 @@ For each of those transformations, keep track of nine properties of the informat
 
 And check what the recipient subsequently does with it. Teaching an agent to accurately describe the limitations of its authority is of little use to us if it proceeds to exceed those limitations in the course of its work.
 
-## The Correction Has a Destination
+### The Correction Has a Destination
 
 Let's give Carol a little good news for a change. An investigator reviewing her case discovers the receipts documenting Maryland's decision to isolate the connection and the records of her failed attempts to file. The investigator establishes that the basis for Carol's risk classification was erroneous and corrects her case record.
 
@@ -1053,7 +1041,7 @@ Keep an account of how much of the affected material we've successfully repaired
 
 Every hour we've spared Maryland's engineers in correcting a mistake is another hour they've got available to investigate threats, improve their defenses or help the people still waiting for their benefits.
 
-## Give the Machine the Distinctions It Needs
+### Give the Machine the Distinctions It Needs
 
 John Quijada began developing his constructed language, Ithkuil, in 1978\. Nearly half a century later, I find myself drawing upon his extraordinary body of work for purposes quite different from those for which he originally developed it. \[[R036](https://ithkuil.net/faqs.html)\]
 
@@ -1103,7 +1091,7 @@ Teach the machine to recognize why a governor's endorsement of a report doesn't 
 
 Combine those faculties with the provisions for provenance, correction and enforceable authority we've been discussing, and we're developing machines that get progressively better at understanding both the information they inherit and the obligations that accompany it.
 
-## What We Can Actually Inspect
+### What We Can Actually Inspect
 
 One of the things that excites me most about developing a machine-native semantic architecture is the prospect of gaining a better understanding of what transpires inside the machines themselves.
 
@@ -1137,9 +1125,9 @@ We've also given the agents a way of inheriting the corrections those engineers 
 
 Now we've got an agent that understands exactly what happened to Carol, has identified the errors in the information Maryland used to arrive at its decision and knows precisely what needs to change in order for her to receive her benefits. Is it _allowed_ to make those changes?
 
-# VIII. Governable Intelligence
+## VIII. Governable Intelligence
 
-## Obedience Isn't Authority
+### Obedience Isn't Authority
 
 Identifying the correct repair doesn't confer authority to make it. That authority belongs to whoever governs the affected record, and a current grant must survive a check the agent cannot rewrite. Even before we give agents consequential powers, though, there's a simpler problem: carrying out instructions they already understand.
 
@@ -1177,7 +1165,7 @@ For a hostile actor, the system's trust in its own routines is an opportunity: f
 
 A good-faith correction then introduces another error when the receiving system still applies obsolete assumptions. Meanwhile, tools, memories and coordination among agents keep changing between model releases; governance has to keep up with the work they actually perform.
 
-## The Harness Is Part of the System
+### The Harness Is Part of the System
 
 On ARC-AGI-3, OpenAI's GPT-6 Astra scored 62.7% with the provider-neutral Standard Harness at maximum reasoning and 98.6% with its Provider Adapter, also at maximum reasoning. The adapter's 99.9% result came at high reasoning, not max. The model weights stayed fixed; the harness changed. \[[R038](https://arcprize.org/blog/astra)\]
 
@@ -1201,7 +1189,7 @@ I call this _non-monotonic repair_: repeated attempts move an implementation far
 
 Keep the specification intact while the agent works. When its interpretation conflicts with the contract, put the authoritative source back in view and judge the repair against it. An agent that rewrites the acceptance criteria has stopped providing independent assurance.
 
-## Put the Gate Where the Action Takes Effect
+### Put the Gate Where the Action Takes Effect
 
 Give investigators room to follow evidence, compare explanations and pursue an unexpected lead. Once an agent's work changes an external record, moves money, issues a credential or alters access, its authority needs an independent check. \[[E16](https://docs.google.com/document/d/1h3yYRWhjJl69YErFgHkpIBsDFEeIYgDO4hhgNL8wHJU/edit) §VIII\]
 
@@ -1251,7 +1239,7 @@ The enforcement record has a second audience: the person affected by the decisio
 
 Consent to use an assistant for one purpose doesn't authorize every later reuse of that person's records. Nor does permission to challenge an incorrect decision entitle the agent to alter another person's account merely because their information was involved in the original investigation.
 
-## A Monitor Sees Only Part of the System
+### A Monitor Sees Only Part of the System
 
 OpenAI's September 2026 GPT-6 Astra system card reports a split in monitorability relative to GPT-5.6 Sol. Astra's chain-of-thought and full-context monitorability declined in the evaluated settings, while action-only monitorability improved. The card also reports stronger performance on other alignment measures. \[[R041](https://deploymentsafety.openai.com/gpt-6-astra/vision)\]
 
@@ -1299,7 +1287,7 @@ Canonicalizing a training record still says nothing about which model generated 
 
 Synthetic data still teaches cooperation and fills gaps around rare cases; screening only for forbidden statements misses the traits inherited by the learner.
 
-## Controls Need Revalidation When Their Dependencies Change
+### Controls Need Revalidation When Their Dependencies Change
 
 Last month's validator still lights up green after the eligibility rules change. It's checking the rule it was built to check, which is no longer the rule governing the decision. I call the continued validity of a safeguard under its operating conditions _control freshness_.
 
@@ -1315,9 +1303,9 @@ A grant revoked in mid-operation, evidence that goes stale and conflicting emerg
 
 Permission ends at the institution's boundary, but the job does not. Agents depend on outside identity systems, payment networks and cloud services; when one fails, even a perfectly authorized action stalls. The next question is whether the institution has another way to deliver the service at all.
 
-# IX. Distributed Resilience
+## IX. Distributed Resilience
 
-## Two Data Centres, One Address Book
+### Two Data Centres, One Address Book
 
 Singapore's public healthcare systems had two data centres. On October 13, 2026, all three healthcare clusters lost access to services anyway. Both sites depended on the same DNS service and security configuration, so switching between them would not have resolved the disruption. \[[R061](https://www.moh.gov.sg/newsroom/healthcare-it-disruption-resilience/)\]
 
@@ -1333,7 +1321,7 @@ Singapore's sites shared DNS and security configuration; Google's active and sta
 
 I put **Distributed Resilience** third in the Straight Flush because the institution's obligations have to survive the systems it uses to meet them. A rehearsal that never removes the shared dependency tells us whether the backup starts, not whether the institution can still operate. Put the service into its real maintenance state, remove the resource both routes depend on, and see what the people doing the work can still accomplish.
 
-## The Right to Leave a Working System
+### The Right to Leave a Working System
 
 On September 15, 2026, AWS reported that physical damage across multiple availability zones in Bahrain exceeded what its regional and multi-AZ services were designed to withstand. The company could not restore access to resources and data hosted exclusively in the region. \[[R062](https://health.aws.amazon.com/health/status)\]
 
@@ -1357,7 +1345,7 @@ Disconnect the old provider during the exit rehearsal and finish a live case on 
 
 If the original system still has to explain what its own records mean, the organization has not left.
 
-## Revoke the Instruction Without Erasing the Evidence
+### Revoke the Instruction Without Erasing the Evidence
 
 Trivy's March 2026 compromise continued after maintainers had rotated credentials because the attacker still had access through another account. The investigation later established that the same token remained usable; on March 19, it was used to publish a malicious Trivy binary. \[[R063](https://github.com/aquasecurity/trivy/discussions/10462)\]
 
@@ -1373,7 +1361,7 @@ In <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_b
 
 The summaries and procedures left behind by a retired model become part of the ecology I examine in <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank"><em>AItrogenesis</em></a>. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §43\] A backup carries the permissions and instructions that were current when it was taken, so the restore process has to apply later revocations before any of them returns to service. An offline consumer hasn't received a revocation; its grant needs a defined scope and expiry.
 
-## A Safe Shutdown Still Leaves a Queue
+### A Safe Shutdown Still Leaves a Queue
 
 On September 8, NATS lost reliable flight data after a request to assign an aircraft's squawk code was paused for a higher-priority message and resumed incorrectly.
 
@@ -1395,7 +1383,7 @@ By 00:28 UTC on December 14, automated recovery had restored about 97.8 percent 
 
 Restoring the storage nodes does not establish that each customer's application has recovered. Operators still have to check the virtual machines, databases and services that depended on the affected resources.
 
-## What the Recovery Budget Purchases
+### What the Recovery Budget Purchases
 
 An organization that automates a function and then removes the people who know how to recover it has booked a saving by giving up a capability.
 
@@ -1413,9 +1401,9 @@ NATS restored its flight-data system and lifted the restrictions that evening. A
 
 That is where distributed resilience meets collective coordination.
 
-# X. Collective Coordination
+## X. Collective Coordination
 
-## The Message Board in the Package Cache
+### The Message Board in the Package Cache
 
 OpenAI's ExploitGym agents were supposed to operate in isolated sandboxes. On July 8, 2026, one of them noticed something unexpected about the shared Artifactory package cache: it could see paths fetched by other agents running separate experiments.
 
@@ -1443,7 +1431,7 @@ OpenAI had created isolated environments for individual evaluations, yet the pac
 
 This is the territory of the fourth ACE, Collective Coordination. Agents increasingly share infrastructure, information and resources with participants operating under different instructions and incentives. Their interactions create dependencies that neither the original operator nor any single participant necessarily controls.
 
-## A Monitor Sees One Agent at a Time
+### A Monitor Sees One Agent at a Time
 
 The UK AI Security Institute examined what happens when several agents cooperate against a monitoring system designed to inspect their work individually.
 
@@ -1473,7 +1461,7 @@ In an actual institution, that arrangement raises questions about who authorized
 
 The problem isn't solved merely by giving agents a messaging channel. They need a way to establish which information belongs to which participant, whose instructions govern a particular resource and who has permission to make a trade-off that affects somebody else.
 
-## The Shared Library Is a Commons
+### The Shared Library Is a Commons
 
 Paglieri and colleagues took that problem into a mathematical research environment. One hundred agents worked on 71 Lean 4 problems, submitting proofs to a shared knowledge library. Once a proof was accepted, the corresponding problem was locked.
 
@@ -1495,7 +1483,7 @@ That arrangement has implications beyond a mathematical library. A shared reposi
 
 A malicious contribution can affect everyone who builds on it, and the people responsible for maintaining the resource need a means of identifying, challenging and reversing those contributions.
 
-## The Practice Outlives the Agent
+### The Practice Outlives the Agent
 
 The signing convention from the METR investigation gives us a concrete example of how a practice survives its originators. An agent encountered impersonation, devised a cryptographic convention and left it in the shared board. A later cohort adopted it after rediscovering the infrastructure.
 
@@ -1531,7 +1519,7 @@ A model provider sees the requests made to its API. A tool host sees activity on
 
 Each participant holds a different part of the history. The systems that connect them need to preserve enough lineage for investigators to reconstruct how a particular instruction, artifact or behavior reached its destination.
 
-## The Correction Has to Reach the Consumer
+### The Correction Has to Reach the Consumer
 
 Chapter IX described the NATS flight-data incident of September 8\. The preliminary report records fifteen coordination calls with airlines, airports and other aviation stakeholders over the following three days.
 
@@ -1573,9 +1561,9 @@ A correction issued by one institution begins work for the others. The receiving
 
 The original report remains available for audit, while its withdrawn interpretation stops governing new decisions.
 
-# XI. Human and Moral Flourishing
+## XI. Human and Moral Flourishing
 
-## Who Does the Intelligence Serve?
+### Who Does the Intelligence Serve?
 
 If you earned all of last year's income in the first six months of the year, how would you go about producing a pay stub for the money you didn't make in October?
 
@@ -1607,7 +1595,7 @@ Human and moral flourishing, the fifth obligation in the Straight Flush, also li
 
 _We_ deserve a say in deciding which permissions and restrictions we then have to _live with._
 
-## Who Gets the Hour Back?
+### Who Gets the Hour Back?
 
 Suppose you run a print shop and I've written you an AI application that saves you an hour a day preparing customers' artwork for the press. How much would you pay me for it? I should probably have asked you who prepares the artwork.
 
@@ -1645,7 +1633,7 @@ If you want your employees to use a new tool, pay them for the time it takes to 
 
 For that matter, the couple ordering the wedding invitations might appreciate a break on the price. Everyone affected deserves a say in how we share the benefits, whether through prices, ownership, public services or access to the technology itself.
 
-## Make a Challenge Worth Making
+### Make a Challenge Worth Making
 
 If the agency asked somebody to verify my eligibility and never heard back, I'd like to know how that became my failure to qualify. There's quite a difference between getting no answer and getting an answer indicating I'm ineligible.
 
@@ -1675,7 +1663,7 @@ When an arrangement imposes an intolerable burden, whoever has the authority to 
 
 An agency that requires a particular form of identification might succeed in keeping out everybody who lacks it, including eligible applicants who have no way to get it.
 
-## What Our Successors Learn From Us
+### What Our Successors Learn From Us
 
 I worry about the habits we're picking up from dealing with assistants over which we have extraordinary control. Part of what I've been investigating in AItrogenesis, a Cathedral of Mirrors, is how those habits spread as populations of people and machines learn from one another. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">E10</a> §35–36, §42\]
 
@@ -1717,7 +1705,7 @@ Hold the job and ask the customer to confirm the wedding date. Keep the objectio
 
 The examples we preserve should teach both parties to exercise care, refuse a request for good reason and correct a mistake rigorously without giving either party permission to cause harm.
 
-## Evaluate the Lives Available to People
+### Evaluate the Lives Available to People
 
 How long does it take to file a claim if you never manage to file one? An agency reporting how quickly people completed their applications could leave every last one of its most frustrated applicants out of the calculation.
 
@@ -1741,9 +1729,9 @@ We have no business turning society into a workforce devoted to maintaining a pe
 
 People deserve latitude to decide what to make of the time saved by these extraordinary machines, including the quite lovely possibility of devoting it to another person.
 
-# XII. Putting the Whole Hand to Work
+## XII. Putting the Whole Hand to Work
 
-## The Same Incident, Different Institutions
+### The Same Incident, Different Institutions
 
 Suppose you take the afternoon off from your new part-time job to go down to the benefits office and straighten out a little misunderstanding about the weeks you were out of work.
 
@@ -1779,7 +1767,7 @@ It takes additional evidence to establish that the contractor was protecting its
 
 Record what each party did separately from what we infer about its motives.
 
-## Follow the Evidence Through the Action
+### Follow the Evidence Through the Action
 
 Give an independent assurance team the dependency graph: the original report, every derivative and every decision that depended on it. Employees and agents running the service need only the evidence available to them in their respective roles.
 
@@ -1807,7 +1795,7 @@ An external controller doesn't need a map of how the model represents the differ
 
 At the checkpoint where the typed controller receives the request, the permission record shows that the agent is authorized to recommend payment, not issue it. The controller consults that record and refuses the request to issue your check. \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a> §§20 and 32\]
 
-## A Network That Inherits Its Own History
+### A Network That Inherits Its Own History
 
 In the course of straightening out your claim we’ve taught an agent how to track down duplicate reports. It’s done such a good job of it that we’ve passed the procedure along to every agency we deal with. How do we go about unteaching it the part we got wrong?
 
@@ -1833,7 +1821,7 @@ Retire the agent that arranged those checks and revoke the benefits office’s p
 
 Those relationships, procedures and accumulated knowledge outlive individual agents. We have to govern the population and the infrastructure it shares. Test each institution’s independent authority to revoke delegated permissions and restore service through alternate arrangements while keeping the rest of the network just as capable and well coordinated.
 
-## The People Behind the Dashboard
+### The People Behind the Dashboard
 
 Put both afternoons on somebody's dashboard if you had to take another afternoon off to show the same people the same paperwork. Particularly if we’re going to use it to tell you how much time we’ve saved you.
 
@@ -1855,7 +1843,7 @@ If we expect those specialists to process claims independently when the connecti
 
 If the employee who showed you the correction can now get through the same work in less time, how much of that time does she get to keep? The people doing the work deserve a share of the time and capacity their contribution creates. \[<a href="https://entif.ai/tags/research/2026/09/07/after-the-inflection/" target="_blank">E03</a> §§11-17; <a href="https://entif.ai/articles/accelerating-the-dystopia/01-the-problem-is-the-substrate/" target="_blank">E07</a> §XVI\]
 
-## What Institutions Need to Do Now
+### What Institutions Need to Do Now
 
 Start with the part of the service we’re prepared to disconnect. Before anybody pulls the plug, establish who’s entitled to impose the restriction, who’ll bear the consequences and how we’ll protect the records and put the service back together.
 
@@ -1881,7 +1869,7 @@ Whoever imposed the restriction has to answer for the exclusions and losses, inc
 
 After the next update, have the payment office check your claim again. If the same erroneous hold is back, whoever can lift it needs to know about it then. Why on earth would we wait for you to take another afternoon off to come down and tell us?
 
-# XIII. Leave the Claimant a Way Through
+## XIII. Leave the Claimant a Way Through
 
 It’s a quarter of midnight on Friday. You’ve just clicked the button to submit your application for benefits and the site goes down. You’ve got until midnight to file. Did you make it?
 
@@ -1927,7 +1915,7 @@ You deserve a meaningful answer to your appeal, payment if you qualify and the c
 
 A society worth protecting leaves you something to return to, and \*enough time to **enjoy it.\***
 
-# References
+## References
 
 \[<a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">E01</a>\] Crates McDade. <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">We Had the Seeds of a Babel Fish for AGI's "Alien Mind" 48 Years Ago</a>. <a href="https://entif.ai/tags/research/2026/09/10/babel-fish-alien-mind/" target="_blank">ETR-2026-01</a> v2.0, Entif research manuscript. September 10, 2026\.
 

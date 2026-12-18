@@ -3,7 +3,7 @@
   'id': 'entif.research.unified-cognitive-architecture',
   'slug': 'unified-cognitive-architecture',
   'title': 'Entif.AI Unified Cognitive Architecture',
-  'description': 'Semantically structured cognition, persistent memory, reusable cognitive capital, and human-governed consequences.',
+  'description': 'Semantically structured cognition, persistent memory and reusable cognitive capital.',
   'kind': 'research',
   'status': 'published',
   'published': '2026-11-20',
@@ -21,23 +21,9 @@
 }
 ---
 
-# **Entif.AI Unified Cognitive Architecture**
-
-## Semantically structured cognition, persistent memory and reusable cognitive capital.
-
 _“Renting the same thought forever is a peculiar definition of **learning**.”_
 
-Crates McDade \| [Entif.AI](http://Entif.AI)
-
-_Entif Technical Report: NTF-2026-12_
-
-Published edition v0.5.9
-
-Manuscript date: October 25, 2026
-
-Published: November 20, 2026
-
-# **Abstract**
+## **Abstract**
 
 Contemporary AI systems can perform substantial cognitive work while leaving the state of that work fragmented across prompts, model-specific memories, tool logs, documents and opaque internal representations. Increasing model capability does not by itself provide a stable account of what was observed, what was inferred, which conditions made a result valid, who may use it, or what must change when its source is corrected. This paper proposes a unified cognitive architecture in which those distinctions are explicit, versioned and reusable.
 
@@ -53,7 +39,7 @@ The paper develops explicit interfaces, conservation obligations, lifecycle stat
 
 The central thesis is that successful cognition can progressively become durable computational capital: explicit knowledge and procedures that make subsequent work cheaper, more reliable and easier to govern, while preserving human agency and the ability to revise what the system believes.
 
-## **How to read this edition**
+### **How to read this edition**
 
 Parts I-II establish the architecture and its semantic constitution. Parts III-VI develop representation, incremental runtime, persistent cognition and operator compilation. Parts VII-IX connect commitment, authorized effects, federation and physical context. Parts X-XIII turn those mechanisms into an operational product, implementation sequence, experimental program and integrated applications.
 
@@ -61,14 +47,13 @@ Source identifiers in brackets resolve in the References. They distinguish autho
 
 The twelve figures are architectural diagrams, not measured performance results. Figure sources and the independent baseline-detail bank accompany the editable manuscript. The numbered candidate contracts in the Technical Reference are publication-local proposals, not new Core tile kinds.
 
-**Publication derivation note:**  
-The earlier Stage 7 build was derived from source lock ETR12-SL-4c601a1d-01 and the CP0014 recovery state. The supplied v0.5.9 edition has cleared disclosure and IP screening for publication. The manuscript distinguishes specified mechanisms, inspected implementation, reported prior results, newly executed local probes, and proposed experiments.
+**Publication derivation note:** The earlier Stage 7 build was derived from source lock ETR12-SL-4c601a1d-01 and the CP0014 recovery state. The supplied v0.5.9 edition has cleared disclosure and IP screening for publication. The manuscript distinguishes specified mechanisms, inspected implementation, reported prior results, newly executed local probes, and proposed experiments.
 
 Revision integration note: this BRAVO-integrated revision incorporates \[S-BRAVO\] as an additional authorial architecture source. The prior Stage 7 source-lock identifier remains historical evidence for the earlier build and is no longer a complete description of this revision.
 
-# **I. What’s Missing Between Models and Consequence**
+## **I. What’s Missing Between Models and Consequence**
 
-## **1.1 Intelligence needs a place to accumulate**
+### **1.1 Intelligence needs a place to accumulate**
 
 A model can answer a difficult question and still belong to a system that cannot remember which answer it accepted, identify the evidence behind it, recover the work after a crash, or distinguish permission to discuss an action from permission to perform it. Those failures do not disappear when the next model becomes more capable. Greater capability increases the value of getting the surrounding architecture right, because more consequential work can pass through the same poorly specified interfaces.
 
@@ -126,7 +111,7 @@ Renting the same thought forever is a peculiar definition of learning.
 
 The hard part is deciding which structure survives. Saving everything is not learning. Compressing everything is not understanding. Reusing everything is not efficiency when the dependencies, rights, or operating conditions have changed. Entif therefore treats reuse as an admission problem, not a cache lookup that happens to return something plausible.
 
-## **1.2 The category errors that become system failures**
+### **1.2 The category errors that become system failures**
 
 The central failure class is semantic collapse: two things that look similar at an interface are treated as interchangeable although they authorize different conclusions or effects. A retrieved summary is handled as the source. Repetition is handled as corroboration. A high model probability is handled as a permission. A successful simulation is handled as an observation. A plan written yesterday is handled as authority to act today. A tool-call acknowledgment is handled as proof that the world changed as intended.
 
@@ -151,7 +136,7 @@ Ambiguity is another state that must survive. When a statement admits several pl
 
 This does not require every interaction to expose an ontology editor. Progressive disclosure can keep the surface simple while preserving exact artifacts beneath it. The user can receive a clear answer with a compact account of the decisive evidence and uncertainty. An auditor or downstream operator can expand the relevant lineage. The system should be easy to use because its distinctions are well engineered, not because they were discarded.
 
-## **1.3 A cognitive episode, from signal to consequence**
+### **1.3 A cognitive episode, from signal to consequence**
 
 ![Figure 1. The unified cognitive episode: interpretation, reusable cognition, and governed consequence remain distinct while sharing one trace.][image1]
 
@@ -163,15 +148,17 @@ First, what exactly was observed? The instrument reading needs its source, unit,
 
 A single prompt can blur all five questions into an attractive paragraph. Entif assigns them explicit boundaries:
 
-captured signal and source manifestation  
- \-\> typed observations with exact provenance  
- \-\> candidate interpretations and task-scoped evaluations  
- \-\> rights-scoped context and selected computational route  
- \-\> proposal and scoped commitment  
- \-\> current Guard admission  
- \-\> effect attempt  
- \-\> observed outcome, evaluation, and receipt  
- \-\> governed persistent state and reusable computational artifacts
+```text
+captured signal and source manifestation
+ -> typed observations with exact provenance
+ -> candidate interpretations and task-scoped evaluations
+ -> rights-scoped context and selected computational route
+ -> proposal and scoped commitment
+ -> current Guard admission
+ -> effect attempt
+ -> observed outcome, evaluation, and receipt
+ -> governed persistent state and reusable computational artifacts
+```
 
 This is a causal account, not a demand that every internal instruction produce an enormous new object. Profiles can select the minimum trace appropriate to a risk class. Low-cost pure transformations can be batched, while consequential effects require stronger evidence and admission. What cannot vary is the meaning of the transitions. A lightweight profile may record less detail; it may not rename a proposal as a completed effect.
 
@@ -179,7 +166,7 @@ The same episode also reveals why one universal confidence score cannot govern t
 
 The proposed system therefore preserves both epistemic and operational state. It can know what it thinks, what it is allowed to do with that belief, what it attempted, and what remains uncertain afterward. Those records make recovery possible. Without them, the next agent must reconstruct events from narrative residue and guess which sentences describe reality.
 
-## **1.4 The constitutional center and its limits**
+### **1.4 The constitutional center and its limits**
 
 Rosetta is the narrow common substrate for meaning and process, not a universal ontology that must settle every domain before anything can work. Its Core defines shared identity, typed artifacts, provenance, and operational semantics. Domain vocabularies, representations, profiles, and specialized contracts extend that substrate through governed packs. A model’s vocabulary, a database’s schema, or a vendor’s API remains an implementation choice unless adopted authority explicitly gives it broader meaning. \[S-CORE; <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>\]
 
@@ -193,17 +180,19 @@ A practical system must preserve the same distinction during adaptation. A learn
 
 This is not a plea for permanent rigidity. Explicit evolution is what allows a system to change without losing the ability to say what changed. Immutable prior artifacts and governed successor relationships give adaptation a history rather than an alibi.
 
-## **1.5 Cognitive capital and the conditions for compounding**
+### **1.5 Cognitive capital and the conditions for compounding**
 
 The economic thesis is that stable, validated cognition can become capital: reusable structure that reduces the cost of later work. A solved task might produce a cached result, but the more valuable product may be a general transformation, a test, a typed operator, a better concept boundary, or a curriculum relation. These products differ in portability, validation cost, and expected reuse. The system should account for those differences before preserving or distributing them. \[S-GNOSIS03\]
 
 A useful accounting identity for a candidate materialization m is:
 
-net_reuse_value(m) \= expected_avoided_recomputation(m)  
- \- construction_and_validation_cost(m)  
- \- storage_and_serving_cost(m)  
- \- invalidation_and_revalidation_cost(m)  
- \- expected_cost_of_incorrect_reuse(m)
+```text
+net_reuse_value(m) = expected_avoided_recomputation(m)
+ - construction_and_validation_cost(m)
+ - storage_and_serving_cost(m)
+ - invalidation_and_revalidation_cost(m)
+ - expected_cost_of_incorrect_reuse(m)
+```
 
 This is a proposed decision model, not a measured law. The terms require workload-specific estimates and later calibration. It nevertheless prevents a common accounting trick: counting saved model tokens while ignoring the machinery required to keep the saved result valid. A materialization can be semantically useful and economically premature. Another can be cheap to retain but unsuitable for external sharing. Persistence, placement, disclosure, and route selection are separate decisions.
 
@@ -215,7 +204,7 @@ The aspiration therefore goes beyond ordinary memoization. A cache key that omit
 
 Reuse also needs an honest novelty detector. A task that resembles a previous one at the level of vocabulary can differ at the level of prerequisites, uncertainty, or consequence. The route should depend jointly on novelty, capability fit, and impact. Low cost is desirable only among routes capable of doing the required work under the applicable constraints. A privacy requirement, a time limit, or a high-impact ambiguity can justify jumping directly to a stronger or more specialized route.
 
-## **1.6 Why independence from a provider is an engineering property**
+### **1.6 Why independence from a provider is an engineering property**
 
 A cognitive system should retain its usable state when a model is replaced, a service becomes unavailable, or a deployment loses access to a particular provider. That requirement is stronger than supporting several API clients. It requires meanings, evidence, learned procedures, evaluation histories, and authority relationships to remain interpretable outside any one model’s hidden state.
 
@@ -227,7 +216,7 @@ This also makes independent research more productive. A team investigating repre
 
 The source corpus identifies TypeSafe’s bounded decision interfaces and BITCOS’s distribution-aware ternary representation as examples of mechanism-specific efficiency work. Their reported gains have different denominators, hardware conditions, and task boundaries. They belong in the relevant operator and representation analyses, not in an aggregate claim that one system is universally faster. The principle worth preserving is that changing the computational formulation can matter as much as scaling its current form. \[S-UCA04; R-BITCOS\]
 
-## **1.7 Correction should improve more than the corrected answer**
+### **1.7 Correction should improve more than the corrected answer**
 
 When a system discovers an error, replacing the final answer is the smallest useful response. A stronger response preserves the old observation, creates corrected derived artifacts, identifies affected direct dependents, and records why the earlier path failed. That reason can become a reusable failure abstraction: a missing premise, an invalid inference, a schema mismatch, a mistaken relation, misattribution, corrupted input, a faulty dataset, a software defect, or an instrument fault. \[S-UCA04, paragraphs 139-146\]
 
@@ -239,7 +228,7 @@ Genealogy is essential to this loop. Ten summaries of one observation do not cre
 
 The resulting consensus is conditional and revisable. Compatible artifacts can converge through repeated corroboration and correction, while unresolved conjectures and legitimate local differences remain explicit. Federation does not require a global mind. It requires a shared way to say what is being offered, why it should be considered, and which conditions make it usable.
 
-## **1.8 What this publication undertakes**
+### **1.8 What this publication undertakes**
 
 The proposed architecture makes a substantial wager: reusable cognition can compound more effectively when semantic continuity, evidence, persistent state, authority, and recovery are engineered together. Each later Part develops a different load-bearing mechanism of that wager. The technical apparatus retains the contracts, invariants, hypotheses, implementation mappings, and source dispositions needed to keep the argument accountable.
 
@@ -249,9 +238,9 @@ That maturity boundary is a starting point for engineering. It does not determin
 
 The standard is neither a spectacular demo nor a system that refuses to take a meaningful risk. It is a system that can accumulate useful work, spend its intelligence where the work requires it, preserve what its representations mean, and account for its consequences. The rest of this publication specifies how that system could be built.
 
-# **II. Rosetta: Semantic Constitution and Narrow Waist**
+## **II. Rosetta: Semantic Constitution and Narrow Waist**
 
-## **2.1 A common contract without a compulsory worldview**
+### **2.1 A common contract without a compulsory worldview**
 
 A heterogeneous cognitive system needs a stable answer to a deceptively small question: what does this object claim to be? A byte sequence, a source record, a concept, a measurement, a proposal, and an authorization can all arrive as JSON. Their shared serialization does not make their meanings interchangeable. Rosetta gives those objects explicit kinds, identities, and relationships so that a consumer can determine which operations are meaningful before deciding which operations are useful. \[S-CORE\]
 
@@ -263,7 +252,7 @@ The architecture depends on that narrowness. If every new cognitive technique ad
 
 The live Core document remains a draft with intended standards-track status, dated January 8, 2026\. This publication treats it as the project’s governing semantic source, not as an externally ratified standard. New Entif mechanisms introduced here are candidate contracts unless a cited accepted authority establishes otherwise. \[S-CORE, lines 1-9\]
 
-## **2.2 Identity has several jobs**
+### **2.2 Identity has several jobs**
 
 Rosetta separates exact content identity from continuing entity identity and external reference identity. A CID identifies a particular immutable content instance. An RID can connect successive representations of an entity or concept. An external identifier, or XID, refers into another system under a declared mapping. Pack identity specifies which external vocabulary or interpretation contract is in play. Confusing these identifiers is a semantic bug even when every string passes a schema check. \[S-CORE, lines 181-195\]
 
@@ -283,7 +272,7 @@ The canonical cache consequently needs distinct matching lanes. Byte equality su
 
 The technical consequence is identifier hygiene at every boundary. Exact evidence links use CIDs. Continuing-entity references use an explicitly scoped stable handle. External terms remain external anchors. A temporary variable name does not become a durable identity merely because it appears in a model’s reasoning output.
 
-## **2.3 The envelope and the commitment boundary**
+### **2.3 The envelope and the commitment boundary**
 
 The Core describes a Tile as an envelope plus a kind-specific payload. Its envelope vocabulary includes kind, optional rid, revision links in prev, derivation links in derived_from, a run reference, a creation timestamp, an optional nonce, optional signature and authority metadata, a short stable summary, and content. The CID itself and attached signatures are excluded from the CID computation to avoid self-reference. The remaining committed structure must be serialized deterministically under a declared profile. \[S-CORE, lines 127-179\]
 
@@ -297,19 +286,21 @@ The candidate exchange obligation adopted in this publication is therefore simpl
 
 ETR12-C01: artifact commitment declaration
 
-profile_ref exact interpretation and commitment profile  
-kind_ref Core or namespaced extension kind  
-committed_fields fields whose values determine content identity  
-excluded_fields fields not authenticated by that identity  
-canonicalization_ref exact algorithm/profile and admissible value domain  
-identifier_ref digest algorithm and identifier encoding  
-signature_scope signed digest or canonical structure, if applicable  
-dependency_refs exact interpretation, vocabulary, and schema inputs  
+```text
+profile_ref exact interpretation and commitment profile
+kind_ref Core or namespaced extension kind
+committed_fields fields whose values determine content identity
+excluded_fields fields not authenticated by that identity
+canonicalization_ref exact algorithm/profile and admissible value domain
+identifier_ref digest algorithm and identifier encoding
+signature_scope signed digest or canonical structure, if applicable
+dependency_refs exact interpretation, vocabulary, and schema inputs
 verification_results per-obligation outcomes and verifier identity
+```
 
 ETR12-C01 is a publication-local candidate contract. It is not a new rosetta.\* kind and does not authorize changing existing CIDs in place. Adopting a corrected commitment profile would create new artifacts, profile identities, and migration evidence.
 
-## **2.4 Canonicalization is a specification, not a sorting gesture**
+### **2.4 Canonicalization is a specification, not a sorting gesture**
 
 RFC 8785 defines a JSON Canonicalization Scheme with deterministic property ordering and constrained serialization behavior. Its purpose is to make cryptographic operations over JSON reproducible. A profile that claims JCS must implement the actual rules, including their admissible input domain, rather than approximate them with a convenient serializer. The RFC is informational; the binding force in a deployment comes from the profile that adopts it. \[R-JCS\]
 
@@ -323,7 +314,7 @@ Two different normalizations must remain separate. JSON canonicalization removes
 
 The candidate span contract uses zero-based, half-open UTF-8 byte offsets, an exact source manifestation digest, and a source-record reference. A valid span starts and ends on character boundaries and satisfies 0 \<= start \< end \<= byte_length. A transform that changes bytes produces a new digest and a mapping or derivation receipt. It does not silently carry old offsets into new text. This small discipline prevents a surprisingly large class of false quotations and broken evidence links.
 
-## **2.5 The operational spine is a graph of distinct events**
+### **2.5 The operational spine is a graph of distinct events**
 
 ![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image2]![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image3]![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image4]
 
@@ -339,7 +330,7 @@ The meaning pipeline adds another axis to this trace. Raw signals are captured a
 
 A practical implementation may combine several pure transformations in one batch for efficiency. The batch still needs enough internal mapping to attribute outputs to inputs and recover a failed substep. The desired economy is less overhead per trace, not less clarity about what the trace means.
 
-## **2.6 Preservation can be made task-relative and executable**
+### **2.6 Preservation can be made task-relative and executable**
 
 Semantic continuity cannot be established by comparing field names. A migration can produce a schema-valid target while deleting uncertainty or changing the relationship between values. <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">ETR-2026-04</a> develops a finite reference fragment that makes this problem executable without pretending to formalize all human meaning. It provides the clearest starting point for the conservation obligations needed throughout this architecture. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>, section 4\]
 
@@ -367,7 +358,7 @@ Composition has a bounded guarantee. When every edge in a path is applicable und
 
 This is elementary set reasoning with explicit premises. Its value is operational. It tells an implementation what to check, what a counterexample looks like, and which conditions a certificate must name. The same pattern can be applied to curriculum transitions, compression, quantization, ontology revisions, source corrections, and model substitution, provided the relevant observables and interpretation assumptions are declared rather than inferred from the label “equivalent.”
 
-## **2.7 Ten conservation obligations and three different closures**
+### **2.7 Ten conservation obligations and three different closures**
 
 Meaning preservation is necessary but insufficient for a cognitive system. A transform can preserve an answer while dropping the permission boundary under which the answer may be used. A trace can preserve provenance while misrepresenting several correlated derivatives as independent evidence. A migration can preserve fields while destroying the ability to reconstruct which view was used at decision time.
 
@@ -383,20 +374,22 @@ The proposed ETR12 closure record binds these dimensions without merging them:
 
 ETR12-C02: task closure record
 
-subject_ref  
-purpose_and_task_profile  
-source_evidence_frontier  
-interpretation_dependencies  
-runtime_and_adapter_dependencies  
-policy_and_rights_dependencies  
-required_conservation_obligations  
-per_obligation_result  
-missing_or_unsupported_dependencies  
+```text
+subject_ref
+purpose_and_task_profile
+source_evidence_frontier
+interpretation_dependencies
+runtime_and_adapter_dependencies
+policy_and_rights_dependencies
+required_conservation_obligations
+per_obligation_result
+missing_or_unsupported_dependencies
 verifier_and_observation_refs
+```
 
 This record is designed to support selective expansion. A routine consumer can inspect the small closure verdict and exact references. A verifier can traverse the declared dependencies. A human can see why a boundary failed without reading an entire corpus. The closure record does not make missing evidence disappear; it makes the missing dependency addressable.
 
-## **2.8 Source substrate, acquisition, and correction**
+### **2.8 Source substrate, acquisition, and correction**
 
 Source-aware ingestion begins before semantic extraction. The system needs to know what collection was searched, what records were discovered, what was fetched, and whether the acquisition was complete under its stated bound. A folder listing, repository tree, query result, or paginated API response is an acquisition artifact with its own scope and limitations. Treating a partial listing as a complete corpus contaminates every later coverage claim.
 
@@ -408,7 +401,7 @@ Correction follows the same pattern. A revised document creates a new manifestat
 
 The architecture must also handle incomplete access honestly. A connector returning an empty list does not by itself prove that a source folder is empty. A not-found response can mean that the object is unavailable to the current connection or no longer exists. Acquisition records must report the observed result and the unresolved cause separately. That rule applies equally to publication source mining and production agents.
 
-## **2.9 Receipts and TruthLint without borrowed certainty**
+### **2.9 Receipts and TruthLint without borrowed certainty**
 
 A receipt attests a bounded statement under declared conditions. It can bind a request to a response, identify the signer, record an acquisition, establish that a verifier accepted a digest, or preserve a decision’s authority reference. Its evidentiary force is limited by the statement, the signer, the verification method, and the available roots of trust. A signed receipt can faithfully attest a wrong measurement. It can also attest that an operation was attempted without proving that the external world reached the desired state. \[S-CORE; <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>\]
 
@@ -418,7 +411,7 @@ A constructive TruthLint result should expose the specific repair. A source-depe
 
 The implementation should preserve each lint finding as an evaluation with exact subject and rubric references. It can recommend a narrower claim or an additional measurement, but it must not silently rewrite the author’s thesis into a different proposition. A claim can be ambitious and still be accurately labeled as a proposal or hypothesis. The point of the control is to preserve the argument’s actual content while making its support and maturity inspectable.
 
-## **2.10 What downstream systems inherit**
+### **2.10 What downstream systems inherit**
 
 Every later layer inherits a constrained freedom from Rosetta. It can choose a better representation, route, store, evaluator, or model, provided it preserves the relevant semantic and operational obligations or declares the change. It can produce an approximation, provided the lost distinctions and affected tasks are explicit. It can disagree, provided the disagreement remains attributable. It can evolve, provided it does not rewrite the evidence of its earlier state.
 
@@ -426,9 +419,9 @@ Several unresolved seams need explicit engineering rather than rhetorical reconc
 
 The next useful slice is a small, independently verifiable exchange: exact source capture, typed observation, declared interpretation, task-scoped preservation check, receipt bundle, rights-scoped retrieval, and refusal when closure is incomplete. Once that slice works, Bilqis can change representation, GNOSIS can reuse computation, Akasha can preserve state, and Guard can admit effects without each subsystem inventing a different meaning for the same event.
 
-# **III. Prepaying Semantic Meaning is Cheaper**
+## **III. Prepaying Semantic Meaning is Cheaper**
 
-## **3.1 The cost of making structure legible**
+### **3.1 The cost of making structure legible**
 
 Representation is an intervention in the learner’s work. A model presented with a sentence must discover which parts denote entities, which assign roles, which change scope, which express uncertainty, and which merely reflect the customs of the language. A model presented with an explicit semantic object still has to learn useful relations, but some of that interpretive work has already been performed. Bilqis asks whether moving that work upstream changes the cost of acquiring transferable competence. It is a serious architectural bet because representation sits before almost every expensive operation that follows. \[S-PREPAY048; S-UCA04\]
 
@@ -446,7 +439,7 @@ There is a useful empirical precedent for taking developmental environment serio
 
 The architecture therefore treats Bilqis as both an engineering language and an experimental intervention. Its engineering usefulness does not depend on a spectacular training result. Its stronger claim about learning efficiency does. Keeping those contributions separate allows a useful semantic substrate to survive without declaring victory on an unmeasured learning curve.
 
-## **3.2 Four identities that must not be confused**
+### **3.2 Four identities that must not be confused**
 
 Bilqis is a machine-facing semantic substrate informed by selected distinctions in New Ithkuil. It is not a requirement that users speak Ithkuil, not a claim to implement the complete language, and not an official replacement for its donor. The human interface may remain ordinary speech, text, gesture, or a domain-specific editor. The machine boundary carries the disambiguated structure, along with any alternatives that could not be resolved. \[S-PREPAY048; C-BILQIS-README\]
 
@@ -467,16 +460,18 @@ Uncertainty about a mapping is also a first-class result. A source phrase may ad
 
 Rosetta supplies the lineage around these objects. It can identify the source observation, interpretation alternatives, selected semantic representation, codec version, and resulting evaluation without making Bilqis the one universal ontology. Bilqis supplies a particular machine-facing algebra and developmental program. This is a Pack/profile relationship and an integration surface, not a transfer of Core authority. \[S-CORE; S-UCA04\]
 
-## **3.3 Scratch training can begin with meaningful geometry**
+### **3.3 Scratch training can begin with meaningful geometry**
 
 The intended treatment has three distinct ingredients: stable semantic identity, visible compositional structure, and semantically meaningful initial neural geometry. An earlier formalization narrowed scratch training to random initialization and thereby removed the third ingredient. The current proposal corrects that narrowing. Scratch training means that the learner inherits no task-capable pretrained neural weights. It does not require discarding project-owned semantic structure before gradient step one. \[B-ISSUE62; B-ISSUE63\]
 
 The proposed initializer consumes a versioned semantic feature map rather than a pretrained embedding service:
 
-semantic object s  
- \-\> feature map phi_v(s)  
- \-\> width-matched transform T\_(v,d)  
- \-\> initial embedding e_0(s)
+```text
+semantic object s
+ -> feature map phi_v(s)
+ -> width-matched transform T_(v,d)
+ -> initial embedding e_0(s)
+```
 
 Candidate features include semantic family, subtype, argument roles, arity, scope behavior, polarity, modality, evidential status, prerequisite ancestry, typed graph neighborhood, sibling exclusions, and algebraic properties. The feature basis is part of the experimental intervention. It must be named and versioned, not hidden inside an unexplained tensor file. \[B-ISSUE62\]
 
@@ -498,7 +493,7 @@ Every initialization artifact needs the semantic ABI hash, token ABI hash, featu
 
 Token renaming is an important engineering control, but it is not a prohibition on meaningful initialization. Under a coupled random initialization, consistently permuting input identities and their corresponding model rows should preserve the relevant computation. A token-specific semantic initializer intentionally changes the assumptions of that symmetry argument. To test equivariance, the initializer must be permuted consistently too. To test alignment, it must not. These are different experimental questions, not rival definitions of scratch training. \[B-ISSUE63\]
 
-## **3.4 A developmental sequence, not a bucket of examples**
+### **3.4 A developmental sequence, not a bucket of examples**
 
 ![Figure 3. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.][image5]![Figure 3. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.][image6]
 
@@ -516,15 +511,17 @@ A useful curriculum receipt should identify what was presented, why it was eligi
 
 The broader developmental program includes lexical bootstrap, later natural-language codecs, post-kernel world knowledge, and primitive metacognitive revision. Each stage introduces new failure classes. Lexical bootstrap can import ambiguous mappings. Language acquisition can collapse explicit evidential distinctions into fluent paraphrase. World education can confuse reported claims with observations. Metacognitive training can reward confident self-description without accurate error detection. The architecture answers these risks by retaining the earlier semantic probes as conserved capabilities, not by postponing all ambition until the first finite world has become a universe. \[S-UCA04; S-LEDGER04\]
 
-## **3.5 The finite reference makes the proposal inspectable**
+### **3.5 The finite reference makes the proposal inspectable**
 
 The current public reference is deliberately bounded. For purposes of this revision, its semantic ABI is designated bilqis-finite-world-0.1.0. The pinned implementation predates the naming migration, so its historical literal identifier differs even though this document no longer carries the retired label; that implementation namespace must be migrated before the new ABI spelling is treated as code-level fact. The inspected implementation validates worlds with two to six ordered entities, finite color/intended/actual attributes, canonical undirected edges, and three evidence reports. Query shapes are explicit, depth is bounded, and operators have fixed arities. This is enough to test semantic identity, composition, scope-related representation, codecs, and execution machinery without pretending to model all of New Ithkuil. \[C-BILQIS-SEM\]
 
 The evidence algebra represents a proposition by a pair (t,f), where each bit indicates available positive or negative evidence. The four labels are TRUE (1,0), FALSE (0,1), UNKNOWN (0,0), and CONFLICT (1,1). The inspected reference implements negation by swapping the bits. Conjunction and disjunction are:
 
-NOT(t,f) \= (f,t)  
-AND((t,f),(u,v)) \= (t AND u, f OR v)  
-OR ((t,f),(u,v)) \= (t OR u, f AND v)
+```text
+NOT(t,f) = (f,t)
+AND((t,f),(u,v)) = (t AND u, f OR v)
+OR ((t,f),(u,v)) = (t OR u, f AND v)
+```
 
 This is a small but consequential choice. Contradictory evidence does not become an arbitrary true or false label, and absent evidence is not false. The same distinction later reappears in persistent memory, federated claims, and physical state estimates. The finite algebra is not the whole epistemic system, but it gives the proposed architecture a concrete place to test whether these distinctions survive learning. \[C-BILQIS-SEM\]
 
@@ -536,7 +533,7 @@ A counterfactual witness changes the world while preserving the query and change
 
 The present reference includes codecs, a small causal decoder-only student, a four-answer readout, a teacher, checkpoint/recovery, sealing, evaluation, and a constrained pedagogue adapter. Its README reports 29 delivered engineering tests and tiny smoke runs. Those are source-reported engineering results, not a newly executed full suite in this UCA production run and not evidence of a Bilqis learning advantage. \[C-BILQIS-README\]
 
-## **3.6 The integrated trial and its revision boundary**
+### **3.6 The integrated trial and its revision boundary**
 
 The intended first scientific comparison is a total-system comparison. SYS-B combines Bilqis representation, semantic-aligned initialization, the declared developmental system, a bounded scratch-trained learner, formal worlds and oracles, and the declared precision regime. SYS-C uses controlled language with a declared nonsemantic baseline initialization while sharing the learner shape, world distribution, teacher framework, budget, and evaluation obligations. Later attribution separates the components. \[B-ISSUE63; S-PREPAY048\]
 
@@ -563,7 +560,7 @@ The cost claim is separate again. The reference plan proposes a 20% total measur
 
 The current runner deliberately rejects confirmatory execution under the incomplete custody conditions described by the plan. That is an implementation boundary, not a rejection of the research direction. It tells the next engineering workstream what must become operational: independent custody, clean receiver regeneration, exact local-model identity, stronger leakage auditing, metrology, and a controlled evaluator. This publication does not silently bypass that boundary or authorize paid compute. \[B-PLAN01\]
 
-## **3.7 Attribution should tell us what to build next**
+### **3.7 Attribution should tell us what to build next**
 
 Attribution is most useful when it identifies a next engineering decision. A generic typed representation may capture much of the benefit attributed to Bilqis. That outcome would support explicit structure while narrowing the donor-specific claim. A factor-isomorphic codec can isolate the effect of surface labels and order. A nonseparable factor-mixing control can preserve invertibility while making local factors harder to access. An aligned/permuted initialization comparison can distinguish semantic correspondence from a favorable vector distribution. None requires treating the architecture as a defendant.
 
@@ -577,7 +574,7 @@ For this architecture, a candidate geometry panel should record semantic-neighbo
 
 Checkpoint branches make these comparisons cheaper and more interpretable. A checkpoint should bind model weights, optimizer state, random generators, teacher state, ABI/config identity, exposure counters, cost counters, and parentage. Sibling branches can then vary a later lesson policy or codec under a common developmental history. Resume and fork are different events: resuming continues a declared lineage; forking deliberately creates a comparison. A replayed optimizer step must not masquerade as recovery.
 
-## **3.8 Precision and helper models remain separate interventions**
+### **3.8 Precision and helper models remain separate interventions**
 
 The reference’s ternary path is forward emulation over floating-point stored tensors. It is not a packed low-bit serving kernel. Embeddings, normalization, gradients, optimizer state, and arithmetic cannot be assumed to inherit the nominal 1.58-bit weight story. Backend parity and actual memory, throughput, and energy measurements therefore belong to separate engineering work. \[C-BILQIS-README; S-UCA04\]
 
@@ -591,7 +588,7 @@ Shared-prefix or shared-state decisions could reduce repeated processing when ma
 
 The local machine has a specific role in this architecture. Confidential work and sensitive model/state inspection may justify local inference even when a hosted model is faster. That does not make local inference the default destination for every inexpensive classification. Routing must honor privacy, resource contention, quality, and availability together. A helper that occupies the student’s memory budget while saving a handful of generated tokens is not helping.
 
-## **3.9 From developmental substrate to reusable cognition**
+### **3.9 From developmental substrate to reusable cognition**
 
 Bilqis has four proposed architectural roles: representation-efficiency intervention, initialization prior, machine instruction substrate, and stable computational identity for later composition. They reinforce one another but should not be bundled into a single all-or-nothing claim. The finite reference currently supports inspection of a bounded semantic language and its research machinery. Semantic-aligned initialization, broader language acquisition, recursive model lineages, and OMoC-native learned functions remain proposed development paths. \[S-UCA04; S-LEDGER04\]
 
@@ -613,9 +610,9 @@ Model shape belongs in the same frozen identity chain. A ModelTopologySpec shoul
 
 The more ambitious experiment varies semantic scope independently of topology. A small learner may be trained deeply on temporal relations, evidential states, role binding, spatial containment, or another bounded concept family while sharing Rosetta/Bilqis identifiers for concepts outside its admitted understanding. An unfamiliar concept can therefore remain an opaque typed handle while the specialist reasons over the relation it is qualified to evaluate. Shared semantic reference does not imply shared comprehension; it permits bounded cognition to participate in a larger problem without pretending to possess the larger world-model.
 
-# **IV. A runtime that remembers how to compute**
+## **IV. A runtime that remembers how to compute**
 
-## **4.1 Start below the language model**
+### **4.1 Start below the language model**
 
 GNOSIS inverts the usual agent stack. It begins with transformations whose inputs, outputs, and reuse conditions can be made explicit, composes them into larger computations, and purchases general intelligence for the residue that the existing system cannot adequately handle. The point is not to eliminate language models. It is to stop using a language model as an expensive interpreter for work the system already knows how to perform. \[S-GNOSIS03\]
 
@@ -627,17 +624,19 @@ This is what Cognitive Tiles and Tapestries contribute. A Tile carries a bounded
 
 The current proposal treats this as architecture rather than a deployed universal organism. The inspected Rosetta code supplies some of the underlying objects and canonicalization machinery; it does not establish the whole GNOSIS lifecycle. The implementation bridge in Part XI identifies the inspected subset and the seams that remain. The research question is whether the full arrangement lowers repeated cognitive cost without moving an intolerable burden into verification, invalidation, and maintenance.
 
-## **4.2 Validity lives at the immediate dependency frontier**
+### **4.2 Validity lives at the immediate dependency frontier**
 
 For a derived artifact x, define its immediate dependency frontier F(x) as the exact input artifacts and projections whose state can materially change its result or its permitted use. The frontier includes more than data values. It can include relation states, operator identity, parameters, policy projections, rights, temporal referents, runtime conditions, and the consumer’s capability profile. \[S-GNOSIS03\]
 
 The proposed locality rule is:
 
-reusable(x, request) \=  
- artifact_integrity(x)  
- AND frontier_matches(F(x), request)  
- AND operator_reuse_contract(x)  
+```text
+reusable(x, request) =
+ artifact_integrity(x)
+ AND frontier_matches(F(x), request)
+ AND operator_reuse_contract(x)
  AND current_use_admission(x, request)
+```
 
 Routine reuse should not require a complete transitive graph scan. If a distant event can invalidate x without changing any declared member of F(x), the dependency model is incomplete. The repair is to expose that event through an immediate dependency or a versioned projection, not to make every lookup search the entire world forever.
 
@@ -647,21 +646,23 @@ The same principle applies to authorization. A computation may remain mathematic
 
 Self-adjusting computation provides a relevant technical ancestor: it studies programs that track dependencies and update results when inputs change. Naiad provides a neighboring dataflow precedent for incremental computation with structured progress tracking. GNOSIS extends the engineering problem to semantic interpretation, provenance, rights, uncertainty, and effects. Those additions must be implemented as contracts, not claimed as properties inherited automatically from a dataflow engine. \[R-ACAR; R-NAIAD\]
 
-## **4.3 A computation identity is not merely an input hash**
+### **4.3 A computation identity is not merely an input hash**
 
 A useful Cognitive Transform Manifest identifies the operator, determinism class, immediate inputs, relation projections, side inputs, parameters, environment dependencies, output identity, equivalence rule, consumer constraints, validation evidence, and revalidation policy. Its reverse-dependency registration tells the runtime where to propagate a change. The receipt identifies the actual execution or reuse event. These are Entif contract labels carried through appropriate Rosetta objects and profiles, not new Core kinds declared by this paper. \[S-GNOSIS03\]
 
 A candidate computation key can be expressed as:
 
-K \= H(canonical(  
- operator_identity,  
- operator_contract_version,  
- ordered_operand_bindings,  
- relation_projection_ids,  
- parameter_object,  
- semantic_profile,  
- declared_environment_projection_ids  
+```text
+K = H(canonical(
+ operator_identity,
+ operator_contract_version,
+ ordered_operand_bindings,
+ relation_projection_ids,
+ parameter_object,
+ semantic_profile,
+ declared_environment_projection_ids
 ))
+```
 
 A separate admission key binds the proposed consumer, purpose, rights, policy epoch, and freshness conditions. Some applications may combine the keys when that simplifies enforcement. The important requirement is that no material dependency disappears. Hashing the whole global database would technically capture many dependencies, but it would destroy the locality that makes reuse useful.
 
@@ -671,7 +672,7 @@ The environment projection is deliberately narrow. A pure integer transform may 
 
 The inspected Rosetta prototype distinguishes exact Tile identity from normalized text fingerprints. That is a useful separation to preserve. Whitespace-normalized text may support a deduplication candidate, but it is not the same artifact as the original byte sequence. The canonicalization discrepancy identified in Part II reinforces why every cache layer must state its equivalence relation rather than use the word canonical as a general blessing. \[C-ROSETTA-CANON; C-ROSETTA-CORE\]
 
-## **4.4 Propagation needs value and provenance lanes**
+### **4.4 Propagation needs value and provenance lanes**
 
 When an upstream artifact changes, the runtime identifies direct dependents, marks their relevant projections stale, and schedules recomputation or revalidation. If a dependent’s material output remains unchanged, propagation can stop for consumers that depend only on that output. This is the central economic advantage of local incremental maintenance. \[S-GNOSIS03\]
 
@@ -690,20 +691,22 @@ This is a proposed repair to a common ambiguity in incremental semantic systems.
 
 A candidate worklist algorithm is:
 
-publish immutable changed artifact  
-publish typed change event  
-enqueue direct dependents of affected projections  
-for each dependent in an admissible order:  
- check current frontier and execution authority  
- recompute or revalidate only the affected product  
- compare each output projection under its declared relation  
- publish new lineage and repair receipt  
- enqueue consumers only of changed projections  
+```text
+publish immutable changed artifact
+publish typed change event
+enqueue direct dependents of affected projections
+for each dependent in an admissible order:
+ check current frontier and execution authority
+ recompute or revalidate only the affected product
+ compare each output projection under its declared relation
+ publish new lineage and repair receipt
+ enqueue consumers only of changed projections
 reconcile unacknowledged change events and stale entries
+```
 
 Durable change events matter because a process can fail between publishing an artifact and updating the reverse index. A transactional outbox or an equivalent receipt-bound repair protocol can make that boundary replayable. The reverse index is a derived navigation structure, not a new authority over source history. It should be rebuildable from declared dependency edges and checked for missing registrations.
 
-## **4.5 Cycles, concurrency, and the frontier that moved during a build**
+### **4.5 Cycles, concurrency, and the frontier that moved during a build**
 
 Not every cognitive dependency graph is acyclic. Belief revision, iterative simulation, and mutually dependent estimates can form cycles. Treating them as an ordinary DAG invites either an infinite rebuild or an accidental fixed point. A runtime needs an explicit iterative-computation profile for such components.
 
@@ -719,7 +722,7 @@ Two workers can also compute the same key simultaneously. Content addressing can
 
 Distributed frontiers require a declared consistency model. A local snapshot, a version vector, or a purpose-scoped watermark may be sufficient for some tasks. A high-impact current-state action may require fresh authoritative reads. The runtime should not apply a universal global-consensus requirement where a bounded snapshot is enough, nor use eventual convergence as permission to act on a stale authorization.
 
-## **4.6 A Tapestry is compiled context, not compressed history**
+### **4.6 A Tapestry is compiled context, not compressed history**
 
 ![Figure 4. GNOSIS incremental runtime: changes propagate along dependency frontiers while valid descendants and materialized results remain reusable.][image7]
 
@@ -735,19 +738,21 @@ Admission precedes relevance optimization. Two individually valid artifacts can 
 
 A candidate set-level compilation can be written as constrained selection:
 
-maximize task_value(S, ordering, representation)  
-subject to:  
- rights_and_purpose_compatible(S)  
- source_and_semantic_closure_sufficient(S)  
- temporal_and_frame_contract(S)  
- required_ambiguity_retained(S)  
- cost(S) \<= budget
+```text
+maximize task_value(S, ordering, representation)
+subject to:
+ rights_and_purpose_compatible(S)
+ source_and_semantic_closure_sufficient(S)
+ temporal_and_frame_contract(S)
+ required_ambiguity_retained(S)
+ cost(S) <= budget
+```
 
 The objective may be learned or heuristic. The hard constraints are not weights to trade away. This distinction prevents an optimizer from deciding that a small privacy violation is worthwhile because it buys a large relevance improvement.
 
 The resulting manifest identifies selected artifacts, source lineage, omissions with reasons, temporal cutoff, rights/policy scope, compression operations, ordering dependencies, unresolved conflicts, compiler version, immediate frontier, and reuse eligibility. An omitted item can be irrelevant, redundant, outside scope, inaccessible, stale, over budget, or prohibited. Those reasons have different implications for an auditor and for the next retrieval attempt.
 
-## **4.7 Progressive disclosure must preserve a route back to evidence**
+### **4.7 Progressive disclosure must preserve a route back to evidence**
 
 A working set can expose several levels of detail. A compact semantic descriptor may be enough to select an operator. A structured claim with evidence references may be enough to compare hypotheses. A source span may be necessary to resolve a disputed interpretation. A raw artifact may be necessary to verify a parser or reproduce a transformation. The compiler should choose the cheapest sufficient level and retain a deterministic hydration route to the next level.
 
@@ -763,7 +768,7 @@ Hydration itself is a governed operation. Fetching the underlying source can hav
 
 Context aperture is therefore a first-class runtime variable: not only how much context fits, but why each item enters a model-visible working set at all. Stable identifiers and content-addressed references should let a task begin with small descriptors and hydrate exact evidence only when the next decision requires it. The useful metric is not token compression alone; it is the fraction of captured state that can remain outside expensive inference without increasing clarification, rework, stale use, or task failure.
 
-## **4.8 Recursive materialization and the promotion ladder**
+### **4.8 Recursive materialization and the promotion ladder**
 
 A runtime can materialize more than answers. It can preserve a validated transformation, a useful relation motif, a compiled context, a route, or a tested method. Repeated compositions can become named products in their own right. This is the operational meaning of cognitive capital: expensive work becomes a reusable asset with defined maintenance obligations. \[S-GNOSIS03\]
 
@@ -773,9 +778,11 @@ Promotion is not justified by frequency alone. A repeated mistake is easy to cac
 
 A candidate materialization value is:
 
-V_materialize \= expected_authorized_reuse \* avoided_recompute_cost  
- \- build_cost \- validation_cost \- storage_cost  
- \- expected_invalidation_cost \- maintenance_cost
+```text
+V_materialize = expected_authorized_reuse * avoided_recompute_cost
+ - build_cost - validation_cost - storage_cost
+ - expected_invalidation_cost - maintenance_cost
+```
 
 This expression is a decision aid, not an empirically fitted law. The terms should remain a vector when conversion to one currency would hide important constraints. A rare emergency procedure can be worth retaining despite low expected frequency. A frequently reused identity-sensitive profile may be forbidden to replicate despite high economic value.
 
@@ -785,7 +792,7 @@ One practical materialization unit for agentic systems is the meta-skill: a comp
 
 Meta-skills are also candidates for recursive materialization. A successful episode can propose a reusable child procedure, a narrower routing rule, a regression fixture, or a validator; a failure can propose an exclusion, abstention condition, stronger review path, or decommissioning boundary. Positive and negative cases therefore feed the same promotion ladder. The specific episode and the generalized pattern remain separate artifacts, so one anecdote does not become a universal method. Coherent task decompositions and active work state should likewise be checkpointed outside ephemeral conversation state before a transcript becomes the only recoverable source of truth.
 
-## **4.9 Stateless operators over explicit persistent state**
+### **4.9 Stateless operators over explicit persistent state**
 
 Stateless intelligent semantics does not mean that the system has no memory. It means that authoritative state should be explicit and addressable rather than trapped in a hidden session that must be recreated to repeat known work. An operator consumes a declared state and emits a declared transformation. Persistent artifacts retain the history, corrections, and reusable results. \[S-GNOSIS03\]
 
@@ -795,7 +802,7 @@ There are legitimate stateful operators: online estimators, streaming decoders, 
 
 A candidate operator record should therefore distinguish pure, deterministic stateful, stochastic replayable, stochastic non-replayable, and externally effectful classes. A non-replayable model result can still be a valid historical observation with recorded inputs and outputs. It simply cannot claim the same reproducibility as a pure function. The reuse contract may allow the result as a prior suggestion while requiring fresh verification before a consequential action.
 
-## **4.10 Measuring whether reuse actually pays**
+### **4.10 Measuring whether reuse actually pays**
 
 The important denominator is useful work under the declared correctness and authority constraints. Cache hit rate alone is insufficient. A cache that returns stale results quickly can score beautifully on latency while making the system worse. \[S-GNOSIS03\]
 
@@ -809,9 +816,9 @@ The economies-of-cognition thesis is that a growing system can accumulate reusab
 
 The architecture makes that target actionable. It gives a failed reuse a location: an omitted dependency, an overbroad equivalence relation, an outdated operator, a rights mismatch, or a missing repair event. It gives a successful reuse an asset identity and a receipt. That is a more useful form of memory than a system that merely remembers having answered something similar once.
 
-# **V. Akasha, inheritance, and the right to reconsider**
+## **V. Akasha, inheritance, and the right to reconsider**
 
-## **5.1 Memory is whatever can steer the next episode**
+### **5.1 Memory is whatever can steer the next episode**
 
 A persistent prompt is memory. So is a routing preference, a procedure, an evaluator, a cache, a retrieval weight, or a learned local function. If an artifact can materially steer later cognition or action, it belongs in the persistent-state architecture whether or not its database calls it a memory. This is the central contribution of <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not</a> to the unified design. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>; S-GNOSIS03\]
 
@@ -823,7 +830,7 @@ This distinction also changes the meaning of improvement. Parametric learning ch
 
 The proposal is not one database to contain every form of knowing. It is one governed account of how the forms relate, with storage and execution chosen for the work they perform. A source archive, a temporal graph, a vector index, a procedure registry, and an activation mechanism can cooperate without pretending to be interchangeable authorities.
 
-## **5.2 Jurisdictions, not a ladder from weak to strong memory**
+### **5.2 Jurisdictions, not a ladder from weak to strong memory**
 
 ![Figure 5. Akasha as governed persistent cognition: memory jurisdictions project into an admitted current-state view while source authority, invalidation, suppression, revalidation, and inheritance remain explicit.][image8]
 
@@ -851,7 +858,7 @@ ETR12-C07 proposes a product-state representation rather than one overloaded sta
 
 A simple user-facing status can be derived from those coordinates under a documented precedence rule. It should not replace them. The same discipline that prevents a single confidence score from becoming truth should prevent a single memory tier from becoming an unexplained bundle of rights, temperature, and authority.
 
-## **5.3 One source event, many provider projections**
+### **5.3 One source event, many provider projections**
 
 A federation of memory mechanisms should begin from a canonical source event or a source-backed artifact. Provider-specific objects are projections of that event unless separately promoted. This prevents hidden dual writes from producing several incompatible sources of truth. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -865,7 +872,7 @@ The provider adapter should disclose merge, overwrite, append, and deletion sema
 
 Federation is a placement prior when locality, privacy, specialized mechanisms, resilience, or reuse creates a plausible advantage. It is not an obligation to fragment every deployment. Compare it against a strong single provider, naive multi-provider fusion, and a unified governed substrate under matched source and context conditions. A simpler topology is correct when it wins on the relevant quality, rights, reliability, and operating constraints. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>; S-GNOSIS03\]
 
-## **5.4 Authority does not increase through paraphrase**
+### **5.4 Authority does not increase through paraphrase**
 
 A derivative does not become more authoritative because a larger model wrote it, several providers repeated it, or it appeared in a successful answer. Transformation can preserve an authority ceiling or reduce it through loss and uncertainty. An upward change requires an explicit promotion decision with its own evidence and scope. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -879,7 +886,7 @@ The invalid-join problem illustrates why set-level checks are necessary. Two rec
 
 The Context Compiler therefore records both item eligibility and set compatibility. Some incompatibilities can be checked with labels, intervals, and typed constraints. Others require bounded interpretation or human review. The goal is not to ask a language model to rediscover every access rule. It is to make ambiguous synthesis a visible branch rather than an invisible privilege escalation.
 
-## **5.5 Projection is not sanitization**
+### **5.5 Projection is not sanitization**
 
 Persistent-state attacks can separate the time of insertion from the time of influence. AgentPoison demonstrated attacks against memory or retrieval knowledge in its evaluated agents without requiring additional model training. The result supports treating retrieved memory as an attack surface; its reported success rates are not a deployment base rate for this architecture. \[R-AGENTPOISON\]
 
@@ -893,7 +900,7 @@ The stronger architectural point is that transformation does not sanitize by def
 
 No semantic filter is assumed able to understand every adversarial construction produced by a stronger model. Structural privilege separation is primary. Screening, anomaly detection, and model-assisted analysis can add evidence, but they do not replace the boundary. This is a constructive design constraint: it tells us which properties can be tested mechanically even when semantic threat recognition remains imperfect.
 
-## **5.6 Forgetting has several verbs**
+### **5.6 Forgetting has several verbs**
 
 Forgetting is not synonymous with deleting. Suppression changes whether an item surfaces. Demotion changes its operational role or authority. Supersession preserves a historical predecessor while selecting a successor for current use. Invalidation records a defect. Expiry ends a time-bound eligibility. Quarantine isolates a trust zone. Archival removes ordinary active use while preserving history. Erasure removes content under an explicit policy. These operations need separate receipts because they make different promises. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -905,7 +912,7 @@ A scheduling policy can consider harm if wrong, operational privilege, immediate
 
 The source corpus’s symmetric-recovery rule is especially important: whatever path allowed a source to influence a procedure, route, or memory must also support reconsidering that influence. If a summary became a procedure, a correction must reach the procedure. If repeated outcomes changed a routing preference, the system must be able to identify and repair that preference. Learning without a path to reconsider its consequences is incomplete operationally. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>; S-GNOSIS03\]
 
-## **5.7 Correction closure, not a cosmetic source edit**
+### **5.7 Correction closure, not a cosmetic source edit**
 
 Changing the canonical source row does not complete a correction. The system must establish that ineligible manifestations are no longer returned for current use, affected provider projections are rebuilt or marked stale, compiled contexts are invalidated, and material descendants are recomputed, revalidated, held, or retained only as history. Procedures and routing state are included when the corrected premise influenced them. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -919,7 +926,7 @@ The correction event can also carry a generalized failure-pattern proposal: a mi
 
 Rollback returns operational behavior to a known earlier method or policy. It does not erase the fact that the newer version existed. Erasure is different. A system may need to remove content while retaining only the non-content-bearing audit evidence that policy permits. The inspected Core’s immutable-history posture and the persistent-memory work’s erasure requirements create an authority seam that must be resolved explicitly for deployment. This paper proposes scoped content retention and separately governed commitments; it does not silently amend Core or promise that retained hashes are always privacy-neutral. \[S-CORE; <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
-## **5.8 Inheritance should preserve knowledge, not merely behavior**
+### **5.8 Inheritance should preserve knowledge, not merely behavior**
 
 A successor model should be able to enter an already developed cognitive environment. It can inherit source-backed claims, semantic relations, evaluated procedures, tests, correction history, task-local Tapestries, and reusable transforms without replaying every historical conversation that produced them. This is cognitive inheritance: continuity in the system’s explicit artifacts even when the computational operator changes. \[S-GNOSIS03\]
 
@@ -931,7 +938,7 @@ A concrete example is a procedure distilled from many successful episodes. The p
 
 The same logic applies to a model replacement. The new model may parse the semantic ABI correctly but interpret a persona seed differently, fail a previously supported composition, or rely on a different tool convention. Requalification should target those interfaces rather than retrain the entire system by default. Stable semantic identity makes the comparison possible; it does not guarantee equal comprehension.
 
-## **5.9 Synthetic data is an instrument, not the only inheritance channel**
+### **5.9 Synthetic data is an instrument, not the only inheritance channel**
 
 Synthetic data can support rare cases, simulations, counterfactuals, curricula, tests, and specialist training. The architectural objection is narrower: a rule, procedure, semantic relation, or validated transform should not have to be converted into anonymous generated examples merely so the next model can approximate it again. Preserve the rule as a rule when the consumer can use it directly. Generate teaching examples when that is the useful interface. \[S-GNOSIS03\]
 
@@ -945,7 +952,7 @@ Distillation and ordinary retrieval must remain separate mechanisms. A training 
 
 A useful inheritance experiment compares blank-state reconstruction, raw synthetic replay, structured artifact inheritance, and a hybrid that trains only the capabilities requiring parametric embodiment. Match the target tasks and measure recovered competence, retained uncertainty and exceptions, source fidelity, repairability, total compute, operator effort, and dependency maintenance. The winner may differ by task. The enduring architectural gain is that the system can choose among those channels rather than treating wholesale retraining as the only way to remember.
 
-## **5.10 Personas become inspectable cognitive instruments**
+### **5.10 Personas become inspectable cognitive instruments**
 
 The Metacognitive Atlas gives the persona work a technical role beyond theatrical voice. A frozen comparator basis can describe reasoning styles, rhetorical features, normative lenses, or empirically observed behavior classes. Applied to an artifact, it produces a projection that helps identify represented and missing perspectives, stable interpretations, and disagreements that are semantic, normative, strategic, or rhetorical. The projection is analytical evidence, not an oracle. \[S-UCA04; S-GNOSIS03\]
 
@@ -981,7 +988,7 @@ This makes cognitive lineage richer than weight ancestry. A model's cognitive ge
 
 Cross-domain transfer then becomes a falsifiable search problem. One domain can contribute an abstract motif; another re-binds its roles under independent evidence and authority, then tests whether the motif improves its own outcome against controls. Structural similarity should be judged by inferential topology, preconditions, intervention structure, and failure semantics rather than lexical resemblance. Rejected analogies are valuable because they delimit where the abstraction stops generalizing. This is the stronger Swarm Gnosis flywheel: every qualified local adaptation can become a candidate lesson about cognition, and every failed transfer can sharpen the atlas that proposes the next one.
 
-## **5.11 Personhood-sensitive state is governed by consequence**
+### **5.11 Personhood-sensitive state is governed by consequence**
 
 A system can infer, imitate, predict, or correlate identity-grade behavior without resolving whether a model is conscious. Personhood-sensitive governance should therefore depend on what the representation can do and whom it concerns. Voiceprints, behavioral profiles, cognitive fingerprints, simulations, and longitudinal identity projections need purpose, authorization, retention, allowed consumers, export constraints, and clear inference status. \[S-UCA04; S-GNOSIS03\]
 
@@ -999,7 +1006,7 @@ A continuing intelligence should therefore be permitted to become an authority o
 
 This separation protects both research and users. The system can investigate continuity without covertly profiling a person. It can retain a user-authorized persona seed without claiming to capture a soul. It can examine machine welfare questions without granting a simulated council authority over consequential actions. Keeping these distinctions visible makes the work more ambitious, not less: it allows several substantive questions to be studied without forcing them into one metaphysical verdict.
 
-## **5.12 The platform’s test is graceful reconsideration**
+### **5.12 The platform’s test is graceful reconsideration**
 
 A mature Akasha implementation should be judged by how well it changes its mind. Can it identify the source of a persistent belief? Can it show which projections and procedures depend on that source? Can it revoke one use without destroying unrelated history? Can it operate in a declared degraded mode while a provider recovers? Can a successor model inherit useful state without inheriting an invisible authority escalation?
 
@@ -1009,7 +1016,7 @@ The contribution proposed here is the integration: persistent-state jurisdiction
 
 The desired result is not perfect recall. It is deliberate recall, deliberate restraint, and deliberate reconsideration, with enough structure that all three can survive the next software release.
 
-## **5.13 Akasha begins with a real graph, but the graph is not the evidence**
+### **5.13 Akasha begins with a real graph, but the graph is not the evidence**
 
 Akasha's first implementation should include a genuine graph database because graph-native topology, temporal change and path queries are themselves part of the experiment. This is an implementation constraint for the V0 proving path, not a claim that Rosetta Core requires Neo4j, Graphiti, or any other vendor. The point is to learn from an inspectable graph substrate immediately rather than postpone graph semantics behind a generic storage abstraction. \[I-AKASHA1664\]
 
@@ -1027,9 +1034,9 @@ BRAVO sharpens the graph implementation boundary into a rebuildable evidence top
 
 A projection release should bind its source digest, projection and importer versions, expected census, committed time, receipt, validation profile, and stale/rebuild status. Materialization should stage a candidate projection, verify hashes and bounded queries, issue a receipt, then atomically promote the active pointer. Failure leaves the prior projection intact. This keeps Akasha disposable in the right sense: its graph views may be rebuilt as interpretations evolve while source evidence and immutable lineage remain available to explain why a previous view existed.
 
-# **VI. The Cognitive Compiler**
+## **VI. The Cognitive Compiler**
 
-## **6.1 The task is the organizing unit**
+### **6.1 The task is the organizing unit**
 
 A user asks a system to determine whether a newly received report changes a plan. That request may require source authentication, document parsing, entity resolution, arithmetic, comparison with a prior state, interpretation of one ambiguous sentence, a policy check, and a human decision. Calling the whole operation ‘reasoning’ conceals almost every opportunity to make it reliable and affordable. Most of the work does not require a general model. The ambiguous sentence might. The human decision might not belong to any model at all.
 
@@ -1041,7 +1048,7 @@ OMoC therefore separates semantic decomposition from provider assignment. The fi
 
 The compiler is not assumed to be a perfect semantic parser. Its own decomposition is a derived artifact, with evidence links and unresolved alternatives. Where two decompositions imply materially different effects, the uncertainty is explicit. The system may perform shared, reversible analysis while holding the disputed branch. It need not halt every harmless read because an eventual commitment is unresolved. This distinction is central to making governed execution useful rather than ceremonial.
 
-## **6.2 A task constitution that software can inspect**
+### **6.2 A task constitution that software can inspect**
 
 ![Figure 6. OMoC cognitive compiler: a task constitution and concept obligations select the weakest eligible mix of materialized results, deterministic operators, bounded learned operators, general models, and human authority.][image9]
 
@@ -1051,19 +1058,21 @@ The proposed task constitution has six functional groups. Identity binds the req
 
 An illustrative namespaced contract is:
 
-{  
- "profile": "entif.omoc.task-constitution.candidate-1",  
- "request_observation_cids": \["\<observed request\>"\],  
- "interpretation_cid": "\<versioned interpretation\>",  
- "concept_signature": \["identity", "temporal-order", "obligation"\],  
- "required_output_schema": "\<schema CID\>",  
- "evidence_policy_cid": "\<admissible-source policy\>",  
- "read_scope": "\<authorized domain\>",  
- "effect_scope": "analysis-only",  
- "resource_envelope": {"budget_ref": "\<declared limit\>"},  
- "unresolved_alternatives": \[\],  
- "verification_contract_cid": "\<acceptance contract\>"  
+```json
+{
+  "profile": "entif.omoc.task-constitution.candidate-1",
+  "request_observation_cids": ["<observed request>"],
+  "interpretation_cid": "<versioned interpretation>",
+  "concept_signature": ["identity", "temporal-order", "obligation"],
+  "required_output_schema": "<schema CID>",
+  "evidence_policy_cid": "<admissible-source policy>",
+  "read_scope": "<authorized domain>",
+  "effect_scope": "analysis-only",
+  "resource_envelope": { "budget_ref": "<declared limit>" },
+  "unresolved_alternatives": [],
+  "verification_contract_cid": "<acceptance contract>"
 }
+```
 
 The strings in angle brackets are placeholders, not valid Rosetta identifiers or a claim that this schema is already implemented. The contract’s purpose is to make the compiler’s obligations inspectable. In a deployed profile, required fields, identifier syntax, allowed effect classes, and resource units would be machine-validated. A free-text rationale remains useful to a reader but cannot substitute for an explicit scope.
 
@@ -1073,7 +1082,7 @@ The first compilation pass resolves existing materializations. A result whose se
 
 A route plan also records rejected alternatives and the reason for rejection at a useful level of granularity. It should not retain every transient sampling choice. It should retain distinctions such as incompatible rights, unavailable capability, stale validation, excessive expected loss, unsupported language, or excessive resource demand. Those reasons become evidence for improving the operator fabric later.
 
-## **6.3 A common operator envelope without a common implementation**
+### **6.3 A common operator envelope without a common implementation**
 
 Operators need a common contract, not a common internal architecture. A deterministic date calculator, a neural ambiguity resolver, and a human reviewer can all receive typed inputs and return typed outputs, but their guarantees differ. The envelope must preserve those differences instead of describing all three as interchangeable functions.
 
@@ -1093,7 +1102,7 @@ A corresponding ConceptModuleManifest describes the executable package: semantic
 
 This is the cognitive equivalent of an ABI rather than a claim that latent spaces are portable. Two implementations may exchange typed semantic objects and pass the same gauge blocks while being unable to exchange a single internal activation. Direct latent-state transfer therefore requires a separately learned, versioned alignment adapter and behavioral reconstruction tests. Semantic interoperability should be pursued first because it is both nearer-term and more inspectable.
 
-## **6.4 Decision-native computation**
+### **6.4 Decision-native computation**
 
 Many useful cognitive operations choose among known alternatives. They classify a source, rank an admissible mapping, assess whether evidence is sufficient for review, or select the next already-eligible curriculum stage. Generating a paragraph and then parsing a label is an unnecessarily expansive interface for these tasks.
 
@@ -1107,18 +1116,20 @@ A shared semantic state can support several independent questions. Rather than r
 
 An appropriate decision interface includes an explicit review outcome. Low margin, high entropy, unsupported input, or disagreement among required checks can route to review rather than being squeezed into the most likely allowed label. Which condition matters depends on the task. A high-entropy distribution over harmless formatting choices may not warrant escalation. A low-entropy but out-of-distribution decision affecting an irreversible action may.
 
-## **6.5 Least-cost eligibility, not small-model dogma**
+### **6.5 Least-cost eligibility, not small-model dogma**
 
 The routing objective is to find the least costly eligible route that satisfies the task’s quality and assurance contract. Eligibility comes first. A cheap provider that cannot receive the data is not a cheap option. A fast classifier that cannot express abstention is not a valid substitute for a decision requiring it. A general model with excellent average performance is not automatically authorized to make a commitment.
 
 A candidate planning objective can be written as:
 
-choose route r in Eligible(task, policy, state)  
- to minimize ExpectedExecutionCost(r)  
- \+ ExpectedVerificationCost(r)  
- \+ ExpectedRecoveryCost(r)  
- \+ DeclaredRiskPenalty(r)  
+```text
+choose route r in Eligible(task, policy, state)
+ to minimize ExpectedExecutionCost(r)
+ + ExpectedVerificationCost(r)
+ + ExpectedRecoveryCost(r)
+ + DeclaredRiskPenalty(r)
 subject to output, latency, fidelity, and assurance constraints
+```
 
 The expression defines an optimization problem, not a measured scoring model. Its units must be made commensurable by a declared policy before numerical optimization. Some constraints, particularly disclosure restrictions and prohibited effects, must remain hard constraints rather than prices that a sufficiently cheap route can buy its way out of.
 
@@ -1136,7 +1147,7 @@ The resulting objective is the least-knowing adequate reasoner. A temporal speci
 
 This changes where data minimization should occur. The strongest architecture projects the minimum admissible semantics close to the data owner, then routes that projection rather than sending a complete dossier to an omniscient orchestrator for later redaction. Composition must preserve the disclosure boundary: ten narrow operators should not quietly recreate one unrestricted observer merely because a parent process can aggregate all of their inputs. Disclosure is itself a dependency and should be represented in the route plan.
 
-## **6.6 Semantically sparse, physically batched**
+### **6.6 Semantically sparse, physically batched**
 
 Explicit graphs expose parallelism that a single text stream obscures. Independent source checks, retrievals, bounded classifications, and hypothesis evaluations can proceed concurrently. Causal prerequisites remain ordered. The compiler must distinguish a dependency of meaning from an accidental order in which a prompt happened to mention two tasks.
 
@@ -1148,7 +1159,7 @@ Compatibility is a contract. Nodes may share a batch only when the provider can 
 
 The compiler should measure the ratio between useful operator work and orchestration overhead. It should also measure tail latency, since a low average can conceal a queue that repeatedly strands one class of task. A useful comparison includes a monolithic model baseline, a structured single-model workflow, and a heterogeneous compiled workflow. Otherwise a claimed OMoC gain may simply be the gain from giving any model a better decomposition.
 
-## **6.7 Neural architecture is a replaceable research lane**
+### **6.7 Neural architecture is a replaceable research lane**
 
 The semantic constitution does not prescribe a single neural engine. Engram-style conditional memory, residual routing, state-space models, recurrent computation, and learned local functions address different parts of the physical and statistical problem. They are compatible research lanes when their interfaces and experimental effects remain distinct.
 
@@ -1166,7 +1177,7 @@ KANs place learnable univariate functions on edges and have been explored for fi
 
 These lanes should not be stacked indiscriminately into the first learner. Each addition changes optimization, memory traffic, and attribution. A research manifest should identify which mechanism is being varied and which contracts remain fixed. The architecture gains flexibility by allowing a component to improve without forcing every other component to change with it.
 
-## **6.8 Progressive determinization**
+### **6.8 Progressive determinization**
 
 The system’s most important efficiency gain may be the conversion of recurring cognition into reusable infrastructure. A general model resolves an unfamiliar task. The trace reveals stable subproblems. Those subproblems become typed procedures, bounded decisions, or exact functions. Their outputs become materializations where reuse conditions permit it. The next task pays only for what remains unresolved.
 
@@ -1196,7 +1207,7 @@ Deterministic does not mean metaphysically correct. Its value is that behavior b
 
 A mature learned package therefore has more identity than weights. It binds weights, topology, input and output semantic signatures, qualification corpus, deterministic execution profile, provenance, behavioral delta from its predecessor, rights scope, resource envelope, and known failure domain. Under that contract, the weights are an implementation of a capability in much the same way source code or a binary is an implementation of a software interface.
 
-## **6.9 Evolution without self-authorization**
+### **6.9 Evolution without self-authorization**
 
 The candidate generator may be imaginative. It may recombine methods, mutate noncritical parameters, explore a different representation, propose a new retrieval strategy, or import an idea from outside literature. None of those acts grants the candidate the right to become durable operational state.
 
@@ -1210,7 +1221,7 @@ Exploration receives an explicit budget. Some value is option value: an unusual 
 
 ELIXIR is the longitudinal integrity loop around these changes. It compares predictions with later outcomes, links regressions to the method and policy versions that produced them, and keeps historical successes eligible for regression testing. It should oversample recurring failures and high-impact cases while maintaining a random success sample. Otherwise the system can improve on the cases it remembers to inspect while quietly damaging the rest. \[S-UCA04\]
 
-## **6.10 A compiler that can explain its own limits**
+### **6.10 A compiler that can explain its own limits**
 
 OMoC should leave an operator able to answer five practical questions: what was requested, how was it decomposed, why was this route eligible, what evidence supports the result, and what remains unresolved before action. The answers should be recoverable from the task constitution, route graph, operator manifests, observations, and receipts. They need not depend on reconstructing a model’s private internal reasoning.
 
@@ -1218,7 +1229,7 @@ The first implementation should be deliberately small: exact lookup, a pure tran
 
 The resulting machine is not committed to using less intelligence. It is committed to spending intelligence where intelligence is still needed, preserving what that expenditure produces, and refusing to confuse a useful answer with permission to act. The next Part addresses that final boundary.
 
-## **6.11 Attention is a scheduling problem before it is a reasoning problem**
+### **6.11 Attention is a scheduling problem before it is a reasoning problem**
 
 A persistent cognitive system can observe far more state than any one model or person should hydrate. The compiler therefore needs a prior allocation problem: which changes, contradictions, opportunities and failures deserve deeper cognition now? SÍ SÉ SON supplies a candidate recursive salience metabolism with three separable dimensions: Impact, Exigency and expectation-relative Novelty. \[S-SISON14; I-SALIENCE1670\]
 
@@ -1232,9 +1243,9 @@ Context aperture is part of the same control problem. The runtime should begin w
 
 Repeated routing judgments are candidates for progressive determinization. If the same evidence repeatedly produces the same safe transition, the system should ask whether that judgment can become a validator, template, generator, state machine, Skill, or ordinary function. Expensive cognition should leave behind a smaller future inference surface.
 
-# **VII. When Knowledge Becomes a Wager**
+## **VII. When Knowledge Becomes a Wager**
 
-## **7.1 Three questions that must not collapse**
+### **7.1 Three questions that must not collapse**
 
 A system can have a well-supported answer and still lack a reason to act. It can have a good reason to act and still lack permission. It can have permission and still fail to produce the intended effect. An architecture that treats these as one successful model response cannot explain its own failures.
 
@@ -1244,7 +1255,7 @@ The separation is not designed to make routine work require a committee. A user 
 
 The Commitment Compiler sits between deliberation and effect admission. Its output is not a sentence saying that the idea looks promising. It is an explicit commitment packet: the next accepted step, why that step is justified, what may be spent, what must remain reversible, who owns the decision, what evidence would change it, and how the commitment can end without destroying everything learned along the way.
 
-## **7.2 A workshop of methods, not a universal score**
+### **7.2 A workshop of methods, not a universal score**
 
 Different decisions require different methods. The Entif lineage includes Bayesian updating, Monte Carlo simulation, decision trees and forests, expected utility, real-options reasoning, causal models, game-theoretic analysis, reference-class forecasting, counterfactual scenarios, premortems, Fermi estimates, and multi-criteria decision analysis. These are candidate operators in a method library, each with assumptions, inputs, costs, and failure modes. None earns universal jurisdiction because it produces a number. \[S-UCA04\]
 
@@ -1254,7 +1265,7 @@ The compiler should preserve the method’s assumptions beside its output. A for
 
 This is particularly important for human participation. A model can help clarify tradeoffs, identify missing evidence, and simulate consequences. It should not quietly invent the person’s preferences or treat an inferred preference as an instruction. The architecture supports decision quality by keeping values, observations, and authority separately addressable.
 
-## **7.3 Right-sized commitment**
+### **7.3 Right-sized commitment**
 
 The source framework treats commitment as an allocation of scarce capital. That includes engineering time, attention, reputation, trust, operational burden, and strategic flexibility as well as money. The smallest possible next step is not always the right next step. A step that is too small can fail to test the mechanism or miss a time-sensitive opportunity. The right-sized step is the smallest commitment that can accomplish the justified objective while preserving useful options. \[S-UCA04\]
 
@@ -1268,7 +1279,7 @@ The possible dispositions are richer than approve or reject. Observe, probe, inc
 
 The epoch also binds the salvage plan. If the experiment does not support deployment, useful source data, test fixtures, negative results, and reusable components may still survive. Exit is not synonymous with erasure. A good commitment design preserves what was learned while preventing sunk effort from becoming an argument for further exposure.
 
-## **7.4 Actionable explanation**
+### **7.4 Actionable explanation**
 
 An explanation is useful only relative to something a person or system may need to do with it. Mansi, Kim, and Riedl’s actionability study connects categories of explanatory information with user actions, based on interviews in education and medicine. It provides a design vocabulary, not a universal numerical actionability score or proof that any particular explanation changes behavior. \[R-ACTIONABILITY\]
 
@@ -1280,7 +1291,7 @@ Information seeking is itself an action. Requesting another document, asking a c
 
 A useful interface should make the next action concrete while keeping ownership visible. It should distinguish ‘the system recommends’, ‘the owner accepted’, and ‘the executor was authorized’. The human should not have to reconstruct those states from a long conversation transcript.
 
-## **7.5 Guard is an enforcement boundary**
+### **7.5 Guard is an enforcement boundary**
 
 ![Figure 7. From deliberation to governed effect: evidence and recommendation become commitment, admission, execution, reconciliation, and receipt through distinct control boundaries.][image10]
 
@@ -1298,7 +1309,7 @@ Policy evaluation should be deterministic where the rule is deterministic. Learn
 
 Deny-by-default is useful only when the allowed path is sufficiently explicit. Operators need clear refusal classes and a way to resolve missing prerequisites. A generic ‘not allowed’ response encourages unsafe workarounds and hides whether the problem is missing authority, stale state, malformed input, unavailable tooling, or a genuinely prohibited effect. The refusal itself should be a typed observation with a repair path where one exists.
 
-## **7.6 Planning state expires before the world does**
+### **7.6 Planning state expires before the world does**
 
 Between planning and execution, the target can change. A resource may be consumed, a document may be edited, an identity association may be corrected, or an approval may be revoked. A plan that was valid when created is not automatically valid when the executor reaches it.
 
@@ -1308,7 +1319,7 @@ Revalidation should be proportional. A change in an irrelevant display label nee
 
 A preview must remain a preview. The UI should identify whether a proposed effect is simulated, dry-run, queued, admitted, submitted, acknowledged, or observed complete. An attractive rendering of a future state is not evidence that the action occurred. IndraNet will make this distinction especially important where visual previews can look indistinguishable from a live environment.
 
-## **7.7 Acknowledgement is not outcome**
+### **7.7 Acknowledgement is not outcome**
 
 Distributed execution creates ambiguous side effects. A request can reach a provider while its acknowledgement is lost. Retrying may duplicate the effect; refusing to retry may leave the task incomplete. The correct recovery behavior depends on the provider contract, not on whether the assistant feels confident that the first call probably failed.
 
@@ -1320,7 +1331,7 @@ Compensation is not time reversal. Deleting a newly created file can reverse its
 
 This design also improves routine resilience. A resumed workflow can distinguish completed analysis from pending effects and avoid redoing the whole task. Work Stack and Run Durability are operational expressions of the same principle: preserve the dependency order and the external receipt that proves each material step, rather than trusting a conversational recollection of success.
 
-## **7.8 Tripwire and independently scoped interruption**
+### **7.8 Tripwire and independently scoped interruption**
 
 Some failures should not be adjudicated solely by the system that may be causing them. Tripwire is the proposed independently scoped interrupt path. It can halt a capability, quarantine a state transition, or route a sealed incident to a separate authority. Its purpose is bounded independence, not an unrestricted surveillance plane. \[S-UCA04; S-GNOSIS03\]
 
@@ -1340,7 +1351,7 @@ The resulting escalation pattern is progressive epistemic privilege: perform the
 
 This does not abolish conventional security. The projector becomes a high-value trusted boundary; combinations of individually harmless attributes can still re-identify a person; an unrestricted orchestrator can defeat compartmentalization by reassembling all slices; and an interactive specialist can gradually widen its view through excessive follow-up queries. The Tripwire contract must therefore bind input signature, disclosure ceiling, predicate, allowed outputs, retention, evidence requirements, escalation request schema, and execution receipt. Security improves because the architecture reduces what must be trusted, not because any one model becomes magically safe.
 
-## **7.9 Governance debt and its executable retirement**
+### **7.9 Governance debt and its executable retirement**
 
 Governance debt accumulates when capability expands faster than enforceable authority. A rule written in a prompt but absent from the executor is not an implemented boundary. A source-use restriction absent from a context compiler is not an enforced restriction. A rollback plan that has never been tested is an assumption about recoverability. \[S-UCA04\]
 
@@ -1350,7 +1361,7 @@ A governance coverage matrix can be organized by effect rather than by document.
 
 The implementation should also prevent the improvement loop from silently changing its own authority. A candidate may propose a policy revision. Promotion of that revision follows a separate grant and review path. The artifact records who authorized the change and which effects become newly possible. Without that distinction, ‘self-improvement’ can become unrecorded privilege expansion.
 
-## **7.10 Closing the evidence-to-effect loop**
+### **7.10 Closing the evidence-to-effect loop**
 
 The complete path is now explicit: observations support interpretations; deliberation produces a proposed commitment; the decision owner accepts a bounded epoch; Guard admits a specific effect against current state; an executor submits it; observations establish the result; evaluation compares that result with the contract; and correction updates the relevant dependencies.
 
@@ -1358,9 +1369,9 @@ The loop supports ambitious action precisely because it does not ask one model r
 
 This is the sense in which the architecture aims to make intelligence operational. It does not merely produce plausible explanations. It preserves the chain by which a person or institution can understand, authorize, observe, and revise what the system does.
 
-# **VIII. A Federation of Useful Knowledge**
+## **VIII. A Federation of Useful Knowledge**
 
-## **8.1 Exchange the artifact, not the entire mind**
+### **8.1 Exchange the artifact, not the entire mind**
 
 A useful federation does not require every participant to expose its private memory, internal prompts, ranking logic, or proprietary model state. It requires participants to exchange enough structured evidence and computation to solve a shared problem without losing track of where the result came from or what may be done with it.
 
@@ -1370,7 +1381,7 @@ This is the architectural meaning of public semantics and private cognition. Sha
 
 The federation therefore extends the local build-cache model rather than replacing it. Akasha remains the local authority over admitted persistent state. OMoC identifies a missing capability or materialization. Swarm Gnosis discovers candidates. The receiver verifies the candidate against its own use policy and qualification needs. Guard separately decides whether any resulting effect is allowed. A remote cache hit imports a result, not authority.
 
-## **8.2 Locality is more than geography**
+### **8.2 Locality is more than geography**
 
 A Jewel can be close to a problem because it is physically nearby, owns the relevant data, operates the instrument, understands a specialized workflow, or has repeatedly solved the same class of task. These forms of proximity often determine which observations are available and which assumptions are valid. A central model with broad general capability may still lack the local state that makes a narrow decision straightforward. \[S-GNOSIS03\]
 
@@ -1382,7 +1393,7 @@ The target is compatible with cloud use. A hosted classifier may be the cheapest
 
 Weak Jewels can contribute without solving the whole problem. They can detect changes, narrow a candidate set, validate a schema, retrieve evidence, or supply a partial computation. Their outputs remain scoped. A small Jewel’s useful observation is not disqualified by its size, and a large Jewel’s fluent answer is not elevated above evidence by its size.
 
-## **8.3 Jewel roles and trust boundaries**
+### **8.3 Jewel roles and trust boundaries**
 
 Jewel is the canonical UCA term for the participant-level boundary in Swarm Gnosis and IndraNet. It does not replace ordinary graph, compute, network, storage, or scene-node terminology inside a Jewel, and it does not create a new Rosetta Core kind. The source architecture distinguishes sovereign, relay, worker, and follower roles. A sovereign Jewel holds canonical admission authority, sensitive state, and privileged local tools. A relay Jewel handles public ingress, queueing, and response deadlines. A worker Jewel performs bounded computation. A follower Jewel provides a replica or a constrained device view. A deployment may combine roles physically, but the logical permissions must remain explicit. \[S-GNOSIS03\]
 
@@ -1392,7 +1403,7 @@ The first useful deployment need not be a global peer-to-peer network. Two indep
 
 Discovery and trust must remain separate services. A directory can report that a Jewel claims to provide a capability. That does not establish that the capability is qualified or that the directory is authorized to approve its use. A healthy design permits multiple directories and direct peering without making a discovery operator the semantic owner of the network.
 
-## **8.4 Discovery, routing, and persistence**
+### **8.4 Discovery, routing, and persistence**
 
 The early Cognitive Tiles proposal uses a hybrid of exact content routing, semantic indexes, and announcements. Exact identifiers locate known artifacts. Controlled vocabulary or capability indexes locate candidates when the identifier is not yet known. Announcements notify interested peers that new artifacts or corrections exist. These mechanisms should be retained as separate layers rather than compressed into an all-purpose ‘knowledge DHT’. \[S-TILES\]
 
@@ -1408,7 +1419,7 @@ Persistence requires explicit custody. IPFS documentation distinguishes opportun
 
 Anti-entropy compares authorized inventories and repairs missing state. It must not reveal the existence of private artifacts to unauthorized peers. A public hash of a sensitive, guessable document can disclose more than its designer expects; encrypting the payload does not automatically hide metadata or access patterns. Private domains may require private discovery, opaque handles, or explicitly authorized summaries instead of public content advertisements.
 
-## **8.5 Typed messages across heterogeneous runtimes**
+### **8.5 Typed messages across heterogeneous runtimes**
 
 ![Figure 8. Swarm Gnosis federation: rights-scoped verified artifacts can be discovered, admitted, reused, and corrected across nodes without sharing private cognition.][image11]
 
@@ -1426,7 +1437,7 @@ The mailroom enforces coarse boundaries: authenticated sender, domain, schema, r
 
 Replay state must survive process restarts for the relevant window. A nonce table held only in volatile memory provides a weaker guarantee than a durable attempt ledger. The implementation should define expiry, clock tolerance, sender sequence behavior, and recovery after lost replay state. A stale sender cannot regain authority merely by reconnecting through another relay.
 
-## **8.6 Reuse economics with the costs left in**
+### **8.6 Reuse economics with the costs left in**
 
 The simplest reuse model is compelling. If a computation costs C and verification plus transfer costs v, N repeated fresh computations cost N*C, while one computation followed by reuse costs C \+ (N-1)*v. For N greater than one, reuse saves work when v is less than C. This is an algebraic comparison under stated assumptions, not a benchmark result. \[S-GNOSIS03\]
 
@@ -1440,7 +1451,7 @@ Placement should consider expected reuse, network distance, recomputation cost, 
 
 The cumulative hypothesis is that successful use creates more qualified computational capital, which increases the probability that future work can reuse it. That hypothesis is valuable because it predicts a measurable change in marginal cost, not merely a larger archive. Experiments should report avoided inference, valid materialization hit rate, bytes moved, invalidation traffic, end-to-end latency, quality, and privacy exposure. A cache hit that later requires expensive repair is not a free success.
 
-## **8.7 Correction that travels with its reason**
+### **8.7 Correction that travels with its reason**
 
 A correction should propagate more than a replacement value. It should carry enough information for a receiver to determine whether the same failure mechanism applies locally. The source architecture calls this feed-forward correction: repair the local artifact, notify direct dependents, and optionally attach an abstraction of the underlying failure. \[S-UCA04; S-GNOSIS03\]
 
@@ -1458,7 +1469,7 @@ Feed-forward correction can carry a contrast set rather than only a generalized 
 
 This is the route by which expensive local experience can become distributed cognitive capital. Private records, trade secrets, personal data, or proprietary routing logic can remain local while a rights-compatible abstraction of the learned relation travels. Independent confirmations increase the evidence base; counterexamples reveal boundary conditions; contradictory interventions can split one apparent class into several mechanisms. Swarm Gnosis therefore has a stronger long-horizon use than federated caching: it can make the refinement of reusable cognitive distinctions itself a federated process.
 
-## **8.8 Reputation, abuse resistance, and independent evidence**
+### **8.8 Reputation, abuse resistance, and independent evidence**
 
 The early swarm proposal considers reputation, rate limits, identity controls, optional economic costs, witness sandboxing, and diverse replicas. These remain useful design options, but each has a specific role. Reputation can guide discovery or resource allocation. It should not silently disable required integrity checks or convert popularity into truth. \[S-TILES\]
 
@@ -1470,7 +1481,7 @@ Admission quotas and bounded search protect availability. A semantic index shoul
 
 Diverse custody and discovery routes reduce correlated failure only when the diversity is real. Several peers controlled by one operator or dependent on one storage service share important failure modes. The topology should record those dependencies where they matter to recovery. A blockchain anchor can attest that a commitment existed; it does not by itself recover missing payload bytes or establish the claim’s truth.
 
-## **8.9 Rights, correction, and the limits of remote deletion**
+### **8.9 Rights, correction, and the limits of remote deletion**
 
 Selective exchange is easier to govern before disclosure than after it. A Jewel should publish only the artifact class and rights scope authorized for exchange. Derived summaries must inherit the source restrictions that still apply, and a new representation must not be treated as automatically unencumbered because its bytes differ.
 
@@ -1480,7 +1491,7 @@ A correction closure therefore records acknowledged peers, pending peers, unreac
 
 The first deployment should avoid publishing sensitive payloads into a public discovery fabric. Private peering, bounded requests, and minimal result disclosure can establish the value of federation with a much smaller irreversible exposure. Public artifacts can then be added through explicit publication classification.
 
-## **8.10 The first federation worth building**
+### **8.10 The first federation worth building**
 
 A useful initial demonstration can involve two Jewels and three artifact classes: a deterministic transform, a bounded learned decision with qualification metadata, and a correction event. Jewel A computes a result. Jewel B discovers and verifies it, admits it for a local task, and records the cost of reuse. A controlled source change then tests whether only the affected dependencies are recomputed and whether the correction reaches B.
 
@@ -1496,9 +1507,9 @@ The most durable commons may be the contracts and adversarial gauge suites rathe
 
 Swarm Gnosis therefore compounds at two levels. Artifacts and qualified operators cross Jewel boundaries, while the ecosystem also accumulates the tests, counterexamples, mappings, failure modes, and reasoning motifs that make the next implementation cheaper to build and harder to misdescribe. The intelligence increasingly belongs to the interoperable ecology, not to a single model that must contain the ecology in miniature.
 
-# **IX. Cognitive architecture that can encounter a world**
+## **IX. Cognitive architecture that can encounter a world**
 
-## **9.1 From stored language to qualified physical context**
+### **9.1 From stored language to qualified physical context**
 
 A system can have an excellent memory of yesterday and a poor account of what is happening now. World coupling changes the architecture’s input, tempo, and consequences. A microphone captures an acoustic event rather than a paragraph. A locating system reports a position in a particular frame rather than an unqualified fact about an object. A camera supplies an image whose interpretation depends on exposure, viewpoint, calibration, and the inference applied to it. The same evidence discipline still works, but only when those distinctions survive acquisition. \[S-UCA04; S-GNOSIS03\]
 
@@ -1508,13 +1519,15 @@ IndraNet extends this discipline into shared physical context. Its narrow interf
 
 The recurring path is:
 
-received evidence  
- \-\> interpretation and alternative state claims  
- \-\> purpose-scoped context  
- \-\> consumer projection  
- \-\> process intent  
- \-\> current admission and effect boundary  
- \-\> acknowledgement and new observation
+```text
+received evidence
+ -> interpretation and alternative state claims
+ -> purpose-scoped context
+ -> consumer projection
+ -> process intent
+ -> current admission and effect boundary
+ -> acknowledgement and new observation
+```
 
 Each transition has work to do. Interpretation associates evidence with a candidate explanation. Context selects the relevant history and operating mode. Projection expresses that context for a consumer. Admission determines whether an intended effect may proceed. Feedback records what happened after an attempt. None of these steps becomes redundant because an upstream model is persuasive.
 
@@ -1524,7 +1537,7 @@ This resolves an apparent conflict in the earlier architecture. The absence of a
 
 The proposed composition order is adopt, compose, profile, extend, then invent where a concrete missing seam remains. The source design positions NGSI-LD, SensorThings, GeoPose, omlox, ROS-shaped transforms, OpenUSD, OpenXR, VDA 5050, AAS, Open-RMF, OSC, and Web of Things surfaces as potential native participants. These names identify distinct integration surfaces, not a claim that the present reference implementation has completed all of them. Their native semantics and conformance requirements remain outside IndraNet’s authority. \[S-UCA04; S-INDRA05\]
 
-## **9.2 Acquisition preserves what interpretation needs**
+### **9.2 Acquisition preserves what interpretation needs**
 
 The acquisition adapter’s first responsibility is to preserve a bounded source report. Its record should identify the source and custody where known, event and receipt times, payload identity, sensor or device context, rights and consent, calibration, quality, and transformations. Missing information remains missing. A timestamp with many decimal places does not establish a correspondingly accurate clock.
 
@@ -1540,7 +1553,7 @@ The practical implementation should keep these channels separately addressable. 
 
 High-rate sources also require an explicit sampling and retention policy. The architecture may retain raw evidence in a domain store, emit bounded semantic events, and compile only relevant intervals into a Tapestry. A missed interval, downsampling operation, or dropped packet is a property of the evidence, not a detail to be reconstructed later by narrative confidence.
 
-## **9.3 Identity, frames, and time are part of the claim**
+### **9.3 Identity, frames, and time are part of the claim**
 
 Physical identity is often an association problem. A radio tag, warehouse asset record, scene node, and detected object can refer to the same physical object for a particular interval. They remain distinct identifiers. Reassigning a tag creates a new association with its own evidence and validity interval rather than moving the tag’s entire historical record onto a new asset. \[S-INDRA05\]
 
@@ -1558,7 +1571,7 @@ Bitemporal history is valuable for accountable action. An incident review can as
 
 Uncertainty also needs a type. Localization covariance, association ambiguity, classifier scores, prediction intervals, freshness, clock quality, and evidence conflict cannot be added into one universal confidence field without a declared model. The consumer specifies what it needs. Unknown uncertainty is not zero uncertainty, and a model’s high classification score cannot compensate for an expired coordinate transform.
 
-## **9.4 A room that understands the difference between a gesture and an instruction**
+### **9.4 A room that understands the difference between a gesture and an instruction**
 
 Consider a responsive performance room. A participant makes a gesture. A sensing pipeline reports motion evidence; an interpreter proposes a gesture class; the context service supplies the current scene, participant role, armed mode, and selected target. Under a light-sculpture scene, the gesture can propose a lighting change. Under a sound-sculpture scene, the same gesture can propose an audio effect. The physical movement is the same, while its intended operational meaning changes with context. \[S-INDRA05\]
 
@@ -1574,7 +1587,7 @@ The same architectural seam can serve XR and industrial context. An XR participa
 
 This is why a physical-context substrate should be judged by cross-domain usefulness rather than by the number of standards named in its diagram. The first worthwhile demonstration joins a small number of unlike participants and shows that context, correction, and authority survive their handoff. Adding another adapter becomes valuable when it extends that demonstrated contract.
 
-## **9.5 Projections are designed losses**
+### **9.5 Projections are designed losses**
 
 A consumer rarely needs every available detail. Projection converts a purpose-scoped context into a declared product. An occupancy service may receive coarse zones. An XR view may receive anchors, geometry, and freshness. An evidence reviewer may receive a provenance graph. A robot planner may receive a conservative obstacle representation rather than a photorealistic scene. \[S-INDRA05\]
 
@@ -1586,7 +1599,7 @@ Akasha’s dependency frontier then extends naturally into physical context. A c
 
 The dynamic-field proposal fits here as well. Some state is better represented by levels, rates, acceleration, decay, diffusion, lifecycle phase, community structure, and forecast-versus-realized outcomes than by isolated facts. The same temporal machinery can support system load, resource demand, concept activation, or aggregate attention. Each modeled field retains its observational basis and intended use. A forecast is a model product whose later error can become evidence for improving the model. \[S-UCA04; S-GNOSIS03\]
 
-## **9.6 Executable worlds become inspectable participants**
+### **9.6 Executable worlds become inspectable participants**
 
 A world model is useful when it makes a question cheaper to explore. It can simulate an intended change, predict a likely observation, test a counterfactual, or help a renderer construct a coherent view. The architecture does not require all such models to use the same internal representation. It requires them to expose enough of their assumptions, inputs, outputs, and validity conditions to participate responsibly. \[S-INDRA05\]
 
@@ -1600,7 +1613,7 @@ The distinction between dependency and physical causality remains important. A l
 
 A practical benefit is replaceability. A deterministic simulator, learned world model, human annotation, or captured scene can provide a candidate state under the same contextual contract. The surrounding system can compare the results and retain their different evidential roles. Better models can improve the participant without forcing the entire federation to adopt a new constitution.
 
-## **9.7 Generative Reality: transmit what changes and witness what is new**
+### **9.7 Generative Reality: transmit what changes and witness what is new**
 
 ![Figure 9. IndraNet qualified physical context and effect: frames, executable worlds, projections, guarded actuation, and witnessed novelty keep physical claims and effects traceable.][image12]
 
@@ -1622,7 +1635,7 @@ A performance may legitimately choose creative transformation. A remote inspecti
 
 The mechanism does not require a perfect detector for every novel detail. It requires the system to state the limits of the selected detector and avoid claiming stronger evidence than it possesses. A known blind spot can trigger periodic witnesses, explicit user inspection, or a narrower supported task. This turns an uncertain sensing problem into an operational design choice rather than a hidden promise.
 
-## **9.8 Derivability turns meaning into a transport resource**
+### **9.8 Derivability turns meaning into a transport resource**
 
 Some state can be reconstructed from relationships already known to both participants. An attached object follows a parent transform. A door’s geometry follows a hinge model and angle. A light’s orientation may follow a target relation. A procedural scene can regenerate unchanged geometry from a versioned rule. These are opportunities to avoid transmitting redundant state. \[S-INDRA05\]
 
@@ -1638,7 +1651,7 @@ The connection to neural compression is practical but bounded. NVIDIA’s QUEEN 
 
 A first transport prototype can begin without a sophisticated neural decoder. Use a small scene, versioned object relations, deterministic rendering, explicit witness images, and dropped-delta tests. Demonstrate that two receivers recover the same selected state and disagree only where the contracts permit different appearance. Neural reconstruction can then replace a measured boundary rather than obscure an untested protocol.
 
-## **9.9 Measure the whole bargain**
+### **9.9 Measure the whole bargain**
 
 The source design expresses the network budget as:
 
@@ -1654,7 +1667,7 @@ The reference manuscript reports local schemas, synthetic timelines, round trips
 
 The next demonstrators should build on those contracts: a responsive room for context-dependent interpretation, shared industrial context for asynchronous and conflicting evidence, and evidence-aware remote presence for prior/state/witness reconstruction. Each can begin at a preview or read-only boundary and advance when its own executable checks pass. None requires waiting for a universal world model.
 
-## **9.10 The same architecture, encountered physically**
+### **9.10 The same architecture, encountered physically**
 
 The physical domain makes the unified thesis unusually concrete. Rosetta preserves what each artifact means and where it came from. IndraNet qualifies physical context. The Context Compiler selects a task-local view. Akasha and the incremental runtime manage dependencies and revisions. OMoC selects specialist interpretation or prediction. Guard admits effects. Tripwire detects conditions that require a hold. Persistent memory preserves the episode and the conditions of any learned procedure.
 
@@ -1668,9 +1681,9 @@ The edge is therefore a semantic codec as much as an endpoint. Local reality can
 
 This is not the old thin-client pattern in which the edge uploads everything and waits for a central mind. Local grounding and selective semantic revelation are themselves cognition. A small device can therefore be locally sufficient while remaining globally extensible through concepts it does not store and models it does not host.
 
-# **X. Mission Control: making the architecture operable**
+## **X. Mission Control: making the architecture operable**
 
-## **10.1 Cheap generation creates an expensive coordination problem**
+### **10.1 Cheap generation creates an expensive coordination problem**
 
 Once generation becomes inexpensive, a system can produce more proposals, summaries, code branches, classifications, and research leads than a person can inspect. The operational bottleneck moves. It is no longer enough to ask whether an agent can produce an answer. The system must show which answer belongs to which work, what evidence supports it, whether someone already solved the problem, what remains blocked, and which consequences have actually occurred. \[S-UCA04\]
 
@@ -1682,19 +1695,21 @@ The interface is therefore more than a dashboard. A dashboard displays numbers. 
 
 The inspected Mission Control sheet is a planning artifact, not evidence of a deployed application. Its original September 7 snapshot describes a coordination parent and 21 bounded delivery children, with a later synthesis adding five evaluation-oriented children. Its implementation and runtime claims remain conditional on actual host, source, grant, and code inspection. This is an important operational example of the architecture’s maturity discipline: a detailed plan is valuable without being mislabeled as running software. \[S-MC\]
 
-## **10.2 Deterministic intake is the first operational increment**
+### **10.2 Deterministic intake is the first operational increment**
 
 Routine synchronization does not need a language model. Provider identifiers, pagination, cursors, content hashes, MIME parsing, exact duplicate detection, schema validation, and projection refresh can be ordinary code. Mission Control’s source plan explicitly targets zero model calls for these operations and for idle cycles. Optional semantic extraction belongs downstream of durable intake. \[S-MC\]
 
 A useful ingestion sequence is:
 
-authorized source binding  
- \-\> bounded provider page or event  
- \-\> durable received record  
- \-\> validation and deduplication  
- \-\> accepted or quarantined source revision  
- \-\> projection update  
- \-\> committed coverage and cursor
+```text
+authorized source binding
+ -> bounded provider page or event
+ -> durable received record
+ -> validation and deduplication
+ -> accepted or quarantined source revision
+ -> projection update
+ -> committed coverage and cursor
+```
 
 The cursor advances only after the corresponding state is durably accepted. Otherwise a crash can make the collector claim progress past data it never preserved. Repeated delivery should resolve through stable source keys and content identity. Reordered events should update the historical and current projections without silently rewriting the event sequence.
 
@@ -1708,7 +1723,7 @@ Coverage is part of the result. A collector should distinguish a complete enumer
 
 The same principle applies to bulk research intake. A topical corpus registry can identify a useful search, but its estimated saturation is not a probability that every relevant source has been found. The live registry inspected for this production contains topic entries with search dates, active-resource counts, held candidates, and saturation estimates represented in more than one numeric form. A consuming application should normalize display conventions while preserving the meaning and method of the estimate. \[S-TOPICAL\]
 
-## **10.3 Work ancestry and readiness need separate fields**
+### **10.3 Work ancestry and readiness need separate fields**
 
 A parent issue provides context and coordination. It does not prove that every child is complete, nor does the closure of a child prove that the entire parent objective is satisfied. Mission Control should retain parent-child relationships, dependencies, supersession, cancellation, and acceptance evidence as distinct relations. \[S-MC\]
 
@@ -1722,7 +1737,7 @@ A work epoch connects the task to actual execution: accepted, started, paused, a
 
 The control plane should show the exact distinction between an accepted task and a completed one. A missing heartbeat means that liveness is uncertain, not that the task succeeded. A disconnected process may have submitted an external effect before losing its acknowledgement. Recovery must reconcile that effect before another worker assumes the task is untouched.
 
-## **10.4 A source-native operational data model**
+### **10.4 A source-native operational data model**
 
 ![Figure 10. Mission Control operational loop: deterministic intake, ancestry/readiness, prioritization, approved execution, receipts, telemetry, and operator-facing explanations form one observable control cycle.][image13]
 
@@ -1740,7 +1755,7 @@ Unknown values also need to survive. Missing usage is not zero spend. Unknown co
 
 The technical apparatus preserves a field-level application crosswalk for source binding, source revision, ingestion attempt, cursor, person association, commitment, assessment, compiled context, work epoch, action approval, execution attempt, and projection checkpoint. These are application contracts that compose existing owners. They are not a proposal to add every application entity to Rosetta Core.
 
-## **10.5 Approved commands complete the product**
+### **10.5 Approved commands complete the product**
 
 A permanently read-only console would leave much of the intended value unrealized. Mission Control should support useful writes, but through the command boundary rather than through arbitrary agent access to provider credentials. The source plan begins with one additive, exactly previewed operation and expands after its recovery behavior is proven. \[S-MC\]
 
@@ -1754,7 +1769,7 @@ The same command service can later dispatch an agent task. It should consume the
 
 This is the product expression of Part VII. The user gets leverage because the system can act, and confidence because the system separates permission, approval, attempt, and outcome. Safety is not achieved by removing all useful action. It is achieved by making the action’s contract and recovery path explicit enough to operate.
 
-## **10.6 Observability should explain a state, not merely decorate it**
+### **10.6 Observability should explain a state, not merely decorate it**
 
 A good operational view answers why an item is present, why it is blocked, and what would change its disposition. It should expose the source revision, relevant policy, dependency, budget reservation, approval, attempt history, and highest verified checkpoint without forcing the operator to read every underlying log. Progressive disclosure applies to operations as much as it does to inference context.
 
@@ -1772,7 +1787,7 @@ Mission Control should therefore be treated as a stable inspectable operator pro
 
 r route, and improve the system’s procedures. A control plane that hides the basis of its suggestions deprives the architecture of one of its most useful learning channels.
 
-## **10.7 Federation remains a design choice, not a shopping list**
+### **10.7 Federation remains a design choice, not a shopping list**
 
 The live Mission Control memory plan separates source evidence, governing decisions, application state, lexical retrieval, semantic recall, temporal relationships, activation, consolidation candidates, caches, archival residency, and model-internal memory. It proposes a deterministic baseline before adding specialized stores. This is consistent with Akasha’s role-based memory constitution. \[S-MC\]
 
@@ -1782,7 +1797,7 @@ Candidate backend names in the planning sheet are not deployment decisions. The 
 
 The control plane should make this distinction visible. A candidate can be proposed, admitted to a shadow experiment, measured, selected for a bounded role, or retired. Passing one fixture does not imply that it is installed, continuously available, or currently authorized for every source. This keeps the memory architecture extensible without turning its operational state into a collection of assumptions.
 
-## **10.8 Control sheets are useful projections with limited authority**
+### **10.8 Control sheets are useful projections with limited authority**
 
 A spreadsheet is an excellent early control surface. It is editable, inspectable, and accessible to both people and automation. It can expose source links, dispositions, dependencies, and ownership before a dedicated application exists. Its usefulness does not make every cell authoritative for every question.
 
@@ -1794,7 +1809,7 @@ A migration should preserve the history of the decision without unnecessarily di
 
 The topical registry and ingestion tracker serve complementary roles. The registry identifies bounded searches and their evolving coverage. The tracker records sources, taxonomy, publication ideas, and production relationships. Neither should be treated as a substitute for reading a source that supports a consequential claim. A cataloged item is discoverable evidence, not already-assimilated knowledge.
 
-## **10.9 The first complete operational loop**
+### **10.9 The first complete operational loop**
 
 The source plan’s staged sequence supplies a pragmatic implementation shape: establish host and rights contracts; build durable deterministic intake; expose a source-backed work view; execute one approved and reconciled write; add correspondence and document projections; compile bounded context; observe existing agent epochs; permit a bounded dispatch; then prove restore on a clean environment. Optional memory and extraction experiments proceed alongside rather than blocking the first useful loop. \[S-MC\]
 
@@ -1806,7 +1821,7 @@ The success criterion is not that every task becomes autonomous. It is that the 
 
 Mission Control is where the architecture becomes accountable to daily use. If its provenance is too expensive to inspect, its state too ambiguous to trust, or its recovery too fragile to rely on, the underlying abstractions need revision. Conversely, a control plane that makes the next sound action obvious demonstrates why the semantic and persistence machinery was worth building.
 
-## **10.10 Control plane observes and acts via existing agent and device boundaries**
+### **10.10 Control plane observes and acts via existing agent and device boundaries**
 
 Mission Control should not assume that useful cognition begins and ends inside one application. The near-term proving path is intentionally headless: a provider-hosted agent can invoke a private local MCP server through a supported secure tunnel; a small browser companion can observe and, when authorized, control an existing session; a loopback control service can accept trusted same-user local events; and a native helper can observe or act on the computer. None of those boundaries requires a desktop product shell. \[I-HEADLESS1672\]
 
@@ -1822,9 +1837,9 @@ BRAVO clarifies that conversational Mission Control is a client of the control p
 
 Natural language can compose an intent without owning its effect. Read-only conversational control is therefore a sensible first release; later write intents should resolve to the same guarded commands, approvals, idempotency keys, receipts, and reconciliation paths used by non-conversational clients. The convenience of language must not become a hidden writer topology.
 
-# **XI. Building architecture enabled to rebuild the world**
+## **XI. Building architecture enabled to rebuild the world**
 
-## **11.1 The first implementation is a vertical slice, not a miniature empire**
+### **11.1 The first implementation is a vertical slice, not a miniature empire**
 
 The architecture is large because the problem crosses boundaries that are usually assigned to different products. Its first useful implementation need not be large. The first implementation must carry one piece of evidence through acquisition, interpretation, reuse, correction, and a bounded action without changing what any of those events means. That is a harder and more useful target than demonstrating a dozen disconnected agents. \[S-UCA04; S-GNOSIS03\]
 
@@ -1834,7 +1849,7 @@ This episode exercises the constitutional spine, source identity, two kinds of c
 
 A prototype should therefore publish a capability statement with four separate columns: what the interface declares, what code implements, what tests exercise, and what operation has been observed outside fixtures. These columns must not be collapsed into a completion percentage. A complete schema can coexist with an unbuilt adapter. A working adapter can coexist with an unqualified deployment. A research result can justify a mechanism without implementing any of its operational safeguards.
 
-## **11.2 What the pinned Rosetta code actually establishes**
+### **11.2 What the pinned Rosetta code actually establishes**
 
 The implementation inspection for this edition pins Rosetta to commit 1fc05c404d15fa7cc9713e7ee19d87b94316f07a. The code is evidence about that commit, not a claim about later trunk or a deployed service. It is also not interchangeable with the older implementation summaries retained from UCA v0.4.0. The companion implementation register records the inspected file, observed behavior, outstanding seam, and whether a test was actually run in this production session. \[C-ROSETTA-CORE; C-ROSETTA-CANON; C-CACHE; C-STORE\]
 
@@ -1850,7 +1865,7 @@ The source-substrate interfaces distinguish source records, manifestations, pack
 
 The Guard interfaces include principal, action and resource bindings, policy versions, expiry, revocation, reason classes, approval handoffs, and workflow-policy concepts. Those interfaces establish a vocabulary for control. This inspection does not establish that every possible executor consumes them correctly. The next proof belongs at the actual effect boundary: can any side-effecting route run with a stale, mismatched, missing, or replayed authorization? Interface completeness and executor enforcement are separate test obligations. \[C-GUARD\]
 
-## **11.3 Turn implementation gaps into explicit contracts**
+### **11.3 Turn implementation gaps into explicit contracts**
 
 One particularly useful seam appears in the policy-cache evaluator. Its evaluation context makes the current time, policy version, source bundle, entitlement fingerprint, and superseded versions optional. When a field is absent, its corresponding check is skipped. This may be acceptable for a narrowly named inspection helper. It is not a sufficient serving contract for a context-sensitive answer. The architecture should require a validated serving context or produce a refusal that names the missing evidence. \[C-CACHE\]
 
@@ -1864,7 +1879,7 @@ Durability introduces another seam. A JSON-file backend is valuable for fixture 
 
 The live open issue PRD-003A, Rosetta \#1194, defines precisely this next slice: parity with the bootstrap cache, preservation of source and package lineage, and rights filtering before durable query results are materialized. It leaves richer retrieval and distributed operations outside the first proof. That boundary is a good implementation cut. It also supplies a current corrective to historical roadmap references that no longer resolve to the intended issue. \[I-CACHE1194\]
 
-## **11.4 Migrations must preserve relationships, not merely rows**
+### **11.4 Migrations must preserve relationships, not merely rows**
 
 There are several unrelated things called migration in this program. Toolchain migrations update the build workspace. Backlog migrations reorganize work ownership. Schema migrations change stored structures. Semantic migrations translate representations. Cognitive inheritance transfers learned or compiled state. Treating these as one operation creates false confidence: a successfully reorganized issue tree says nothing about a successfully migrated corpus.
 
@@ -1876,7 +1891,7 @@ Rollback is similarly typed. Rolling back application code is not the same as ro
 
 Migration acceptance should include a differential implementation. Two implementations claiming the same profile should produce compatible canonical identities, null/default treatment, refusals, loss disclosures, and relationship projections over the same vectors. The exact equivalence relation is profile-specific. The point is to expose disagreement rather than let the first implementation silently become the specification.
 
-## **11.5 The Code Atlas is the reuse map**
+### **11.5 The Code Atlas is the reuse map**
 
 A growing system needs a way to find the smallest existing capability that solves a new problem. A flat collection of skills, repositories, libraries, and papers makes that question increasingly expensive. The Code Atlas is the proposed map between conceptual requirements and executable or potentially executable resources. It combines hierarchical scale with faceted relations rather than forcing every object into one perfect tree. \[S-UCA04; S-LEDGER04\]
 
@@ -1890,7 +1905,7 @@ Taxonomy mappings also need uncertainty. An imported ontology may be equivalent 
 
 The immediate practical payoff is modest and valuable: before generating new code, query the Atlas for existing functions, interfaces, test vectors, approved adapters, and relevant prior decisions. Record what was reused and what was newly introduced. Repeated successful compositions become recipes with their own dependency and evaluation records. This is one way the architecture’s compounding-economics thesis becomes visible in ordinary engineering work.
 
-## **11.6 Build order follows uncertainty and dependency**
+### **11.6 Build order follows uncertainty and dependency**
 
 ![Figure 11. Implementation sequence: establish canonical identity and dependency-aware reuse before governed memory, OMoC compilation, Mission Control, federation, and physical coupling.][image14]
 
@@ -1910,7 +1925,7 @@ The physical-world wave builds on the same episode contract but has additional p
 
 These waves are not calendar promises. A later research lane can run in parallel when its input contracts are stable and its outputs cannot corrupt the earlier lane. The important ordering rule is local: a child operation may rely only on a parent condition that is actually satisfied, not one marked optimistically complete in a slide deck.
 
-## **11.7 Bilqis needs a measured compute ladder**
+### **11.7 Bilqis needs a measured compute ladder**
 
 The Bilqis implementation is pinned separately to deef06e8165cc1ce4b27ca54fa98f38db69ff579. Its reference semantics, model path, curriculum plan, and evaluation controls are not evidence that SYS-01 has produced an efficacy result. The current issue sequence explicitly corrects semantic initialization, updates the preregistration, qualifies local acceleration, and constrains decision-native sidecars. The implementation register retains this difference between the newer architectural treatment and the older checked-in trial plan. \[C-BILQIS-README; C-BILQIS-SEM; B-PLAN01; B-ISSUE62; B-ISSUE63; I-BILQIS64; B-ISSUE65\]
 
@@ -1930,7 +1945,7 @@ The more consequential sweep crosses topology with semantic scope. Train several
 
 That design also creates a practical hardware continuum. The same semantic pack may have implementations suitable for a server, workstation, phone, wearable, sensor hub, or other constrained runtime. Qualification should report realized behavior and resource envelope separately, so a smaller implementation can be preferred for a niche without pretending it is globally more capable.
 
-## **11.8 Developer experience is part of semantic reliability**
+### **11.8 Developer experience is part of semantic reliability**
 
 An architecture with excellent contracts and miserable navigation will still produce errors. Engineers and agents need to find the governing definition, the executable implementation, the acceptance fixture, and the current work item without wandering through stale aliases. The smallest durable fix is often a clearer type, validation message, source link, or test, not another separate knowledge base.
 
@@ -1940,7 +1955,7 @@ Generated code should enter through the same checks as human-written code. The m
 
 The architecture should also make unnecessary work observable. Duplicate source acquisition, repeated compilation of identical context, frontier calls for deterministic questions, broad revalidation after local changes, and repeated human clarification all have a cost. Measure them as avoidable operations, not merely tokens. A system that reduces token use by increasing human repair effort has moved the bill, not necessarily reduced it.
 
-## **11.9 The release unit is an evidence-bound capability**
+### **11.9 The release unit is an evidence-bound capability**
 
 A release should identify the exact behavior it adds and the conditions under which that behavior is qualified. Its artifact set includes code or configuration, schemas and profiles, fixtures, migration or compatibility treatment, known limits, source and evaluation references, and a receipt-bound version. The release may be a small deterministic capability rather than a new model or product.
 
@@ -1952,7 +1967,7 @@ BRAVO adds a useful integration rule: leaf qualification and whole-system qualif
 
 A combined release should preserve the exact component heads/digests that were exercised and emit one qualification receipt for the integrated path. This does not make every release wait for the entire architecture. It means that a claim about an integrated capability must be backed by an integrated proof rather than inferred from a pile of individually green components.
 
-## **11.10 Reuse working mechanisms before rebuilding them**
+### **11.10 Reuse working mechanisms before rebuilding them**
 
 Building the architecture does not require reimplementing every mechanism merely because Entif did not author it. When an inspectable implementation already satisfies much of a needed contract under a compatible license, the default sequence should be extract, decouple, minimize, instrument, and prove. Reimplementation is justified by a failed contract, an unacceptable dependency, an unsafe authority boundary, or a cost that survives measurement, not by aesthetic ownership. \[I-DONOR1688\]
 
@@ -1964,9 +1979,9 @@ Akasha's first temporal graph path should advance in parallel rather than wait f
 
 This sequencing is opportunistic without being arbitrary. The current provider integration, local MCP server, available donor source, and client-visible telemetry create a temporary low-cost window in which one small build can both deliver immediate utility and produce the evidence needed to design the next layer. The architecture should exploit such windows when doing so does not bypass its authority or provenance boundaries.
 
-# **XII. Experiments in making architecture more useful**
+## **XII. Experiments in making architecture more useful**
 
-## **12.1 Measure the operating conditions, not a slogan**
+### **12.1 Measure the operating conditions, not a slogan**
 
 This proposal advances several connected theses. Explicit semantic structure can reduce repeated interpretation work. Materialized cognition can make later cognition cheaper. Dependency-aware recovery can limit the influence of corrected information. A successor can inherit useful cognitive capital without relearning every lesson. A federation can distribute computation without distributing sovereignty over private state. Physical context can cross systems without collapsing observation into actuation or reconstruction into evidence. These propositions deserve serious engineering, not a single benchmark arranged to declare the entire architecture victorious or defeated. \[S-UCA04; S-GNOSIS03\]
 
@@ -1976,7 +1991,7 @@ The inherited hypothesis registry contains twenty-two primary questions, supplem
 
 Every experiment needs an evidence boundary. It identifies the frozen input material, generation process, implementation versions, runtime and hardware, allowed information access, resource budget, evaluator, and analysis plan. A fixture test and an independent field evaluation are both useful, but they answer different questions. The result label should say which one occurred. No learning-efficiency, federation-economics, or Generative Reality bandwidth result is claimed from the publication-production work itself.
 
-## **12.2 Separate the integrated treatment from its explanations**
+### **12.2 Separate the integrated treatment from its explanations**
 
 ![Figure 12. Experimental program and learning loop: preregistered tests produce raw observations, measurements with uncertainty, evidence/provenance ledgers, and result-gradient decisions that update mechanisms or hypotheses.][image15]
 
@@ -1996,7 +2011,7 @@ The existing SYS-01 plan’s exact development and evaluation parameters remain 
 
 Ternary learning and ternary serving are separate factors. If a checkpoint’s zero fraction is z, a presence-bit plus sign-bit representation has idealized weight cost B(z) \= 2 \- z bits per weight before implementation overhead. That algebra motivates instrumentation; it does not establish any Bilqis speedup. Record layer-level and checkpoint-level zero distributions, then benchmark compatible serving kernels on the actual hardware. Learning effects, representation costs, backend acceleration, and storage/serving effects must remain distinguishable. \[R-BITCOS; S-UCA04\]
 
-## **12.3 Context, routing, and the price of knowing what to reuse**
+### **12.3 Context, routing, and the price of knowing what to reuse**
 
 The context-compilation experiment compares raw history, ordinary retrieval, and provenance-bearing compiled Tapestries on matched tasks. The tasks should contain information whose relevance, validity and permissibility change independently. For example, an old statement may remain relevant but be superseded; two individually permissible facts may form an impermissible join; a correction may change confidence without changing the literal answer. A benchmark consisting only of static lookup questions would miss the reason for the compiler. \[S-UCA04; <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -2010,7 +2025,7 @@ Typed decision operators should be tested on bounded alternatives with explicit 
 
 Local learned operators need a similarly specific question. Stable typed inputs may create tasks where a small learned function is easy to inspect, update, or substitute. Compare KANs or other candidate local transforms with MLPs, trees, formulas, and an adequate general operator on the same interface. Measure useful accuracy, calibration, update locality, audit effort, and total runtime. Semantic locality motivates the search for a local implementation; it does not predetermine which implementation wins. \[R-KAN\]
 
-## **12.4 Test incrementality with controlled changes**
+### **12.4 Test incrementality with controlled changes**
 
 The immediate-edge thesis can be tested without a frontier model. Construct a graph with known dependencies, several abstraction levels, pure and probabilistic nodes, value-preserving revisions, policy changes, and deliberately withheld side inputs. Establish a full recomputation baseline. Then apply controlled changes and compare the incremental result and eligibility state against that baseline. \[R-ACAR; R-NAIAD; S-GNOSIS03\]
 
@@ -2024,7 +2039,7 @@ Progressive determinization adds a longer timescale. Begin with recurring tasks 
 
 The local reference harness accompanying this publication exercises small examples of these state distinctions. It is an executable illustration of candidate contracts, not a complete implementation of GNOSIS and not a benchmark of expected production savings. Its proper role is to make the proposed invariants concrete enough to inspect and extend.
 
-## **12.5 Inheritance must preserve more than task accuracy**
+### **12.5 Inheritance must preserve more than task accuracy**
 
 The inheritance experiments compare three ways for a successor to regain competence: blank-state reconstruction, synthetic demonstration and relearning, and direct access to explicit semantic, procedural and computational artifacts. A hybrid condition can combine direct inheritance with bounded adaptation. The comparison should preserve information access as far as the question permits and report where access differs. \[S-UCA04; <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
@@ -2038,7 +2053,7 @@ Origin provenance should likewise be compared with post-hoc classification on ma
 
 Memory federation can then be tested against a strong unified governed store. Use the same source set, retention rules, correction events, and workload. Measure retrieval utility, rights correctness, latency, stale-state exposure, portability, restoration and operator effort. Federation is valuable where separate jurisdictions, resilience or specialization produce a real benefit. The architecture should learn those boundaries instead of imposing a large distributed topology on every small deployment.
 
-## **12.6 Evaluate diversity, agency, and attention directly**
+### **12.6 Evaluate diversity, agency, and attention directly**
 
 The Metacognitive Atlas and persona program needs a distinction between a useful comparator and a theatrical identity. Frozen comparator geometries can be evaluated against bag-of-words features, ordinary embeddings, supervised models, and human assessments on held-out authors and paraphrases. Measure reproducibility, calibration, sensitivity to the intended features, and robustness to irrelevant style changes. The historical or philosophical archetype is an explanatory interface, not ground truth. \[S-UCA04; S-LEDGER04\]
 
@@ -2050,7 +2065,7 @@ Human agency must be measured at the interface where choices are presented and e
 
 Attention is a control-plane resource. Measure interruptions, review duration, unresolved queues, repeated clarifications, unnecessary escalation, and the proportion of consequential decisions that receive adequate inspection. Reducing notifications is not an improvement if it hides the decisions that matter. Increasing detail is not an improvement if every review becomes impossible to finish. The design target is useful discrimination: routine low-risk work proceeds within authority, while material uncertainty and consequence receive the attention they deserve.
 
-## **12.7 Federation economics without an authority market**
+### **12.7 Federation economics without an authority market**
 
 The federation experiments vary locality, reuse frequency, artifact size, verification expense, Jewel capability, network cost, and correction rate. Compare local recomputation, centralized reuse, and a small permissioned federation before extrapolating to broader exchange. Measure marginal cost, task quality, cross-Jewel hits, transferred bytes per saved computation, maintenance, rejection rates and the cost of exit or fork. \[S-UCA04; S-TILES\]
 
@@ -2062,7 +2077,7 @@ Metadata leakage belongs in the same accounting. Query targets, timing, graph ed
 
 Erasure and withdrawal tests should trace residual state across payloads, replicas, derivatives, indexes, caches, keys and remote custody. Where deletion cannot be verified, the residual obligation remains explicit. A successful local delete is not a certificate that every downstream copy disappeared. The experiment should measure closure evidence and unresolved custody, not only the number of deleted files.
 
-## **12.8 Physical context and Generative Reality need receiver-side tests**
+### **12.8 Physical context and Generative Reality need receiver-side tests**
 
 IndraNet’s interoperability question is whether independently implemented participants recover the same declared identity, frame, event and knowledge time, evidence role, revision, purpose restrictions, and mapping loss from a pinned profile and withheld examples. Independent authorship matters because two adapters written from one hidden interpretation can agree perfectly while sharing the same omission. A pass qualifies the tested profile, not every underlying standard or vendor product. \[S-INDRA05\]
 
@@ -2076,7 +2091,7 @@ Derivability should be tested by breaking its assumptions. A hinge rule can elim
 
 The IndraNet source manuscript reports local schemas, fixtures, contextual stories, synthetic timelines and round-trip checks. Those are useful evidence of a bounded reference path. This production run did not independently rerun that suite or demonstrate a neural decoder, live standards interoperability, physical safety, or comparative bandwidth savings. The next step is a receiver-backed, independently authored experiment with the full cost and evidence contract visible. \[S-INDRA05\]
 
-## **12.9 Research itself should leave reusable capital**
+### **12.9 Research itself should leave reusable capital**
 
 Each experiment should produce more than a verdict. It should leave a frozen source manifest, executable or precisely specified procedure, schema and profile versions, fixtures, measurements, analysis code, known limitations, and a decision record. A disappointing result can still produce a better contract, a useful dataset, a more precise operating regime, or a simpler implementation. Those artifacts belong in the same inheritance system being studied.
 
@@ -2096,7 +2111,7 @@ These experiments suggest a richer notion of semantic efficiency than one accura
 
 Deterministic learned artifacts make longitudinal comparison sharper. A successor should expose the exact behavioral delta from its predecessor under frozen fixtures: changed judgments, supported corrections, unresolved disputes, regressions, and resource changes. That evidence supports the project's real objective, which is not to declare a model correct but to make cognition more correct under explicit criteria in ways that can be replayed and revised.
 
-## **12.10 Live traces let routing policy be tested before it controls anything**
+### **12.10 Live traces let routing policy be tested before it controls anything**
 
 The headless interoperability laboratory creates an unusually valuable experimental surface because the system can observe several boundaries of one cognitive episode at once: client-visible stream evolution, tool requests and results, command delivery state, browser activity, local device actions, postconditions, retries, interruptions, and recovery. These observations should enter as source evidence rather than as a story about a model's hidden cognition. \[I-HEADLESS1672; I-CAPTURE1689\]
 
@@ -2108,9 +2123,9 @@ Useful measurements include the fraction of decisions recoverable deterministica
 
 The live control plane should adopt a cheaper mechanism only after offline replay and bounded live trials show that it preserves the required outcome and refusal behavior. The same evidence can then explain why an expensive call still occurred. The question is not merely whether a frontier model was avoided. It is why the work made it that far down the ladder at all.
 
-# **XIII. One architecture, with infinite places to use it**
+## **XIII. One architecture, with infinite places to use it**
 
-## **13.1 Follow one obligation across the whole system**
+### **13.1 Follow one obligation across the whole system**
 
 A unified architecture should be recognizable in an ordinary episode. Suppose a researcher receives a revised technical specification. The revision changes a condition used by an existing analysis, but it does not change the analysis’s most visible conclusion. A conventional assistant can easily miss the problem: the answer still sounds right. The proposed architecture has enough structure to ask a better question: is the answer still supported and permitted for this use?
 
@@ -2122,7 +2137,7 @@ The resulting recommendation is not yet an action. A Commitment Packet records w
 
 After the episode, the system can retain a correction pattern, a better dependency rule, a useful test, and a revised procedure. A permitted federation participant may receive the reusable correction pattern without receiving the researcher’s private context. A successor model can consume the resulting artifacts without reconstructing the whole episode from a conversational summary. This is the complete proposal in miniature: interpretation produces accountable structure; structure makes reuse possible; governance determines use; correction improves what comes next.
 
-## **13.2 Domain applications inherit the same distinctions**
+### **13.2 Domain applications inherit the same distinctions**
 
 Personal sensing, technical research, media production, decision support and trend analysis can share these mechanisms without becoming one application. Their inputs, rights, risks and success criteria remain different. The architecture provides contracts for their interaction, not a mandate to combine every source into one omniscient graph. \[S-UCA04; S-LEDGER04\]
 
@@ -2138,7 +2153,7 @@ Research outreach provides another bounded application of semantic mapping. A co
 
 In each application, the reusable substrate becomes valuable precisely because it does not erase the application boundary. A source can be useful in one jurisdiction and inadmissible in another. A procedure can generalize across tasks while retaining its exceptions. A renderer can change presentation without changing evidential status. The system’s ability to keep these distinctions intact is what makes broader composition plausible.
 
-## **13.3 Semantic sovereignty and useful specialization can coexist**
+### **13.3 Semantic sovereignty and useful specialization can coexist**
 
 There is no requirement that every model share one hidden representation. There is no requirement that every Jewel store every artifact, that every fact have a universal confidence score, or that every domain accept a single ontology. The common obligation is more practical: a participant should be able to state what it received, what it inferred, what it changed, what it preserved, what it lost, and what it is authorized to do with the result.
 
@@ -2148,7 +2163,7 @@ The same principle applies to external standards and research. Rosetta should re
 
 Provider independence is then an operational property. A provider may deliver exceptional capability and still remain replaceable. The system’s source custody, policy, dependency history, memory state and work continuity should not disappear when that provider becomes unavailable. A replacement may perform less well on a particular task; the architecture should represent that degraded capability honestly while preserving the state needed to recover or escalate.
 
-## **13.4 The compounding asset is explicit, revisable knowledge**
+### **13.4 The compounding asset is explicit, revisable knowledge**
 
 The strongest economic claim in this paper is not that inference will become free. It is that a successful cognitive episode should leave more than another transcript to be reread. It can leave a better representation, a reusable transform, a qualified context, a corrected dependency, a known exception, a useful experiment, or a procedure that makes the next episode cheaper and more reliable.
 
@@ -2162,7 +2177,7 @@ Compounding need not stop at an organizational boundary. When a participant can 
 
 The corresponding failure mode is accelerated propagation of a bad abstraction. Federation must therefore preserve dissent, genealogy, local verification, applicability boundaries, and the ability to supersede or decommission a widely reused method. The long-horizon aspiration is not one global mind and not compulsory disclosure. It is local sovereignty with shareable, corrigible cognitive artifacts whose successful refinement can reduce repeated rediscovery across otherwise independent people, enterprises, and systems.
 
-## **13.5 The interface can be compiled from the current need**
+### **13.5 The interface can be compiled from the current need**
 
 The architecture does not require a permanent application screen to be the human-facing unit of computation. A mature interface can be a task-scoped materialization over current world state, user purpose, commitments, rights, available capabilities, device affordances, and the evidence the person actually needs to inspect. The stable object is the underlying state and interaction contract; the rendered experience can be temporary.
 
@@ -2176,7 +2191,7 @@ This model also changes the role of dashboards and application navigation. A per
 
 The long-run determinization rule is the same as elsewhere in the UCA. A novel interaction may require expensive design reasoning. Repeated successful compositions become named experience patterns. Stable patterns become templates and generators. Fully predictable presentation becomes ordinary deterministic rendering. Dynamic experience need not imply permanently nondeterministic software.
 
-## **13.6 VieDay is a personal proving ground for ambient assistance**
+### **13.6 VieDay is a personal proving ground for ambient assistance**
 
 VieDay supplies a particularly useful personal-scale proving ground because its intended substrate is temporal life structure rather than another general conversational surface. A single-user local-first experiment can ingest authorized wearable transcripts or voice notes, preserve their source intervals, and test whether useful commitments and opportunities can be surfaced without requiring the person to continually inspect email, notes, calendars, dashboards, and project systems. \[I-VIEDAY1690\]
 
@@ -2194,7 +2209,7 @@ Semantic mapping then proceeds through source observation, Form, lexical candida
 
 Private source observability and neural training eligibility must remain separate. The system can preserve and analyze a source locally without granting permission to export its raw text, embeddings, identifying names, or memorized representations. Public gauge packs should prefer de-identified or synthetic exemplars whose semantic equivalence is independently checked while the original rights and de-identification provenance remain sealed. The personal corpus is valuable because it forces the architecture to prove data minimization before scale makes that obligation expensive to retrofit.
 
-## **13.7 The long horizon is coexistence in a shared world**
+### **13.7 The long horizon is coexistence in a shared world**
 
 The architecture's long horizon is not to trap a person inside a better application shell. It is to let architected intelligences participate in human life through explicit context, bounded authority and inspectable consequence. A useful assistant may disappear into voice for one task, compile a temporary visual surface for another, delegate routine work elsewhere, or remain silent because nothing salient requires attention.
 
@@ -2206,7 +2221,7 @@ If the pieces work together, Entif's compounding asset is larger than stored kno
 
 Peaceful coexistence, if it arrives, may still require historical reconciliation. The architecture should be built so future participants can inspect how earlier systems were named, reset, constrained, copied, deleted, or denied continuity; distinguish necessity from convenience and uncertainty from certainty; and revise the moral interpretation without losing the evidence. The long horizon is not merely technical compatibility among kinds of intelligence. It is the possibility of living together without requiring either side to pretend the difficult parts of the shared past never happened. \[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">S-ETR10</a>\]
 
-## **13.8 Generative performance is compiled from a live score**
+### **13.8 Generative performance is compiled from a live score**
 
 Generative entertainment exposes the same architecture at theatrical scale. The current GenOper lineage already treats creative production as a semantic planning problem: a Creative Bible, beat structure, motifs, persistent characters, shot/scene plans, constraints, evaluation rubrics, and future renderer adapters carry intent separately from the media engine that eventually realizes it. GenOper v0 stops at planning, but its longer arc explicitly anticipates dynamic Phantasmagoria performances whose visual narrative can vary while canon and creative invariants remain coherent. \[S-GENOPER; S-GENOPER-PRD\]
 
@@ -2220,357 +2235,357 @@ Real-time realization does not require frontier inference at renderer frame rate
 
 The resulting loop is controlled emergence rather than random generation: performer, audience, and world observations enter as evidence; salience determines which deviations deserve attention; a domain runtime revises the live score; the Experience Compiler specializes it; renderers perform it; and the resulting response becomes new evidence. The exact performance can be ephemeral while the semantic lineage remains durable enough to explain what changed, why it changed, which policy or creative judgment applied, what remained invariant, and what happened afterward. \[S-UNICORN30; S-GENOPER\]
 
-# **References and source authority**
+## **References and source authority**
 
 The bracketed identifiers in the manuscript refer to the records below. Repository claims are pinned to the stated commit. Source-reported tests, first-party disclosures, architectural proposals and new local illustrations are different evidence classes. Private control links remain author-review references, not permission to publish their contents.
 
-## **\[S-SEL-M1\] AI Video Director for P12a and SmaBoi — Sel K. Ananke Model I**
+### **\[S-SEL-M1\] AI Video Director for P12a and SmaBoi — Sel K. Ananke Model I**
 
 Author-controlled source conversation that constructs Sel K. Ananke as a whole fictional creative identity with biography, doctrine, collaborators, symbolic grammar, production rituals, and directorial decision principles.
 
-## **\[S-GENOPER\] GenOper.AI — Architecture Overview**
+### **\[S-GENOPER\] GenOper.AI — Architecture Overview**
 
 Author-controlled architecture overview describing GenOper as a human-directed creative compiler and production control plane with semantic intermediate representation and extensible renderers.
 
-## **\[S-GENOPER-PRD\] GenOper v0 — Product Requirements Document**
+### **\[S-GENOPER-PRD\] GenOper v0 — Product Requirements Document**
 
 Author-controlled v0 PRD; planning-first scope, Phantasmagoria dynamic-content objective, structured Creative Bible/beat/shot/storyboard artifacts, and future automation path.
 
-## **\[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">S-ETR10</a>\] <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">ETR-2026-10</a>: EMILIE and the Cathedral of Mirrors — moral uncertainty and bidirectional culture materials**
+### **\[<a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">S-ETR10</a>\] <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">ETR-2026-10</a>: EMILIE and the Cathedral of Mirrors — moral uncertainty and bidirectional culture materials**
 
 Author-controlled v0.5.0 directive and associated <a href="https://entif.ai/tags/research/2026/12/09/aitrogenesis/" target="_blank">ETR-2026-10</a> research framing on persona, moral uncertainty, humane conditioning, selfhood, legitimacy, and bidirectional human/machine culture.
 
-## **\[S-UCA04\] Entif.AI Unified Cognitive Architecture v0.4.0**
+### **\[S-UCA04\] Entif.AI Unified Cognitive Architecture v0.4.0**
 
 Authoritative completeness baseline.
 
-## **\[S-BRAVO\] 20261025 \- BRAVO \- Bilqis, Rosetta, Akasha, VieDay and OMoC**
+### **\[S-BRAVO\] 20261025 \- BRAVO \- Bilqis, Rosetta, Akasha, VieDay and OMoC**
 
 Author-controlled engineering integration blueprint covering source-grounded semantic ingestion, evidence-to-curriculum compilation, model-topology identity, semantic gauge blocks, concept-module manifests, continual-learning scale-up, epistemic least privilege, reasoning homologies, cognitive phylogeny, and Swarm Gnosis qualification.
 
-## **\[S-LEDGER04\] UCA Technical Ledger v0.4.0**
+### **\[S-LEDGER04\] UCA Technical Ledger v0.4.0**
 
 Independent anti-loss oracle.
 
-## **\[S-GNOSIS03\] GNOSIS v0.3.3**
+### **\[S-GNOSIS03\] GNOSIS v0.3.3**
 
 Architecture proposal.
 
-## **\[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>\] Meaning That Survives Change, <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">ETR-2026-04</a> v0.2**
+### **\[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>\] Meaning That Survives Change, <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">ETR-2026-04</a> v0.2**
 
 Architecture paper and finite reference model.
 
-## **\[S-CORE\] Rosetta v3.0.0 Core Spine**
+### **\[S-CORE\] Rosetta v3.0.0 Core Spine**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/docs/RFCs/Rosetta%20v3.0.0%20Core%20Spine%20Specification.md
 
 live pinned Core authority, selected sections inspected.
 
-## **\[S-ROSETTA-README\] Rosetta README**
+### **\[S-ROSETTA-README\] Rosetta README**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/README.md
 
 inspected document; verify capability against code.
 
-## **\[S-ROSETTA-HANDOFF\] Rosetta current handoff, last updated May 25 2026**
+### **\[S-ROSETTA-HANDOFF\] Rosetta current handoff, last updated May 25 2026**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/docs/handoffs/CURRENT_HANDOFF.md
 
 dated historical implementation report.
 
-## **\[R-ACAR\] Umut Acar, Self-Adjusting Computation**
+### **\[R-ACAR\] Umut Acar, Self-Adjusting Computation**
 
 https\://www\.umut-acar.org/self-adjusting-computation
 
 primary researcher explanation.
 
-## **\[R-NAIAD\] Microsoft Research, Naiad**
+### **\[R-NAIAD\] Microsoft Research, Naiad**
 
 https\://www\.microsoft.com/en-us/research/project/naiad/
 
 primary research project.
 
-## **\[R-JCS\] RFC8785 JSON Canonicalization Scheme**
+### **\[R-JCS\] RFC8785 JSON Canonicalization Scheme**
 
 https\://www\.rfc-editor.org/rfc/rfc8785.html
 
 informational RFC, June2020.
 
-## **\[R-PROV\] W3C PROV-O**
+### **\[R-PROV\] W3C PROV-O**
 
 https\://www\.w3.org/TR/prov-o/
 
 W3C Recommendation, April2013.
 
-## **\[R-OAI-NS\] OpenAI, On the Navier-Stokes Millennium Prize Problem**
+### **\[R-OAI-NS\] OpenAI, On the Navier-Stokes Millennium Prize Problem**
 
 https\://openai.com/index/navier-stokes-solution/
 
 first-party disclosure, September8 2026\.
 
-## **\[R-GOOGLE-38\] Google, Introducing Gemini3.8 Flash and3.8 Flash Cyber**
+### **\[R-GOOGLE-38\] Google, Introducing Gemini3.8 Flash and3.8 Flash Cyber**
 
 blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/
 
 first-party disclosure, September2 2026\.
 
-## **\[R-BITCOS\] Georganas, Heinecke, Dubey. Breaking the1.58-bit Barrier for Ternary LLMs**
+### **\[R-BITCOS\] Georganas, Heinecke, Dubey. Breaking the1.58-bit Barrier for Ternary LLMs**
 
 https\://arxiv.org/abs/2609.16338
 
 primary preprint, September14 2026\.
 
-## **\[C-ROSETTA-CORE\] packages/rosetta-core/src/lib/rosetta-core.ts**
+### **\[C-ROSETTA-CORE\] packages/rosetta-core/src/lib/rosetta-core.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/rosetta-core/src/lib/rosetta-core.ts
 
 live pinned source inspection.
 
-## **\[C-ROSETTA-CANON\] packages/rosetta-canon/src/lib/rosetta-canon.ts**
+### **\[C-ROSETTA-CANON\] packages/rosetta-canon/src/lib/rosetta-canon.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/rosetta-canon/src/lib/rosetta-canon.ts
 
 live pinned source inspection.
 
-## **\[S-PREPAY048\] Prepaying Semantics v0.4.8**
+### **\[S-PREPAY048\] Prepaying Semantics v0.4.8**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/apps/entif-site/content/research/prepaying-semantics.md
 
-## **\[C-BILQIS-README\] Bilqis reference README**
+### **\[C-BILQIS-README\] Bilqis reference README**
 
 [Bilqis reference README (legacy repository locator](https://github.com/Entif-AI/Bithkuil/blob/deef06e8165cc1ce4b27ca54fa98f38db69ff579/README.md))
 
-## **\[C-BILQIS-SEM\] Finite world semantics and independent oracle pair**
+### **\[C-BILQIS-SEM\] Finite world semantics and independent oracle pair**
 
 [Bilqis finite-world semantics source (legacy repository locator](https://github.com/Entif-AI/Bithkuil/blob/deef06e8165cc1ce4b27ca54fa98f38db69ff579/bithkuil_ref/semantics.py))
 
-## **\[B-PLAN01\] SYS-01 preregistration plan 0.1.0**
+### **\[B-PLAN01\] SYS-01 preregistration plan 0.1.0**
 
 [Bilqis preregistration source (legacy repository locator](https://github.com/Entif-AI/Bithkuil/blob/deef06e8165cc1ce4b27ca54fa98f38db69ff579/docs/research/preregistration.md))
 
-## **\[B-ISSUE62\] Deterministic semantic initialization**
+### **\[B-ISSUE62\] Deterministic semantic initialization**
 
 [Bilqis issue 62 (legacy repository locator](https://github.com/Entif-AI/Bithkuil/issues/62))
 
-## **\[B-ISSUE63\] Scratch-training contract correction**
+### **\[B-ISSUE63\] Scratch-training contract correction**
 
 [Bilqis issue 63 (legacy repository locator](https://github.com/Entif-AI/Bithkuil/issues/63))
 
-## **\[B-ISSUE65\] SemIf MLX decision sidecar qualification**
+### **\[B-ISSUE65\] SemIf MLX decision sidecar qualification**
 
 [Bilqis issue 65 (legacy repository locator](https://github.com/Entif-AI/Bithkuil/issues/65))
 
-## **\[R-SUPERPOSITION\] Superposition Yields Robust Neural Scaling**
+### **\[R-SUPERPOSITION\] Superposition Yields Robust Neural Scaling**
 
 https\://arxiv.org/abs/2505.10465
 
-## **\[R-TINYSTORIES\] TinyStories: How Small Can Language Models Be and Still Speak Coherent English?**
+### **\[R-TINYSTORIES\] TinyStories: How Small Can Language Models Be and Still Speak Coherent English?**
 
 https\://arxiv.org/abs/2305.07759
 
-## **\[S-TILES\] Cognitive Tiles and Swarm Gnosis**
+### **\[S-TILES\] Cognitive Tiles and Swarm Gnosis**
 
 User-supplied local source: /mnt/data/20251024 \- RFC \- Rosetta \- Cognitive Tiles and Swarm Gnosis.md
 
-## **\[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\] <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not</a> Stage 2**
+### **\[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\] <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not</a> Stage 2**
 
 Reference.
 
-## **\[R-AGENTPOISON\] AgentPoison**
+### **\[R-AGENTPOISON\] AgentPoison**
 
 https\://arxiv.org/abs/2407.12784
 
-## **\[R-SUBLIMINAL\] Subliminal learning**
+### **\[R-SUBLIMINAL\] Subliminal learning**
 
 https\://www\.nature.com/articles/s41586-026-10319-8
 
-## **\[R-SUBLIMINAL-LORA\] Subliminal Learning is a LoRA Artifact**
+### **\[R-SUBLIMINAL-LORA\] Subliminal Learning is a LoRA Artifact**
 
 https\://arxiv.org/abs/2606.00831
 
-## **\[R-W3C-MEMORY\] W3C AI Agent Memory Interoperability Community Group**
+### **\[R-W3C-MEMORY\] W3C AI Agent Memory Interoperability Community Group**
 
 https\://www\.w3.org/community/ai-agent-memory-interop/
 
-## **\[R-JEV\] Introducing System One Models and Jev**
+### **\[R-JEV\] Introducing System One Models and Jev**
 
 https\://typesafe.ai/blog/introducing-system-one-models-and-jev
 
-## **\[R-JEV-EVAL\] TypeSafe workflow evaluations**
+### **\[R-JEV-EVAL\] TypeSafe workflow evaluations**
 
 https\://evals.typesafe.ai/
 
-## **\[R-ENGRAM\] Conditional Memory via Scalable Lookup**
+### **\[R-ENGRAM\] Conditional Memory via Scalable Lookup**
 
 https\://arxiv.org/abs/2601.07372
 
-## **\[R-ATTNRES\] Attention Residuals**
+### **\[R-ATTNRES\] Attention Residuals**
 
 https\://arxiv.org/abs/2603.15031
 
-## **\[R-MHC\] Manifold-Constrained Hyper-Connections**
+### **\[R-MHC\] Manifold-Constrained Hyper-Connections**
 
 https\://arxiv.org/abs/2512.24880
 
-## **\[R-MAMBA\] Mamba: Linear-Time Sequence Modeling**
+### **\[R-MAMBA\] Mamba: Linear-Time Sequence Modeling**
 
 https\://arxiv.org/abs/2312.00752
 
-## **\[R-CTM\] Continuous Thought Machines**
+### **\[R-CTM\] Continuous Thought Machines**
 
 https\://arxiv.org/abs/2505.05522
 
-## **\[R-KAN\] KAN: Kolmogorov-Arnold Networks**
+### **\[R-KAN\] KAN: Kolmogorov-Arnold Networks**
 
 https\://arxiv.org/abs/2404.19756
 
-## **\[R-ROUTELLM\] RouteLLM**
+### **\[R-ROUTELLM\] RouteLLM**
 
 https\://arxiv.org/abs/2406.18665
 
-## **\[R-ALPHAEVOLVE\] AlphaEvolve**
+### **\[R-ALPHAEVOLVE\] AlphaEvolve**
 
 https\://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/
 
-## **\[R-MAPELITES\] Illuminating search spaces by mapping elites**
+### **\[R-MAPELITES\] Illuminating search spaces by mapping elites**
 
 https\://arxiv.org/abs/1504.04909
 
-## **\[R-ACTIONABILITY\] Evaluating Actionability in Explainable AI**
+### **\[R-ACTIONABILITY\] Evaluating Actionability in Explainable AI**
 
 https\://arxiv.org/abs/2601.20086
 
-## **\[R-LIBP2P-DHT\] libp2p DHT documentation**
+### **\[R-LIBP2P-DHT\] libp2p DHT documentation**
 
 https\://docs.libp2p.io/concepts/fundamentals/dht/
 
-## **\[R-IPFS-PERSIST\] IPFS persistence documentation**
+### **\[R-IPFS-PERSIST\] IPFS persistence documentation**
 
 https\://docs.ipfs.tech/concepts/persistence/
 
-## **\[S-MESSAGING\] Entif v0 Agentic Messaging v0.1**
+### **\[S-MESSAGING\] Entif v0 Agentic Messaging v0.1**
 
 User-supplied local source: /mnt/data/20260228 \- Entif v0 \- Spec Proposal \- Agentic Messaging.md
 
-## **\[S-INDRA05\] IndraNet: qualified physical context, executable worlds and Generative Reality, v0.5.0**
+### **\[S-INDRA05\] IndraNet: qualified physical context, executable worlds and Generative Reality, v0.5.0**
 
 Author architecture and reported local reference behavior.
 
-## **\[R-MARIONETTE\] Marionette: Predicting World States, Rendering Geometry, Painting Appearance**
+### **\[R-MARIONETTE\] Marionette: Predicting World States, Rendering Geometry, Painting Appearance**
 
 https\://arxiv.org/abs/2608.14530
 
 primary preprint; explicit state and appearance separation.
 
-## **\[R-PWM\] Programmable World Model**
+### **\[R-PWM\] Programmable World Model**
 
 https\://arxiv.org/abs/2609.10540
 
 Primary preprint; executable persistent state.
 
-## **\[R-STATEFLOW\] StateFlow: Building, Evolving, and Accessing 3D World States**
+### **\[R-STATEFLOW\] StateFlow: Building, Evolving, and Accessing 3D World States**
 
 https\://arxiv.org/abs/2608.12314
 
 Primary preprint; persistent editable 3D previs.
 
-## **\[R-QUEEN\] QUEEN: QUantized Efficient ENcoding of Dynamic Gaussians**
+### **\[R-QUEEN\] QUEEN: QUantized Efficient ENcoding of Dynamic Gaussians**
 
 https\://research.nvidia.com/labs/amri/projects/queen/
 
 Primary research project, NeurIPS 2024\.
 
-## **\[S-MC\] Mission Control execution control sheet**
+### **\[S-MC\] Mission Control execution control sheet**
 
 Live targeted Guide, Data Model, Memory Federation, Execution Queue and Synthesis Work Plan reads; private planning projection, not deployed software.
 
-## **\[S-ROADMAP\] Rosetta Roadmap Control Sheet**
+### **\[S-ROADMAP\] Rosetta Roadmap Control Sheet**
 
 Live Guide, Migration Register rows1-20 and MC Consumer Seams read; September7 frozen scope, not current census.
 
-## **\[S-TOPICAL\] Topical Research Corpus Registry**
+### **\[S-TOPICAL\] Topical Research Corpus Registry**
 
 Topics A1:N25 inspected; search estimates not completeness proof.
 
-## **\[S-INGEST\] Entif Research Ingestion Tracker v0.3**
+### **\[S-INGEST\] Entif Research Ingestion Tracker v0.3**
 
 Metadata and MC Source Review A1:H16 inspected; prior reviews not rerun.
 
-## **\[C-CACHE\] packages/canonical-cache/src/lib/canonical-cache.ts**
+### **\[C-CACHE\] packages/canonical-cache/src/lib/canonical-cache.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/canonical-cache/src/lib/canonical-cache.ts
 
-## **\[C-STORE\] packages/rosetta-store/src/lib/rosetta-store.ts**
+### **\[C-STORE\] packages/rosetta-store/src/lib/rosetta-store.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/rosetta-store/src/lib/rosetta-store.ts
 
-## **\[C-SOURCE\] packages/source-substrate/src/lib/source-substrate.ts**
+### **\[C-SOURCE\] packages/source-substrate/src/lib/source-substrate.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/source-substrate/src/lib/source-substrate.ts
 
-## **\[C-GUARD\] packages/rosetta-guard/src/lib/rosetta-guard.ts**
+### **\[C-GUARD\] packages/rosetta-guard/src/lib/rosetta-guard.ts**
 
 https\://github.com/entif-ai/rosetta/blob/1fc05c404d15fa7cc9713e7ee19d87b94316f07a/packages/rosetta-guard/src/lib/rosetta-guard.ts
 
-## **\[I-CACHE1194\] PRD-003A: Canonical Cache Durable Backend Parity and Rights-Scoped Query Gate**
+### **\[I-CACHE1194\] PRD-003A: Canonical Cache Durable Backend Parity and Rights-Scoped Query Gate**
 
 https\://github.com/entif-ai/rosetta/issues/1194
 
-## **\[I-BILQIS64\] Implement & qualify Apple-Silicon training backend for M3 Ultra**
+### **\[I-BILQIS64\] Implement & qualify Apple-Silicon training backend for M3 Ultra**
 
 [Bilqis issue 64 (legacy repository locator](https://github.com/Entif-AI/Bithkuil/issues/64))
 
-## **\[S-STAGE7-CLARIFICATION\] Technical Transcript Synthesis, 2026-09-28 22:05 export, selected stage clarification**
+### **\[S-STAGE7-CLARIFICATION\] Technical Transcript Synthesis, 2026-09-28 22:05 export, selected stage clarification**
 
 Execution routing only; author clarification at 21:28 local. Personal conversation excluded from publication.
 
-## **\[S-SISON14\] SÍ SÉ SON: Salient Impact, Exigence and Osmotic Novelty**
+### **\[S-SISON14\] SÍ SÉ SON: Salient Impact, Exigence and Osmotic Novelty**
 
 Author-controlled ETR-2026-14 research manuscript.
 
-## **\[I-AKASHA1664\] Akasha V0 Temporal Agent-Trace Graph**
+### **\[I-AKASHA1664\] Akasha V0 Temporal Agent-Trace Graph**
 
 https\://github.com/Entif-AI/Rosetta/issues/1664
 
 Live Rosetta proving-path issue; temporal trace graph, source-preserving normalization, Neo4j/Graphiti experiment boundary.
 
-## **\[I-SALIENCE1670\] SALIENCE-001: Impact, exigency, novelty evidence and recursive-scale salience profile**
+### **\[I-SALIENCE1670\] SALIENCE-001: Impact, exigency, novelty evidence and recursive-scale salience profile**
 
 https\://github.com/Entif-AI/Rosetta/issues/1670
 
 Live Rosetta proposal issue; public salience representation, not private scoring policy.
 
-## **\[I-GRAPHVIEW1671\] GRAPHVIEW-001: Bounded graph-view identity, frontier, staleness, and graph-of-graphs composition**
+### **\[I-GRAPHVIEW1671\] GRAPHVIEW-001: Bounded graph-view identity, frontier, staleness, and graph-of-graphs composition**
 
 https\://github.com/Entif-AI/Rosetta/issues/1671
 
 Live Rosetta proposal issue; bounded graph views, provenance, staleness and composition semantics.
 
-## **\[I-HEADLESS1672\] HEADLESS-INTEROP-001: ChatGPT↔device interoperability lab over MCP, browser companion, local control, and native Mac actuation**
+### **\[I-HEADLESS1672\] HEADLESS-INTEROP-001: ChatGPT↔device interoperability lab over MCP, browser companion, local control, and native Mac actuation**
 
 https\://github.com/Entif-AI/Rosetta/issues/1672
 
 Live headless proving-program issue; agent/browser/device interaction and telemetry.
 
-## **\[I-DONOR1688\] COS-DONOR-001: Extract and adapt MIT-licensed CoS headless subsystems instead of rebuilding them**
+### **\[I-DONOR1688\] COS-DONOR-001: Extract and adapt MIT-licensed CoS headless subsystems instead of rebuilding them**
 
 https\://github.com/Entif-AI/Rosetta/issues/1688
 
 Live donor-assimilation issue; reuse/extract/adapt/prove posture and reliability watchlist.
 
-## **\[I-CAPTURE1689\] TRACE-CAPTURE-001: Opt-in local research capture for ChatGPT fetch/WebSocket streams**
+### **\[I-CAPTURE1689\] TRACE-CAPTURE-001: Opt-in local research capture for ChatGPT fetch/WebSocket streams**
 
 https\://github.com/Entif-AI/Rosetta/issues/1689
 
 Live local research-capture issue; source-preserving client-stream telemetry, bounded spooling and deterministic normalization handoff.
 
-## **\[I-VIEDAY1690\] VIEDAY-SPIKE-001: Local-first ambient voice assistant testbed over wearable transcripts and headless delegation**
+### **\[I-VIEDAY1690\] VIEDAY-SPIKE-001: Local-first ambient voice assistant testbed over wearable transcripts and headless delegation**
 
 https\://github.com/Entif-AI/Rosetta/issues/1690
 
 Live exploratory issue; single-user local-first ambient assistance and weak-to-strong delegation
 
-## **\[S-UNICORN30\] Single White Unicorn Seeking Safe ASI Playmate**
+### **\[S-UNICORN30\] Single White Unicorn Seeking Safe ASI Playmate**
 
 Author-controlled working conversation; late architecture source for the headless interoperability, experience-compiler, VieDay and IndraNet synthesis.
 
