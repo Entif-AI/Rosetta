@@ -352,6 +352,34 @@ test('new publications use one template heading and reflow without prose hard br
   }
 });
 
+test('publication contents lists each manuscript heading through the third section level', async ({
+  page,
+}) => {
+  for (const route of newPublicationRoutes) {
+    await page.goto(route);
+    const body = page.getByTestId('published-entry-body');
+    const contents = page.getByTestId('published-entry-contents');
+    await contents.getByTestId('published-entry-contents-toggle').click();
+    const bodyHtml = await body.innerHTML();
+    const expected = [
+      ...bodyHtml.matchAll(/<h([1-4])\b[^>]*\sid="([^"]+)"[^>]*>/g),
+    ].map((match) => match[2]);
+    const actual = await contents
+      .getByRole('link')
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')?.slice(1))
+      );
+    expect(actual).toEqual(expected);
+    expect(actual.length).toBeGreaterThan(20);
+    const lastLink = actual.at(-1);
+    if (!lastLink) throw new Error('Missing subsection anchor');
+    await contents.getByTestId(`toc-${lastLink}`).click();
+    await expect(page).toHaveURL(
+      (url) => decodeURIComponent(url.hash.slice(1)) === lastLink
+    );
+  }
+});
+
 test('each new research paper opens a source popover and jumps to its reference', async ({
   page,
 }) => {

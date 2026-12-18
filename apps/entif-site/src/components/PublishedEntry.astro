@@ -30,6 +30,14 @@ const publishedLabel = entry.data.published.toLocaleDateString('en-US', {
   timeZone: 'UTC',
 });
 const isProject = entry.data.kind === 'project';
+// The page template owns H1 in newer publications, so their third
+// manuscript heading level is H4. Older manuscripts may still start at H1.
+const contentsHeadings = headings.filter(
+  (heading) => heading.depth >= 1 && heading.depth <= 4
+);
+const firstHeadingDepth = Math.min(
+  ...contentsHeadings.map((heading) => heading.depth)
+);
 ---
 
 <BaseLayout
@@ -152,19 +160,33 @@ const isProject = entry.data.kind === 'project';
           )
         }
         {
-          headings.length > 0 && (
-            <nav aria-label={copy.contents}>
+          contentsHeadings.length > 0 && (
+            <nav
+              aria-label={copy.contents}
+              data-test-id="published-entry-contents"
+            >
               <>
                 <details class="contents-disclosure">
-                  <summary class="eyebrow">{copy.contents}</summary>
+                  <summary
+                    class="eyebrow"
+                    data-test-id="published-entry-contents-toggle"
+                  >
+                    {copy.contents}
+                  </summary>
                   <ol class="toc">
-                    {headings
-                      .filter((h) => h.depth === 2)
-                      .map((h) => (
-                        <li>
-                          <a href={`#${h.slug}`}>{h.text}</a>
-                        </li>
-                      ))}
+                    {contentsHeadings.map((heading) => (
+                      <li
+                        data-heading-depth={heading.depth}
+                        data-indent={heading.depth - firstHeadingDepth}
+                      >
+                        <a
+                          href={`#${heading.slug}`}
+                          data-test-id={`toc-${heading.slug}`}
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
                   </ol>
                 </details>
               </>
