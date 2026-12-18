@@ -204,7 +204,7 @@ test('static fallback preserves every section and fragment with JavaScript disab
       await expect(page).toHaveURL(new RegExp(`#uca-panel-${id}$`));
       await expect(panel(page, id)).toBeInViewport();
     }
-    await expect(page.getByTestId(/^uca-project-link-/)).toHaveCount(4);
+    await expect(page.getByTestId(/^uca-project-link-/)).toHaveCount(5);
     for (const link of await page.getByTestId(/^uca-project-link-/).all())
       await expect(link).toBeVisible();
   } finally {
@@ -222,7 +222,13 @@ test('published detail/research routes, fragments, metadata and skip navigation 
   expect(await page.evaluate(() => document.activeElement?.id)).toBe(
     'main-content'
   );
-  for (const id of ['rosetta', 'bilqis', 'codito', 'indranet'] as const) {
+  for (const id of [
+    'rosetta',
+    'bilqis',
+    'akasha',
+    'codito',
+    'indranet',
+  ] as const) {
     await expect(page.getByTestId(`uca-project-link-${id}`)).toHaveAttribute(
       'href',
       `/projects/${id}/`
@@ -268,7 +274,7 @@ test('orbit and scenario tiles expose only public projects and published titles'
   page,
 }) => {
   await page.goto('/projects/');
-  for (const id of ['rosetta', 'bilqis', 'codito', 'indranet']) {
+  for (const id of ['rosetta', 'bilqis', 'akasha', 'codito', 'indranet']) {
     await expect(page.getByTestId(`uca-orbit-project-${id}`)).toHaveAttribute(
       'href',
       `/projects/${id}/`
@@ -277,8 +283,8 @@ test('orbit and scenario tiles expose only public projects and published titles'
       page.getByTestId(`uca-scenario-project-${id}`)
     ).toHaveAttribute('href', `/projects/${id}/`);
   }
-  await expect(page.getByTestId(/^uca-orbit-project-/)).toHaveCount(4);
-  await expect(page.getByTestId(/^uca-scenario-project-/)).toHaveCount(4);
+  await expect(page.getByTestId(/^uca-orbit-project-/)).toHaveCount(5);
+  await expect(page.getByTestId(/^uca-scenario-project-/)).toHaveCount(5);
   const rosettaOrbit = page.getByTestId('uca-orbit-project-rosetta');
   await expect(rosettaOrbit).toHaveCSS('font-size', '24px');
   await expect(rosettaOrbit).toHaveCSS('transition-duration', '0.2s, 0.2s');
