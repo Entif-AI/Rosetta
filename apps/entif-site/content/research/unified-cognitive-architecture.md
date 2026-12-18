@@ -47,7 +47,7 @@ Source identifiers in brackets resolve in the References. They distinguish autho
 
 The twelve figures are architectural diagrams, not measured performance results. Figure sources and the independent baseline-detail bank accompany the editable manuscript. The numbered candidate contracts in the Technical Reference are publication-local proposals, not new Core tile kinds.
 
-**Publication derivation note:** The earlier Stage 7 build was derived from source lock ETR12-SL-4c601a1d-01 and the CP0014 recovery state. The supplied v0.5.9 edition has cleared disclosure and IP screening for publication. The manuscript distinguishes specified mechanisms, inspected implementation, reported prior results, newly executed local probes, and proposed experiments.
+**Publication derivation note:** The earlier Stage 7 build was derived from source lock NTF12-SL-4c601a1d-01 and the CP0014 recovery state. The supplied v0.5.9 edition has cleared disclosure and IP screening for publication. The manuscript distinguishes specified mechanisms, inspected implementation, reported prior results, newly executed local probes, and proposed experiments.
 
 Revision integration note: this BRAVO-integrated revision incorporates \[S-BRAVO\] as an additional authorial architecture source. The prior Stage 7 source-lock identifier remains historical evidence for the earlier build and is no longer a complete description of this revision.
 
@@ -287,7 +287,7 @@ That difference matters. An application cannot infer that an enclosing timestamp
 
 The candidate exchange obligation adopted in this publication is therefore simple: every profile identifies its exact commitment boundary, canonicalization procedure, identifier format, signature scope, and excluded convenience fields. A verifier reports which obligations it checked. It must not return a general assurance label whose apparent meaning exceeds those checks.
 
-ETR12-C01: artifact commitment declaration
+NTF12-C01: artifact commitment declaration
 
 ```text
 profile_ref exact interpretation and commitment profile
@@ -301,7 +301,7 @@ dependency_refs exact interpretation, vocabulary, and schema inputs
 verification_results per-obligation outcomes and verifier identity
 ```
 
-ETR12-C01 is a publication-local candidate contract. It is not a new rosetta.\* kind and does not authorize changing existing CIDs in place. Adopting a corrected commitment profile would create new artifacts, profile identities, and migration evidence.
+NTF12-C01 is a publication-local candidate contract. It is not a new rosetta.\* kind and does not authorize changing existing CIDs in place. Adopting a corrected commitment profile would create new artifacts, profile identities, and migration evidence.
 
 ### **2.4 Canonicalization is a specification, not a sorting gesture**
 
@@ -379,9 +379,9 @@ The same corpus distinguishes three closures. Evidence closure asks whether the 
 
 For a task with a consequential effect, the closure boundary should include the current policy and executable adapter, not just the document that describes them. For a historical comparison, it should include the interpretation and rights state applicable to the selected historical view. For an inherited procedure, it should include the conditions under which the procedure was evaluated and the differences between those conditions and the new deployment.
 
-The proposed ETR12 closure record binds these dimensions without merging them:
+The proposed NTF12 closure record binds these dimensions without merging them:
 
-ETR12-C02: task closure record
+NTF12-C02: task closure record
 
 ```text
 subject_ref
@@ -486,7 +486,7 @@ semantic object s
 
 Candidate features include semantic family, subtype, argument roles, arity, scope behavior, polarity, modality, evidential status, prerequisite ancestry, typed graph neighborhood, sibling exclusions, and algebraic properties. The feature basis is part of the experimental intervention. It must be named and versioned, not hidden inside an unexplained tensor file. \[B-ISSUE62\]
 
-A concrete candidate design, ETR12-C03, separates a stable feature compiler from a numerical projection. The compiler emits a sparse vector with blocks for categorical factors, typed relations, and bounded prerequisite ancestry. Each block is normalized under an explicit rule so that a large neighborhood does not overwhelm a small but important polarity distinction. A deterministic width-matched projection maps the feature vector into the embedding space. The resulting vector may be trainable after initialization. Initial structure is a prior, not a requirement that every learned coordinate remain frozen.
+A concrete candidate design, NTF12-C03, separates a stable feature compiler from a numerical projection. The compiler emits a sparse vector with blocks for categorical factors, typed relations, and bounded prerequisite ancestry. Each block is normalized under an explicit rule so that a large neighborhood does not overwhelm a small but important polarity distinction. A deterministic width-matched projection maps the feature vector into the embedding space. The resulting vector may be trainable after initialization. Initial structure is a prior, not a requirement that every learned coordinate remain frozen.
 
 A fixed orthogonal projection when dimensions permit, or a seeded structured projection when they do not, would make the transformation reproducible. Neither choice is adopted here as a proven optimum. The experiment should measure whether the geometry retains intended neighborhood and exclusion relationships at the chosen width, including the reserved and padding rows. When width is too small to preserve all declared distinctions, the initializer must report distortion rather than describe a lossy embedding as a lossless semantic encoding.
 
@@ -617,7 +617,7 @@ BRAVO identifies a missing joint between source-grounded semantics and learner t
 
 The admission sequence is deliberately asymmetric: source available \-\> semantically eligible \-\> curriculum candidate \-\> staged \-\> explicitly admitted. Source presence does not grant semantic authority; semantic eligibility does not grant training authority; a teacher may compose only from admitted roots and relations; and an LLM-based grader cannot silently promote a new root merely because its judgment is fluent. Systematic negatives should attack the distinctions the representation is meant to preserve, including swapped roles, wrong temporal binding, invented causal links, collapsed modality, and plan-versus-occurrence confusion.
 
-Candidate mechanism ETR12-C12 is an evidence-to-curriculum release record. It binds the source snapshot and tile references, semantic-release and ABI digests, compiler version, concept and frame references, prerequisite capabilities, target capability, typed AST schema, generator rule, positive and negative fixtures, grading-oracle identity, acceptance profile, rights scope, train and holdout split identities, and admission state. Its purpose is to make the transition from evidence to education replayable without making the curriculum a second ontology.
+Candidate mechanism NTF12-C12 is an evidence-to-curriculum release record. It binds the source snapshot and tile references, semantic-release and ABI digests, compiler version, concept and frame references, prerequisite capabilities, target capability, typed AST schema, generator rule, positive and negative fixtures, grading-oracle identity, acceptance profile, rights scope, train and holdout split identities, and admission state. Its purpose is to make the transition from evidence to education replayable without making the curriculum a second ontology.
 
 Model shape belongs in the same frozen identity chain. A ModelTopologySpec should bind layer count, attention-head count, model width, head dimension, feed-forward dimension, context length, vocabulary ABI digest, parameterization version, initialization/seed policy, optimizer family where relevant, and device profile. Resume across an incompatible topology is not a convenience failure; it is an identity mismatch. The architecture should permit topology sweeps against one frozen FactoryRelease so that capability acquisition, retention, generalization, semantic interference, debt accumulation, latency, energy, and parameter-adjusted utility can be compared without changing the curriculum underneath the experiment. \[S-BRAVO\]
 
@@ -692,7 +692,7 @@ When an upstream artifact changes, the runtime identifies direct dependents, mar
 
 There is a subtle seam: unchanged value does not imply unchanged evidence. A calculation can still return 42 after its source changes. A downstream arithmetic operation may reuse the value. An audit, citation, or confidence calculation may need the new lineage. A runtime that stops all propagation whenever the displayed answer stays the same will lose correction history.
 
-ETR12-C04 therefore proposes typed output projections. A transform emits a value projection, an evidence projection, and a use-admission projection where the task requires them. Each has its own identity and declared consumers. A dependent edge states which projection it consumes. A change can stop along one lane and continue along another.
+NTF12-C04 therefore proposes typed output projections. A transform emits a value projection, an evidence projection, and a use-admission projection where the task requires them. Each has its own identity and declared consumers. A dependent edge states which projection it consumes. A change can stop along one lane and continue along another.
 
 | Change                                                              | Value-dependent consumer                         | Evidence-dependent consumer                    | Admission-dependent consumer                            |
 | :------------------------------------------------------------------ | :----------------------------------------------- | :--------------------------------------------- | :------------------------------------------------------ |
@@ -724,7 +724,7 @@ Durable change events matter because a process can fail between publishing an ar
 
 Not every cognitive dependency graph is acyclic. Belief revision, iterative simulation, and mutually dependent estimates can form cycles. Treating them as an ordinary DAG invites either an infinite rebuild or an accidental fixed point. A runtime needs an explicit iterative-computation profile for such components.
 
-ETR12-C05 proposes three supported cycle classes. A prohibited cycle fails validation before execution. A monotone fixed-point component declares its lattice/order, update rule, convergence criterion, and bounded progress observation. A nonmonotone iterative component declares a solver, initialization, stopping rule, tolerance, and failure state. Its output is a product of that solver contract, not a truth implied by the presence of a graph.
+NTF12-C05 proposes three supported cycle classes. A prohibited cycle fails validation before execution. A monotone fixed-point component declares its lattice/order, update rule, convergence criterion, and bounded progress observation. A nonmonotone iterative component declares a solver, initialization, stopping rule, tolerance, and failure state. Its output is a product of that solver contract, not a truth implied by the presence of a graph.
 
 For ordinary DAG work, topological scheduling and memoization can share materialized subcomputations. For a strongly connected component, the materialized unit may be the whole bounded solver episode. Internal iterations remain traceable without pretending each provisional state is independently reusable outside the episode. The consumer sees a converged, bounded-incomplete, or failed result with the relevant contract.
 
@@ -773,7 +773,7 @@ A working set can expose several levels of detail. A compact semantic descriptor
 
 The historical Cognitive Tiles proposal calls compact representations slugs and distinguishes symbolic and optical forms. That vocabulary remains useful only if the fidelity contract is explicit. A pointer to exact bytes, a learned latent code, a textual summary, and a perceptual reconstruction are not interchangeable. Some preserve exact content; some preserve selected tasks; some merely preserve an appearance. \[S-TILES\]
 
-ETR12-C06 proposes that every compressed projection carry original artifact identity, codec identity, decoder requirements, reconstruction class, measured or declared loss profile, and fallback behavior. For an exact codec, round-trip byte equality is an appropriate gate. For a task-preserving codec, the gate is equality or bounded deviation on the declared query family. For a perceptual codec, visual or auditory similarity may be relevant, but it cannot establish evidence preservation by itself.
+NTF12-C06 proposes that every compressed projection carry original artifact identity, codec identity, decoder requirements, reconstruction class, measured or declared loss profile, and fallback behavior. For an exact codec, round-trip byte equality is an appropriate gate. For a task-preserving codec, the gate is equality or bounded deviation on the declared query family. For a perceptual codec, visual or auditory similarity may be relevant, but it cannot establish evidence preservation by itself.
 
 A hash of the original does not prove that a lossy decoder preserved the original. It identifies what was compressed. A hash of the reconstruction identifies the particular reconstructed output. Both can be useful, but neither replaces a task-specific comparison. Similarly, a small observed alias rate in one test corpus is not a guarantee that different meanings never collide. The codec’s domain and unknown-input behavior must remain visible.
 
@@ -873,7 +873,7 @@ These are jurisdictions, not a single hierarchy in which moving upward makes inf
 
 The <a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">Forget Me Not</a> state model makes the separation explicit through source identity, manifestation identity, derivation, persistence, authority, confidence, salience, activation, retrieval eligibility, context eligibility, and action eligibility. None of these needs to be a universal scalar. Authority is particularly dangerous to compress: an artifact can be authoritative about a policy and have no authority to settle a scientific question. \[<a href="https://entif.ai/tags/research/2026/11/13/forget-me-not/" target="_blank">S-FMN</a>\]
 
-ETR12-C07 proposes a product-state representation rather than one overloaded status field. Integrity state, lifecycle state, execution trust zone, temporal validity, authority jurisdiction, and current-use eligibility are separate coordinates. A quarantined object can also be expired. An archived object can be valid historical evidence. A superseded policy can still authorize the interpretation of an old receipt while no longer authorizing a new action.
+NTF12-C07 proposes a product-state representation rather than one overloaded status field. Integrity state, lifecycle state, execution trust zone, temporal validity, authority jurisdiction, and current-use eligibility are separate coordinates. A quarantined object can also be expired. An archived object can be valid historical evidence. A superseded policy can still authorize the interpretation of an old receipt while no longer authorizing a new action.
 
 A simple user-facing status can be derived from those coordinates under a documented precedence rule. It should not replace them. The same discipline that prevents a single confidence score from becoming truth should prevent a single memory tier from becoming an unexplained bundle of rights, temperature, and authority.
 
@@ -937,7 +937,7 @@ Changing the canonical source row does not complete a correction. The system mus
 
 The locality mechanism in Part IV makes this practical. An invalidation event identifies affected projections and direct dependents. Each dependent can remain valid if independent support or unchanged output justifies it. Blindly deleting the transitive closure would erase useful conclusions with multiple parents and destroy evidence of the repair. The correct operation is a typed reconsideration walk.
 
-ETR12-C08 proposes a correction epoch with an explicit completion predicate. The epoch binds the triggering event, affected dependency classes, traversal policy, immediate work queue, unresolved providers, and allowed degraded modes. Each repair receipt updates the epoch. Completion means every material current-use descendant has a valid disposition, not that every historical object has been recomputed.
+NTF12-C08 proposes a correction epoch with an explicit completion predicate. The epoch binds the triggering event, affected dependency classes, traversal policy, immediate work queue, unresolved providers, and allowed degraded modes. Each repair receipt updates the epoch. Completion means every material current-use descendant has a valid disposition, not that every historical object has been recomputed.
 
 A correction can remain incomplete without stopping unrelated work. Suppose two providers rebuild successfully and a third is unavailable. A low-risk task may degrade to healthy providers. Another task may permit bounded stale state with a visible age limit. A revoked credential scope should fail closed. The stale-read policy belongs to the memory class and intended use, not simply to the provider’s brand.
 
@@ -1001,7 +1001,7 @@ Those dimensions are not assumed complete in advance. If a collection of cases c
 
 The Atlas can go one step further and treat successful local learning as evidence about the structure of reasoning itself. The transferable object is not the thermostat fact, the biomedical fact, or the domain label. It is a candidate reasoning homology: a provenance-bound relational and inferential topology whose roles can be stripped of unnecessary domain nouns while retaining preconditions, transformations, decision boundaries, failure modes, counterexamples, and the conditions under which the original behavior improved. \[S-BRAVO\]
 
-Candidate mechanism ETR12-C13 is a ReasoningMotifCandidate. It binds a content identity, source-domain evidence and behavioral delta, trigger conditions, role variables, relation graph, inference or transformation steps, intervention or prediction shape, invariants, known counterexamples, abstraction method, permitted role bindings, and validation receipts. Its maturity state should distinguish local observation, candidate abstraction, target-domain re-grounding, validated transfer, revision, and rejection. A motif never inherits truth merely because its structure survived abstraction.
+Candidate mechanism NTF12-C13 is a ReasoningMotifCandidate. It binds a content identity, source-domain evidence and behavioral delta, trigger conditions, role variables, relation graph, inference or transformation steps, intervention or prediction shape, invariants, known counterexamples, abstraction method, permitted role bindings, and validation receipts. Its maturity state should distinguish local observation, candidate abstraction, target-domain re-grounding, validated transfer, revision, and rejection. A motif never inherits truth merely because its structure survived abstraction.
 
 This makes cognitive lineage richer than weight ancestry. A model's cognitive genome can be described operationally as the versioned set of semantic capabilities, relations, operators, recurring reasoning motifs, known counterexamples, qualification fixtures, behavioral deltas, training/enrichment ancestry, and resource envelope under which those behaviors were observed. Two models can have unrelated parameter geometries yet exhibit homologous cognition under a shared semantic contract. Forks become scientifically useful because each branch supplies a behavioral mutation record rather than merely a different tensor file.
 
@@ -1097,7 +1097,7 @@ The strings in angle brackets are placeholders, not valid Rosetta identifiers or
 
 The first compilation pass resolves existing materializations. A result whose semantic inputs, operator version, conservation profile, and validity conditions still match can enter the graph without recomputation. The second pass identifies deterministic transforms and validated procedures. The third finds bounded learned operators for the residual judgments. Only the remaining unresolved work reaches open-ended synthesis. These are planning passes, not an unconditional runtime ladder: a task can move directly to a strong model when the cheaper routes demonstrably cannot satisfy it, or directly to a human when the missing variable is a human commitment.
 
-**Candidate mechanism ETR12-C09: proof-carrying route plans.** Each selected operator carries a compact applicability witness. The witness identifies which input types and scope predicates it satisfies, which obligations it discharges, and what remains for downstream verification. This is not a proof of an arbitrary model’s answer. It is a checkable explanation of why the operator is allowed to attempt that part of the task. The compiler refuses a graph whose required obligations have no responsible node.
+**Candidate mechanism NTF12-C09: proof-carrying route plans.** Each selected operator carries a compact applicability witness. The witness identifies which input types and scope predicates it satisfies, which obligations it discharges, and what remains for downstream verification. This is not a proof of an arbitrary model’s answer. It is a checkable explanation of why the operator is allowed to attempt that part of the task. The compiler refuses a graph whose required obligations have no responsible node.
 
 A route plan also records rejected alternatives and the reason for rejection at a useful level of granularity. It should not retain every transient sampling choice. It should retain distinctions such as incompatible rights, unavailable capability, stale validation, excessive expected loss, unsupported language, or excessive resource demand. Those reasons become evidence for improving the operator fabric later.
 
@@ -1177,7 +1177,7 @@ Logical sparsity alone is not a hardware strategy. Launching hundreds of tiny ne
 
 Compatibility is a contract. Nodes may share a batch only when the provider can isolate their state and when their rights, runtime, precision, and latency requirements permit it. A shared prefix optimization cannot mix private tenants merely because their prompts look similar. Nor can a batch deadline force a time-sensitive decision to wait for an unrelated long-running node. The scheduler needs queue age, cancellation, priority, and resource accounting, not only a maximum batch size.
 
-**Candidate mechanism ETR12-C10: dependency-preserving execution cohorts.** A cohort groups nodes with the same implementation profile and compatible execution domain. It carries a mapping from logical node identifiers to physical request positions, per-node cancellation disposition, and output-to-input binding. A retry can then target the failed logical subset without silently replaying successful effects. Pure learned judgments and side-effecting service calls must not share the same retry semantics.
+**Candidate mechanism NTF12-C10: dependency-preserving execution cohorts.** A cohort groups nodes with the same implementation profile and compatible execution domain. It carries a mapping from logical node identifiers to physical request positions, per-node cancellation disposition, and output-to-input binding. A retry can then target the failed logical subset without silently replaying successful effects. Pure learned judgments and side-effecting service calls must not share the same retry semantics.
 
 The compiler should measure the ratio between useful operator work and orchestration overhead. It should also measure tail latency, since a low average can conceal a queue that repeatedly strands one class of task. A useful comparison includes a monolithic model baseline, a structured single-model workflow, and a heterogeneous compiled workflow. Otherwise a claimed OMoC gain may simply be the gain from giving any model a better decomposition.
 
@@ -1207,7 +1207,7 @@ This process is progressive determinization, not a promise to eliminate uncertai
 
 A procedure promoted from successful episodes must carry its assumptions and exception boundaries. Ten successes on easy examples do not imply that the procedure covers the domain named in its title. The promotion record should distinguish observed input support, tested boundary cases, known exclusions, and the intended deployment envelope. It should also preserve the evidence from which the procedure was derived, subject to rights and retention constraints.
 
-**Candidate mechanism ETR12-C11: a procedure promotion capsule.** The capsule binds the source episodes, candidate implementation, input and output contracts, conservation profile, frozen qualification suite, measured cost and quality, authorized deployment scope, rollback target, and revalidation triggers. An accepted capsule authorizes only the declared deployment. Reusing the procedure in another domain creates a new applicability assessment, not an automatic inheritance of the first approval.
+**Candidate mechanism NTF12-C11: a procedure promotion capsule.** The capsule binds the source episodes, candidate implementation, input and output contracts, conservation profile, frozen qualification suite, measured cost and quality, authorized deployment scope, rollback target, and revalidation triggers. An accepted capsule authorizes only the declared deployment. Reusing the procedure in another domain creates a new applicability assessment, not an automatic inheritance of the first approval.
 
 The economic test includes creation and maintenance. Let B be the one-time cost of constructing and qualifying a procedure, c_g the expected per-use cost of the previous route, c_p the new per-use cost, and m the expected maintenance and revalidation cost over N uses. A simple amortization condition is:
 
@@ -1297,7 +1297,7 @@ Operational consensus does not mean unanimity or emotional harmony. It means tha
 
 The possible dispositions are richer than approve or reject. Observe, probe, incubate, parallel-path, partner, proceed, pause, pivot, and exit represent different allocations of uncertainty and resources. The state machine should specify the evidence needed to move between them. A proposal can remain scientifically interesting while being deferred for lack of a suitable implementation path. A technically successful experiment can still be an unsuitable deployment. These are different conclusions and should remain different records.
 
-**Candidate mechanism ETR12-C12: commitment epochs.** Each accepted commitment receives an epoch identifier binding its scope, owner, resource ceiling, assumptions, current evidence cutoff, and entry/continue/exit predicates. Material changes create a new epoch. Routine execution within the existing envelope does not. This gives the system a precise answer to ‘has the decision changed?’ without turning every updated paragraph into a new approval request.
+**Candidate mechanism NTF12-C12: commitment epochs.** Each accepted commitment receives an epoch identifier binding its scope, owner, resource ceiling, assumptions, current evidence cutoff, and entry/continue/exit predicates. Material changes create a new epoch. Routine execution within the existing envelope does not. This gives the system a precise answer to ‘has the decision changed?’ without turning every updated paragraph into a new approval request.
 
 The epoch also binds the salvage plan. If the experiment does not support deployment, useful source data, test fixtures, negative results, and reusable components may still survive. Exit is not synonymous with erasure. A good commitment design preserves what was learned while preventing sunk effort from becoming an argument for further exposure.
 
@@ -1325,7 +1325,7 @@ The architecture separates proposer, gatekeeper, executor, and evaluator. A prop
 
 A candidate execution envelope includes principal and delegation chain; requested capability and tool version; target identifiers; input artifact identities; effect class; policy and approval references; resource ceiling; preconditions; expiry; idempotency or attempt identity; expected observations; and containment or compensation instructions. Its semantic inputs must be bound strongly enough that an authorization for one target cannot be replayed against another.
 
-**Candidate mechanism ETR12-C13: context-bound admission tokens.** A token binds the effect envelope digest, policy epoch, relevant target-state version, expiry, and permitted attempt semantics. The executor rejects a token whose inputs, target, or effect differ from the admitted request. A change in a material precondition triggers re-admission, not optimistic reuse of an old approval. This is a proposed contract refinement, not a claim that the full mechanism exists in the inspected repository.
+**Candidate mechanism NTF12-C13: context-bound admission tokens.** A token binds the effect envelope digest, policy epoch, relevant target-state version, expiry, and permitted attempt semantics. The executor rejects a token whose inputs, target, or effect differ from the admitted request. A change in a material precondition triggers re-admission, not optimistic reuse of an old approval. This is a proposed contract refinement, not a claim that the full mechanism exists in the inspected repository.
 
 Policy evaluation should be deterministic where the rule is deterministic. Learned classifiers may supply evidence about ambiguous content or risk, but the final authority boundary must preserve their role as inputs. A model’s estimate that an action is harmless cannot mint a missing capability. A high confidence score cannot override a denied data-use purpose.
 
@@ -1347,7 +1347,7 @@ Distributed execution creates ambiguous side effects. A request can reach a prov
 
 Each effecting operation should be classified as naturally idempotent, idempotency-keyed, reconcilable before retry, compensatable, or non-replayable without explicit intervention. These are not cosmetic labels. They determine what the runtime may do after a timeout. A create operation with a provider-supported idempotency key differs from an email send without one. A local computation can be replayed more freely than a physical actuation.
 
-**Candidate mechanism ETR12-C14: an effect attempt ledger.** The ledger records prepared, admitted, submitted, acknowledged, observed, compensated, or unresolved attempt states. It binds the request digest and provider reference. Before replaying an ambiguous attempt, the runtime queries the relevant live target when possible. A receipt is added only for an observed event; missing acknowledgement remains missing acknowledgement.
+**Candidate mechanism NTF12-C14: an effect attempt ledger.** The ledger records prepared, admitted, submitted, acknowledged, observed, compensated, or unresolved attempt states. It binds the request digest and provider reference. Before replaying an ambiguous attempt, the runtime queries the relevant live target when possible. A receipt is added only for an observed event; missing acknowledgement remains missing acknowledgement.
 
 Compensation is not time reversal. Deleting a newly created file can reverse its presence but not necessarily erase the fact that a recipient saw it. Refunding a transaction can reverse an amount while leaving fees or consequences. The compensation contract must say which state it restores and which residual effects remain. For irreversible actions, containment and escalation may be the only honest recovery options.
 
@@ -1437,7 +1437,7 @@ Gossip-style announcements can distribute identifiers and small descriptors with
 
 Persistence requires explicit custody. IPFS documentation distinguishes opportunistic caching from pinning, which protects selected content from a node’s garbage collection. That distinction supports the design, while leaving node failure and service continuity as separate concerns. \[R-IPFS-PERSIST\]
 
-**Candidate mechanism ETR12-C15: custody commitments.** A persistent exchange object carries a retention class and a set of custody receipts. Each receipt identifies the retained object, responsible provider, retention interval or policy, verification method, and last successful check. The system reports availability at the strength actually observed. Several nominal replicas under one failing administrative boundary should not be counted as independent recovery routes.
+**Candidate mechanism NTF12-C15: custody commitments.** A persistent exchange object carries a retention class and a set of custody receipts. Each receipt identifies the retained object, responsible provider, retention interval or policy, verification method, and last successful check. The system reports availability at the strength actually observed. Several nominal replicas under one failing administrative boundary should not be counted as independent recovery routes.
 
 Anti-entropy compares authorized inventories and repairs missing state. It must not reveal the existence of private artifacts to unauthorized peers. A public hash of a sensitive, guessable document can disclose more than its designer expects; encrypting the payload does not automatically hide metadata or access patterns. Private domains may require private discovery, opaque handles, or explicitly authorized summaries instead of public content advertisements.
 
@@ -1483,7 +1483,7 @@ For example, a Jewel discovers that a normalized identifier comparison collapsed
 
 The receiver may confirm, reject, narrow, or refine the abstraction. It might possess a domain rule that makes the normalization safe in one context but unsafe in another. The correction process should preserve that scoped exception instead of demanding uniform agreement. If the receiver changes a dependent artifact, it propagates its own resulting change to its dependents. If no material value, evidence, or admission state changes, the relevant propagation can stop.
 
-**Candidate mechanism ETR12-C16: correction challenges.** An invalidation event includes an optional challenge endpoint or artifact relation through which a dependent Jewel can return a scoped disposition. The disposition identifies the amendment considered, the local applicability conclusion, and the minimum publishable evidence. Private inputs remain local. The mechanism supports collective refinement without requiring a central authority to inspect every participant’s data.
+**Candidate mechanism NTF12-C16: correction challenges.** An invalidation event includes an optional challenge endpoint or artifact relation through which a dependent Jewel can return a scoped disposition. The disposition identifies the amendment considered, the local applicability conclusion, and the minimum publishable evidence. Private inputs remain local. The mechanism supports collective refinement without requiring a central authority to inspect every participant’s data.
 
 This resembles stigmergic coordination in its use of local signals, reinforcement, and decay, but the engineering contract remains explicit. Signals are attributable artifacts, not anonymous social proof. Repeated agreement among derivatives of one source does not create independent evidence. Routing preference may improve after successful use, but authority still comes from the receiving domain’s policy.
 
@@ -1585,7 +1585,7 @@ The same rule is especially useful around people. A performance can use an ephem
 
 Coordinates are equally qualified. A position needs a frame, origin, axis convention, units, transform path, event time, and calibration revision. When a calibration changes, the physical object has not necessarily moved. The new projection changes because the interpretation changed. Historical views must remain reconstructible under their earlier transform revisions. \[S-INDRA05\]
 
-**Candidate mechanism ETR12-C17: a frame-qualified claim envelope.** A spatial claim binds its native entity reference, association revision, frame revision, transform dependencies, event interval, knowledge time, quality components, purpose, and evidence role. It also records whether the supplied uncertainty is measured, modeled, bounded by a convention, or unavailable. The envelope is an IndraNet domain contract, not a new Rosetta Core kind.
+**Candidate mechanism NTF12-C17: a frame-qualified claim envelope.** A spatial claim binds its native entity reference, association revision, frame revision, transform dependencies, event interval, knowledge time, quality components, purpose, and evidence role. It also records whether the supplied uncertainty is measured, modeled, bounded by a convention, or unavailable. The envelope is an IndraNet domain contract, not a new Rosetta Core kind.
 
 A resolver should return either a valid projection under a named transform chain or a typed failure. Missing transforms, incompatible units, cycles, expired calibration, and unavailable uncertainty are different failures because they require different repairs. Treating all of them as an empty position deprives the consumer of the information needed to degrade intelligently.
 
@@ -1655,7 +1655,7 @@ The proposal defines three rendering contracts. **Evidence-faithful** rendering 
 
 A performance may legitimately choose creative transformation. A remote inspection may require evidence-faithful detail. A social presence application may choose perceptual reconstruction while preserving clear provenance for recorded output. The same generated pixels can be appropriate in one contract and misleading in another. The contract must therefore follow the derived artifact, including exports and recordings.
 
-**Candidate mechanism ETR12-C18: reconstruction contracts with witness obligations.** A reality manifest binds the prior and decoder identities, allowed evidence roles, rendering purpose, novelty-detection policy, witness request conditions, disclosure behavior, and degraded modes. A receiver acknowledges a coherent baseline before consuming dependent deltas. The contract records which regions or attributes are witnessed, derived from rules, interpolated, or deliberately transformed.
+**Candidate mechanism NTF12-C18: reconstruction contracts with witness obligations.** A reality manifest binds the prior and decoder identities, allowed evidence roles, rendering purpose, novelty-detection policy, witness request conditions, disclosure behavior, and degraded modes. A receiver acknowledges a coherent baseline before consuming dependent deltas. The contract records which regions or attributes are witnessed, derived from rules, interpolated, or deliberately transformed.
 
 The mechanism does not require a perfect detector for every novel detail. It requires the system to state the limits of the selected detector and avoid claiming stronger evidence than it possesses. A known blind spot can trigger periodic witnesses, explicit user inspection, or a narrower supported task. This turns an uncertain sensing problem into an operational design choice rather than a hidden promise.
 
@@ -1665,7 +1665,7 @@ Some state can be reconstructed from relationships already known to both partici
 
 The saving remains valid only while the dependency remains valid. A detached object no longer follows its former parent. A changed hinge calibration changes the derived pose. A revised rule changes the reconstruction. Each derivation therefore needs named inputs, an output type, applicability conditions, a rule version, validity, and revalidation behavior.
 
-**Candidate mechanism ETR12-C19: derivability certificates.** A producer and consumer agree that a specified output can be derived from a named baseline and dependency set under a declared rule. The certificate identifies the rule, required input versions, loss class, and invalidation conditions. It is an agreement about computation under assumptions, not a certificate that the modeled world is physically correct.
+**Candidate mechanism NTF12-C19: derivability certificates.** A producer and consumer agree that a specified output can be derived from a named baseline and dependency set under a declared rule. The certificate identifies the rule, required input versions, loss class, and invalidation conditions. It is an agreement about computation under assumptions, not a certificate that the modeled world is physically correct.
 
 This is the physical counterpart of qualified memoization. When a dependency changes, the immediate-edge runtime marks affected reconstructions stale and either supplies a fresh result or requests repair. When the derived value remains unchanged but the evidence or rights change, the appropriate evidence or admission update still propagates. Parts IV and IX therefore use the same change semantics across very different media.
 
@@ -1748,7 +1748,7 @@ A bounded source binding identifies provider, account, resource, scope, revision
 
 Coverage is part of the result. A collector should distinguish a complete enumerated scope from a partial page, a truncated response, a revoked resource, a deleted source, and an expired cursor that requires resynchronization. The interface should display those distinctions before users infer that an absent item does not exist. A search result is only as comprehensive as the searched and admitted scope.
 
-**Candidate mechanism ETR12-C20: coverage-bearing collection checkpoints.** A checkpoint binds the source scope, provider cursor or equivalent continuation state, accepted and quarantined identities, parser and normalizer versions, known omissions, and durable source references. It supports restart and reconciliation without pretending that a transient provider listing is an immutable inventory.
+**Candidate mechanism NTF12-C20: coverage-bearing collection checkpoints.** A checkpoint binds the source scope, provider cursor or equivalent continuation state, accepted and quarantined identities, parser and normalizer versions, known omissions, and durable source references. It supports restart and reconciliation without pretending that a transient provider listing is an immutable inventory.
 
 The same principle applies to bulk research intake. A topical corpus registry can identify a useful search, but its estimated saturation is not a probability that every relevant source has been found. The live registry inspected for this production contains topic entries with search dates, active-resource counts, held candidates, and saturation estimates represented in more than one numeric form. A consuming application should normalize display conventions while preserving the meaning and method of the estimate. \[S-TOPICAL\]
 
@@ -1804,7 +1804,7 @@ A good operational view answers why an item is present, why it is blocked, and w
 
 For a compiled Tapestry, the view should identify included sources, omitted material, budget limits, conflicts, rights scope, and compiler version. For a cached result, it should identify the dependency frontier and the reason it remains valid. For an invalidated result, it should name the changed dependency and whether the change affected value, evidence, or admissibility. These are different operational questions.
 
-**Candidate mechanism ETR12-C21: a state-explanation projection.** Every operational item exposes a compact explanation assembled from authoritative records: observed status, evidence time, scope coverage, blockers, current owner, next admissible transition, and recovery pointer. The projection is rebuildable. It does not become a new source of truth merely because it is easier to read.
+**Candidate mechanism NTF12-C21: a state-explanation projection.** Every operational item exposes a compact explanation assembled from authoritative records: observed status, evidence time, scope coverage, blockers, current owner, next admissible transition, and recovery pointer. The projection is rebuildable. It does not become a new source of truth merely because it is easier to read.
 
 Resource reporting should distinguish reserved from actual spend, known from estimated usage, and source-reported from locally measured quantities. A task can have reserved budget without spending it. A provider response may omit usage. A local inference job may have no monetary charge but still consume scarce memory, compute, or operator attention. The accounting model should preserve those differences.
 
