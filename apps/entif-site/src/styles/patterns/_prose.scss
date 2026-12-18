@@ -88,6 +88,7 @@
   }
 
   .prose .publication-figure {
+    display: flow-root;
     margin-inline: 0;
     margin-block-end: 0;
     text-align: center;
@@ -98,6 +99,21 @@
     font-size: var(--body);
     line-height: 1.4;
     text-align: center;
+  }
+
+  // Separate a caption from the next figure in a consecutive image series.
+  .prose
+    > .publication-figure:has(+ :is(.publication-figure, table))
+    > figcaption {
+    margin-block-end: 1.25rem;
+  }
+
+  .prose :is(th, td) .publication-figure {
+    margin: 0;
+  }
+
+  .prose :is(th, td) .publication-figure figcaption {
+    font-size: inherit;
   }
 
   .prose .align-right {

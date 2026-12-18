@@ -90,12 +90,44 @@ export function rehypeSiteFigures() {
   };
   const hasImage = (node) =>
     node.tagName === 'img' || (node.children ?? []).some(hasImage);
+  const startsCaption = (value) => /^\s*\**\s*Figure\s+\w+/i.test(value);
   const isCaption = (node) =>
-    node?.tagName === 'p' && /^\s*\**\s*Figure\s+\w+/i.test(text(node));
+    node?.tagName === 'p' && startsCaption(text(node));
+  const figure = (...children) => ({
+    type: 'element',
+    tagName: 'figure',
+    properties: { className: ['publication-figure'] },
+    children,
+  });
   return (tree, file) => {
     if (file.data.astro?.frontmatter?.kind !== 'research') return;
     const walk = (node) => {
       if (!node.children) return;
+      // Side-by-side figures sometimes use Markdown table cells, which
+      // contain both the image and its caption in one inline sequence.
+      if (['td', 'th'].includes(node.tagName)) {
+        const captionIndex = node.children.findIndex(
+          (child) => !imageOnly(child)
+        );
+        if (captionIndex > 0) {
+          const images = node.children.slice(0, captionIndex);
+          const caption = node.children.slice(captionIndex);
+          if (
+            images.some(hasImage) &&
+            startsCaption(caption.map(text).join(''))
+          ) {
+            node.children = [
+              figure(...images, {
+                type: 'element',
+                tagName: 'figcaption',
+                properties: {},
+                children: caption,
+              }),
+            ];
+            return;
+          }
+        }
+      }
       const children = [];
       for (let i = 0; i < node.children.length; i++) {
         const child = node.children[i];
@@ -112,12 +144,7 @@ export function rehypeSiteFigures() {
           imageOnly(child) &&
           isCaption(next)
         ) {
-          children.push({
-            type: 'element',
-            tagName: 'figure',
-            properties: { className: ['publication-figure'] },
-            children: [child, { ...next, tagName: 'figcaption' }],
-          });
+          children.push(figure(child, { ...next, tagName: 'figcaption' }));
           i = nextIndex;
         } else {
           walk(child);

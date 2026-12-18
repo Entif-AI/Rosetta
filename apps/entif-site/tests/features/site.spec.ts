@@ -436,6 +436,37 @@ test('research figures center both images and captions', async ({ page }) => {
   }
 });
 
+test('Straight Flush separates consecutive figures and side-by-side captions', async ({
+  page,
+}) => {
+  await page.goto(
+    '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/'
+  );
+  const spacing = await page
+    .getByTestId('published-entry-body')
+    .evaluate((body) =>
+      Array.from(body.getElementsByTagName('figure'))
+        .slice(0, 5)
+        .map((figure) => {
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          const image = figure.getElementsByTagName('img').item(0);
+          if (!caption || !image) throw new Error('Missing figure or caption');
+          return {
+            gap:
+              caption.getBoundingClientRect().top -
+              image.getBoundingClientRect().bottom,
+            afterCaption: Number.parseFloat(
+              getComputedStyle(caption).marginBlockEnd
+            ),
+          };
+        })
+    );
+  expect(spacing).toHaveLength(5);
+  for (const row of spacing.slice(0, 3))
+    expect(row.afterCaption).toBeGreaterThanOrEqual(16);
+  for (const row of spacing.slice(3)) expect(row.gap).toBeGreaterThanOrEqual(8);
+});
+
 test('quoted chat turns preserve spacing between paragraphs', async ({
   page,
 }) => {
