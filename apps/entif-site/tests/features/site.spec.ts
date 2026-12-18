@@ -380,6 +380,44 @@ test('publication contents lists each manuscript heading through the third secti
   }
 });
 
+test('inline citations fit the surrounding prose line height', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const trigger = page.getByTestId('research-citation-1-trigger');
+  await expect(trigger).toBeVisible();
+  const dimensions = await trigger.evaluate((element) => {
+    const paragraph = element.closest('p, li');
+    if (!paragraph) throw new Error('Missing citation prose');
+    return {
+      triggerHeight: element.getBoundingClientRect().height,
+      proseLineHeight: Number.parseFloat(
+        getComputedStyle(paragraph).lineHeight
+      ),
+    };
+  });
+  expect(dimensions.triggerHeight).toBeLessThanOrEqual(
+    dimensions.proseLineHeight + 1
+  );
+});
+
+test('Prepaying Semantics leaves title and publication metadata to the template', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/09/11/prepaying-semantics/');
+  const body = page.getByTestId('published-entry-body');
+  await expect(page.getByTestId('published-entry-heading')).toHaveText(
+    'Prepaying Semantics is Cheaper'
+  );
+  const html = await body.innerHTML();
+  expect(html).not.toMatch(/<h1(?:\s|>)/i);
+  await expect(body).not.toContainText('ETR-2026-05 | Research draft');
+  await expect(body).not.toContainText('Status: Not published');
+  await expect(page.getByTestId('published-entry-metadata')).toContainText(
+    'Independent review pending'
+  );
+});
+
 test('each new research paper opens a source popover and jumps to its reference', async ({
   page,
 }) => {

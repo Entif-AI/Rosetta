@@ -3,7 +3,7 @@
   'id': 'entif.research.prepaying-semantics',
   'slug': 'prepaying-semantics',
   'title': 'Prepaying Semantics is Cheaper',
-  'description': 'A falsifiable research program testing whether an explicit Bilqis-derived semantic substrate can reduce the data, parameter, and compute cost of relational and compositional learning.',
+  'description': 'Bilqis: A Small Ternary Model Trained on a Developmental Semantic Substrate for Representation-Efficient Relational and Compositional Learning',
   'kind': 'research',
   'status': 'published',
   'published': '2026-09-11',
@@ -23,7 +23,7 @@
   'routeTag': 'research',
   'report': 'ETR-2026-05',
   'version': '0.5.1',
-  'review': 'Research draft · independent review pending',
+  'review': 'Independent review pending',
   'evidenceCutoff': '2026-10-07',
   'sourceRefs':
     [
@@ -40,13 +40,7 @@
 }
 ---
 
-# Prepaying Semantics is Cheaper
-
-## Bilqis: A Small Ternary Model Trained on a Developmental Semantic Substrate for Representation-Efficient Relational and Compositional Learning
-
-**ETR-2026-05 | Research draft v0.5.1**  
-**Evidence cutoff:** 7 October 2026  
-**Status:** Not published; independent review pending.
+A falsifiable research program testing whether an explicit Bilqis-derived semantic substrate can reduce the data, parameter, and compute cost of relational and compositional learning.
 
 An explicit semantic developmental substrate is a hypothesis about learning cost, not a demonstrated shortcut to intelligence.
 
