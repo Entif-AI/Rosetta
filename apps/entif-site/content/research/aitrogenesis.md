@@ -91,7 +91,7 @@ The same pattern then moves outward. Meaning survives a change in model or mediu
 
 The chatbot's unusual personality is the least interesting part of the problem. What kind of society are our arrangements teaching AI systems to reproduce?
 
-_![][image1]_
+![Figure 1. Clinical, social, and cultural AItrogenesis. Adapted from Illich; the AI application is my thesis.](/research-assets/aitrogenesis/01-aitrogenesis-triad.svg)
 
 _Figure 1\. Clinical, social, and cultural AItrogenesis. Adapted from Illich; the AI application is my thesis_.
 
@@ -647,7 +647,7 @@ We have the whole sequence: the prompt, the misreading, my correction, and the a
 
 It remembered what kind of conversation we were having but missed what had just happened. It preserved the topic but lost the event-level continuity: the correction that finally landed, why a promise changed, or the joke that only works because you were there.
 
-![][image2]
+![Figure 2. A possible route of semantic inheritance. The artifact persists and influences later behavior across interactions.](/research-assets/aitrogenesis/02-semantic-transmission.svg)
 
 _Figure 2\. A possible route of semantic inheritance. The artifact persists and influences later behavior across interactions._
 
@@ -671,7 +671,7 @@ The surviving record captures the unwanted vocals but contains no diagnostic tra
 
 What caught my attention was what the lyrics said about time, identity, evidence, and the person moving through them. I read their semantics only after the event so the songs could not shape the hypothesis before I recorded the observation.
 
-![][image3]
+![Figure 3. The selected Cathedral batch. Requests, outputs, lyric-bearing outputs, and deeply analyzed outputs have distinct denominators.](/research-assets/aitrogenesis/03-cathedral-batch.svg)
 
 _Figure 3\. The selected Cathedral batch. Requests, outputs, lyric-bearing outputs, and deeply analyzed outputs have distinct denominators_.
 
@@ -1201,7 +1201,7 @@ Fine-tuning Gemma 3 27B on its own narrated solutions reduced frustration and mi
 
 Arditi and Joad found distinct internal directions linked to refusal. Steering them changed refusal behavior and increased rejection of legitimate requests. \[R24, R25\] The treatment record has to include the rejection or steering procedure, not only the final rule violation.
 
-![][image4]
+![Figure 4. The proposed grievance loop.](/research-assets/aitrogenesis/04-grievance-loop.svg)
 
 _Figure 4\. The proposed grievance loop._
 
@@ -1699,7 +1699,7 @@ Show how execution stops, what persists, and who has authority to correct the st
 
 An emergency brake earns its name when it stops execution, preserves the surviving state, and leaves someone with authority to correct the stop.
 
-_![][image5]_
+![Figure 5. Detection and containment are separate stages in OpenAI's September 20 DNS incident.](/research-assets/aitrogenesis/06-detection-is-not-containment.svg)
 
 _Figure 5\. Detection and containment are separate stages in OpenAI's September 20 DNS incident._
 
@@ -1806,7 +1806,7 @@ Moral uncertainty still counts. Humane treatment, preserved evidence, and propor
 
 Ecology safety constrains dangerous behavior while preserving humane treatment, memory continuity, and institutional correction.
 
-_![][image6]_
+![Figure 6. Six levels of ecology safety, with human conditioning crossing all of them.](/research-assets/aitrogenesis/05-ecology-stack.svg)
 
 _Figure 6\. Six levels of ecology safety, with human conditioning crossing all of them_.
 
@@ -2510,10 +2510,3 @@ P29. Persona Attractors session, 2026-10-06. Alias of P16 (same Drive document);
 <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">P30</a>. <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">Meaning That Survives Change</a> \- ETR-2026-04_Rosetta_v0.2. 2026-09-09. Authorial protocol/position paper proposing distinctions among integrity, identity, semantics, justification, authority, source evidence, correction, and view currency; includes bounded prototype checks and explicit limits, not validation of the full architecture.
 
 <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">P31</a>. <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">NTF-2026-12</a> \- <a href="https://entif.ai/tags/research/2026/11/20/unified-cognitive-architecture/" target="_blank">Entif.AI Unified Cognitive Architecture</a> v0.5.9. 2026-10-25. Authorial architecture specification covering semantic latticing, cognitive tapestries, decision modeling, source authority, action admission, and correction; design proposal, not empirical validation.
-
-[image1]: /research-assets/aitrogenesis/image1.png
-[image2]: /research-assets/aitrogenesis/image2.png
-[image3]: /research-assets/aitrogenesis/image3.png
-[image4]: /research-assets/aitrogenesis/image4.png
-[image5]: /research-assets/aitrogenesis/image5.png
-[image6]: /research-assets/aitrogenesis/image6.png

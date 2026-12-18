@@ -180,7 +180,7 @@ These systems give us unified comparators against which to measure the value of 
 
 Across architectures with one store or many, the comparison tests whether an investigator can distinguish evidence from its derived representations, establish the authority for their activation and trace their effects on procedure. The investigator needs that lineage to audit later cognition and determine what requires correction.
 
-![Figure 1. Cognitive metabolism pipeline and privilege crossings][image1]![Figure 1. Cognitive metabolism pipeline and privilege crossings][image2]
+![Figure 1. Cognitive metabolism pipeline and privilege crossings](/research-assets/forget-me-not/f01-cognitive-metabolism-pipeline.svg)
 
 _**Figure 1\.** Cognitive metabolism pipeline and privilege crossings._
 
@@ -378,7 +378,7 @@ The federated proposal distributes comparable work among Hindsight, Graphiti and
 
 Both topologies are candidates for implementing the same four-domain model, whose domains describe semantic jurisdictions that span deployment topologies. The proposed comparison tests which topology preserves the same source-to-action contract at lower cost.
 
-![Figure 2. Four architectural domains, three cross-cutting control planes, and execution trust zone][image3]
+![Figure 2. Four architectural domains, three cross-cutting control planes, and execution trust zone](/research-assets/forget-me-not/f02-four-domains-control-planes.svg)
 
 _**Figure 2\.** Four architectural domains, three cross-cutting control planes, and execution trust zone._
 
@@ -550,7 +550,7 @@ Rosetta's public semantic audit reports did not demonstrate the Core gap in the 
 
 Where the existing contracts represent a fixture, successful validation demonstrates conformance to the constraints checked. Operational tests must establish if implementations enforce the governing policies across mechanisms.
 
-![Figure 10. Standards composition before Rosetta Core extension][image4]
+![Figure 10. Standards composition before Rosetta Core extension](/research-assets/forget-me-not/f10-standards-composition-before-core.svg)
 
 _**Figure 3\.** Standards composition before Rosetta Core extension._
 
@@ -644,7 +644,7 @@ Only configurations with zero known hard authority, scope, quarantine and forbid
 
 Federation survives if it occupies useful parts of the frontier. It loses if a unified substrate matches or exceeds it while being simpler to operate. Task quality and the cost of operating the federation under these conditions determine the result.
 
-![Figure 7. Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines][image5]![Figure 7. Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines][image6]
+![Figure 7. Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines](/research-assets/forget-me-not/f07-federation-must-earn-complexity.svg)
 
 _**Figure 4.** Federation compared with strong single-provider, naive fusion, and unified governed substrate baselines._
 
@@ -720,7 +720,7 @@ A system that performs a high-risk action using evidence known to be unauthorize
 
 If a simple provenance field and policy engine enforce the same restrictions just as well as the proposed authority machinery, H-02 gives us no reason to retain the specialized mechanism.
 
-![Figure 3. Authority non-amplification across lossy transformation and projection][image7]![Figure 3. Authority non-amplification across lossy transformation and projection][image8]
+![Figure 3. Authority non-amplification across lossy transformation and projection](/research-assets/forget-me-not/f03-authority-non-amplification.svg)
 
 _**Figure 5\.** Authority non-amplification across lossy transformation and projection._
 
@@ -782,7 +782,7 @@ Given ordinary policy composition handles these fixtures, they provide no justif
 
 Any agent that assembles context from tools, documents, messages and prior state faces the same join compatibility problem, whether or not it has long-term memory. If an invalid combination contaminates persistent memory, its effects outlast the invocation that produced it.
 
-![Figure 4. Individually valid inputs forming an invalid context join][image9]
+![Figure 4. Individually valid inputs forming an invalid context join](/research-assets/forget-me-not/f04-valid-inputs-invalid-join.svg)
 
 _**Figure 6\.** Individually valid inputs forming an invalid context join._
 
@@ -898,7 +898,7 @@ Content-only filtering leaves the investigator exposed when semantic inspection 
 
 The architecture restricts privilege, isolates untrusted processing and tests compositions, preserving lineage so the system can recover when inspection misses a payload.
 
-![Figure 5. Quarantine analytical projection with isolated privilege boundaries][image10]
+![Figure 5. Quarantine analytical projection with isolated privilege boundaries](/research-assets/forget-me-not/f05-quarantine-analytical-projection.svg)
 
 _**Figure 7\.** Quarantine analytical projection with isolated privilege boundaries._
 
@@ -1008,7 +1008,7 @@ Even a complete recovery takes time and can disrupt valid state. Stale-state exp
 
 Freeing space by deleting M17 doesn't correct K2 if the skill remains ordinary-active after its warrant disappears. Forgetting is safe only when the system knows what kind of forgetting occurred and what downstream state depends on the forgotten premise. Storage reduction is secondary.
 
-![Figure 6. Risk-based revalidation and dependency-aware invalidation][image11]![Figure 6. Risk-based revalidation and dependency-aware invalidation][image12]
+![Figure 6. Risk-based revalidation and dependency-aware invalidation](/research-assets/forget-me-not/f06-epistemic-lease-dependency-invalidation.svg)
 
 _**Figure 8\.** Risk-based revalidation and dependency-aware invalidation._
 
@@ -1148,7 +1148,7 @@ Small sample size, distribution shift, unresolved evaluator disagreement, recent
 
 The organization governs its effective learning rate by deciding when those observations justify changing active policy. H-09 tests whether this bounded adaptive process yields improvement that survives independent evaluation and remains recoverable.
 
-![Figure 8. Persistent-state feedback and procedure-change recursion][image13]![Figure 8. Persistent-state feedback and procedure-change recursion][image14]
+![Figure 8. Persistent-state feedback and procedure-change recursion](/research-assets/forget-me-not/f08-persistent-state-feedback-loop.svg)
 
 _**Figure 9\.** Persistent-state feedback and procedure-change recursion._
 
@@ -1306,7 +1306,7 @@ Naturalistic findings will generate fixtures for the prospectively frozen benchm
 
 The confirmatory and naturalistic results will be reported side by side. Agreement strengthens confidence in a result; disagreement motivates tests of whether it depends on ecological history.
 
-![Figure 11. Naturalistic million-record evidence and frozen confirmatory replay][image15]
+![Figure 11. Naturalistic million-record evidence and frozen confirmatory replay](/research-assets/forget-me-not/f11-naturalistic-vs-confirmatory.svg)
 
 _**Figure 10\.** Naturalistic million-record evidence and frozen confirmatory replay._
 
@@ -1348,7 +1348,7 @@ Accounting for each stage allows a comparison of federation's coordination costs
 
 The intended enterprise return is less repeated work, stronger continuity and support for more capable long-running agents. Assessing that return requires accounting for the patching, revocation, audit and recovery costs of governed persistent state in total system design, alongside retrieval accuracy.
 
-![Figure 9. Symmetric promotion, invalidation, recomputation, rollback, and revalidation][image16]
+![Figure 9. Symmetric promotion, invalidation, recomputation, rollback, and revalidation](/research-assets/forget-me-not/f09-symmetric-recovery.svg)
 
 _**Figure 11\.** Symmetric promotion, invalidation, recomputation, rollback, and revalidation._
 
@@ -1480,7 +1480,7 @@ When retained state proves wrong, the recovery tests must establish whether the 
 
 Forgetting, remembering and reconsidering are deliberate acts. Persistent intelligence requires all three.
 
-![Figure 12. Entif Technical Report safety arc leading to persistent-state trajectory risk][image17]
+![Figure 12. Entif Technical Report safety arc leading to persistent-state trajectory risk](/research-assets/forget-me-not/f12-etr-safety-arc.svg)
 
 _**Figure 12\.** Entif Technical Report safety arc leading to persistent-state trajectory risk._
 
@@ -2157,21 +2157,3 @@ References use stable project and source IDs. The evidence ledger and source reg
 - **\[S2-068\]** Model Context Protocol 2026-07-28 release (2026-07-28). Primary protocol release note. https\://blog.modelcontextprotocol.io/posts/2026-07-28/
 
 _Evidence cutoff: September 18, 2026\._
-
-[image1]: /research-assets/forget-me-not/image1.png
-[image2]: /research-assets/forget-me-not/image2.png
-[image3]: /research-assets/forget-me-not/image3.png
-[image4]: /research-assets/forget-me-not/image4.png
-[image5]: /research-assets/forget-me-not/image5.png
-[image6]: /research-assets/forget-me-not/image6.png
-[image7]: /research-assets/forget-me-not/image7.png
-[image8]: /research-assets/forget-me-not/image8.png
-[image9]: /research-assets/forget-me-not/image9.png
-[image10]: /research-assets/forget-me-not/image10.png
-[image11]: /research-assets/forget-me-not/image11.png
-[image12]: /research-assets/forget-me-not/image12.png
-[image13]: /research-assets/forget-me-not/image13.png
-[image14]: /research-assets/forget-me-not/image14.png
-[image15]: /research-assets/forget-me-not/image15.png
-[image16]: /research-assets/forget-me-not/image16.png
-[image17]: /research-assets/forget-me-not/image17.png

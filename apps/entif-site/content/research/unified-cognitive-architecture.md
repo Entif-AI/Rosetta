@@ -138,7 +138,7 @@ This does not require every interaction to expose an ontology editor. Progressiv
 
 ### **1.3 A cognitive episode, from signal to consequence**
 
-![Figure 1. The unified cognitive episode: interpretation, reusable cognition, and governed consequence remain distinct while sharing one trace.][image1]
+![Figure 1. The unified cognitive episode: interpretation, reusable cognition, and governed consequence remain distinct while sharing one trace.](/research-assets/unified-cognitive-architecture/f01.svg)
 
 Figure 1\. The unified cognitive episode: interpretation, reusable cognition, and governed consequence remain distinct while sharing one trace.
 
@@ -319,7 +319,7 @@ The candidate span contract uses zero-based, half-open UTF-8 byte offsets, an ex
 
 ### **2.5 The operational spine is a graph of distinct events**
 
-![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image2]![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image3]![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.][image4]
+![Figure 2. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.](/research-assets/unified-cognitive-architecture/f02.svg)
 
 Figure 2\. Rosetta as semantic constitution and narrow waist: representations and extension packs converge on an auditable operational spine without forcing one implementation substrate.
 
@@ -506,7 +506,7 @@ Token renaming is an important engineering control, but it is not a prohibition 
 
 ### **3.4 A developmental sequence, not a bucket of examples**
 
-![Figure 3. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.][image5]![Figure 3. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.][image6]
+![Figure 3. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.](/research-assets/unified-cognitive-architecture/f03.svg)
 
 Figure 3\. Prepaying meaning through developmental semantics: declared initialization, curriculum, independent oracles, checkpoints, and counterfactual witnesses preserve causal attribution.
 
@@ -738,7 +738,7 @@ Distributed frontiers require a declared consistency model. A local snapshot, a 
 
 ### **4.6 A Tapestry is compiled context, not compressed history**
 
-![Figure 4. GNOSIS incremental runtime: changes propagate along dependency frontiers while valid descendants and materialized results remain reusable.][image7]
+![Figure 4. GNOSIS incremental runtime: changes propagate along dependency frontiers while valid descendants and materialized results remain reusable.](/research-assets/unified-cognitive-architecture/f04.svg)
 
 Figure 4\. GNOSIS incremental runtime: changes propagate along dependency frontiers while valid descendants and materialized results remain reusable.
 
@@ -851,7 +851,7 @@ The proposal is not one database to contain every form of knowing. It is one gov
 
 ### **5.2 Jurisdictions, not a ladder from weak to strong memory**
 
-![Figure 5. Akasha as governed persistent cognition: memory jurisdictions project into an admitted current-state view while source authority, invalidation, suppression, revalidation, and inheritance remain explicit.][image8]
+![Figure 5. Akasha as governed persistent cognition: memory jurisdictions project into an admitted current-state view while source authority, invalidation, suppression, revalidation, and inheritance remain explicit.](/research-assets/unified-cognitive-architecture/f05.svg)
 
 Figure 5\. Akasha as governed persistent cognition: memory jurisdictions project into an admitted current-state view while source authority, invalidation, suppression, revalidation, and inheritance remain explicit.
 
@@ -1069,7 +1069,7 @@ The compiler is not assumed to be a perfect semantic parser. Its own decompositi
 
 ### **6.2 A task constitution that software can inspect**
 
-![Figure 6. OMoC cognitive compiler: a task constitution and concept obligations select the weakest eligible mix of materialized results, deterministic operators, bounded learned operators, general models, and human authority.][image9]
+![Figure 6. OMoC cognitive compiler: a task constitution and concept obligations select the weakest eligible mix of materialized results, deterministic operators, bounded learned operators, general models, and human authority.](/research-assets/unified-cognitive-architecture/f06.svg)
 
 Figure 6\. OMoC cognitive compiler: a task constitution and concept obligations select the weakest eligible mix of materialized results, deterministic operators, bounded learned operators, general models, and human authority.
 
@@ -1315,7 +1315,7 @@ A useful interface should make the next action concrete while keeping ownership 
 
 ### **7.5 Guard is an enforcement boundary**
 
-![Figure 7. From deliberation to governed effect: evidence and recommendation become commitment, admission, execution, reconciliation, and receipt through distinct control boundaries.][image10]
+![Figure 7. From deliberation to governed effect: evidence and recommendation become commitment, admission, execution, reconciliation, and receipt through distinct control boundaries.](/research-assets/unified-cognitive-architecture/f07.svg)
 
 Figure 7\. From deliberation to governed effect: evidence and recommendation become commitment, admission, execution, reconciliation, and receipt through distinct control boundaries.
 
@@ -1443,7 +1443,7 @@ Anti-entropy compares authorized inventories and repairs missing state. It must 
 
 ### **8.5 Typed messages across heterogeneous runtimes**
 
-![Figure 8. Swarm Gnosis federation: rights-scoped verified artifacts can be discovered, admitted, reused, and corrected across nodes without sharing private cognition.][image11]
+![Figure 8. Swarm Gnosis federation: rights-scoped verified artifacts can be discovered, admitted, reused, and corrected across nodes without sharing private cognition.](/research-assets/unified-cognitive-architecture/f08.svg)
 
 Figure 8\. Swarm Gnosis federation: rights-scoped verified artifacts can be discovered, admitted, reused, and corrected across Jewels without sharing private cognition.
 
@@ -1639,7 +1639,7 @@ A practical benefit is replaceability. A deterministic simulator, learned world 
 
 ### **9.7 Generative Reality: transmit what changes and witness what is new**
 
-![Figure 9. IndraNet qualified physical context and effect: frames, executable worlds, projections, guarded actuation, and witnessed novelty keep physical claims and effects traceable.][image12]
+![Figure 9. IndraNet qualified physical context and effect: frames, executable worlds, projections, guarded actuation, and witnessed novelty keep physical claims and effects traceable.](/research-assets/unified-cognitive-architecture/f09.svg)
 
 Figure 9\. IndraNet qualified physical context and effect: frames, executable worlds, projections, guarded actuation, and witnessed novelty keep physical claims and effects traceable.
 
@@ -1768,7 +1768,7 @@ The control plane should show the exact distinction between an accepted task and
 
 ### **10.4 A source-native operational data model**
 
-![Figure 10. Mission Control operational loop: deterministic intake, ancestry/readiness, prioritization, approved execution, receipts, telemetry, and operator-facing explanations form one observable control cycle.][image13]
+![Figure 10. Mission Control operational loop: deterministic intake, ancestry/readiness, prioritization, approved execution, receipts, telemetry, and operator-facing explanations form one observable control cycle.](/research-assets/unified-cognitive-architecture/f10.svg)
 
 Figure 10\. Mission Control operational loop: deterministic intake, ancestry/readiness, prioritization, approved execution, receipts, telemetry, and operator-facing explanations form one observable control cycle.
 
@@ -1936,7 +1936,7 @@ The immediate practical payoff is modest and valuable: before generating new cod
 
 ### **11.6 Build order follows uncertainty and dependency**
 
-![Figure 11. Implementation sequence: establish canonical identity and dependency-aware reuse before governed memory, OMoC compilation, Mission Control, federation, and physical coupling.][image14]
+![Figure 11. Implementation sequence: establish canonical identity and dependency-aware reuse before governed memory, OMoC compilation, Mission Control, federation, and physical coupling.](/research-assets/unified-cognitive-architecture/f11.svg)
 
 Figure 11\. Implementation sequence: establish canonical identity and dependency-aware reuse before governed memory, OMoC compilation, Mission Control, federation, and physical coupling.
 
@@ -2022,7 +2022,7 @@ Every experiment needs an evidence boundary. It identifies the frozen input mate
 
 ### **12.2 Separate the integrated treatment from its explanations**
 
-![Figure 12. Experimental program and learning loop: preregistered tests produce raw observations, measurements with uncertainty, evidence/provenance ledgers, and result-gradient decisions that update mechanisms or hypotheses.][image15]
+![Figure 12. Experimental program and learning loop: preregistered tests produce raw observations, measurements with uncertainty, evidence/provenance ledgers, and result-gradient decisions that update mechanisms or hypotheses.](/research-assets/unified-cognitive-architecture/f12.svg)
 
 Figure 12\. Experimental program and learning loop: preregistered tests produce raw observations, measurements with uncertainty, evidence/provenance ledgers, and result-gradient decisions that update mechanisms or hypotheses.
 
@@ -2626,19 +2626,3 @@ Live exploratory issue; single-user local-first ambient assistance and weak-to-s
 ### **\[S-UNICORN30\] Single White Unicorn Seeking Safe ASI Playmate**
 
 Author-controlled working conversation; late architecture source for the headless interoperability, experience-compiler, VieDay and IndraNet synthesis.
-
-[image1]: /research-assets/unified-cognitive-architecture/image1.png
-[image2]: /research-assets/unified-cognitive-architecture/image2.png
-[image3]: /research-assets/unified-cognitive-architecture/image3.png
-[image4]: /research-assets/unified-cognitive-architecture/image4.png
-[image5]: /research-assets/unified-cognitive-architecture/image5.png
-[image6]: /research-assets/unified-cognitive-architecture/image6.png
-[image7]: /research-assets/unified-cognitive-architecture/image7.png
-[image8]: /research-assets/unified-cognitive-architecture/image8.png
-[image9]: /research-assets/unified-cognitive-architecture/image9.png
-[image10]: /research-assets/unified-cognitive-architecture/image10.png
-[image11]: /research-assets/unified-cognitive-architecture/image11.png
-[image12]: /research-assets/unified-cognitive-architecture/image12.png
-[image13]: /research-assets/unified-cognitive-architecture/image13.png
-[image14]: /research-assets/unified-cognitive-architecture/image14.png
-[image15]: /research-assets/unified-cognitive-architecture/image15.png
