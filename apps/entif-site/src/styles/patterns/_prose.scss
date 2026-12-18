@@ -6,7 +6,8 @@
     overflow-wrap: anywhere;
   }
 
-  .prose > * + * {
+  .prose > * + *,
+  .prose blockquote > * + * {
     margin-top: 1.25rem;
   }
 

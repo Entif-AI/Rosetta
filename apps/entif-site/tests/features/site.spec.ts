@@ -401,6 +401,26 @@ test('inline citations fit the surrounding prose line height', async ({
   );
 });
 
+test('quoted chat turns preserve spacing between paragraphs', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const gaps = await page.getByTestId('published-entry-body').evaluate((body) =>
+    Array.from(body.getElementsByTagName('blockquote')).flatMap((quote) =>
+      Array.from(quote.children).flatMap((paragraph) => {
+        const previous = paragraph.previousElementSibling;
+        if (paragraph.tagName !== 'P' || previous?.tagName !== 'P') return [];
+        return [
+          paragraph.getBoundingClientRect().top -
+            previous.getBoundingClientRect().bottom,
+        ];
+      })
+    )
+  );
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(Math.min(...gaps)).toBeGreaterThan(0);
+});
+
 test('Prepaying Semantics leaves title and publication metadata to the template', async ({
   page,
 }) => {
