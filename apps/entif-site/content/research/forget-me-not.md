@@ -110,7 +110,7 @@ $$
 {M}_{t+1}=G\left({{M}_{t},{S}_{t},{A}_{t},{O}_{t}}\right),
 $$
 
-where ${S}_{t}$ is organizational cognitive state, ${M}_{t}$ persistent memory and procedure state, ${A}_{t}$ action, and ${O}_{t}$ observed consequence.
+where $${S}_{t}$$ is organizational cognitive state, $${M}_{t}$$ persistent memory and procedure state, $${A}_{t}$$ action, and $${O}_{t}$$ observed consequence.
 
 When the organization uses results produced under its current configuration to change prompts, models, evaluators, routing rules, workflows or memory policies, it changes the transition function itself:
 
@@ -118,7 +118,7 @@ $$
 {F}_{t+1}=H\left({{F}_{t},{R}_{t}}\right),
 $$
 
-with ${R}_{t}$ denoting results produced under ${F}_{t}$.
+with $${R}_{t}$$ denoting results produced under $${F}_{t}$$.
 
 The recurrence describes feedback within a human-directed organization. A mistaken premise shapes retrieval, the organization acts on the retrieved state, and its next observation reflects the change in its environment.
 
@@ -1528,7 +1528,7 @@ $$
 {M}_{i}=\left({{I}_{s},{I}_{m},D,P,A,C,S,X,{E}_{r},{E}_{c},{E}_{a}}\right),
 $$
 
-where ${I}_{s}$ is source identity, ${I}_{m}$ manifestation identity, $D$ derivation lineage, $P$ persistence class, $A$ authority, $C$ confidence, $S$ salience, $X$ activation, ${E}_{r}$ retrieval eligibility, ${E}_{c}$ context eligibility, and ${E}_{a}$ action eligibility. The tuple is schematic.
+where $${I}_{s}$$ is source identity, $${I}_{m}$$ manifestation identity, $$D$$ derivation lineage, $$P$$ persistence class, $$A$$ authority, $$C$$ confidence, $$S$$ salience, $$X$$ activation, $${E}_{r}$$ retrieval eligibility, $${E}_{c}$$ context eligibility, and $${E}_{a}$$ action eligibility. The tuple is schematic.
 
 Each component retains its own type and semantics, and deployments define the representation appropriate to their storage and policy systems.
 
@@ -1668,16 +1668,16 @@ Federation disagreement arises when providers represent different revisions or p
 
 ### B.1 Forbidden joins as predicates
 
-A forbidden join is a predicate over a candidate set $K$ and an intended use $u$:
+A forbidden join is a predicate over a candidate set $$K$$ and an intended use $$u$$:
 
 $$
-J\left({K,u}\right)\in \{allow,deny,escalate\}.
+J\left({K,u}\right)\in \{\mathrm{allow},\mathrm{deny},\mathrm{escalate}\}.
 $$
 
-The policy composes predicates to evaluate the relationships among selected items. The system evaluates properties that arise from the set as a whole. An item-level predicate $I\left({k,u}\right)$ leaves those interactions unexamined:
+The policy composes predicates to evaluate the relationships among selected items. The system evaluates properties that arise from the set as a whole. An item-level predicate $$I\left({k,u}\right)$$ leaves those interactions unexamined:
 
 $$
-\forall k\in K,I\left({k,u}\right)=allow but J\left({K,u}\right)=deny.
+\forall k\in K,I\left({k,u}\right)=\mathrm{allow}\quad\text{but}\quad J\left({K,u}\right)=\mathrm{deny}.
 $$
 
 That inequality captures the “valid memory, invalid join” thesis precisely. Each record is authentic, in scope for some use and correctly retrieved. Their combination for the current purpose remains impermissible.
@@ -1748,7 +1748,7 @@ $$
 {R}_{i}=f\left({{H}_{i},{A}_{i},{D}_{i},{V}_{i},{U}_{i},{T}_{i}}\right),
 $$
 
-where ${H}_{i}$ is harm if wrong, ${A}_{i}$ authority or privilege, ${D}_{i}$ dependency fan-out, ${V}_{i}$ volatility of the underlying domain, ${U}_{i}$ recent use, and ${T}_{i}$ time since validation.
+where $${H}_{i}$$ is harm if wrong, $${A}_{i}$$ authority or privilege, $${D}_{i}$$ dependency fan-out, $${V}_{i}$$ volatility of the underlying domain, $${U}_{i}$$ recent use, and $${T}_{i}$$ time since validation.
 
 The equation defines policy dimensions while leaving each deployment's function and weights explicit. A deployment exposes the relevant dimensions.
 
@@ -1758,7 +1758,7 @@ When a low-level source feeds many derivatives, revalidating it costs less than 
 
 Every derivative that affects future behavior exposes enough lineage for an invalidation walk. The dependency graph resides in manifests, event logs, receipts, provider metadata or a dedicated index. The operator answers “what did this artifact influence?”
 
-When source $s$ becomes invalid, let $Desc\left({s}\right)$ be the reachable descendant set across relevant derivative types. Recovery policy assigns each descendant one of four actions:
+When source $$s$$ becomes invalid, let $$Desc\left({s}\right)$$ be the reachable descendant set across relevant derivative types. Recovery policy assigns each descendant one of four actions:
 
 - **recompute** from corrected inputs.
 

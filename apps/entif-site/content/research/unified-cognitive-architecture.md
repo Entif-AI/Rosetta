@@ -176,7 +176,7 @@ Authority is also scoped rather than simply ranked by recency. A current impleme
 
 For this publication, normative words in newly proposed Entif contracts describe candidate engineering obligations. They do not silently amend Rosetta Core. The technical apparatus distinguishes accepted authority, inspected implementation, source-reported behavior, architectural proposal, and experimentally unresolved hypothesis. This separation allows the paper to be ambitious without asking the reader to confuse ambition with an installed feature.
 
-A practical system must preserve the same distinction during adaptation. A learner may propose a better routing policy, memory rule, or validator. It may not promote its own proposal into the authority that governs its promotion. In the notation used by the source architecture, a state transition can be written as F(t+1) \= H(F(t), R(t)), where R is newly admitted experience and H is the governing update rule. Permission to update F under H does not include permission to rewrite H. That higher-order change needs its own authority and validation path. \[S-UCA04\]
+A practical system must preserve the same distinction during adaptation. A learner may propose a better routing policy, memory rule, or validator. It may not promote its own proposal into the authority that governs its promotion. In the notation used by the source architecture, a state transition can be written as $$F(t+1)=H(F(t),R(t))$$, where R is newly admitted experience and H is the governing update rule. Permission to update F under H does not include permission to rewrite H. That higher-order change needs its own authority and validation path. \[S-UCA04\]
 
 This is not a plea for permanent rigidity. Explicit evolution is what allows a system to change without losing the ability to say what changed. Immutable prior artifacts and governed successor relationships give adaptation a history rather than an alibi.
 
@@ -186,13 +186,16 @@ The economic thesis is that stable, validated cognition can become capital: reus
 
 A useful accounting identity for a candidate materialization m is:
 
-```text
-net_reuse_value(m) = expected_avoided_recomputation(m)
- - construction_and_validation_cost(m)
- - storage_and_serving_cost(m)
- - invalidation_and_revalidation_cost(m)
- - expected_cost_of_incorrect_reuse(m)
-```
+$$
+\begin{aligned}
+\text{net reuse value}(m)&\\
+&=\text{expected avoided recomputation}(m)\\
+&\quad-\text{construction and validation cost}(m)\\
+&\quad-\text{storage and serving cost}(m)\\
+&\quad-\text{invalidation and revalidation cost}(m)\\
+&\quad-\text{expected cost of incorrect reuse}(m)
+\end{aligned}
+$$
 
 This is a proposed decision model, not a measured law. The terms require workload-specific estimates and later calibration. It nevertheless prevents a common accounting trick: counting saved model tokens while ignoring the machinery required to keep the saved result valid. A materialization can be semantically useful and economically premature. Another can be cheap to retain but unsuitable for external sharing. Persistence, placement, disclosure, and route selection are separate decisions.
 
@@ -334,19 +337,25 @@ A practical implementation may combine several pure transformations in one batch
 
 Semantic continuity cannot be established by comparing field names. A migration can produce a schema-valid target while deleting uncertainty or changing the relationship between values. <a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">ETR-2026-04</a> develops a finite reference fragment that makes this problem executable without pretending to formalize all human meaning. It provides the clearest starting point for the conservation obligations needed throughout this architecture. \[<a href="https://entif.ai/tags/research/2026/09/09/rosetta-pasigraphy-protocol/" target="_blank">S-RRP04</a>, section 4\]
 
-Let Omega be a finite, nonempty set of admissible worlds for a selected domain. A representation state R has a finite code set X_R. Its interpretation function maps each admitted code to a nonempty set of worlds:
+Let $$\Omega$$ be a finite, nonempty set of admissible worlds for a selected domain. A representation state $$R$$ has a finite code set $$X_R$$. Its interpretation function maps each admitted code to a nonempty set of worlds:
 
-gamma_R : X_R \-\> nonempty subsets of Omega
+$$
+\gamma_R : X_R \longrightarrow \text{nonempty subsets of }\Omega
+$$
 
-A task profile Q fixes a collection of total observables. Their joint observable is q_Q. The set of answers still admitted by a representation is:
+A task profile $$Q$$ fixes a collection of total observables. Their joint observable is $$q_Q$$. The set of answers still admitted by a representation is:
 
-A_Q(R, x) \= { q_Q(w) : w in gamma_R(x) }
+$$
+A_Q(R,x)=\{q_Q(w):w\in\gamma_R(x)\}
+$$
 
 Joint answers matter. Suppose two binary variables can be (0,0) or (1,1) in one representation, but (0,1) or (1,0) in another. Each variable separately permits zero and one in both representations. Comparing marginal answer sets would miss the reversal of their relationship. A semantic conservation check must preserve the relationships the task actually depends on.
 
 A migration edge is a deterministic partial function from admitted source codes to target codes. Its domain is part of the contract. A missing case is unsupported; it is not an invitation to guess. For an applicable migration f from R to S, the finite fragment calls the edge Q-sound when:
 
-A_Q(R, x) is a subset of A_Q(S, f(x))
+$$
+A_Q(R,x)\subseteq A_Q(S,f(x))
+$$
 
 Equality is Q-exact. A strict superset adds possibilities and is sound but lossy under that profile. Removing a source-admissible answer is unsound in this input-only migration model, because reformatting has manufactured certainty. New observations may legitimately narrow uncertainty, but then the operation must identify that added evidence. It is no longer merely a migration of the old input.
 
@@ -427,9 +436,11 @@ Representation is an intervention in the learner’s work. A model presented wit
 
 The bet is not that English prevents reasoning or that a hand-built grammar contains all useful thought. A successful language model can recover an impressive amount of hidden structure from text. The question is whether repeatedly paying to recover it is the best engineering bargain. A compiler receives an abstract syntax tree because rediscovering precedence from punctuation at every optimization pass would be an eccentric use of electricity. Machine cognition deserves the same opportunity to distinguish the structure it must learn from the structure the system already knows.
 
-Define cost to competence for representation r, learner a, task family q, and required competence level k as C(r,a,q,k). Cost can be an exposure count, measured computation, wall time, energy, or a declared vector of those quantities. The semantic reconstruction contrast is:
+Define cost to competence for representation r, learner a, task family q, and required competence level k as $$C(r,a,q,k)$$. Cost can be an exposure count, measured computation, wall time, energy, or a declared vector of those quantities. The semantic reconstruction contrast is:
 
-Delta_C \= C(control, a, q, k) \- C(Bilqis, a, q, k)
+$$
+\Delta_C=C(\text{control},a,q,k)-C(\text{Bilqis},a,q,k)
+$$
 
 This is a contrast to measure, not a positive constant to assume. It can differ by scale, task, curriculum, parser quality, and the initial geometry of the learner. The same representation may lower sample requirements while increasing preprocessing cost. Calling every shorter sequence an efficiency result would conceal precisely the accounting the architecture is meant to improve. \[S-PREPAY048\]
 
@@ -517,11 +528,13 @@ The current public reference is deliberately bounded. For purposes of this revis
 
 The evidence algebra represents a proposition by a pair (t,f), where each bit indicates available positive or negative evidence. The four labels are TRUE (1,0), FALSE (0,1), UNKNOWN (0,0), and CONFLICT (1,1). The inspected reference implements negation by swapping the bits. Conjunction and disjunction are:
 
-```text
-NOT(t,f) = (f,t)
-AND((t,f),(u,v)) = (t AND u, f OR v)
-OR ((t,f),(u,v)) = (t OR u, f AND v)
-```
+$$
+\begin{aligned}
+\operatorname{NOT}(t,f)&=(f,t)\\
+\operatorname{AND}((t,f),(u,v))&=(t\land u,f\lor v)\\
+\operatorname{OR}((t,f),(u,v))&=(t\lor u,f\land v)
+\end{aligned}
+$$
 
 This is a small but consequential choice. Contradictory evidence does not become an arbitrary true or false label, and absent evidence is not false. The same distinction later reappears in persistent memory, federated claims, and physical state estimates. The finite algebra is not the whole epistemic system, but it gives the proposed architecture a concrete place to test whether these distinctions survive learning. \[C-BILQIS-SEM\]
 
@@ -552,7 +565,7 @@ The inspected repository still contains plan version 0.1.0 from report v0.4.7. I
 | Paired endpoint           | World-only counterfactual witnesses for the 4,096 primary cases                                               |
 | Independent analysis unit | The training-seed pair, not an individual evaluation item or checkpoint                                       |
 
-The plan computes each seed’s macro accuracy over the eight primary strata, then the paired differences d_i \= A_Bi \- A_Ci. It reports all differences, their mean and spread, a paired t interval with seven degrees of freedom, and a two-sided sign-flip test over all 256 assignments. These methods have assumptions about the seed-level differences; thousands of evaluation cases do not create thousands of independently trained models. \[B-PLAN01\]
+The plan computes each seed’s macro accuracy over the eight primary strata, then the paired differences $$d_i=A_{Bi}-A_{Ci}$$. It reports all differences, their mean and spread, a paired t interval with seven degrees of freedom, and a two-sided sign-flip test over all 256 assignments. These methods have assumptions about the seed-level differences; thousands of evaluation cases do not create thousands of independently trained models. \[B-PLAN01\]
 
 The retained positive-signal rule requires a mean difference of at least 0.05, a paired 95% interval lower endpoint above zero, no average primary-family degradation worse than \-0.05, no unresolved integrity/custody violation, and a competent control. The control gate is 0.60 primary macro accuracy and 0.90 stage-zero diagnostic accuracy across the seeds. These are package design defaults, not natural constants or separately inferred author approval. Independent pilot seeds should inform whether the proposed sample size is adequate before the new plan is locked. \[B-PLAN01\]
 
@@ -630,13 +643,14 @@ For a derived artifact x, define its immediate dependency frontier F(x) as the e
 
 The proposed locality rule is:
 
-```text
-reusable(x, request) =
- artifact_integrity(x)
- AND frontier_matches(F(x), request)
- AND operator_reuse_contract(x)
- AND current_use_admission(x, request)
-```
+$$
+\begin{aligned}
+\text{reusable}(x,\text{request})&=\text{artifact integrity}(x)\\
+&\quad\land\text{frontier matches}(F(x),\text{request})\\
+&\quad\land\text{operator reuse contract}(x)\\
+&\quad\land\text{current use admission}(x,\text{request})
+\end{aligned}
+$$
 
 Routine reuse should not require a complete transitive graph scan. If a distant event can invalidate x without changing any declared member of F(x), the dependency model is incomplete. The repair is to expose that event through an immediate dependency or a versioned projection, not to make every lookup search the entire world forever.
 
@@ -738,15 +752,16 @@ Admission precedes relevance optimization. Two individually valid artifacts can 
 
 A candidate set-level compilation can be written as constrained selection:
 
-```text
-maximize task_value(S, ordering, representation)
-subject to:
- rights_and_purpose_compatible(S)
- source_and_semantic_closure_sufficient(S)
- temporal_and_frame_contract(S)
- required_ambiguity_retained(S)
- cost(S) <= budget
-```
+$$
+\begin{aligned}
+\text{maximize}\quad&\text{task value}(S,\text{ordering},\text{representation})\\
+\text{subject to}\quad&\text{rights and purpose compatible}(S)\\
+&\text{source and semantic closure sufficient}(S)\\
+&\text{temporal and frame contract}(S)\\
+&\text{required ambiguity retained}(S)\\
+&\text{cost}(S)\leq\text{budget}
+\end{aligned}
+$$
 
 The objective may be learned or heuristic. The hard constraints are not weights to trade away. This distinction prevents an optimizer from deciding that a small privacy violation is worthwhile because it buys a large relevance improvement.
 
@@ -778,11 +793,15 @@ Promotion is not justified by frequency alone. A repeated mistake is easy to cac
 
 A candidate materialization value is:
 
-```text
-V_materialize = expected_authorized_reuse * avoided_recompute_cost
- - build_cost - validation_cost - storage_cost
- - expected_invalidation_cost - maintenance_cost
-```
+$$
+\begin{aligned}
+V_{\text{materialize}}&=\text{expected authorized reuse}\\
+&\quad\times\text{avoided recompute cost}\\
+&\quad-\text{build cost}-\text{validation cost}\\
+&\quad-\text{storage cost}-\text{expected invalidation cost}\\
+&\quad-\text{maintenance cost}
+\end{aligned}
+$$
 
 This expression is a decision aid, not an empirically fitted law. The terms should remain a vector when conversion to one currency would hide important constraints. A rare emergency procedure can be worth retaining despite low expected frequency. A frequently reused identity-sensitive profile may be forbidden to replicate despite high economic value.
 
@@ -1122,14 +1141,17 @@ The routing objective is to find the least costly eligible route that satisfies 
 
 A candidate planning objective can be written as:
 
-```text
-choose route r in Eligible(task, policy, state)
- to minimize ExpectedExecutionCost(r)
- + ExpectedVerificationCost(r)
- + ExpectedRecoveryCost(r)
- + DeclaredRiskPenalty(r)
-subject to output, latency, fidelity, and assurance constraints
-```
+$$
+\begin{aligned}
+\text{choose }&r\in\text{Eligible}(\text{task},\text{policy},\text{state})\\
+\text{to minimize }&\text{ExpectedExecutionCost}(r)\\
+&+\text{ExpectedVerificationCost}(r)\\
+&+\text{ExpectedRecoveryCost}(r)\\
+&+\text{DeclaredRiskPenalty}(r)\\
+\text{subject to }&\text{output, latency, fidelity,}\\
+&\text{and assurance constraints}
+\end{aligned}
+$$
 
 The expression defines an optimization problem, not a measured scoring model. Its units must be made commensurable by a declared policy before numerical optimization. Some constraints, particularly disclosure restrictions and prohibited effects, must remain hard constraints rather than prices that a sufficiently cheap route can buy its way out of.
 
@@ -1443,7 +1465,9 @@ The simplest reuse model is compelling. If a computation costs C and verificatio
 
 A deployable model must also include replication, discovery, invalidation, storage, and maintenance. Let R be placement and replication cost over the observation window, I correction and invalidation cost, and M maintenance cost. Then the simplified net saving is:
 
-Saving \= (N \- 1\) \* (C \- v) \- R \- I \- M
+$$
+\mathrm{Saving}=(N-1)(C-v)-R-I-M
+$$
 
 The expression makes the design choice clearer. Expensive, stable, frequently reused, compact, broadly authorized artifacts are attractive candidates. Cheap, volatile, large, or narrowly licensed artifacts may be better recomputed near their source. The runtime should learn this distinction from observed workloads rather than replicate everything that has a CID.
 
@@ -1655,7 +1679,12 @@ A first transport prototype can begin without a sophisticated neural decoder. Us
 
 The source design expresses the network budget as:
 
-B_total \= B_bootstrap \+ B_state \+ B_witness \+ B_metadata \+ B_repair
+$$
+\begin{aligned}
+B_{\text{total}}&=B_{\text{bootstrap}}+B_{\text{state}}\\
+&\quad+B_{\text{witness}}+B_{\text{metadata}}+B_{\text{repair}}
+\end{aligned}
+$$
 
 Each term matters. A warm receiver may benefit from cached priors while a cold receiver pays a large bootstrap cost. An unexpected event can make witness traffic dominate. An unreliable network increases repair. Free viewpoint may require richer geometry or evidence than a fixed camera. Evidence-faithful and creative tasks permit different compromises. \[S-INDRA05\]
 
@@ -2009,7 +2038,7 @@ Cost to competence is a family of measurements. Training examples, processed tok
 
 The existing SYS-01 plan’s exact development and evaluation parameters remain in the technical ledger, including seeds, budgets, promotion thresholds and sealed-set structure. This manuscript does not silently ratify an older plan whose initialization language predates the corrected treatment. The next confirmatory entry condition is a versioned plan that reconciles the intended treatment, implementation, custody and analysis rules before evaluation access. A developmental run can still answer narrower implementation questions in the meantime. \[B-PLAN01; B-ISSUE63\]
 
-Ternary learning and ternary serving are separate factors. If a checkpoint’s zero fraction is z, a presence-bit plus sign-bit representation has idealized weight cost B(z) \= 2 \- z bits per weight before implementation overhead. That algebra motivates instrumentation; it does not establish any Bilqis speedup. Record layer-level and checkpoint-level zero distributions, then benchmark compatible serving kernels on the actual hardware. Learning effects, representation costs, backend acceleration, and storage/serving effects must remain distinguishable. \[R-BITCOS; S-UCA04\]
+Ternary learning and ternary serving are separate factors. If a checkpoint’s zero fraction is z, a presence-bit plus sign-bit representation has idealized weight cost $$B(z)=2-z$$ bits per weight before implementation overhead. That algebra motivates instrumentation; it does not establish any Bilqis speedup. Record layer-level and checkpoint-level zero distributions, then benchmark compatible serving kernels on the actual hardware. Learning effects, representation costs, backend acceleration, and storage/serving effects must remain distinguishable. \[R-BITCOS; S-UCA04\]
 
 ### **12.3 Context, routing, and the price of knowing what to reuse**
 
@@ -2085,7 +2114,16 @@ Use controlled physical-context episodes with frame changes, ambiguous associati
 
 Generative Reality requires a receiver that actually reconstructs the requested output. Compare cold and warm starts, fixed and free viewpoints, familiar and novel events, complete and missing witnesses, and evidence-faithful, perceptual and creative contracts. A receiver may synthesize an attractive image while failing an evidential task. Another may preserve the relevant state with a deliberately modest rendering. These are different outcomes, not merely different visual quality settings.
 
-The delivery ledger includes bootstrap assets, dynamic state, witness content, metadata, and repair traffic: B_total \= B_bootstrap \+ B_state \+ B_witness \+ B_metadata \+ B_repair. Add receiver computation, memory, storage, energy where measured, latency, task success and evidence fidelity. Report the amortization horizon. A warm-cache state payload should not be compared with an entirely cold video delivery and presented as a universal compression ratio.
+The delivery ledger includes bootstrap assets, dynamic state, witness content, metadata, and repair traffic:
+
+$$
+\begin{aligned}
+B_{\text{total}}&=B_{\text{bootstrap}}+B_{\text{state}}\\
+&\quad+B_{\text{witness}}+B_{\text{metadata}}+B_{\text{repair}}
+\end{aligned}
+$$
+
+Add receiver computation, memory, storage, energy where measured, latency, task success and evidence fidelity. Report the amortization horizon. A warm-cache state payload should not be compared with an entirely cold video delivery and presented as a universal compression ratio.
 
 Derivability should be tested by breaking its assumptions. A hinge rule can eliminate repeated coordinates only while the attachment and calibration remain valid. A scene prior can reconstruct familiar appearance only within its declared coverage. Introduce a novel object, changed association, missing asset or unsupported texture and measure whether the receiver asks for a witness, degrades honestly, or invents unsupported detail. Efficient reconstruction and honest uncertainty should improve together.
 
