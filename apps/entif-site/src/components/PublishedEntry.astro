@@ -5,6 +5,7 @@ import { render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContentCard from './ContentCard.astro';
 import {
+  formatPublicationDate,
   getTaxonomyTerms,
   joinBasePath,
   rankRelatedContent,
@@ -23,12 +24,7 @@ const summary = toSummary(entry);
 const related = rankRelatedContent(summary, allEntries.map(toSummary));
 const baseUrl = import.meta.env.BASE_URL;
 const taxonomyTerms = getTaxonomyTerms(summary);
-const publishedLabel = entry.data.published.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
+const publishedLabel = formatPublicationDate(entry.data.published);
 const isProject = entry.data.kind === 'project';
 // The page template owns H1 in newer publications, so their third
 // manuscript heading level is H4. Older manuscripts may still start at H1.

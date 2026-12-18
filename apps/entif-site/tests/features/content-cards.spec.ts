@@ -50,6 +50,12 @@ test('archive keeps chronological grouping while using compact illustrated cards
   page,
 }) => {
   await page.goto('/archive/');
+  const dateGroups = page.getByTestId(/^archive-date-\d{4}-\d{2}-\d{2}$/);
+  const firstGroup = dateGroups.first();
+  const label = await firstGroup.getByTestId(/^archive-date-time-/).innerText();
+  const date = firstGroup.getByTestId(/^content-card-.*-date$/).first();
+  expect(label).toBeTruthy();
+  await expect(date).toHaveText(label.trim());
   expect(
     await page.getByTestId(/^archive-entry-link-/).count()
   ).toBeGreaterThan(0);
