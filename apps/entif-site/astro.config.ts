@@ -11,6 +11,7 @@ import react from '@astrojs/react';
 import { rehypeEditorial } from './src/lib/editorial-citations.mjs';
 import { rehypeResearchCitations } from './src/lib/research-citations.mjs';
 import sitemap from '@astrojs/sitemap';
+import { serializePublicationSitemapItem } from './src/lib/sitemap';
 import { defineConfig } from 'astro/config';
 
 const configuredSite = process.env.ENTIF_SITE_URL ?? 'https://entif.ai';
@@ -40,17 +41,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      serialize(item) {
-        const hyphenatedPath = item.url.replaceAll('/', '-');
-        const datePattern = /\d{4}-\d{2}-\d{2}/g;
-        const dateMatch = hyphenatedPath.match(datePattern);
-
-        if (dateMatch?.length) {
-          item.lastmod = new Date(dateMatch[0]).toDateString();
-        }
-
-        return item;
-      },
+      serialize: serializePublicationSitemapItem,
     }),
     {
       name: 'not-found-direct-route',
