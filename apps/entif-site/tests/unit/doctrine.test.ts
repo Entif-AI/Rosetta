@@ -13,11 +13,12 @@ const source = {
     'Keep every claim attached to the evidence that actually supports it.',
   group: 'standards',
   version: '0.1.0',
-  documentState: 'candidate-draft',
+  publicationScope: 'full-text',
   sourceKind: 'document',
   sourceTitle: 'D07 — First draft v0.1.0',
   sourceDigest: 'a'.repeat(64),
   snapshotDate: '2026-10-11',
+  editionDate: '2026-12-19',
   heroImage: 'd07-epistemic-integrity',
   takeaway:
     'A persuasive account is not a substitute for an inspectable record.',
@@ -25,10 +26,11 @@ const source = {
 };
 
 describe('public doctrine admission', () => {
-  it('keeps website availability distinct from institutional adoption', () => {
-    expect(doctrineSchema.parse(source).documentState).toBe('candidate-draft');
+  it('keeps publication scope distinct from institutional adoption', () => {
+    expect(doctrineSchema.parse(source).publicationScope).toBe('full-text');
     expect(
-      doctrineSchema.safeParse({ ...source, documentState: 'adopted' }).success
+      doctrineSchema.safeParse({ ...source, publicationScope: 'adopted' })
+        .success
     ).toBe(false);
   });
   it.each([
@@ -37,19 +39,19 @@ describe('public doctrine admission', () => {
     { description: 'https://docs.google.com/document/private' },
     { sourceDigest: 'unknown' },
     { snapshotDate: '2026-99-01' },
-    { sourceKind: 'registry', documentState: 'candidate-draft' },
-    { id: 'D05', documentState: 'candidate-draft' },
+    { sourceKind: 'registry', publicationScope: 'full-text' },
+    { id: 'D05', publicationScope: 'full-text' },
   ])('rejects unsafe or overstated publication metadata: %j', (change) => {
     expect(doctrineSchema.safeParse({ ...source, ...change }).success).toBe(
       false
     );
   });
-  it('requires an honest public overview of the internal counsel brief', () => {
+  it('requires an public overview of the internal counsel brief', () => {
     expect(
       doctrineSchema.safeParse({
         ...source,
         id: 'D05',
-        documentState: 'public-overview',
+        publicationScope: 'public-overview',
       }).success
     ).toBe(true);
     expect(doctrineSchema.safeParse({ ...source, id: 'D15' }).success).toBe(

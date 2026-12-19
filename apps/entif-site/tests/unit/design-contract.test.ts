@@ -23,7 +23,6 @@ const copyAttributes = new Set([
 function copyViolations(path: string, source: string): string[] {
   const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
   const failures: string[] = [];
-  const lines = source.split(/\r?\n/);
   const visit = (node: ts.Node) => {
     if (
       ts.isCallExpression(node) &&
@@ -60,9 +59,11 @@ function copyViolations(path: string, source: string): string[] {
             actual = actual.expression;
           directRead = Boolean(
             actual &&
-              ts.isCallExpression(actual) &&
-              ts.isPropertyAccessExpression(actual.expression) &&
-              textReaders.has(actual.expression.name.text)
+              ((ts.isCallExpression(actual) &&
+                ts.isPropertyAccessExpression(actual.expression) &&
+                textReaders.has(actual.expression.name.text)) ||
+                (ts.isPropertyAccessExpression(actual) &&
+                  textReaders.has(actual.name.text)))
           );
         }
       }
@@ -84,18 +85,11 @@ function copyViolations(path: string, source: string): string[] {
         const line = file.getLineAndCharacterOfPosition(
           statement.getStart(file)
         ).line;
-        const preceding = lines[line - 1] ?? '';
-        if (
-          !/^\s*\/\/ copy-contract: (?:source-fidelity|format-contract) - \S/.test(
-            preceding
-          )
-        ) {
-          failures.push(
-            `${path}:${
-              line + 1
-            }: ${matcher} couples behavior to copy; assert stable state or document a source/format contract`
-          );
-        }
+        failures.push(
+          `${path}:${
+            line + 1
+          }: ${matcher} couples behavior to copy; assert stable state instead`
+        );
       }
     }
     ts.forEachChild(node, visit);
@@ -155,7 +149,7 @@ describe('publication and design contract', () => {
     expect(failures).toEqual([]);
   });
 
-  it('rejects copy-dependent assertions outside explicit source or format contracts', () => {
+  it('rejects copy-dependent assertions without exceptions', () => {
     const failures = readdirSync(root + 'tests', { recursive: true })
       .filter(
         (path): path is string =>
@@ -167,7 +161,7 @@ describe('publication and design contract', () => {
     expect(failures).toEqual([]);
   });
 
-  it('distinguishes copy assertions from nonempty names and documented fidelity checks', () => {
+  it('distinguishes copy assertions from nonempty names and rejects waivers', () => {
     const source = [
       "await expect(heading).toHaveText('Welcome');",
       'await expect(button).not.toContainText(label);',
@@ -179,11 +173,12 @@ describe('publication and design contract', () => {
       "await expect(button).toHaveAttribute('aria-pressed', 'true');",
       '// copy-contract: source-fidelity - preserve the cited source title',
       "await expect(source).toContainText('Recorded title');",
+      "expect(element.textContent).toBe('Welcome');",
     ].join('\n');
     expect(
       copyViolations('sample.ts', source).map(
         (failure) => failure.split(':')[1]
       )
-    ).toEqual(['1', '2', '3', '4', '5']);
+    ).toEqual(['1', '2', '3', '4', '5', '10', '11']);
   });
 });

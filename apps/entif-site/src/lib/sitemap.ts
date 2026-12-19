@@ -33,7 +33,7 @@ type PageDate = {
 export const buildSitemapLastmodIndex = (
   entries: readonly SiteData[],
   pages: readonly PageDate[],
-  doctrine: readonly Pick<Doctrine, 'slug' | 'snapshotDate'>[],
+  doctrine: readonly Pick<Doctrine, 'slug' | 'editionDate'>[],
   base = '/'
 ): ReadonlyMap<string, string> => {
   const dates = new Map<string, string>();
@@ -52,7 +52,7 @@ export const buildSitemapLastmodIndex = (
   }
 
   for (const document of doctrine) {
-    const snapshot = new Date(document.snapshotDate);
+    const snapshot = new Date(document.editionDate);
     record(`about/doctrine/${document.slug}/`, snapshot);
     record('about/', snapshot);
     record('team/', snapshot);

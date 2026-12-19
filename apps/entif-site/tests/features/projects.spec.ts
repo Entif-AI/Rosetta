@@ -302,10 +302,9 @@ test('orbit and scenario tiles expose only public projects and published titles'
   const sourceList = page.getByTestId('uca-response-sources-meaning');
   await expect(sourceList).toHaveCSS('flex-direction', 'column');
   for (const id of ['16', '08', '09', '10', '12']) {
-    // copy-contract: source-fidelity - reject unpublished report identifiers
-    await expect(page.getByTestId('uca-page')).not.toContainText(
-      `ETR-2026-${id}`
-    );
+    await expect(
+      page.getByTestId(`uca-research-link-ETR-2026-${id}`)
+    ).toHaveCount(0);
   }
   const smallestText = await page
     .getByTestId(

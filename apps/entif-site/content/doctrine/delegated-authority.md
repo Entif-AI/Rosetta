@@ -7,10 +7,11 @@
   'description': 'Separate proposal, approval, execution, verification and rule changes for consequential human and agentic action.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D11 - Agentic Separation of Powers and Delegated Authority Standard - First Draft v0.1.0',
   'sourceDigest': '10b5ed62d3bea065055a72605654644d8a141bb534ebfdab7d2a2286827b50aa',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd11-authority',
   'takeaway': 'Intelligence does not appoint itself an authority.',
@@ -83,7 +84,7 @@
 
 Entif shall separate the powers to propose, approve, execute, audit, hear a challenge, and change the rules governing consequential action. No agent or human should hold unchecked control over diagnosis, governing tests and schemas, execution, and the history used to judge the result. The rule addresses authority and consequence, not a position on consciousness. Moral standing is not root access; restricted access is not evidence of non-personhood. \[P01, P09-P11, P14; C08-C10, C14; E066-E067.\]
 
-The Ledger governs this first draft. D04 assigns institutional authority, D16 supplies assurance tiers and common control semantics, D08 consent, D12 data, D13 moral uncertainty, and D14 research. This is a framework-independent institutional standard. It does not invent a new Rosetta core type, replace the repository's executable authority model, or certify any current harness as compliant.
+The Ledger supplies the basis for this standard. D04 assigns institutional authority; D16 supplies assurance tiers and common control semantics; D08 governs consent, D12 data, D13 moral uncertainty and D14 research. Rosetta's own authority governs its protocol semantics.
 
 ## 2. Distinct roles and the conflict boundary
 
@@ -143,9 +144,9 @@ Transfer, fine-tuning, adapters, distillation, datasets, open release, and downs
 
 ## 9. Incident reporting and emergency authority
 
-Proposed incident classes are Low, Material, Severe, and Critical. Low covers a contained deviation without material external harm or exposure. Material covers a consequential authorization, data, reliability, or rights failure requiring owner action. Severe covers substantial harm, privileged compromise, significant exposure, or an uncontained high-impact path. Critical covers widespread severe harm, dangerous propagation, or comparable urgent consequences. These local classes require calibration against actual systems and applicable external reporting duties.
+Incident classes are Low, Material, Severe, and Critical. Low covers a contained deviation without material external harm or exposure. Material covers a consequential authorization, data, reliability, or rights failure requiring owner action. Severe covers substantial harm, privileged compromise, significant exposure, or an uncontained high-impact path. Critical covers widespread severe harm, dangerous propagation, or comparable urgent consequences. These local classes require calibration against actual systems and applicable external reporting duties.
 
-Proposed internal targets are recording Low incidents by the next business day; notifying the Incident Lead within four hours of discovering a Material incident; immediate escalation of Severe or Critical incidents, with the independent chair informed as soon as practicable and no later than four hours where available. An initial report may be incomplete and updated. Applicable shorter legal or contractual deadlines control when established. These targets are proposed requirements, not a claim that a staffed response function already exists. \[GC011.\]
+Internal targets are recording Low incidents by the next business day; notifying the Incident Lead within four hours of discovering a Material incident; immediate escalation of Severe or Critical incidents, with the independent chair informed as soon as practicable and no later than four hours where available. An initial report may be incomplete and updated. Applicable shorter legal or contractual deadlines control when established. These targets are proposed requirements, not a claim that a staffed response function already exists. \[GC011.\]
 
 Record event time separately from discovery time, observed facts, uncertainty, affected scope, authority, containment, evidence custody, notifications, and next review. Near misses with credible serious potential must not be hidden because no harm occurred. Concealment or retaliation is separately reviewable. \[GC011, GC024, GC050.\]
 
@@ -165,4 +166,4 @@ Test expired and revoked grants, purpose mismatch, excessive subdelegation, chan
 
 Measure grant coverage, scope violations, expiry and revocation effectiveness, reconstruction completeness, containment and recovery results, stale-assurance escape, reviewer independence, recurrence and restoration. Predeclare tolerances and methods for the actual deployment under D16. Do not turn an unmeasured metric into a compliance claim.
 
-The applicable slice is GC001-GC014, GC016-GC023, GC025, GC028-GC035, GC039, GC041-GC042, GC044, and GC046-GC048. D04 and D16 govern common authority and conformance. Actual role holders, technical adapters, incident channels, enforcement points, tests and operational evidence remain implementation work. This first draft does not certify any existing system, appoint a root operator, or alter Rosetta core semantics.
+The applicable slice is GC001-GC014, GC016-GC023, GC025, GC028-GC035, GC039, GC041-GC042, GC044, and GC046-GC048. D04 and D16 govern common authority and conformance. Record assigned roles, technical adapters, incident channels, enforcement points and test outcomes.

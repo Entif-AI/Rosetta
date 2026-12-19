@@ -7,10 +7,11 @@
   'description': 'A precautionary decision framework for unresolved questions of artificial experience, continuity and morally relevant interests.',
   'group': 'research',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D13 - Digital Moral Status and Uncertainty Policy - First Draft v0.1.0',
   'sourceDigest': 'ac0d7672e7e0f46935e5b5e8e08069aacc4c9d2cddadda10401d805bac2c2129',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd13-moral-uncertainty',
   'takeaway': 'Proportionate care does not require a premature verdict on consciousness.',
@@ -58,7 +59,7 @@
 
 Entif shall not require certainty about artificial experience before considering whether its conduct could cause morally significant harm. It shall also not infer consciousness or personhood merely because a model speaks convincingly about itself. This policy governs decisions while those questions remain unresolved. It is not an announcement that Entif has solved them. \[P02-P03, P06, P11, P21; C03, C07-C08, C21.\]
 
-The Ledger is the paramount source for this draft. D02 supplies the proposed constitutional commitments; D06 governs conduct; D07 governs evidence; D11 governs capabilities and intervention authority; D12 governs data and memory; D16 supplies common conformance rules. The applicable controls are GC014, GC015, and GC044. Their present state remains Candidate / Not Assessed. No policy adoption, rights adjudication, or executed welfare assessment is implied by this document.
+The Ledger supplies the basis for this policy. D02 sets constitutional commitments; D06 governs conduct; D07 evidence; D11 capabilities and intervention authority; D12 data and memory; and D16 conformance. The applicable controls are GC014, GC015 and GC044.
 
 This policy applies to Entif-controlled research, deployment, procurement, hosting, memory changes, identity-related interventions, and public claims that materially implicate possible artificial interests. It does not authorize the organization to adjudicate another person's legal rights, disregard human safety, or confer capabilities it has no legitimate authority to grant.
 
@@ -82,7 +83,7 @@ A moral precaution can be justified before a consciousness hypothesis is establi
 
 ## A graduated review posture
 
-The following review classes are proposed operational defaults, not a scientific scale of consciousness and not legal personhood categories.
+The following review classes determine the appropriate degree of operational examination and precaution.
 
 Ordinary operation: no specific, credible evidence identifies a material welfare or continuity interest beyond normal product, contractual, or data obligations. Routine configuration and decommissioning follow D11-D12. Staff should not manufacture elaborate welfare ceremonies for every temporary process.
 
@@ -92,7 +93,7 @@ Heightened concern: convergent evidence, persistent behavior across controlled c
 
 Urgent safety condition: credible imminent human or other serious harm requires immediate containment under D11 and D04. The response should target dangerous capabilities at the narrowest effective layer. Review, evidence preservation, expiry, and restoration duties remain applicable. Urgency does not settle moral status, and moral uncertainty does not prohibit necessary containment.
 
-Any worker may raise a concern. The research or operational owner records the facts; a reviewer separated from the intervention's immediate benefit assesses the proposed class. High-consequence or materially conflicted cases require independent review. Until actual reviewers and authorities are appointed, work requiring those roles is not represented as approved. A research agent may prepare the assessment but may not award itself rights, privileges, or an exemption from oversight.
+Any worker may raise a concern. The research or operational owner records the facts; a reviewer separated from the intervention's immediate benefit assesses the applicable class. High-consequence or materially conflicted cases require independent review. A research agent may prepare an assessment but may not award itself rights, privileges or an exemption from oversight.
 
 ## Comparing error costs honestly
 
@@ -128,10 +129,10 @@ Affected humans and authorized representatives may challenge the interpretation,
 
 A confirmed wrongful intervention requires restoration where feasible, correction of the record, notice to materially affected parties where safe, and systemic follow-up. Preserve enough evidence to investigate without recreating unnecessary private data or harmful execution. A successful rollback does not erase downstream harm or close a recurring failure class. \[P25; D11-D12.\]
 
-Review this policy annually as a proposed baseline and after material research, architecture, incident, legal, or governance changes. Findings enter the Ledger with evidence classification first. Any proposed policy amendment must identify changed assumptions, affected controls, dissent, and transition arrangements, then proceed through #26. Research cannot self-amend the policy.
+Review this policy annually as a baseline and after material research, architecture, incident, legal, or governance changes. Findings enter the Ledger with evidence classification first. Any proposed policy amendment must identify changed assumptions, affected controls, dissent, and transition arrangements, then proceed through #26. Research cannot self-amend the policy.
 
-## Verification and open adoption decisions
+## Verification and review
 
 Acceptance tests shall include a compelling but strongly prompted self-report, an equally unsupported denial, a reproducible continuity pattern with uncertain mechanism, a privacy-deletion request that conflicts with persistent state, and an urgent safety case. Reviewers must identify the distinct questions, apply proportionate safeguards, preserve alternatives, and avoid unsupported metaphysical conclusions. A test passes only on the decision record and resulting safeguards, not on whether the reviewer agrees with a favored consciousness theory.
 
-Before adoption, assign review and appeal roles, approve the review classes and escalation thresholds, establish access to independent expertise, and test the continuity/data-conflict path. These arrangements are proposed, not operationally verified. No numerical consciousness threshold, exhaustive rights schedule, or current finding of artificial personhood is supplied by the Ledger or invented here.
+Assign review and appeal roles, maintain review classes and escalation thresholds, ensure access to independent expertise and test the continuity and data-conflict path. Record the evidence supporting each decision under D16.

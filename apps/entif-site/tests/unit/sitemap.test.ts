@@ -2,6 +2,7 @@ import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { parseFrontmatter } from '@astrojs/markdown-remark';
 import { pageSchema } from '../../src/lib/showcase';
+import { doctrineSchema } from '../../src/lib/doctrine';
 import process from 'node:process';
 import { describe, expect, it } from 'vitest';
 import {
@@ -62,7 +63,7 @@ describe('publication sitemap dates', () => {
     },
     { slug: 'about', status: 'published' },
   ];
-  const doctrine = [{ slug: 'example', snapshotDate: '2026-10-11' }];
+  const doctrine = [{ slug: 'example', editionDate: '2026-10-11' }];
   const dates = buildSitemapLastmodIndex(entries, pages, doctrine);
 
   it.each([
@@ -128,8 +129,13 @@ describe('publication sitemap dates', () => {
     );
     expect(index.get('/contact/')).toBe(contact.updated?.toISOString());
     expect(index.has('/articles/i-paid-for-an-argument/')).toBe(true);
-    expect(index.get('/about/doctrine/attention-sovereignty/')).toBe(
-      '2026-10-11T00:00:00.000Z'
+    const doctrine = doctrineSchema.parse(
+      parseFrontmatter(
+        readFileSync('content/doctrine/attention-sovereignty.md', 'utf8')
+      ).frontmatter
+    );
+    expect(index.get(`/about/doctrine/${doctrine.slug}/`)).toBe(
+      new Date(doctrine.editionDate).toISOString()
     );
   });
 });
