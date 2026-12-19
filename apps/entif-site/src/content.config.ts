@@ -53,7 +53,6 @@ const ui = defineCollection({
       overviewNote: z.string().min(1),
       sourceNote: z.string().min(1),
       snapshotLabel: z.string().min(1),
-      illustration: z.string().min(1),
     }),
     breadcrumb: z.string().min(1),
     brandTagline: z.string().min(1),

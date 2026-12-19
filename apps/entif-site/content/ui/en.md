@@ -94,7 +94,6 @@
       'overviewNote': 'This public overview describes the legal-design objectives. The counsel-facing preparatory brief remains internal; no legal adoption or adviser engagement is implied.',
       'sourceNote': 'Source:',
       'snapshotLabel': 'Website snapshot:',
-      'illustration': 'Conceptual illustration',
     },
 }
 ---

@@ -183,12 +183,6 @@
       font-size: clamp(2.3rem, 1.3rem + 2.4vw, 3.5rem);
     }
 
-    .about-art-note {
-      font-size: 0.8125rem;
-      color: var(--about-soft);
-      margin-top: 1rem;
-    }
-
     .about-breadcrumb {
       display: flex;
       flex-wrap: wrap;
@@ -914,8 +908,7 @@
     .about-hero::after,
     .about-closing::after,
     .doctrine-aside,
-    .about-actions,
-    .about-art-note {
+    .about-actions {
       display: none;
     }
 

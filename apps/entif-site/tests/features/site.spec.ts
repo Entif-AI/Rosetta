@@ -301,6 +301,9 @@ test('home and About swap heroes and retain working navigation', async ({
     'Crates McDade, Head of AI Research (depicted)'
   );
   await expect(page.getByTestId('about-hero-image')).toBeVisible();
+  await expect(page.getByTestId('about-hero')).not.toContainText(
+    'Conceptual illustration'
+  );
   await expect(page.getByTestId('claim-hero')).toHaveCount(0);
   const home = page.getByTestId('entif-home');
   for (const removed of [
