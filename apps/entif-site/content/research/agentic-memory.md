@@ -32,7 +32,7 @@
   'sourceRefs':
     [
       'docs/RFCs/20260324 - Entif AI - Specification - Agentic Memory and Graph Design Doctrine.md',
-      'ETR-2026-09 - Forget Me Not - Stage 2 near-final publication draft',
+      'NTF-2026-09 - Forget Me Not (Stage 2 source manuscript; published 13 November 2026)',
       'https://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/',
       'https://www.w3.org/groups/cg/ai-agent-memory-interop/',
       'https://www.w3.org/TR/prov-o/',
@@ -86,7 +86,7 @@ It can become a summary. The summary can become an embedding. The embedding can 
 
 Correcting the original record later does not automatically repair any of that.
 
-This is the central problem behind our current ETR-2026-09 research, **Forget Me Not: Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety**.
+This is the central problem behind our current NTF-2026-09 research, **Forget Me Not: Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety**.
 
 The paper's claim is narrower than a universal architecture:
 
@@ -619,7 +619,7 @@ It does not get to amend the constitution before breakfast.
 
 ## Standards already own a lot of this territory
 
-The ETR-2026-09 standards review killed one of the easiest ways to make this architecture sound novel: rename everything.
+The NTF-2026-09 standards review killed one of the easiest ways to make this architecture sound novel: rename everything.
 
 [PAMSPEC](https://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/) already specifies substantial agent-memory architecture, including a distinction between authoritative persistent state and derived indexes.
 
@@ -665,7 +665,7 @@ Rosetta should not silently absorb:
 - vendor-specific memory internals;
 - every policy concept already owned by an external standard.
 
-ETR-2026-09's current standards result finds **no demonstrated new Rosetta Core gap**.
+NTF-2026-09's current standards result finds **no demonstrated new Rosetta Core gap**.
 
 That is not a disappointment.
 

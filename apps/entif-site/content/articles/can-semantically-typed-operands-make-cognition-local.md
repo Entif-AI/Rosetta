@@ -28,7 +28,7 @@
   'sourceRefs':
     [
       'entif.research.prepaying-semantics',
-      'ETR-2026-09 - Forget Me Not - Stage 2 research draft',
+      'NTF-2026-09 - Forget Me Not (Stage 2 source manuscript; published 13 November 2026)',
       'https://typesafe.ai/blog/introducing-system-one-models-and-jev',
       'https://github.com/NandhaKishorM/laya',
       'https://huggingface.co/convaiinnovations/laya',
@@ -266,7 +266,7 @@ That outcome has to be allowed.
 
 Then I left out the piece that made the architecture much stranger.
 
-Our current ETR-2026-09 work, **Forget Me Not**, treats long-horizon agent memory not as a bag of retrieved facts but as **governed cognitive metabolism**. Evidence, derived representations, provider projections, activation state, compiled context, procedures, routing policies, evaluations, and actions are different persistent states with different authority, lifecycle, and recovery behavior.
+Our current NTF-2026-09 work, **Forget Me Not**, treats long-horizon agent memory not as a bag of retrieved facts but as **governed cognitive metabolism**. Evidence, derived representations, provider projections, activation state, compiled context, procedures, routing policies, evaluations, and actions are different persistent states with different authority, lifecycle, and recovery behavior.
 
 That changes what "learning" means.
 

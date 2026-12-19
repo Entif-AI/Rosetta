@@ -29,7 +29,6 @@ sourceRefs:
   - Rosetta v3.0.0 Core Spine Specification
 report: ETR-2026-06
 version: 0.5.0
-review: 'Author-review technical proposition · synthetic/reference validation passed with named limits; external review, live standards-runtime study, vendor interoperability, and neural receiver evaluation pending'
 evidenceCutoff: '2026-09-28'
 featured: true
 noindex: false
@@ -39,7 +38,7 @@ noindex: false
 
 Crates McDade | Entif.AI  
 ETR-2026-06 | Technical proposition and candidate integration package v0.5.0  
-Prepared 28 September 2026 | Selected primary sources refreshed 28 September 2026 | Author review draft
+Evidence cutoff: 28 September 2026
 
 ## Abstract
 
