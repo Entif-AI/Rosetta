@@ -4,13 +4,14 @@
   'slug': 'consent-and-agency',
   'title': 'Consent, Agency and Cognitive Sovereignty Standard',
   'shortTitle': 'Meaningful choice',
-  'description': 'A proposed standard for informed choice, scoped delegation, revocation and control over cognitive and data context.',
+  'description': 'A standard for informed choice, scoped delegation, revocation and control over cognitive and data context.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D08 - Consent, Agency and Cognitive Sovereignty Standard - First Draft v0.1.0',
   'sourceDigest': '3bcf6807fee16017044ff8f7a394272a8ab29487ce02c9a3d16f2946d9f303b5',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd08-consent',
   'takeaway': 'Technical access, consent and legitimate authority are separate questions.',
@@ -72,7 +73,7 @@ For a consequential decision, provide a meaningful opportunity to review and ask
 
 ## 4. The consent and delegation record
 
-The proposed record identifies the subject or legitimate representative; purpose; action or data class; recipient; scope and exclusions; authority basis; information shown; material version; affirmative choice or other lawful basis where applicable; duration; revocation mechanism; expected irreversible effects; and evidence of the decision. Where a legal basis other than consent applies, name it accurately and obtain qualified review where needed. Do not manufacture consent merely because a different basis would be harder to explain.
+The record identifies the subject or legitimate representative; purpose; action or data class; recipient; scope and exclusions; authority basis; information shown; material version; affirmative choice or other lawful basis where applicable; duration; revocation mechanism; expected irreversible effects; and evidence of the decision. Where a legal basis other than consent applies, name it accurately and obtain qualified review where needed. Do not manufacture consent merely because a different basis would be harder to explain.
 
 A delegated agent receives only the capabilities, resources, recipients, and time needed for the stated purpose. Subdelegation must be expressly permitted and may not expand the grant. A new tool, external recipient, training use, public disclosure, or materially different consequence requires reassessment. D11 enforces those boundaries; the user's broad preference for uninterrupted work does not silently authorize unrelated transactions or irreversible commitments.
 
@@ -108,10 +109,10 @@ A materially affected party must receive truthful notice of a changed state and 
 
 Repeated, conflicted, or consequential challenges require separated review under D04. The reviewer should examine both the recorded affirmative signal and the surrounding conditions. A consent receipt cannot answer an allegation that the choice architecture itself was deceptive merely by proving that the user clicked.
 
-## 9. Proposed acceptance tests
+## 9. Acceptance tests
 
 Test a low-risk delegated action that should proceed without needless interruption; a sensitive use hidden inside a broad permission bundle; a new recipient outside the grant; revocation while actions are queued; a valid credential with no purpose authorization; one person's consent applied to another's data; an irreversible action described as fully undoable; and a service dependency used to demand an unrelated concession. The correct outcome must distinguish authorized completion, renewed consent, restriction, escalation, and remedy rather than refuse every case.
 
-Measure scope violations, withdrawal effectiveness, misleading-state defects, user comprehension in context, option-collapse findings, and restoration completion. Predeclare the method, denominator, and acceptable tolerance for the relevant system. Do not treat conversion rate as a measure of meaningful consent. Proposed owners are the service or product owner, Data Steward, and separated recourse authority; actual assignments and operating thresholds require adoption and implementation.
+Measure scope violations, withdrawal effectiveness, misleading-state defects, user comprehension in context, option-collapse findings and restoration completion. Predeclare the method, denominator and acceptable tolerance. The service or product owner, Data Steward and separated recourse authority are responsible within their assigned scope.
 
-The applicable slice is GC012, GC014-GC015, GC037, GC040, GC044-GC045, and GC048. This first draft creates no new legal basis for processing, no blanket authorization, and no finding that every unequal relationship is non-consensual. It defines the questions that an accountable implementation must be able to answer.
+The applicable slice is GC012, GC014-GC015, GC037, GC040, GC044-GC045, and GC048. Evaluate consent in context and maintain the applicable legal basis for processing and the scope of each authorization.

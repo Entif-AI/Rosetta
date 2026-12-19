@@ -64,9 +64,9 @@ const groups = ['foundations', 'standards', 'research'] as const;
                       <p class="about-document-number">
                         {entry.id}
                         <span>
-                          {entry.documentState === 'public-overview'
+                          {entry.publicationScope === 'public-overview'
                             ? copy.doctrine.overviewBadge
-                            : `${copy.doctrine.draftBadge} v${entry.version}`}
+                            : copy.doctrine.fullTextBadge}
                         </span>
                       </p>
                       <h4>{entry.shortTitle}</h4>

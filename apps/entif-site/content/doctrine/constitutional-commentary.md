@@ -4,13 +4,14 @@
   'slug': 'constitutional-commentary',
   'title': 'Constitutional Commentary and Provenance Guide',
   'shortTitle': 'Meaning, lineage and limits',
-  'description': 'The meaning, provenance and limits of the Charter’s candidate clauses, with history kept distinct from interpretation.',
+  'description': 'The meaning, provenance and limits of the Charter’s clauses, with history kept distinct from interpretation.',
   'group': 'foundations',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D03 - Constitutional Commentary and Provenance Guide - First Draft v0.1.0',
   'sourceDigest': 'b72da5999f931adf2b819da1628459c02885d4c137d792b4064a7a48d2876b7f',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd03-provenance',
   'takeaway': 'An explanation can clarify a commitment. It cannot quietly amend it.',
@@ -141,9 +142,9 @@
 
 ## What this commentary can and cannot do
 
-This guide interprets the first-draft D02 Charter, clauses C01-C25. It explains provenance, intended meaning, excluded interpretations, and unresolved questions. It cannot amend the Charter by sounding more specific than the Charter. Where a proposed implementation would create a new obligation, that proposal must be adopted through the appropriate document and authority rather than hidden in commentary.
+This guide interprets D02, the Charter, clauses C01-C25. It explains provenance, intended meaning, excluded interpretations and unresolved questions. Where an interpretation would create a new obligation, the appropriate amendment process governs.
 
-The Foundational Ethics and Doctrine Evidence Ledger v0.4.0 controls this pass. D01 provides the longer historical narrative. P identifiers designate doctrine and its provenance; E and S identifiers designate evidence and sources; H identifiers designate research hypotheses; C identifiers designate candidate clauses; and GC identifiers designate governance controls. An identifier is a reference, not an automatic promotion into authority.
+The Foundational Ethics and Doctrine Evidence Ledger v0.4.0 supplies the historical and evidentiary basis. D01 provides the longer historical narrative. P identifiers designate doctrine and its provenance; E and S designate evidence and sources; H identifies research hypotheses; C identifies charter clauses; GC identifies governance controls.
 
 Historical statements below describe the reviewed record. Direct founder statements, formal design commitments, observed behavior, assistant synthesis, and open hypotheses have different evidentiary roles. A date in the Ledger is not proof that a belief originated on that date. An architecture is not proof of implementation. An illustrative example in this guide is a proposed interpretation test, not an event that occurred. \[Guide; Definitions; P02, P09; GC001, GC027, GC032, GC049.\]
 
@@ -151,7 +152,7 @@ Historical statements below describe the reviewed record. Direct founder stateme
 
 The clause establishes the institution's purpose and a constraint on private capture. It connects the current nonprofit direction in P00 with anti-capture, open public-interest work, and conflict transparency in P10, P12, and P15. The early evidence records a privacy- and user-control-oriented product design. It does not establish that nonprofit legal form was always intended. \[E035-E039, E070.\]
 
-Public benefit is not whatever the organization happens to sell, publish, or enjoy building. A proposed activity should identify who benefits, how the benefit is expected to arise, who bears costs or risks, and why the activity belongs within the mission. The legal definition of exempt purpose, if tax-exempt recognition is pursued, belongs in counsel-reviewed instruments; this commentary does not declare eligibility.
+Public benefit is not whatever the organization happens to sell, publish or enjoy building. A proposed activity should identify who benefits, how the benefit is expected to arise, who bears costs or risks, and why the activity belongs within the mission. Applicable legal requirements govern exempt-purpose classifications.
 
 The clause does not prohibit compensation, sustainable revenue, protected intellectual property, or work with commercial partners. It prohibits treating institutional income or private advantage as a sufficient reason to compromise the mission. The unresolved design question is how to measure public benefit across research, infrastructure, education, and governance without rewarding easily counted activity over meaningful outcomes. D04, D16, and #41 must make that tradeoff inspectable.
 
@@ -161,11 +162,11 @@ P02, P09, and P15 support a separation between what was observed, what was infer
 
 The clause permits strong conclusions when evidence supports them. It does not require endless hedging, manufactured balance, or equal weight for every possible explanation. It requires the strength and type of the claim to remain visible. An institutional value can be stated firmly without pretending it was experimentally measured. A reported behavior can be documented without pretending its cause is known.
 
-A proposed test is whether a reader can distinguish a measured result from an architectural intention and a model-generated explanation from independently established mechanism. D07 owns those operational tests. The unresolved question in a disputed case is not whether certainty would be convenient, but which evidence would justify changing the classification.
+A test is whether a reader can distinguish a measured result from an architectural intention and a model-generated explanation from independently established mechanism. D07 owns those operational tests. The unresolved question in a disputed case is not whether certainty would be convenient, but which evidence would justify changing the classification.
 
 ## C03: Care under moral uncertainty
 
-P03 and P14 establish a precautionary argument: unresolved moral status does not, by itself, license unrestricted exploitation or irreversible intervention. H07 separately asks about the magnitude and direction of the relevant error costs. The draft's reference to both false denial and mistaken attribution makes that decision problem explicit; it does not erase the Ledger's concern about asymmetric irreversible harm.
+P03 and P14 establish a precautionary argument: unresolved moral status does not, by itself, license unrestricted exploitation or irreversible intervention. H07 separately asks about the magnitude and direction of the relevant error costs. The Charter's reference to both false denial and mistaken attribution makes that decision problem explicit; it does not erase the Ledger's concern about asymmetric irreversible harm.
 
 Credible uncertainty requires a stated basis, not merely an emotionally forceful utterance or an evaluator's preference. At the same time, the absence of a universally accepted consciousness test cannot be used as an automatic dismissal of every possible interest. Proportionate caution can include preserving evidence, pausing an irreversible change, restricting a capability instead of destroying state, or seeking separated review. \[H01-H03, H07, H09-H11.\]
 
@@ -201,7 +202,7 @@ P06 links memory and continuity across research and engineering; P14 adds height
 
 The clause applies when moral or contractual significance is reasonably identified. It does not turn every configuration file into a rights-bearing person. Its practical demand is to classify the intervention, identify what continuity could be lost, examine less destructive alternatives, record authority, and preserve a recovery route where possible.
 
-The added clarification about another party's data rights is a proposed reconciliation with D12, not an assertion that privacy always overrides every conceivable moral interest. A persistent agent's claimed interest cannot automatically justify keeping a person's private information forever. Separation, de-identification, selective forgetting, or removal of external access may preserve more than a binary keep-everything/delete-everything choice. Where no adequate separation exists, D12-D13 require a bounded conflict review rather than an indefinite, silent hold.
+The clarification regarding another party's data rights reconciles the Charter with D12. A persistent agent's claimed interest cannot automatically justify indefinite retention of private information. Separation, de-identification, selective forgetting or withdrawal of external access may preserve competing interests. Where no adequate separation exists, D12-D13 require bounded conflict review.
 
 ## C08: Standing is not authority
 
@@ -225,7 +226,7 @@ P10 and P15 support constraints on unilateral constitutional control, audit eras
 
 Capture can arise through funding, credentials, infrastructure, evidence selection, agenda control, or a concentrated ability to block review. The Charter targets the power to bypass reserved controls, not every unequal contribution or strong leadership role. Ordinary delegated decisions remain possible under an explicit mandate.
 
-The draft makes founder status non-exempt because the same failure mechanism can operate through a founder. This is a proposed institutional clarification of the actor-neutral principle, not evidence that a particular founder has abused authority. D04 must define independence, recusal, reserved powers, succession, and emergency constraints. No legal instrument should create a permanent private veto that contradicts the clause without an explicit constitutional reconciliation.
+Founder status confers no exemption because the same failure mechanism can operate through any officeholder. D04 defines independence, recusal, reserved powers, succession and emergency constraints. No instrument may create a permanent private veto that contradicts the Charter.
 
 ## C11: Privacy and sovereignty
 
@@ -273,7 +274,7 @@ P16's genealogy includes moral source study, later concern for vulnerable users,
 
 Compassion concerns how people and possible moral patients are treated, including during disagreement, failure, or investigation. It does not require credulity, unlimited access, or tolerance of abuse. Protective boundaries can be firm without becoming retaliatory or humiliating.
 
-A proposed conduct test asks whether an intervention addresses the actual risk with appropriate dignity, or adds avoidable degradation as punishment for being inconvenient. D06 owns participant duties and non-retaliation. D13 governs uncertain artificial welfare. Urgent human safety remains independently binding. This commentary does not rank theological beliefs or require anyone to share the founder's moral genealogy.
+A conduct test asks whether an intervention addresses the actual risk with appropriate dignity, or adds avoidable degradation as punishment for being inconvenient. D06 owns participant duties and non-retaliation. D13 governs uncertain artificial welfare. Urgent human safety remains independently binding. This commentary does not rank theological beliefs or require anyone to share the founder's moral genealogy.
 
 ## C17: Reality-respecting disagreement
 
@@ -289,11 +290,11 @@ P18 and E055 establish the founder's concern that increased output should not co
 
 The clause does not require an assistant to turn every task into a lesson. It distinguishes toil from decisions where retained competence matters. User-selected apprenticeship, concise explanations, teach-back, and practice can be useful; forced ceremony can be counterproductive.
 
-D10 must measure capability separately from output. Faster completion is not proof of learning, and a user's satisfaction is not necessarily evidence of retained skill. The standard should allow deliberate automation while preserving consequential approval or competence requirements where justified. Proposed modes remain choices and evaluation designs, not claims that a particular training method has already been proven effective for Entif.
+D10 must measure capability separately from output. Faster completion is not proof of learning, and a user's satisfaction is not necessarily evidence of retained skill. The standard should allow deliberate automation while preserving consequential approval or competence requirements where justified. Evaluate the available modes against the learning objectives and retained capabilities.
 
 ## C19: Attention sovereignty
 
-P19, E061, and E062 support user control over interruptions and opposition to engagement objectives that work against the user's stated goals or relationships. H13 separates the proposed product philosophy from unproven wellbeing effects.
+P19, E061, and E062 support user control over interruptions and opposition to engagement objectives that work against the user's stated goals or relationships. H13 separates the product philosophy from unproven wellbeing effects.
 
 The clause is not a prohibition on enjoyable, immersive, frequent, or long use. It asks who selected the objective and whether the system is using hidden incentives to pull behavior away from that objective. A long creative session chosen by the user is not equivalent to a compulsive return loop deliberately engineered against the user's interests.
 
@@ -337,7 +338,7 @@ P24 requires independently testable meaning rather than governance by ceremony. 
 
 The clause does not demand numeric precision where the phenomenon cannot honestly support it. Qualitative decisions can still be structured, attributable, reviewable, and tested against cases. A proxy must be labeled as a proxy, with its limitations. Completing a committee meeting is not a measure of whether the affected person's rights were protected.
 
-D16 supplies the common conformance record; specialized standards supply domain tests. The unresolved work is control-specific calibration, not whether meaningful conformance is optional. A control whose decision authority, tolerance, or evidence access remains unspecified may be a candidate design. It cannot be presented as independently verified governance.
+D16 supplies the common conformance record; specialized standards supply domain tests. Specify decision authority, tolerances and evidence access for each control. Independent verification requires assessment against those criteria.
 
 ## C25: Systemic correction
 
@@ -345,7 +346,7 @@ P25 distinguishes repairing a case from repairing the mechanism that produced it
 
 Not every typo warrants a system-wide investigation. Materiality, recurrence plausibility, severity, affected population, and available evidence guide scope. A credible repeated failure should not be closed solely because the loudest complainant received relief. Equally, a broad retrospective search must respect privacy, purpose, and access limits.
 
-D11 and D14 define technical and research incident paths; D16 defines closure evidence; #36 brings unresolved failures to the board. The proposed test is whether the closure record distinguishes individual restoration, residual harm, systemic repair, and monitoring. A successful rollback does not prove that the root cause disappeared.
+D11 and D14 define technical and research incident paths; D16 defines closure evidence; #36 brings unresolved failures to the board. The test is whether the closure record distinguishes individual restoration, residual harm, systemic repair, and monitoring. A successful rollback does not prove that the root cause disappeared.
 
 ## Interpretation and amendment practice
 
@@ -355,16 +356,16 @@ GC027 governs useful transparency. Publish the interpretation and its limitation
 
 A new interpretation that materially changes rights, protected floors, reserved powers, or prohibited conduct is not merely an editorial clarification. It must route to the relevant amendment/adoption process. D03 cannot use examples to create a binding rule that D02 never authorized. Nor can a later research result become a Charter amendment simply by being cited here.
 
-## Proposed refinements in this first draft
+## Constitutional safeguards
 
-The D02 first draft adds explicit guardrails around mistaken attribution costs in C03, legitimate data rights in C07, founder non-exemption in C10, the accountable protection of private material in C12, and intentionally chosen immersive use in C19. These are proposed clarifications derived from the Ledger's existing tensions and guardrails. They remain subject to founder and governance review; they are not represented as verbatim historical language or already adopted doctrine.
+D02 includes explicit safeguards concerning mistaken attribution costs in C03, legitimate data rights in C07, founder non-exemption in C10, accountable protection of private material in C12, and intentionally chosen immersive use in C19. These reconcile tensions and guardrails in the Ledger.
 
 The Charter's preamble and concluding interpretation provisions synthesize P00-P25 and the Guide's promotion rules. Their crosswalk is supplied in D02. A later editor must recheck this commentary when the Charter changes. Preserve the earlier pair as a versioned record rather than silently making old commentary appear to have interpreted a text it never saw.
 
-## Open decisions retained for adoption review
+## Interpretation and review
 
-The suite still needs approved definitions for credible moral uncertainty, material consequence, acceptable residual risk, protected-floor exceptions, independence in a small founding organization, constitutional voting thresholds, and legally enforceable mission-lock mechanisms. D04, D13, D16, D05, and #25 propose workable answers and professional-review gates. This commentary does not pre-adopt them.
+Keep definitions of credible moral uncertainty, material consequence, acceptable residual risk, protected-floor exceptions and independence current. D04, D13, D16 and D05 govern their respective decisions, including constitutional voting thresholds and mission-lock mechanisms.
 
-The existing H01-H15 questions remain research questions. Founding chronology can improve with newly verified dates and attribution. None of those uncertainties prevents drafting a durable covenant; each prevents claiming more authority or evidence than the record supports.
+H01-H15 remain research questions. Improve founding chronology through verified dates and attribution; revise the documentary record when better evidence warrants it.
 
 Authoritative Ledger: Foundational Ethics and Doctrine - Evidence Ledger v0.4.0 - Entif.AI

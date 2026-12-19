@@ -11,9 +11,8 @@
   'tags': ['ai-governance', 'provenance', 'research'],
   'projects': ['rosetta'],
   'routeTag': 'research',
-  'report': 'ETR-2026-03 (proposed)',
+  'report': 'ETR-2026-03',
   'version': '0.1',
-  'review': "Review draft \u00b7 independent external review pending",
   'evidenceCutoff': '2026-09-07',
   'manuscript': 'research-assets/after-the-inflection/after-the-inflection.md',
   'sourceRefs': ['Author-supplied publication manuscript'],
@@ -24,10 +23,10 @@
 ## Recursive Innovation, Superexponential Possibilities, Global Disruption, and the Case for Human Stability
 
 **Crates McDade | Entif.ai Research**  
-**Entif Technical Report ETR-2026-03 (proposed) | Review draft 0.1**  
+**Entif Technical Report ETR-2026-03 | v0.1**\
 **September 7, 2026 | Evidence cutoff: September 7, 2026**
 
-Narrative evidence review, conceptual analysis, and scenario-planning paper. Not a report of new experiments, a calibrated forecast, or a declaration that an agreed ASI threshold has been crossed. Independent external review remains pending.
+Narrative evidence review, conceptual analysis, and scenario-planning paper. Not a report of new experiments, a calibrated forecast, or a declaration that an agreed ASI threshold has been crossed.
 
 ## Abstract
 
@@ -785,13 +784,13 @@ Four corrections are explicit. Products of fixed-rate exponentials do not alone 
 
 The paper also preserves the previous correction that runtime is not useful human-equivalent labor. Its broader use of recursive development does not convert activity measures into causal estimates. Finally, population concern is not a mental-health diagnosis, and public-health preparation is not permission to suppress opposition.
 
-## Appendix E. Authorship, AI Assistance, Interests, and Release State
+## Appendix E. Authorship, AI Assistance, Interests, and Publication
 
-Crates McDade is the named human author and retains publication authority. This draft was prepared with AI assistance in ChatGPT for source retrieval, analysis, drafting, document production, and validation. Assistance is not independent peer review. No external referee approval, cross-vendor adversarial review, new laboratory experiment, or causal population study is claimed.
+Crates McDade is the named human author and retains publication authority. This manuscript was prepared with AI assistance in ChatGPT for source retrieval, analysis, drafting, document production, and validation. This paper uses narrative evidence review and scenario analysis rather than laboratory experiments or causal population studies.
 
-The author is developing Entif and Rosetta and has an intellectual and potential commercial interest in their usefulness. Their relevance is narrowly stated and remains subject to comparative evaluation. The public package contains no protected operating mechanisms. A funding declaration and any additional interests should be confirmed by the author before submission.
+The author’s work with Entif and Rosetta entails an intellectual and potential commercial interest in their usefulness. Their relevance is narrowly stated and remains subject to comparative evaluation. The public package contains no protected operating mechanisms.
 
-ETR-2026-03 is a proposed report identifier, not an assertion that a registry assignment has occurred. Version 0.1 is a complete review draft, not a publication-approved manuscript. The companion script is an editorially locked adaptation of these draft bytes. That lock prevents silent claim drift; it does not imply that the external-review or publication gate has been passed.
+ETR-2026-03 v0.1 is the published edition. The companion script is an adaptation of this edition, with an editorial lock to prevent silent changes to its claims.
 
 ## Evidence Currency and Versioning
 

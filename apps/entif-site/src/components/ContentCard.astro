@@ -64,8 +64,13 @@ const actionLabel =
     </Heading>
     {
       card.published && card.kind !== 'project' && (
-        <h3 class="lede" data-test-id={`${testId}-date`}>
-          {formatPublicationDate(card.published)}
+        <h3 class="lede">
+          <time
+            datetime={card.published.toISOString().slice(0, 10)}
+            data-test-id={`${testId}-date`}
+          >
+            {formatPublicationDate(card.published)}
+          </time>
         </h3>
       )
     }

@@ -4,13 +4,14 @@
   'slug': 'code-of-ethics',
   'title': 'Entif Code of Ethics',
   'shortTitle': 'Commitments in conduct',
-  'description': 'Proposed duties for people, researchers, maintainers and delegated agents when their work affects others.',
+  'description': 'Duties for people, researchers, maintainers and delegated agents when their work affects others.',
   'group': 'foundations',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D06 - Entif Code of Ethics - First Draft v0.1.0',
   'sourceDigest': '67ce44ee6b32b865ecd2c658c8216bb56406d8d07926ac206d2b891ea291398c',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd06-ethics',
   'takeaway': 'A commitment matters when it constrains what would otherwise be convenient.',
@@ -113,11 +114,11 @@
 
 ## What this Code requires
 
-Entif's commitments become meaningful when they constrain conduct that would otherwise be convenient, profitable, or easy to excuse. This Code applies to directors, officers, staff, researchers, maintainers, contractors, partners acting for Entif, and delegated agents within their respective roles. It defines duties and prohibited conduct. It does not claim that every control has been implemented or that a document has been adopted because someone uploaded it. \[P00-P25; D02-D04; GC035, GC040.\]
+Entif's commitments constrain conduct that would otherwise be convenient, profitable or easy to excuse. This Code applies to directors, officers, staff, researchers, maintainers, contractors, partners acting for Entif and delegated agents within their respective roles. \[P00-P25; D02-D04; GC035, GC040.\]
 
-The Ledger controls this drafting program. The Charter supplies the proposed constitutional commitments; D04 supplies institutional authority; D16 supplies the common conformance framework. Specialized standards govern the details. Where this Code conflicts with a higher applicable authority, preserve the conflict, prevent unauthorized action, and obtain a documented resolution. Do not quietly select the rule that offers the easiest route to the desired result.
+The Ledger supplies the evidentiary foundations. The Charter defines constitutional commitments; D04 assigns institutional authority; D16 supplies the common conformance framework. Specialized standards govern the details. Resolve authority conflicts through a documented decision before taking the affected action.
 
-The duties below are proposed obligations for adoption. Research-dependent precautions become binding only through an explicit adopted rule. An unresolved hypothesis is not a misconduct standard. The institutional duty to tell the truth about evidence applies regardless of which hypothesis a participant favors.
+The duties below govern conduct. Research-dependent precautions follow the applicable policy; an unresolved hypothesis is not a misconduct standard. The duty to tell the truth about evidence applies regardless of which hypothesis a participant favors.
 
 ## 1. Tell the truth about evidence and state
 
@@ -207,12 +208,12 @@ Higher capability, reach, preventability, and control over evidence or recourse 
 
 ## 12. Accountability, exceptions, and implementation
 
-Alleged breaches must be assessed by an unconflicted authority with fair notice, evidence, an opportunity to respond, and proportionate action. Proposed responses range from correction and training to restricted authority, supervised work, suspension, removal, contract remedies, public correction, or appropriate external referral. Applicable legal and contractual protections remain in force. Seniority, founder status, or donor importance does not reduce the evidentiary or ethical standard. \[GC005, GC014-GC015, GC034, GC050.\]
+Alleged breaches must be assessed by an unconflicted authority with fair notice, evidence, an opportunity to respond, and proportionate action. Responses range from correction and training to restricted authority, supervised work, suspension, removal, contract remedies, public correction, or appropriate external referral. Applicable legal and contractual protections remain in force. Seniority, founder status, or donor importance does not reduce the evidentiary or ethical standard. \[GC005, GC014-GC015, GC034, GC050.\]
 
 An exception must identify its scope, reason, authority, affected interests, compensating safeguards, expiry, review, and restoration. It cannot authorize falsification, concealed retaliation, or silent constitutional amendment. Emergency action is limited by D04 and D11. A convenient exception that continually renews must be reviewed as a possible failure of the underlying governance design.
 
-Before this Code is described as operational, Entif must assign real owners, establish reporting and recourse channels, issue role-appropriate guidance, test representative cases, and record implementation evidence. Proposed onboarding includes acknowledgment of applicable duties and a short scenario exercise tailored to the person's authority. Annual review and event-triggered updates are proposed defaults, with #37 tracking currentness and #26 tracking adoption and amendment.
+Assign accountable owners, maintain reporting and recourse channels, issue role-appropriate guidance, test representative cases and record implementation evidence. Onboarding includes acknowledgment of applicable duties and a scenario exercise tailored to each person's authority. Review annually and after material changes.
 
 Verification should test a fabricated-success report, a conflicted approval, consent withdrawal, a data-retention conflict, an adverse sponsored result, a complaint against the founder, a retaliation allegation, and a recurring error that survives an individual reversal. The test must assess observed outcomes and evidence, not merely whether participants signed a statement. \[GC035, GC040-GC041, GC048, GC050, GC052.\]
 
-The applicable control slice is GC003, GC005, GC012, GC014-GC015, GC017, GC022, GC024, GC034, GC037-GC038, GC040-GC044, GC048, GC050, and GC052. Adjacent references explain implementation handoffs. D16 remains the common control standard. This first draft records no adoption, completed training, operational complaint channel, or verified institutional conformance.
+The applicable control slice is GC003, GC005, GC012, GC014-GC015, GC017, GC022, GC024, GC034, GC037-GC038, GC040-GC044, GC048, GC050, and GC052. D16 supplies the common control standard.

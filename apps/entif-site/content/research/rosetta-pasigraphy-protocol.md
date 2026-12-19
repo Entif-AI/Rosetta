@@ -23,7 +23,6 @@
   'routeTag': 'research',
   'report': 'ETR-2026-04',
   'version': '0.2',
-  'review': 'Public architecture position paper · 48 bounded reference checks passed; independent implementation and human peer review pending',
   'evidenceCutoff': '2026-09-09',
   'sourceRefs':
     [
@@ -48,7 +47,7 @@
 
 _The Rosetta Pasigraphy Protocol: Conservation, Semantic Continuity, and Compositional Assurance_
 
-**Architecture position paper and research agenda, with an executable finite reference model. Not peer reviewed. This publication is not a Rosetta protocol release or a production certification.**
+**Architecture position paper and research agenda, with an executable finite reference model.**
 
 ## Abstract
 
@@ -478,7 +477,7 @@ Raw original manuscript, bibliography, claim ledger, reviewed critique files, an
 
 Crates McDade develops Entif.AI and the Rosetta project, with an interest in public, inspectable representations for knowledge, evidence, and interoperable AI systems. This creates an intellectual and potential commercial interest in the architecture proposed here. The companion ETR papers and this proposed response share that authorship and should not be read as independent confirmation of one another.
 
-AI tools assisted with drafting, source analysis, code, and editorial critique. The author remains responsible for claims and release decisions. The supplied cross-model critiques are labeled AI-assisted pre-review; no independent human referee approval, institutional endorsement, external funding relationship, production qualification, or broad empirical validation is asserted. This edition is prepared for publication as an architecture position paper. Venue-specific funding, affiliation, identifier, and licensing declarations remain matters for the author, not facts inferred by the production workflow.
+AI tools assisted with drafting, source analysis, code, and editorial critique. The author remains responsible for claims and release decisions. The cross-model critiques contributed to the editorial revision. This architecture position paper reports bounded reference-model checks rather than broad empirical validation or production qualification.
 
 The public repository is the collaboration entry point. No protected implementation methods or direct protected-repository links are required to understand or run the included research reference. The original v0.1 package is not overwritten; this edition supersedes it for this publication's argument and assets, not for Rosetta Core authority.
 

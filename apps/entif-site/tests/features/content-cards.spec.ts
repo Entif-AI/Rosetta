@@ -50,27 +50,28 @@ test('archive keeps chronological grouping while using compact illustrated cards
   page,
 }) => {
   await page.goto('/archive/');
-  for (const { day, slug, label } of [
+  for (const { day, slug } of [
     {
       day: '2026-12-18',
       slug: 'only-a-straight-flush-beats-four-aces',
-      label: 'December 18, 2026',
     },
     {
       day: '2026-12-11',
       slug: 'physics-of-a-soul',
-      label: 'December 11, 2026',
     },
   ]) {
     const group = page.getByTestId(`archive-date-${day}`);
-    // copy-contract: format-contract - calendar grouping must match the expected local display date
-    await expect(group.getByTestId(`archive-date-time-${day}`)).toHaveText(
-      label
+    await expect(group.getByTestId(`archive-date-time-${day}`)).toHaveAttribute(
+      'datetime',
+      day
     );
-    // copy-contract: format-contract - card display must match its archive grouping
-    await expect(
-      group.getByTestId(`content-card-entif.research.${slug}-date`)
-    ).toHaveText(label);
+    const cardDate = group.getByTestId(
+      `content-card-entif.research.${slug}-date`
+    );
+    await expect(cardDate).toHaveAttribute('datetime', day);
+    expect(await cardDate.innerText()).toBe(
+      await group.getByTestId(`archive-date-time-${day}`).innerText()
+    );
   }
   expect(
     await page.getByTestId(/^archive-entry-link-/).count()

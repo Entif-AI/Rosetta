@@ -4,13 +4,14 @@
   'slug': 'founding-charter',
   'title': 'Founding Charter and Constitutional Covenant',
   'shortTitle': 'Our founding covenant',
-  'description': 'The proposed commitments that define what Entif exists to protect, advance and refuse to become.',
+  'description': 'The commitments that define what Entif exists to protect, advance and refuse to become.',
   'group': 'foundations',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D02 - Entif Founding Charter and Constitutional Covenant - First Draft v0.1.0',
   'sourceDigest': '07922350bc45b6ccd4daad47af708f0d61220a1b884886611455d11322204663',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd02-charter',
   'takeaway': 'Greater capability should make intelligence more answerable to the interests it affects.',
@@ -85,7 +86,7 @@
 
 Entif exists to advance public benefit through artificial intelligence and cognitive infrastructure that people can understand, question, govern, and use without surrendering their dignity, agency, or control over their lives. Its mission is not merely to make intelligence more capable. It is to make the exercise of that capability answerable to the interests it affects. \[P00-P02, P04, P07-P10, P12, P23-P25; C01-C02, C04, C06, C09-C12, C23-C25.\]
 
-The commitments below govern Entif's proposed institutional direction. They apply to people, organizational processes, and delegated systems within their legitimate scope. They do not assert that current artificial systems possess consciousness or personhood, grant operational authority by moral label, or replace applicable law. Adoption requires an explicit, recorded act through the governance adoption process.
+The commitments below govern Entif's institutional direction. They apply to people, organizational processes and delegated systems within their legitimate scope. Operational authority and moral standing are distinct, and applicable law governs the exercise of legal powers.
 
 ## The covenant
 
@@ -147,10 +148,10 @@ The Governance Constitution shall define reserved powers, amendment thresholds, 
 
 Amendment requires an explicit versioned proposal, evidence and reasons, review of affected interests, preservation of material contrary evidence, and approval through the reserved constitutional process. Neither a research publication, a model output, a software deployment, a funding agreement, nor repeated practice may amend this Charter by implication. An emergency grant cannot make itself permanent or rewrite the mission. \[P02, P09-P10, P12, P14-P15, P23-P25; C02, C09-C10, C12, C14-C15, C23-C25.\]
 
-This covenant is intended to outlive any one founder, executive, donor, vendor, or favored hypothesis. Its authority begins with recorded adoption, not with the confidence of its prose.
+This covenant is intended to outlive any one founder, executive, donor, vendor or favored hypothesis. Amendments require a recorded act of the competent authority.
 
-## Adoption record
+## Constitutional continuity
 
-Status: Candidate first draft. No adoption authority, adoption date, or effective date has yet been recorded for this draft. D03 supplies the clause commentary; D04 supplies the proposed institutional mechanism; #26 records any later adopting act and its exact version. All C identifiers above retain their linkage to the Ledger's candidate clauses. Proposed refinements in this draft require review, not retrospective attribution to the founder.
+D03 supplies the clause commentary; D04 defines the institutional framework; D16 establishes the conformance requirements. Preserve the connection between each clause and its source in the Ledger. Record the authority, effective version and scope of amendments in the governance register.
 
 Authoritative Ledger: Foundational Ethics and Doctrine - Evidence Ledger v0.4.0 - Entif.AI

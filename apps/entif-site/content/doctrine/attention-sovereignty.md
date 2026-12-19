@@ -7,10 +7,11 @@
   'description': 'Design interaction around a person’s goals and chosen experience, with meaningful control over interruption and engagement.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D09 - Attention Sovereignty and Humane Interaction Standard - First Draft v0.1.0',
   'sourceDigest': '94a2220bebd00cfb2e7d5c62136140911fb4316fcdafd219d6b5885b0d8828bf',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd09-attention',
   'takeaway': 'The user’s attention is not inventory.',
@@ -61,7 +62,7 @@ The system must respect clear requests to stop, reduce prompts, or complete a bo
 
 ## 3. Interruption classes and defaults
 
-The proposed default is no nonessential proactive notification until the user chooses the category or delegates a clear task requiring updates. Transactional status needed to understand an authorized action should be concise and truthful. User-requested reminders and scheduled work should follow the requested cadence. Promotional, exploratory, or re-engagement notifications remain off by default.
+The default is no nonessential proactive notification until the user chooses the category or delegates a clear task requiring updates. Transactional status needed to understand an authorized action should be concise and truthful. User-requested reminders and scheduled work should follow the requested cadence. Promotional, exploratory, or re-engagement notifications remain off by default.
 
 Each interruption category should identify its purpose, urgency, channel, frequency or batching rule, quiet-mode behavior, and available controls. Users must be able to pause or mute nonessential channels without losing unrelated core functionality. A quiet mode should suppress or batch ordinary prompts and provide a predictable account of what was held. Do not invent a universal quiet schedule for every person; preserve the user's selected settings and time zone.
 
@@ -91,8 +92,8 @@ The interface must not threaten abandonment, imply that a system suffers because
 
 ## 7. Review and conformance
 
-The proposed owner is the product or interaction owner, with the Data Steward reviewing monitoring and a separated reviewer assessing material autonomy risks. Changes to objectives, ranking, notification defaults, or behavioral inference require a recorded review. An experiment that materially affects users must also satisfy D14. A growth team cannot approve its own exemption from the non-extraction rule solely on revenue grounds.
+The responsible owner is the product or interaction owner, with the Data Steward reviewing monitoring and a separated reviewer assessing material autonomy risks. Changes to objectives, ranking, notification defaults, or behavioral inference require a recorded review. An experiment that materially affects users must also satisfy D14. A growth team cannot approve its own exemption from the non-extraction rule solely on revenue grounds.
 
 Acceptance tests should include an explicitly requested immersive session; a completed task with no useful next step; a muted category; a requested recurring reminder; a purported emergency that is merely promotional; a misleading success notification; a cancellation path; and a preference inference the user corrects. Verify that intended use remains available while unwanted attention capture is prevented. A design that simply suppresses all engagement has not passed the standard either.
 
-Record the objective, relevant GC controls, user-choice mechanisms, measurement basis, adverse findings, and corrective action. Proposed quarterly review of material interaction metrics and event-triggered review after credible complaints should feed #36 through the product owner. Actual instrumentation, user outcomes, and review evidence remain to be established. This draft is a design standard, not a finding that the product already improves wellbeing.
+Record the objective, relevant GC controls, user-choice mechanisms, measurement basis, adverse findings and corrective action. Review material interaction metrics quarterly and after credible complaints; report material findings through the product owner under D16.

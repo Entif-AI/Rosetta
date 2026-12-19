@@ -67,9 +67,9 @@ const contents = headings.filter((h) => h.depth === 2);
     <div class="about-actions">
       <a class="about-action" href="#doctrine-text"
         >{
-          data.documentState === 'public-overview'
+          data.publicationScope === 'public-overview'
             ? ui.readOverview
-            : ui.readDraft
+            : ui.readDocument
         }<span aria-hidden="true">↓</span></a
       >
       <a class="about-action about-action-quiet" href={`${aboutPath}#doctrine`}
@@ -86,30 +86,24 @@ const contents = headings.filter((h) => h.depth === 2);
       <div>
         <p class="about-eyebrow">{ui.guidingIdea}</p>
         <h2 id="doctrine-takeaway">{data.takeaway}</h2>
-        <p
-          class="doctrine-status-note"
-          data-test-id="doctrine-status"
-          data-document-state={data.documentState}
-        >
-          {
-            data.documentState === 'public-overview'
-              ? ui.overviewNote
-              : ui.draftNote
-          }
-        </p>
       </div>
-      <dl class="doctrine-metadata" data-test-id="doctrine-metadata">
+      <dl
+        class="doctrine-metadata"
+        data-test-id="doctrine-metadata"
+        data-document-id={data.id}
+        data-publication-scope={data.publicationScope}
+      >
         <div>
           <dt><AboutIcon name="evidence" />{ui.version}</dt><dd>
-            {data.id} · v{data.version}
+            {data.id}
           </dd>
         </div>
         <div>
-          <dt><AboutIcon name="shield" />{ui.documentState}</dt><dd>
+          <dt><AboutIcon name="shield" />{ui.publicationScope}</dt><dd>
             {
-              data.documentState === 'public-overview'
+              data.publicationScope === 'public-overview'
                 ? ui.overviewState
-                : ui.draftState
+                : ui.fullText
             }
           </dd>
         </div>
@@ -227,8 +221,8 @@ const contents = headings.filter((h) => h.depth === 2);
       }
       <p class="doctrine-source-note" data-test-id="doctrine-source-note">
         {ui.sourceNote}
-        {data.sourceTitle}. {ui.snapshotLabel}
-        <time datetime={data.snapshotDate}>{data.snapshotDate}</time>.
+        {data.id}. {ui.editionLabel}
+        <time datetime={data.editionDate}>{data.editionDate}</time>.
       </p>
     </div>
   </section>
