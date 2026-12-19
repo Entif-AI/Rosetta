@@ -1,9 +1,9 @@
 ---
 {
   'slug': 'stage-projection',
-  'title': 'Further readings could help establish whether the condition persists.',
+  'title': 'Further readings would help establish whether the sample stays within range.',
   'eyebrow': "Uncertainty \u00b7 Future conditions are unknown",
-  'description': 'A projection concerns what may follow. It is conditional, and later evidence can revise it without erasing the earlier reasoning.',
+  'description': 'The sample may stay within the required range if storage conditions remain stable. Subsequent readings provide evidence for or against that expectation.',
   'status': 'published',
 }
 ---

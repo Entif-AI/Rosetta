@@ -354,37 +354,6 @@
       margin-top: 0.75rem;
     }
 
-    .about-founder-quote {
-      position: relative;
-      margin: 0;
-      padding: 2rem 2rem 2rem 3.5rem;
-      border: 1px solid #c6d5ef;
-      border-radius: 0.5rem;
-      background: #e7edf9;
-    }
-
-    .about-quote-mark {
-      position: absolute;
-      left: 1rem;
-      top: 0.25rem;
-      color: #5f77a1;
-      font-size: 4.5rem;
-      line-height: 1;
-    }
-
-    .about-founder-quote blockquote {
-      margin: 0;
-      font-size: 1.4rem;
-      font-style: italic;
-      line-height: 1.6;
-    }
-
-    .about-founder-quote figcaption {
-      margin-top: 1rem;
-      color: var(--about-subtle);
-      font-size: 0.875rem;
-    }
-
     .about-founder-skills {
       list-style: none;
       padding: 0;
@@ -859,14 +828,6 @@
         height: 12rem;
       }
 
-      .about-founder-quote {
-        padding: 1.5rem 1.5rem 1.5rem 3rem;
-      }
-
-      .about-founder-quote blockquote {
-        font-size: 1.25rem;
-      }
-
       .about-founder-skills li {
         padding-inline: 0.5rem;
       }
@@ -974,7 +935,6 @@
     .about-reading,
     .about-principle-card,
     .about-document-card,
-    .about-founder-quote,
     .about-action,
     .doctrine-neighbor {
       color: CanvasText;

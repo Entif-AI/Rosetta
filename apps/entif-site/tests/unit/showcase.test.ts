@@ -62,7 +62,7 @@ describe('Projects content admission', () => {
     expect(showcase.responses).toHaveLength(6);
     expect(showcase.scenario.steps).toHaveLength(7);
     expect(`${showcase.closing.headline} ${showcase.closing.emphasis}`).toBe(
-      'Let knowledge grow. Keep people in control.'
+      'Research behind the architecture'
     );
   });
   it('requires showcase only for Projects, preserving other existing pages', () => {

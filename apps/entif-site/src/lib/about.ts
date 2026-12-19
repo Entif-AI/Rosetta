@@ -34,8 +34,6 @@ export const aboutSchema = z
         name: publicCopy,
         role: publicCopy,
         description: publicCopy,
-        quote: publicCopy,
-        quoteCredit: publicCopy,
         bioLabel: publicCopy,
         skills: z
           .array(z.object({ icon, title: publicCopy }).strict())

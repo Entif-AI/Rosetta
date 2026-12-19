@@ -119,11 +119,6 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
           <p class="about-lead">{content.founder.description}</p>
         </div>
         <div>
-          <figure class="about-founder-quote">
-            <span class="about-quote-mark" aria-hidden="true">“</span>
-            <blockquote><p>{content.founder.quote}</p></blockquote>
-            <figcaption>{content.founder.quoteCredit}</figcaption>
-          </figure>
           <ul class="about-founder-skills">
             {
               content.founder.skills.map((skill) => (

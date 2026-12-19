@@ -1,18 +1,14 @@
 ---
 slug: research
-title: Research that reality is allowed to reject.
+title: The study of intelligence
 eyebrow: Entif Research
-description: Falsifiable work on semantic representation, persistent cognition, orchestration, interoperable evidence, human agency and distributed intelligence.
+description: Our research spans the development of machine cognition, the nature of consciousness and the social and technological consequences of increasingly autonomous AI.
 status: published
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
-Entif's research program is organized around a simple discipline: **an interesting architecture becomes useful science only when its claims can lose.**
+Our technical research investigates what information a machine needs to learn, reason and cooperate with other systems. Rosetta addresses the exchange of meaning and its provenance. Bilqis investigates the role of semantic structure in learning. Akasha studies persistent memory, while GNOSIS explores the reuse of computation whose dependencies remain valid. Codito examines how these capabilities work together, including Ontological Mixture of Concepts (OMoC). Related programs investigate attention (SÍ SÉ SON), the reuse of computation among participants (Swarm Gnosis), and the reconstruction of shared physical context by independent systems (IndraNet and Generative Reality).
 
-We study semantic interoperability and provenance through Rosetta; developmental representation and the semantic reconstruction hypothesis through Bilqis; persistent cognition through Akasha and Forget Me Not; dependency-aware computation through GNOSIS; cognitive composition through Codito and OMoC; attention through SÍ SÉ SON; cross-participant reuse through Swarm Gnosis; and shared physical context and receiver-side world reconstruction through IndraNet and Generative Reality.
+We also investigate the consequences of increasingly capable AI for labor, institutions, accessibility and human agency, including the moral implications of uncertainty about machine consciousness. The design of intelligent systems and the institutions deploying them belong to the same inquiry: the incentives under which a system operates influence what its increasing capability accomplishes.
 
-Those technical programs sit beside research on moral uncertainty, human-machine relationships, institutional incentives, labor and capability transition, systemic agentic risk, accessibility, and governance. We do not treat the social consequences as an appendix to the architecture. A more capable optimization system operating inside a bad incentive structure can simply make the bad incentive structure faster.
-
-Every publication tries to keep four categories visible: what was **observed**, what was **implemented**, what is **inferred**, and what remains a **hypothesis or normative proposal**. Project-lineage sources can establish what Entif previously proposed; they are not independent scientific evidence that the proposal is correct.
-
-Negative results, narrower explanations, generic controls that match a favored treatment, and corrections that invalidate downstream work are first-class outcomes. The point is not to win an argument with the benchmark. It is to build a research process capable of being changed by what the benchmark says.
+Our publications distinguish observations and implemented experiments from inferences, hypotheses and proposed designs. A prior Entif publication establishes the history of an idea; evaluating that idea requires evidence beyond its original proposal. Experiments that contradict a hypothesis or find a simpler explanation help direct subsequent research.

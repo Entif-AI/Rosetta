@@ -322,7 +322,7 @@ test('home and About swap heroes and retain working navigation', async ({
   await expect(page).toHaveURL(/\/about\/#doctrine$/);
   await expect(page.getByTestId('claim-hero')).toBeVisible();
   await expect(page.getByTestId('content-page-heading')).toHaveText(
-    'Reasoning you can inspect.'
+    'The future of AI is a public concern'
   );
   await expect(page.getByTestId('about-mission')).toBeVisible();
 });

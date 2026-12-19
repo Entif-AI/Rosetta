@@ -1,24 +1,24 @@
 ---
 {
   'slug': 'contact',
-  'title': 'Converse, Comment, Coordinate, Collaborate, Congregate and Connect',
+  'title': 'Collaborate with Entif',
   'eyebrow': 'Contact',
-  'description': 'Connect with Entif AI about research collaboration, institutional requirements, Rosetta interoperability, and technical evaluation.',
+  'description': 'We welcome inquiries from researchers, engineers, institutions and prospective partners interested in our research or its applications.',
   'status': 'published',
-  'updated': '2026-12-18',
+  'updated': '2026-12-19',
 }
 ---
 
-## Research and academia
+## Research collaboration
 
-Bring a specific question, relevant paper, or proposed evaluation. We welcome careful comparisons, replication proposals, and challenges to the assumptions in our published work.
+We welcome independent researchers who want to replicate experiments, challenge a hypothesis or investigate a question with us. If your work intersects with one of our [papers](/research/), tell us which problem you would like to pursue.
 
-## Enterprises, banks, and governments
+## Institutional and technical collaboration
 
-Start with the decision or information exchange you need to make inspectable. Useful context includes your existing systems, evidence requirements, ownership boundaries, and criteria for a successful evaluation.
+For companies, banks and public institutions, we are interested in how provenance and semantic interoperability apply to real workflows. Describe the information your systems exchange, the decisions that depend on it and the evidence your organization needs to retain.
 
-## Investment and ecosystem partnerships
+## Investment and partnerships
 
-Explore the published research and repository, then outline the opportunity you want to discuss and the evidence you need to assess it. Product maturity and deployment requirements should be evaluated explicitly.
+Our [projects](/projects/) encompass published specifications, experimental software and ongoing research. If you are interested in supporting that work or developing an application with us, tell us about the opportunity.
 
-[Open a conversation through the Rosetta repository](https://github.com/entif-ai/rosetta). Public issues are appropriate for technical questions and collaboration proposals; keep confidential information out of public threads.
+For technical questions and proposals, [open an issue in the Rosetta repository](https://github.com/entif-ai/rosetta/issues). Issues are public, so omit confidential information. For professional inquiries, contact [Crates McDade on LinkedIn](https://www.linkedin.com/in/crates/).
