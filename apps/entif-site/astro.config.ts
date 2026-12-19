@@ -11,13 +11,21 @@ import react from '@astrojs/react';
 import { rehypeEditorial } from './src/lib/editorial-citations.mjs';
 import { rehypeResearchCitations } from './src/lib/research-citations.mjs';
 import sitemap from '@astrojs/sitemap';
-import { serializePublicationSitemapItem } from './src/lib/sitemap';
+import {
+  loadSitemapLastmodIndex,
+  serializePublicationSitemapItem,
+} from './src/lib/sitemap';
 import { defineConfig } from 'astro/config';
 
 const configuredSite = process.env.ENTIF_SITE_URL ?? 'https://entif.ai';
 const configuredBase = process.env.ENTIF_SITE_BASE ?? '/';
 const base =
   configuredBase === '/' ? '/' : `/${configuredBase.replace(/^\/+|\/+$/g, '')}`;
+
+const sitemapDates = loadSitemapLastmodIndex(
+  new URL('./content/', import.meta.url),
+  base
+);
 
 export default defineConfig({
   site: configuredSite,
@@ -41,7 +49,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      serialize: serializePublicationSitemapItem,
+      serialize: (item) => serializePublicationSitemapItem(item, sitemapDates),
     }),
     {
       name: 'not-found-direct-route',

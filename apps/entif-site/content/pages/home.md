@@ -4,6 +4,7 @@ title: Make the next decision better.
 eyebrow: Our approach
 description: Open semantic infrastructure, explicit uncertainty, and evidence that survives the handoff.
 status: published
+updated: 2026-10-05
 ---
 
 Entif AI is being organized toward a public-benefit foundation model for intelligence that can be inspected, challenged, corrected, and improved. We connect technical questions about meaning, memory, learning, orchestration, and world interaction to institutional questions about evidence, authority, consent, accountability, and who benefits when capability increases.
