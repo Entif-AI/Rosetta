@@ -17,18 +17,62 @@
           'eyebrow': 'Our mission',
           'title': 'The Entif AI Foundation',
           'description': 'An organization that has spent years teaching an AI about its operations should be free to take that knowledge to another provider. Much of what machines learn comes from the accumulated intellectual labor of humanity. Entif pursues research in the public interest so that those who contribute to advances in intelligence also share in their benefits.',
+          'note': 'We chose a nonprofit model to protect the purpose of that research from commercial pressures.',
+          'values':
+            [
+              {
+                'icon': 'evidence',
+                'title': 'Traceable knowledge',
+                'description': 'Corrections to a source need to reach the work that relied on it.',
+              },
+              {
+                'icon': 'agency',
+                'title': 'Personal memory',
+                'description': 'People determine what an agent remembers about them.',
+              },
+              {
+                'icon': 'network',
+                'title': 'Shared protocols',
+                'description': 'Independently developed systems exchange information in a common form.',
+              },
+              {
+                'icon': 'shield',
+                'title': 'Delegated authority',
+                'description': 'An agent’s reasoning and its authorization to use tools are governed separately.',
+              },
+            ],
         },
       'principles':
         {
           'eyebrow': 'Institutional principles',
           'title': 'Governing Entif',
-          'description': 'Institutional authority comes with obligations to the people subject to it. Our doctrine sets out their right to inspect the evidence behind decisions, withhold consent and seek redress.',
+          'description': 'Our founding documents govern how Entif exercises authority over its operations and what recourse it owes the people it serves.',
           'items':
             [
-              { 'icon': 'evidence', 'document': 'D07' },
-              { 'icon': 'agency', 'document': 'D08' },
-              { 'icon': 'network', 'document': 'D02' },
-              { 'icon': 'shield', 'document': 'D04' },
+              {
+                'icon': 'evidence',
+                'title': 'Epistemic integrity',
+                'description': 'Evidence behind institutional findings must be available for scrutiny, including material that contradicts them.',
+                'document': 'D07',
+              },
+              {
+                'icon': 'agency',
+                'title': 'Consent and sovereignty',
+                'description': 'People decide whether to participate, what information they disclose and when to withdraw consent.',
+                'document': 'D08',
+              },
+              {
+                'icon': 'network',
+                'title': 'The founding covenant',
+                'description': 'The purpose of the foundation and its obligations to the public guide its research and engineering.',
+                'document': 'D02',
+              },
+              {
+                'icon': 'shield',
+                'title': 'Limits on institutional power',
+                'description': 'Those exercising authority answer to independent oversight and a defined appeals process.',
+                'document': 'D04',
+              },
             ],
         },
       'founder':

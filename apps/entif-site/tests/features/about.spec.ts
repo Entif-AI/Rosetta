@@ -149,7 +149,11 @@ test('About section copy and biography use their full container width', async ({
     await page.goto('/about/');
     for (const section of ['mission', 'principles', 'doctrine']) {
       const shell = await page
-        .getByTestId(`about-${section}-shell`)
+        .getByTestId(
+          section === 'mission'
+            ? 'about-mission-copy'
+            : `about-${section}-shell`
+        )
         .boundingBox();
       for (const field of ['heading', 'lead']) {
         const copy = page.getByTestId(`about-${section}-${field}`);
@@ -161,6 +165,11 @@ test('About section copy and biography use their full container width', async ({
         await expect(copy).toHaveCSS('text-wrap', 'wrap');
       }
     }
+    await expect(page.getByTestId('about-mission-note')).toBeVisible();
+    await expect(page.getByTestId(/^about-mission-value-/)).toHaveCount(4);
+    await expect(page.getByTestId(/^about-principle-description-/)).toHaveCount(
+      4
+    );
     const shell = await page.getByTestId('about-founder-shell').boundingBox();
     const bio = page.getByTestId('about-bio-prose');
     await expect(bio).toBeVisible();

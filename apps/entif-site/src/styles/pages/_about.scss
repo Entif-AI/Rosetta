@@ -244,6 +244,45 @@
       align-items: center;
     }
 
+    .about-mission-note {
+      font-size: 1rem;
+      color: var(--about-subtle);
+      margin-top: 1.5rem;
+      border-left: 2px solid var(--about-copper);
+      padding-left: 1rem;
+    }
+
+    .about-values {
+      list-style: none;
+      padding: 0 0 0 2.5rem;
+      margin: 0;
+      border-left: 1px solid var(--about-line);
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .about-values li {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .about-values h3 {
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .about-values p {
+      color: var(--about-subtle);
+      margin-top: 0.3rem;
+      font-size: 1rem;
+      line-height: 1.45;
+    }
+
     .about-principles {
       background: linear-gradient(
         115deg,
@@ -285,6 +324,12 @@
     .about-principle-card h3 {
       font-size: 1.15rem;
       line-height: 1.35;
+    }
+
+    .about-principle-card p {
+      font-size: 1rem;
+      color: var(--about-soft);
+      margin-top: 0.75rem;
     }
 
     .about-principle-card:hover {
@@ -766,6 +811,7 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
+      .about-values,
       .doctrine-metadata {
         border-left: 0;
         border-top: 1px solid var(--about-line);

@@ -18,10 +18,28 @@ export const aboutSchema = z
     heroImage: z.literal('about-hero'),
     heroAction: publicCopy,
     heroSecondaryAction: publicCopy,
-    mission: intro,
+    mission: intro.extend({
+      note: publicCopy,
+      values: z
+        .array(
+          z
+            .object({ icon, title: publicCopy, description: publicCopy })
+            .strict()
+        )
+        .length(4),
+    }),
     principles: intro.extend({
       items: z
-        .array(z.object({ icon, document: z.enum(doctrineIds) }).strict())
+        .array(
+          z
+            .object({
+              icon,
+              title: publicCopy,
+              description: publicCopy,
+              document: z.enum(doctrineIds),
+            })
+            .strict()
+        )
         .length(4),
     }),
     founder: z
