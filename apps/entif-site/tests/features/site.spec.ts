@@ -321,7 +321,9 @@ test('research, articles and contact use the complete page container width', asy
       for (const id of [
         'content-page-heading',
         'content-page-lede',
-        ...(path === '/contact/' ? ['contact-body'] : []),
+        ...(path === '/contact/'
+          ? ['contact-body']
+          : ['publication-index-introduction']),
       ]) {
         const bounds = await page.getByTestId(id).boundingBox();
         expect(bounds?.width).toBeCloseTo(shell?.width ?? -1, 0);

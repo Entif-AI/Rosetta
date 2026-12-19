@@ -12,10 +12,15 @@
   }
 
   :is(.research-page, .articles-page, .contact-page) > :is(h1, .lede),
-  .contact-page .prose {
+  .contact-page .prose,
+  .topic-page .index-introduction {
     max-width: none;
     width: 100%;
     text-wrap: wrap;
+  }
+
+  .topic-page .index-introduction {
+    margin-top: 1.25rem;
   }
 
   .contact-page .prose :is(h2, h3, h4) {

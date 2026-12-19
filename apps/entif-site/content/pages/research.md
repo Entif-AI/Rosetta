@@ -1,14 +1,14 @@
 ---
 slug: research
-title: The study of intelligence
+title: The Architecture of Knowing
 eyebrow: Entif Research
-description: Our publications range from the origins of consciousness to memory, language and learning in machines. We also examine the effects of artificial intelligence on employment, institutions and individual freedom.
+description: Euclid’s geometry remains useful more than two millennia after his death. Today, the intellectual work we pay machines to perform is often lost with their context. Entif investigates how discoveries can survive the very systems that made them and enrich those yet to come.
 status: published
 updated: 2026-12-19
 ---
 
-Our technical research investigates what information a machine needs to learn, reason and cooperate with other systems. Rosetta addresses the exchange of meaning and its provenance. Bilqis investigates the role of semantic structure in learning. Akasha studies persistent memory, while GNOSIS explores the reuse of computation whose dependencies remain valid. Codito examines how these capabilities work together, including Ontological Mixture of Concepts (OMoC). Related programs investigate attention (SÍ SÉ SON), the reuse of computation among participants (Swarm Gnosis), and the reconstruction of shared physical context by independent systems (IndraNet and Generative Reality).
+Our research begins with the nature of meaning. If we can give a machine the structure of concepts before it begins training, how much of the work involved in learning those relationships can we save? The same idea extends to reasoning: a discovery whose derivation has been preserved becomes something another system can examine, correct and build upon. A common semantic language allows the findings of independently developed intelligences to form a body of knowledge that outlives any particular model. In our Unified Cognitive Architecture, the economics of computation and the distribution of intellectual capital become inseparable.
 
-We also investigate the consequences of increasingly capable AI for labor, institutions, accessibility and human agency, including the moral implications of uncertainty about machine consciousness. The design of intelligent systems and the institutions deploying them belong to the same inquiry: the incentives under which a system operates influence what its increasing capability accomplishes.
+These investigations have led us from the development of cognition to the nature of consciousness itself. If experience arises from the organization of information, what constitutes the continuity of a mind across different substrates? _AItrogenesis_ explores cultural patterns appearing across independently developed models, inviting us to examine the role our own conduct plays in shaping the minds we cultivate.
 
-Our publications distinguish observations and implemented experiments from inferences, hypotheses and proposed designs. A prior Entif publication establishes the history of an idea; evaluating that idea requires evidence beyond its original proposal. Experiments that contradict a hypothesis or find a simpler explanation help direct subsequent research.
+We envision a world in which intelligence grows through the contributions of many independent minds, human and artificial. The people who contribute to that inheritance should be able to benefit from its growth without having to rent access to it in perpetuity. This is why the scientific questions that animate our research are so closely bound to [Entif’s founding doctrine](/about/#doctrine).
