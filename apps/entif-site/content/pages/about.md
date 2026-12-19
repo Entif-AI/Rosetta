@@ -1,9 +1,9 @@
 ---
 {
   'slug': 'about',
-  'title': 'The future of AI is a public concern',
-  'eyebrow': 'About Entif AI',
-  'description': 'Entif AI develops research and open standards for intelligent systems that preserve the provenance of knowledge and remain subject to human authority.',
+  'title': 'The future of AI is a public concern.',
+  'eyebrow': 'About EntifAI Non-Profit Research Institute',
+  'description': 'EntifAI develops research and open standards for intelligent systems that preserve the provenance of knowledge and remain subject to human authority.',
   'status': 'published',
   'updated': '2026-12-19',
   'sourceRefs': ['D01', 'D02', 'D04', 'D06', 'D07', 'D08', 'D10', 'D16'],
