@@ -86,7 +86,11 @@ const contents = headings.filter((h) => h.depth === 2);
       <div>
         <p class="about-eyebrow">{ui.guidingIdea}</p>
         <h2 id="doctrine-takeaway">{data.takeaway}</h2>
-        <p class="doctrine-status-note" data-test-id="doctrine-status">
+        <p
+          class="doctrine-status-note"
+          data-test-id="doctrine-status"
+          data-document-state={data.documentState}
+        >
           {
             data.documentState === 'public-overview'
               ? ui.overviewNote

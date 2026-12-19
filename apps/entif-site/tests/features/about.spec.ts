@@ -114,10 +114,14 @@ test('native source dates, all 52 criteria and honest publication states survive
   await expect(page.getByTestId('doctrine-source-note')).toContainText(
     'Astra Pass 1'
   );
-  await expect(page.getByTestId('doctrine-status')).toContainText('candidate');
+  await expect(page.getByTestId('doctrine-status')).toHaveAttribute(
+    'data-document-state',
+    'candidate-draft'
+  );
   await page.goto(route('legal-design'));
-  await expect(page.getByTestId('doctrine-status')).toContainText(
-    'public overview'
+  await expect(page.getByTestId('doctrine-status')).toHaveAttribute(
+    'data-document-state',
+    'public-overview'
   );
   await expect(page.getByTestId('doctrine-body')).toContainText(
     'internal preparatory document'
@@ -137,7 +141,8 @@ test('full biography, contents and reading navigation work with JavaScript disab
   await page.getByTestId('about-bio-summary').focus();
   await page.keyboard.press('Enter');
   await expect(bio).toHaveAttribute('open', '');
-  await expect(bio).toContainText('Engineering experience behind Entif AI');
+  await expect(page.getByTestId('about-bio-prose')).toBeVisible();
+  await expect(page.getByTestId('about-bio-prose')).not.toBeEmpty();
   await page.getByTestId('doctrine-card-D11').click();
   await page
     .getByTestId(

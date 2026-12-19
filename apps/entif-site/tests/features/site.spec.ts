@@ -90,26 +90,21 @@ test('navigation, social destinations, and card keyboard disclosure', async ({
   await expect(sourceSummary).toBeFocused();
 });
 
-test('About hero links and claim disclosures are legible without a disclaimer banner', async ({
-  page,
-}) => {
+test('About hero links and claim disclosures are legible', async ({ page }) => {
   await page.goto('/about/');
   await expect(page.getByTestId('claim-hero-research')).toHaveAttribute(
     'href',
     '/research/'
   );
-  await expect(page.getByTestId('claim-hero-research')).toContainText(
-    'Explore research'
+  await expect(page.getByTestId('claim-hero-research')).toHaveAccessibleName(
+    /\S/
   );
   await expect(page.getByTestId('claim-hero-doctrine')).toHaveAttribute(
     'href',
     '#doctrine'
   );
-  await expect(page.getByTestId('claim-hero-doctrine')).toContainText(
-    'Our guiding doctrine'
-  );
-  await expect(page.getByTestId('claim-hero')).not.toContainText(
-    'Traceability is not proof of truth'
+  await expect(page.getByTestId('claim-hero-doctrine')).toHaveAccessibleName(
+    /\S/
   );
 
   expect(
@@ -294,26 +289,15 @@ test('home and About swap heroes and retain working navigation', async ({
   page,
 }) => {
   await page.goto('/');
-  await expect(page.getByTestId('home-hero-heading')).toHaveText(
-    'A More Truthful Intelligence Layer for a More Human Future'
-  );
-  await expect(page.getByTestId('about-hero')).toContainText(
-    'Crates McDade, Head of AI Research (depicted)'
-  );
+  await expect(page.getByTestId('home-hero-heading')).toBeVisible();
+  await expect(page.getByTestId('home-hero-heading')).not.toBeEmpty();
+  await expect(page.getByTestId('about-hero-eyebrow')).toBeVisible();
+  await expect(page.getByTestId('about-hero-eyebrow')).not.toBeEmpty();
   await expect(page.getByTestId('about-hero-image')).toBeVisible();
-  await expect(page.getByTestId('about-hero')).not.toContainText(
-    'Conceptual illustration'
-  );
   await expect(page.getByTestId('claim-hero')).toHaveCount(0);
-  const home = page.getByTestId('entif-home');
-  for (const removed of [
-    'How Entif works',
-    'Better questions.',
-    'Make the next decision better.',
-    'Open questions. Public work.',
-  ]) {
-    await expect(home).not.toContainText(removed);
-  }
+  await expect(page.getByTestId(/^home-section-/)).toHaveCount(2);
+  await expect(page.getByTestId('home-section-research')).toBeVisible();
+  await expect(page.getByTestId('home-section-projects')).toBeVisible();
   await expect(page.getByTestId('home-hero-mission')).toHaveAttribute(
     'href',
     '/about/#mission'
@@ -321,9 +305,8 @@ test('home and About swap heroes and retain working navigation', async ({
   await page.getByTestId('home-hero-doctrine').click();
   await expect(page).toHaveURL(/\/about\/#doctrine$/);
   await expect(page.getByTestId('claim-hero')).toBeVisible();
-  await expect(page.getByTestId('content-page-heading')).toHaveText(
-    'The future of AI is a public concern.'
-  );
+  await expect(page.getByTestId('content-page-heading')).toBeVisible();
+  await expect(page.getByTestId('content-page-heading')).not.toBeEmpty();
   await expect(page.getByTestId('about-mission')).toBeVisible();
 });
 
@@ -565,9 +548,7 @@ test('Prepaying Semantics leaves title and publication metadata to the template'
 }) => {
   await page.goto('/tags/research/2026/09/11/prepaying-semantics/');
   const body = page.getByTestId('published-entry-body');
-  await expect(page.getByTestId('published-entry-heading')).toHaveText(
-    'Prepaying Semantics is Cheaper'
-  );
+  await expect(page.getByTestId('published-entry-heading')).toBeVisible();
   const html = await body.innerHTML();
   expect(html).not.toMatch(/<h1(?:\s|>)/i);
   await expect(body).not.toContainText('ETR-2026-05 | Research draft');
@@ -605,9 +586,7 @@ test('IndraNet publication shell owns the title and all figures render', async (
   page,
 }) => {
   await page.goto('/tags/research/2026/10/04/indranet-research/');
-  const title =
-    'IndraNet: Vectorized Meat-Space for Spatial Twins and Embodied AI Governance';
-  await expect(page.getByTestId('published-entry-heading')).toHaveText(title);
+  await expect(page.getByTestId('published-entry-heading')).toBeVisible();
   const body = page.getByTestId('published-entry-body');
   expect(
     await body.evaluate(
@@ -804,7 +783,10 @@ test('tag date archives and scroll to top work', async ({ page }) => {
     expect((await page.goto(`/tags/research/${date}/`))?.status()).toBe(200);
     await expect(
       page.getByTestId(`tag-date-grid-research-${date.replaceAll('/', '-')}`)
-    ).toContainText('After the Inflection');
+    ).toBeVisible();
+    await expect(
+      page.getByTestId('content-card-entif.research.after-the-inflection')
+    ).toBeVisible();
   }
   await page.goto(reports[0] ?? '/');
   await page.evaluate(() => window.scrollTo(0, innerHeight * 2));

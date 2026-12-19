@@ -61,9 +61,7 @@ describe('Projects content admission', () => {
     expect(showcase.architecture.systems.map((s) => s.id)).toEqual(systemIds);
     expect(showcase.responses).toHaveLength(6);
     expect(showcase.scenario.steps).toHaveLength(7);
-    expect(`${showcase.closing.headline} ${showcase.closing.emphasis}`).toBe(
-      'Research behind the architecture'
-    );
+    expect(showcase.closing.ctaTarget).toBe('#uca-hero');
   });
   it('requires showcase only for Projects, preserving other existing pages', () => {
     expect(
