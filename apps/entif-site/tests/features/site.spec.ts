@@ -64,6 +64,9 @@ test('navigation, social destinations, and card keyboard disclosure', async ({
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
+  for (const testId of socialTestIds)
+    await expect(page.getByTestId(testId)).toHaveAttribute('target', '_blank');
+  await page.goto('/about/');
   const interpretationSummary = page.getByTestId(
     'claim-summary-interpretation'
   );
@@ -87,30 +90,30 @@ test('navigation, social destinations, and card keyboard disclosure', async ({
   await expect(sourceSummary).toBeFocused();
 });
 
-test('homepage hero links and claim disclosures are legible without a disclaimer banner', async ({
+test('About hero links and claim disclosures are legible without a disclaimer banner', async ({
   page,
 }) => {
-  await page.goto('/');
-  await expect(page.getByTestId('home-hero-research')).toHaveAttribute(
+  await page.goto('/about/');
+  await expect(page.getByTestId('claim-hero-research')).toHaveAttribute(
     'href',
     '/research/'
   );
-  await expect(page.getByTestId('home-hero-research')).toContainText(
+  await expect(page.getByTestId('claim-hero-research')).toContainText(
     'Explore research'
   );
-  await expect(page.getByTestId('home-hero-about')).toHaveAttribute(
+  await expect(page.getByTestId('claim-hero-doctrine')).toHaveAttribute(
     'href',
-    '/about/'
+    '#doctrine'
   );
-  await expect(page.getByTestId('home-hero-about')).toContainText(
-    'About Entif'
+  await expect(page.getByTestId('claim-hero-doctrine')).toContainText(
+    'Our guiding doctrine'
   );
-  await expect(page.getByTestId('entif-home')).not.toContainText(
+  await expect(page.getByTestId('claim-hero')).not.toContainText(
     'Traceability is not proof of truth'
   );
 
   expect(
-    await page.getByTestId('home-hero-aside').evaluate((aside) => {
+    await page.getByTestId('claim-hero-aside').evaluate((aside) => {
       const rootSize = parseFloat(
         getComputedStyle(document.documentElement).fontSize
       );
@@ -135,37 +138,41 @@ test('homepage hero links and claim disclosures are legible without a disclaimer
   ).toBe(true);
 });
 
-test('homepage text inherits the site typeface and never falls below 1rem', async ({
+test('claim hero text inherits the site typeface and never falls below 1rem', async ({
   page,
 }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 960 });
-    await page.goto('/');
+    await page.goto('/about/');
     await page.getByTestId('claim-summary-interpretation').click();
 
-    const outliers = await page.getByTestId(/.+/).evaluateAll((elements) => {
-      const rootStyle = getComputedStyle(document.documentElement);
-      const minimumSize = parseFloat(rootStyle.fontSize);
-      const siteTypeface = rootStyle.fontFamily;
-      const failures: string[] = [];
-      for (const element of elements) {
-        if (!element.textContent?.trim() || !element.getClientRects().length)
-          continue;
-        const style = getComputedStyle(element);
-        if (style.visibility === 'hidden' || style.display === 'none') continue;
-        if (
-          parseFloat(style.fontSize) + 0.01 < minimumSize ||
-          style.fontFamily !== siteTypeface
-        ) {
-          failures.push(
-            `${element.getAttribute('data-test-id')}: ${style.fontSize}; ${
-              style.fontFamily
-            }`
-          );
+    const outliers = await page
+      .getByTestId('claim-hero')
+      .getByTestId(/.+/)
+      .evaluateAll((elements) => {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const minimumSize = parseFloat(rootStyle.fontSize);
+        const siteTypeface = rootStyle.fontFamily;
+        const failures: string[] = [];
+        for (const element of elements) {
+          if (!element.textContent?.trim() || !element.getClientRects().length)
+            continue;
+          const style = getComputedStyle(element);
+          if (style.visibility === 'hidden' || style.display === 'none')
+            continue;
+          if (
+            parseFloat(style.fontSize) + 0.01 < minimumSize ||
+            style.fontFamily !== siteTypeface
+          ) {
+            failures.push(
+              `${element.getAttribute('data-test-id')}: ${style.fontSize}; ${
+                style.fontFamily
+              }`
+            );
+          }
         }
-      }
-      return failures;
-    });
+        return failures;
+      });
     expect(outliers).toEqual([]);
   }
 });
@@ -175,7 +182,7 @@ test('portrait header groups logo and socials above an unbroken tagline and navi
 }) => {
   for (const width of [320, 350, 360, 390, 708, 768]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/about/');
     const bounds = async (testId: string) => {
       const box = await page.getByTestId(testId).boundingBox();
       if (!box) throw new Error(`Missing visible geometry for ${testId}`);
@@ -207,12 +214,12 @@ test('portrait header groups logo and socials above an unbroken tagline and navi
       .getByTestId('site-nav-research')
       .evaluate((element) => getComputedStyle(element).fontSize);
     const socialButtons = await Promise.all(socialTestIds.map(bounds));
-    const actionArea = await bounds('home-hero-actions');
+    const actionArea = await bounds('claim-hero-actions');
     const rootSize = await page.evaluate(() =>
       parseFloat(getComputedStyle(document.documentElement).fontSize)
     );
     const actions = await Promise.all(
-      ['home-hero-research', 'home-hero-about'].map(async (testId) => {
+      ['claim-hero-research', 'claim-hero-doctrine'].map(async (testId) => {
         const box = await bounds(testId);
         const fontSize = await page
           .getByTestId(testId)
@@ -273,14 +280,68 @@ test('desktop header and hero actions retain their inline layout', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/about/');
   const logo = await page.getByTestId('site-brand-logo').boundingBox();
   const tagline = await page.getByTestId('site-brand-tagline').boundingBox();
-  const research = await page.getByTestId('home-hero-research').boundingBox();
-  const about = await page.getByTestId('home-hero-about').boundingBox();
+  const research = await page.getByTestId('claim-hero-research').boundingBox();
+  const about = await page.getByTestId('claim-hero-doctrine').boundingBox();
   expect(tagline?.x).toBeGreaterThan((logo?.x ?? 0) + (logo?.width ?? 0));
   expect(research?.y).toBeCloseTo(about?.y ?? -1, 0);
   expect((research?.width ?? 0) + (about?.width ?? 0)).toBeLessThan(800);
+});
+
+test('home and About swap heroes and retain working navigation', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByTestId('home-hero-heading')).toHaveText(
+    'A More Truthful Intelligence Layer for a More Human Future'
+  );
+  await expect(page.getByTestId('about-hero')).toContainText(
+    'Crates McDade, Head of AI Research (depicted)'
+  );
+  await expect(page.getByTestId('about-hero-image')).toBeVisible();
+  await expect(page.getByTestId('claim-hero')).toHaveCount(0);
+  const home = page.getByTestId('entif-home');
+  for (const removed of [
+    'How Entif works',
+    'Better questions.',
+    'Make the next decision better.',
+    'Open questions. Public work.',
+  ]) {
+    await expect(home).not.toContainText(removed);
+  }
+  await expect(page.getByTestId('home-hero-mission')).toHaveAttribute(
+    'href',
+    '/about/#mission'
+  );
+  await page.getByTestId('home-hero-doctrine').click();
+  await expect(page).toHaveURL(/\/about\/#doctrine$/);
+  await expect(page.getByTestId('claim-hero')).toBeVisible();
+  await expect(page.getByTestId('content-page-heading')).toHaveText(
+    'Reasoning you can inspect.'
+  );
+  await expect(page.getByTestId('about-mission')).toBeVisible();
+});
+
+test('research, articles and contact use the complete page container width', async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/research/', '/articles/', '/contact/']) {
+      await page.goto(path);
+      const shell = await page.getByTestId('content-page-shell').boundingBox();
+      for (const id of [
+        'content-page-heading',
+        'content-page-lede',
+        ...(path === '/contact/' ? ['contact-body'] : []),
+      ]) {
+        const bounds = await page.getByTestId(id).boundingBox();
+        expect(bounds?.width).toBeCloseTo(shell?.width ?? -1, 0);
+      }
+    }
+  }
 });
 
 test('published manuscripts retain scientific status and working figures', async ({
@@ -659,7 +720,7 @@ test('200% text size and WCAG text spacing preserve reflow', async ({
 test('native disclosure works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4322/');
+  await page.goto('http://127.0.0.1:4322/about/');
   await page.getByTestId('claim-summary-source').click();
   await expect(page.getByTestId('claim-receipt-source')).toBeVisible();
   await context.close();
@@ -667,7 +728,7 @@ test('native disclosure works without JavaScript', async ({ browser }) => {
 
 test('reduced motion disables decorative animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/about/');
   await page
     .getByTestId('claim-card-interpretation')
     .evaluate((element) => element.classList.add('idle-cue'));
@@ -705,7 +766,7 @@ test('touch cue occurs once and prior card interaction cancels it', async ({
   });
   const page = await context.newPage();
   await page.clock.install();
-  await page.goto('http://127.0.0.1:4322/');
+  await page.goto('http://127.0.0.1:4322/about/');
   await page.clock.runFor(10001);
   expect(await idleCueCount(page)).toBe(1);
   await page.clock.runFor(1500);
@@ -723,16 +784,16 @@ test('cards retain their geometry and hero position when opened', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
-  const hero = await page.getByTestId('home-hero-heading').boundingBox();
+  await page.goto('/about/');
+  const hero = await page.getByTestId('content-page-heading').boundingBox();
   for (const key of claimKeys) {
     const card = page.getByTestId(`claim-card-${key}`);
     const before = await card.boundingBox();
     await page.getByTestId(`claim-summary-${key}`).click();
     expect((await card.boundingBox())?.height).toBe(before?.height);
-    expect((await page.getByTestId('home-hero-heading').boundingBox())?.y).toBe(
-      hero?.y
-    );
+    expect(
+      (await page.getByTestId('content-page-heading').boundingBox())?.y
+    ).toBe(hero?.y);
   }
 });
 test('tag date archives and scroll to top work', async ({ page }) => {

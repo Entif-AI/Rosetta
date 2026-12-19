@@ -229,3 +229,18 @@ test('tag cloud removes motion when reduced motion is requested', async ({
       .evaluate((element) => getComputedStyle(element).transitionDuration)
   ).toBe('0s');
 });
+
+test('single tag headings use title case and both links return to the tag directory', async ({
+  page,
+}) => {
+  await page.goto('/tags/agentic-carrington-event/');
+  await expect(page.getByTestId('content-page-heading')).toHaveText(
+    'Agentic Carrington Event'
+  );
+  for (const id of ['tag-back-top', 'tag-back-bottom']) {
+    await expect(page.getByTestId(id)).toHaveAttribute('href', '/tags/');
+    await page.getByTestId(id).click();
+    await expect(page).toHaveURL(/\/tags\/$/);
+    await page.goto('/tags/agentic-carrington-event/');
+  }
+});

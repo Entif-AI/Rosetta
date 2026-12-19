@@ -1,0 +1,53 @@
+---
+import ClaimJourney from './ClaimJourney.astro';
+import { copy } from '../lib/copy';
+import { joinBasePath } from '../lib/content';
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<div class="landing-surface claim-hero-surface">
+  <section
+    class="home-stage home-dark home-opening"
+    data-test-id="claim-hero"
+    aria-labelledby="content-page-heading"
+  >
+    <div class="home-container home-hero-layout">
+      <div class="home-hero-copy">
+        <p class="home-kicker">{copy.heroEyebrow}</p>
+        <h1 id="content-page-heading" data-test-id="content-page-heading">
+          {title}
+        </h1>
+        <p class="home-intro">{copy.heroDescription}</p>
+        <div class="home-actions" data-test-id="claim-hero-actions">
+          <a
+            class="home-action home-action-primary"
+            href={joinBasePath(base, 'research/')}
+            data-test-id="claim-hero-research"
+            >Explore research<span aria-hidden="true">↗</span></a
+          >
+          <a
+            class="home-action home-action-secondary"
+            href="#doctrine"
+            data-test-id="claim-hero-doctrine"
+            >Our guiding doctrine<span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <p class="home-hero-aside" data-test-id="claim-hero-aside">
+          {copy.heroTitle}
+        </p>
+      </div>
+      <div class="home-proof">
+        <div class="home-proof-intro">
+          <span class="home-kicker">The anatomy of a claim</span><p>
+            Every conclusion has a history.
+          </p>
+        </div>
+        <ClaimJourney />
+      </div>
+    </div>
+  </section>
+</div>

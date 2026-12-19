@@ -1,4 +1,7 @@
 import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { parseFrontmatter } from '@astrojs/markdown-remark';
+import { pageSchema } from '../../src/lib/showcase';
 import process from 'node:process';
 import { describe, expect, it } from 'vitest';
 import {
@@ -119,7 +122,11 @@ describe('publication sitemap dates', () => {
     );
     expect(index.get('/projects/codito/')).toBe('2026-12-18T00:00:00.000Z');
     expect(index.get('/archive/2026/12/18/')).toBe('2026-12-18T00:00:00.000Z');
-    expect(index.get('/contact/')).toBe('2026-09-12T00:00:00.000Z');
+    const contact = pageSchema.parse(
+      parseFrontmatter(readFileSync('content/pages/contact.md', 'utf8'))
+        .frontmatter
+    );
+    expect(index.get('/contact/')).toBe(contact.updated?.toISOString());
     expect(index.has('/articles/i-paid-for-an-argument/')).toBe(true);
     expect(index.get('/about/doctrine/attention-sovereignty/')).toBe(
       '2026-10-11T00:00:00.000Z'
