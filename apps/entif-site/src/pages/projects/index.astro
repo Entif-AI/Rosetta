@@ -65,7 +65,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
             >{hero.ctaLabel}<span aria-hidden="true">→</span></a
           >
           <p class="uca-agency-note">
-            {hero.agencyLabel}{' '}{hero.agencyCaption}.
+            {hero.agencyCaption}: {hero.agencyLabel}.
           </p>
         </div>
         <HumanAgencyOrbit
@@ -121,7 +121,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
           {pivot.headline}{' '}
           <em>{pivot.emphasis}</em>
         </h2>
-        <p class="uca-introduction reading-measure">{pivot.description}</p>
+        <p class="uca-introduction">{pivot.description}</p>
       </div>
     </section>
 
@@ -134,7 +134,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
       <div class="stage-shell">
         <p class="uca-eyebrow">{architecture.eyebrow}</p>
         <h2 id="uca-architecture-heading">{architecture.headline}</h2>
-        <p class="uca-introduction reading-measure">
+        <p class="uca-introduction">
           {architecture.description}
         </p>
         <ArchitectureExplorer
@@ -152,7 +152,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
       <div class="stage-shell">
         <p class="uca-eyebrow">{responsesIntro.eyebrow}</p>
         <h2 id="uca-responses-heading">{responsesIntro.headline}</h2>
-        <p class="uca-introduction reading-measure">
+        <p class="uca-introduction">
           {responsesIntro.description}
         </p>
         <ol class="uca-response-grid">
@@ -223,7 +223,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
       <div class="stage-shell">
         <p class="uca-eyebrow">{scenario.eyebrow}</p>
         <h2 id="uca-scenario-heading">{scenario.headline}</h2>
-        <p class="uca-introduction reading-measure">{scenario.description}</p>
+        <p class="uca-introduction">{scenario.description}</p>
         <ol class="uca-scenario-steps">
           {
             scenario.steps.map((step, index) => (
@@ -269,7 +269,7 @@ const editorialTitle = `${editorial.data.title}: ${editorial.data.subtitle}`;
             >{closing.emphasis}</span
           >
         </h2>
-        <p class="uca-introduction reading-measure">{closing.description}</p>
+        <p class="uca-introduction">{closing.description}</p>
         <p class="uca-supporting">{closing.supportingText}</p>
         <a
           class="uca-action"

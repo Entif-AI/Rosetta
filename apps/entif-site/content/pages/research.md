@@ -2,7 +2,7 @@
 slug: research
 title: The study of intelligence
 eyebrow: Entif Research
-description: Our research spans the development of machine cognition, the nature of consciousness and the social and technological consequences of increasingly autonomous AI.
+description: Our publications range from the origins of consciousness to memory, language and learning in machines. We also examine the effects of artificial intelligence on employment, institutions and individual freedom.
 status: published
 updated: 2026-12-19
 ---

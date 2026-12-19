@@ -28,7 +28,7 @@
   'details': 'About this stage',
   'researchEyebrow': 'Research',
   'researchTitle': 'Recent publications',
-  'researchDescription': 'Our papers examine machine cognition and the implications of deploying increasingly capable AI in human society.',
+  'researchDescription': 'Read our latest papers on the questions raised by artificial intelligence, from the formation of memory to the consequences of delegating decisions to machines.',
   'allResearch': 'All research',
   'principlesTitle': 'Make the next decision better.',
   'principlesEyebrow': 'Our approach',

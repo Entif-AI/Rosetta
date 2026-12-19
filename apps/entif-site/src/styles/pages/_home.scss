@@ -1,6 +1,18 @@
 @use '../tools';
 
 @layer pages {
+  .home-hero-surface .about-hero-copy {
+    max-width: none;
+  }
+
+  .home-hero-surface .about-hero h1 {
+    text-wrap: wrap;
+  }
+
+  .home-hero-surface .about-hero .about-lead {
+    max-width: none;
+  }
+
   .landing-surface {
     --home-navy: #061c30;
     --home-navy-2: #09283f;
@@ -64,7 +76,7 @@
 
   .landing-surface h2 {
     font-size: clamp(2.4rem, 4vw, 4.3rem);
-    max-width: 17ch;
+    text-wrap: wrap;
     margin-top: 0.75rem;
   }
 
@@ -83,7 +95,6 @@
   .landing-surface .home-section-intro {
     font-size: clamp(1.15rem, 1.5vw, 1.4rem);
     line-height: 1.55;
-    max-width: 35rem;
   }
 
   .landing-surface .home-dark .home-section-intro {
