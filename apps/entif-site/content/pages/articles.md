@@ -5,6 +5,6 @@
   'eyebrow': 'Articles',
   'description': 'Articles, opinion editorials, essays and updates connecting Entif AI research to practical questions about evidence, intelligence, and institutional change.',
   'status': 'published',
-  'updated': '2026-09-12',
+  'updated': '2026-12-18',
 }
 ---

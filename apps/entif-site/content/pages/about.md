@@ -1,11 +1,11 @@
 ---
 {
   'slug': 'about',
-  'title': 'A More Truthful Intelligence Layer for a More Human Future',
+  'title': 'Reasoning you can inspect.',
   'eyebrow': 'About Entif AI',
   'description': 'An independent research and development initiative building open cognitive infrastructure for verifiable, auditable and human-aligned AI systems.',
   'status': 'published',
-  'updated': '2026-11-06',
+  'updated': '2026-12-18',
   'sourceRefs': ['D01', 'D02', 'D04', 'D06', 'D07', 'D08', 'D10', 'D16'],
   'about':
     {

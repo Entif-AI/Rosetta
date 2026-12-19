@@ -5,7 +5,7 @@
   'eyebrow': 'Contact',
   'description': 'Connect with Entif AI about research collaboration, institutional requirements, Rosetta interoperability, and technical evaluation.',
   'status': 'published',
-  'updated': '2026-09-12',
+  'updated': '2026-12-18',
 }
 ---
 

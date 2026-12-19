@@ -22,7 +22,7 @@ test('print includes the closed biography and complete doctrine while suppressin
     'color',
     'rgb(0, 0, 0)'
   );
-  await expect(page.getByTestId('about-hero-image')).toBeHidden();
+  await expect(page.getByTestId('claim-card-source')).toBeHidden();
   await page.goto(route('governance-criteria'));
   await expect(page.getByTestId('doctrine-body')).toContainText('GC001:');
   await expect(page.getByTestId('doctrine-body')).toContainText('GC052:');
@@ -35,7 +35,7 @@ test('About leads into the complete doctrine suite with unique working heroes', 
   await page.goto('/about/');
   await expect(page.getByTestId('content-page-heading')).toHaveCount(1);
   for (const stage of [
-    'about-hero',
+    'claim-hero',
     'about-mission',
     'about-principles',
     'about-founder',

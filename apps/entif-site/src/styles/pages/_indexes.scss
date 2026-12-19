@@ -11,6 +11,22 @@
     margin-top: 2rem;
   }
 
+  :is(.research-page, .articles-page, .contact-page) > :is(h1, .lede),
+  .contact-page .prose {
+    max-width: none;
+    width: 100%;
+    text-wrap: wrap;
+  }
+
+  .contact-page .prose :is(h2, h3, h4) {
+    text-wrap: wrap;
+  }
+
+  .tag-back {
+    margin-block: 2rem 0;
+    gap: 0.5rem;
+  }
+
   .archive-list {
     list-style: none;
     margin: 0;
