@@ -53,6 +53,7 @@ test('Atlas uses the shared site shell and starts in text-only mode', async ({
     'data-atlas-view',
     'text'
   );
+  // copy-contract: source-fidelity - published Atlas source title
   await expect(page.getByTestId('atlas-source')).toContainText(
     /An Agentic\s*Aberrancy\s*Atlas Shrugged/
   );
@@ -62,19 +63,25 @@ test('Atlas uses the shared site shell and starts in text-only mode', async ({
   await expect(page.getByTestId('atlas-chapter-link-1')).toHaveAccessibleName(
     /\S/
   );
+  // copy-contract: source-fidelity - reject leaked migration metadata
   await expect(page.getByTestId('atlas-root')).not.toContainText(
     'Migration status'
   );
+  // copy-contract: source-fidelity - reject leaked migration metadata
   await expect(page.getByTestId('atlas-root')).not.toContainText(
     'illustrated scenes ported'
   );
+  // copy-contract: source-fidelity - reject leaked manuscript state
   await expect(page.getByTestId('atlas-root')).not.toContainText('Semi-final');
+  // copy-contract: source-fidelity - reject leaked production notes
   await expect(page.getByTestId('atlas-root')).not.toContainText(
     'Prepared for Crates'
   );
+  // copy-contract: source-fidelity - reject leaked internal source notes
   await expect(page.getByTestId('atlas-root')).not.toContainText(
     'frozen Failure Atlas'
   );
+  // copy-contract: source-fidelity - reject leaked internal source notes
   await expect(page.getByTestId('atlas-root')).not.toContainText(
     'frozen Atlas'
   );
@@ -151,6 +158,7 @@ test('References exists as Chapter 16 but stays off the Articles index', async (
   await expect(page).toHaveURL(
     /\/articles\/agentic-aberrancy-atlas\/16-appendices-and-references\/$/
   );
+  // copy-contract: source-fidelity - published references chapter title
   await expect(page.getByTestId('atlas-source')).toContainText(
     'Appendices & References'
   );
@@ -170,7 +178,9 @@ test('Atlas citations preview on hover and focus, then navigate to the exact ref
 
   await trigger.hover();
   await expect(panel).toBeVisible();
+  // copy-contract: source-fidelity - reference identifier
   await expect(panel).toContainText('C03');
+  // copy-contract: source-fidelity - cited reference title
   await expect(panel).toContainText('Failure Atlas deep case');
 
   await page.mouse.move(0, 0);
@@ -204,6 +214,7 @@ test('Atlas citation disclosure works by touch without forcing navigation', asyn
   await page.getByTestId('atlas-citation-3-1-trigger').tap();
   const panel = page.getByTestId('atlas-citation-3-1-panel');
   await expect(panel).toBeVisible();
+  // copy-contract: source-fidelity - cited reference description
   await expect(panel).toContainText('Bilqis Mistakes ledger record');
   await expect(
     page.getByTestId('atlas-citation-3-1-reference-C03')

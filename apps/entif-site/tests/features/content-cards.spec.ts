@@ -63,9 +63,11 @@ test('archive keeps chronological grouping while using compact illustrated cards
     },
   ]) {
     const group = page.getByTestId(`archive-date-${day}`);
+    // copy-contract: format-contract - calendar grouping must match the expected local display date
     await expect(group.getByTestId(`archive-date-time-${day}`)).toHaveText(
       label
     );
+    // copy-contract: format-contract - card display must match its archive grouping
     await expect(
       group.getByTestId(`content-card-entif.research.${slug}-date`)
     ).toHaveText(label);

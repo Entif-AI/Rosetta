@@ -56,3 +56,13 @@ pnpm run governance:authority
 before commit when governance, schemas, Skills, public/private mappings, or agent instructions are affected.
 
 The pre-commit hook runs deterministic authority-boundary checks. New checks should be added only for concrete, mechanically recognizable failure modes with clear remediation.
+
+## Worktree handoff
+
+Push from the actual worktree using `pnpm run handoff:push` (push followed by
+verification). If a different push mechanism is required, run `pnpm run handoff:check`
+in the worktree before handing the branch or dev server to the user. It must verify that the local HEAD,
+configured same-branch upstream, and live remote branch all match. If the check
+cannot pass, report the precise blocker and recovery command; do not describe
+the worktree as synchronized or ready for local edits. A matching tree alone
+is not evidence of matching Git history.

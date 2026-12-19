@@ -24,7 +24,9 @@ test('print includes the closed biography and complete doctrine while suppressin
   );
   await expect(page.getByTestId('claim-card-source')).toBeHidden();
   await page.goto(route('governance-criteria'));
+  // copy-contract: source-fidelity - first required governance criterion
   await expect(page.getByTestId('doctrine-body')).toContainText('GC001:');
+  // copy-contract: source-fidelity - final required governance criterion
   await expect(page.getByTestId('doctrine-body')).toContainText('GC052:');
   await expect(page.getByTestId('doctrine-contents')).toBeHidden();
 });
@@ -59,6 +61,7 @@ test('About leads into the complete doctrine suite with unique working heroes', 
     await page.getByTestId(`doctrine-card-${doc.id}`).click();
     await expect(page).toHaveURL(new RegExp(`${route(doc.slug)}$`));
     await expect(page.getByTestId('doctrine-heading')).toBeVisible();
+    // copy-contract: source-fidelity - document identity and version
     await expect(page.getByTestId('doctrine-metadata')).toContainText(
       `${doc.id} · v0.1.0`
     );
@@ -102,15 +105,20 @@ test('native source dates, all 52 criteria and honest publication states survive
 }) => {
   await page.goto(route('why-nonprofit'));
   const body = page.getByTestId('doctrine-body');
-  for (const date of ['Oct 1, 2026', 'Apr 29, 2025', 'Oct 2, 2026'])
+  for (const date of ['Oct 1, 2026', 'Apr 29, 2025', 'Oct 2, 2026']) {
+    // copy-contract: source-fidelity - dates quoted from the historical source
     await expect(body).toContainText(date);
+  }
   await page.goto(route('governance-criteria'));
   const criteriaText = await page.getByTestId('doctrine-body').innerText();
   expect(criteriaText.match(/GC\d{3}:/g)).toHaveLength(52);
-  for (const number of [1, 26, 52])
+  for (const number of [1, 26, 52]) {
+    // copy-contract: source-fidelity - required governance criterion identifier
     await expect(page.getByTestId('doctrine-body')).toContainText(
       `GC${String(number).padStart(3, '0')}:`
     );
+  }
+  // copy-contract: source-fidelity - source attribution
   await expect(page.getByTestId('doctrine-source-note')).toContainText(
     'Astra Pass 1'
   );
@@ -123,9 +131,11 @@ test('native source dates, all 52 criteria and honest publication states survive
     'data-document-state',
     'public-overview'
   );
+  // copy-contract: source-fidelity - legal-design source disclosure boundary
   await expect(page.getByTestId('doctrine-body')).toContainText(
     'internal preparatory document'
   );
+  // copy-contract: source-fidelity - legal-design source section retained
   await expect(page.getByTestId('doctrine-body')).toContainText(
     'What remains to be established'
   );

@@ -336,11 +336,14 @@ test('published manuscripts retain scientific status and working figures', async
   for (const route of reports) {
     await page.goto(route);
     await expect(page.getByTestId('published-entry-heading')).toHaveCount(1);
+    // copy-contract: source-fidelity - preserve the manuscript review metadata
     await expect(page.getByTestId('published-entry-metadata')).toContainText(
       'independent external review pending'
     );
     const body = page.getByTestId('published-entry-body');
+    // copy-contract: source-fidelity - preserve the abstract section
     await expect(body).toContainText('Abstract');
+    // copy-contract: source-fidelity - preserve the references section
     await expect(body).toContainText('References');
     expect(
       await body.evaluate(
@@ -389,6 +392,7 @@ test('new publications use one template heading and reflow without prose hard br
       expect(entryHtml).not.toMatch(/<br(?:\s|>)/i);
       expect(bodyHtml).not.toMatch(/<h1(?:\s|>)/i);
       expect(bodyHtml).toMatch(/<h2(?:\s|>)/i);
+      // copy-contract: source-fidelity - prevent duplicated manuscript publication metadata
       await expect(body).not.toContainText(
         /Published: (?:November|December) \d+, 2026/
       );
@@ -551,8 +555,11 @@ test('Prepaying Semantics leaves title and publication metadata to the template'
   await expect(page.getByTestId('published-entry-heading')).toBeVisible();
   const html = await body.innerHTML();
   expect(html).not.toMatch(/<h1(?:\s|>)/i);
+  // copy-contract: source-fidelity - reject obsolete manuscript metadata
   await expect(body).not.toContainText('ETR-2026-05 | Research draft');
+  // copy-contract: source-fidelity - reject obsolete manuscript publication state
   await expect(body).not.toContainText('Status: Not published');
+  // copy-contract: source-fidelity - preserve review metadata from the manuscript
   await expect(page.getByTestId('published-entry-metadata')).toContainText(
     'Independent review pending'
   );
@@ -593,7 +600,9 @@ test('IndraNet publication shell owns the title and all figures render', async (
       (element) => element.innerHTML.match(/<h1(?:\s|>)/gi)?.length ?? 0
     )
   ).toBe(0);
+  // copy-contract: source-fidelity - preserve the abstract section
   await expect(body).toContainText('Abstract');
+  // copy-contract: source-fidelity - preserve the references section
   await expect(body).toContainText('References');
 
   const figures = page.getByTestId(/^published-entry-figure-/);
