@@ -5,6 +5,7 @@
   'eyebrow': 'The Future of Intelligence',
   'description': 'Discover Entif’s Unified Cognitive Architecture: Rosetta, Bilqis, GNOSIS, Akasha, Codito, IndraNet, and Guard / TripWire working toward durable, human-governed intelligence.',
   'status': 'published',
+  'updated': '2026-12-18',
   'showcase':
     {
       'hero':

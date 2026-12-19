@@ -5,6 +5,7 @@ title: Rosetta
 kind: project
 status: published
 published: 2026-08-28
+updated: 2026-10-05
 authors:
   - Entif AI
 description: Rosetta is Entif AI's open semantic and provenance protocol for meaning, lineage, uncertainty, interoperability, and governed transformation across changing systems.

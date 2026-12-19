@@ -224,6 +224,7 @@ export const pageSchema = z
     eyebrow: z.string().min(2).max(60),
     description: z.string().min(20).max(280),
     status: z.enum(['draft', 'published']),
+    updated: z.coerce.date().optional(),
     sourceRefs: z.array(z.string().min(1)).default([]),
     showcase: showcaseSchema.optional(),
     about: aboutSchema.optional(),

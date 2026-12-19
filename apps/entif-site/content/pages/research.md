@@ -4,6 +4,7 @@ title: Research that reality is allowed to reject.
 eyebrow: Entif Research
 description: Falsifiable work on semantic representation, persistent cognition, orchestration, interoperable evidence, human agency and distributed intelligence.
 status: published
+updated: 2026-10-05
 ---
 
 Entif's research program is organized around a simple discipline: **an interesting architecture becomes useful science only when its claims can lose.**
