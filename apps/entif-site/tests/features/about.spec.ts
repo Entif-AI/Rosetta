@@ -141,12 +141,26 @@ test('native source dates, all 52 criteria and honest publication states survive
   );
 });
 
-test('biography is immediately visible and uses the founder container width', async ({
+test('About section copy and biography use their full container width', async ({
   page,
 }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/about/');
+    for (const section of ['mission', 'principles', 'doctrine']) {
+      const shell = await page
+        .getByTestId(`about-${section}-shell`)
+        .boundingBox();
+      for (const field of ['heading', 'lead']) {
+        const copy = page.getByTestId(`about-${section}-${field}`);
+        await expect(copy).toBeVisible();
+        expect((await copy.boundingBox())?.width).toBeCloseTo(
+          shell?.width ?? 0,
+          0
+        );
+        await expect(copy).toHaveCSS('text-wrap', 'wrap');
+      }
+    }
     const shell = await page.getByTestId('about-founder-shell').boundingBox();
     const bio = page.getByTestId('about-bio-prose');
     await expect(bio).toBeVisible();

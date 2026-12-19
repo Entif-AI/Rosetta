@@ -20,10 +20,17 @@ const groups = ['foundations', 'standards', 'research'] as const;
   aria-labelledby="about-doctrine-heading"
   data-test-id="doctrine-library"
 >
-  <div class="stage-shell">
+  <div
+    class="stage-shell about-section-shell"
+    data-test-id="about-doctrine-shell"
+  >
     <p class="about-eyebrow">{content.eyebrow}</p>
-    <h2 id="about-doctrine-heading">{content.title}</h2>
-    <p class="about-lead reading-measure">{content.description}</p>
+    <h2 id="about-doctrine-heading" data-test-id="about-doctrine-heading">
+      {content.title}
+    </h2>
+    <p class="about-lead" data-test-id="about-doctrine-lead">
+      {content.description}
+    </p>
     {
       groups.map((group) => (
         <section

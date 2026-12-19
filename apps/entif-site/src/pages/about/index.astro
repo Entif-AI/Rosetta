@@ -41,10 +41,17 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-mission-heading"
     data-test-id="about-mission"
   >
-    <div class="stage-shell">
+    <div
+      class="stage-shell about-section-shell"
+      data-test-id="about-mission-shell"
+    >
       <p class="about-eyebrow">{content.mission.eyebrow}</p>
-      <h2 id="about-mission-heading">{content.mission.title}</h2>
-      <p class="about-lead reading-measure">{content.mission.description}</p>
+      <h2 id="about-mission-heading" data-test-id="about-mission-heading">
+        {content.mission.title}
+      </h2>
+      <p class="about-lead" data-test-id="about-mission-lead">
+        {content.mission.description}
+      </p>
     </div>
   </section>
 
@@ -53,10 +60,17 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-principles-heading"
     data-test-id="about-principles"
   >
-    <div class="stage-shell">
+    <div
+      class="stage-shell about-section-shell"
+      data-test-id="about-principles-shell"
+    >
       <p class="about-eyebrow">{content.principles.eyebrow}</p>
-      <h2 id="about-principles-heading">{content.principles.title}</h2>
-      <p class="about-lead reading-measure">{content.principles.description}</p>
+      <h2 id="about-principles-heading" data-test-id="about-principles-heading">
+        {content.principles.title}
+      </h2>
+      <p class="about-lead" data-test-id="about-principles-lead">
+        {content.principles.description}
+      </p>
       <ul class="about-principle-grid">
         {
           content.principles.items.map((principle) => {

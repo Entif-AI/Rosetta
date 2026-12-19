@@ -63,6 +63,12 @@
       padding-block: clamp(3rem, 5vw, 5rem);
     }
 
+    .about-section-shell > :is(h2, .about-lead) {
+      width: 100%;
+      max-width: none;
+      text-wrap: wrap;
+    }
+
     .about-eyebrow {
       color: var(--about-amber);
       font-size: 0.875rem;
