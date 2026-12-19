@@ -141,6 +141,21 @@ test('native source dates, all 52 criteria and honest publication states survive
   );
 });
 
+const contentBoxWidth = (element: Element): number => {
+  const style = getComputedStyle(element);
+  return (
+    element.getBoundingClientRect().width -
+    [
+      style.paddingLeft,
+      style.paddingRight,
+      style.borderLeftWidth,
+      style.borderRightWidth,
+    ]
+      .map(Number.parseFloat)
+      .reduce((sum, value) => sum + value, 0)
+  );
+};
+
 test('About section copy and biography use their full container width', async ({
   page,
 }) => {
@@ -154,14 +169,11 @@ test('About section copy and biography use their full container width', async ({
             ? 'about-mission-copy'
             : `about-${section}-shell`
         )
-        .boundingBox();
+        .evaluate(contentBoxWidth);
       for (const field of ['heading', 'lead']) {
         const copy = page.getByTestId(`about-${section}-${field}`);
         await expect(copy).toBeVisible();
-        expect((await copy.boundingBox())?.width).toBeCloseTo(
-          shell?.width ?? 0,
-          0
-        );
+        expect((await copy.boundingBox())?.width).toBeCloseTo(shell, 0);
         await expect(copy).toHaveCSS('text-wrap', 'wrap');
       }
     }
@@ -170,11 +182,13 @@ test('About section copy and biography use their full container width', async ({
     await expect(page.getByTestId(/^about-principle-description-/)).toHaveCount(
       4
     );
-    const shell = await page.getByTestId('about-founder-shell').boundingBox();
+    const shell = await page
+      .getByTestId('about-founder-shell')
+      .evaluate(contentBoxWidth);
     const bio = page.getByTestId('about-bio-prose');
     await expect(bio).toBeVisible();
     await expect(page.getByTestId('about-bio-heading')).toBeVisible();
-    expect((await bio.boundingBox())?.width).toBeCloseTo(shell?.width ?? 0, 0);
+    expect((await bio.boundingBox())?.width).toBeCloseTo(shell, 0);
     const paragraphWidths = await bio.evaluate((element) =>
       Array.from(
         element.getElementsByTagName('p'),
@@ -183,7 +197,7 @@ test('About section copy and biography use their full container width', async ({
     );
     expect(paragraphWidths.length).toBeGreaterThan(0);
     for (const paragraphWidth of paragraphWidths)
-      expect(paragraphWidth).toBeCloseTo(shell?.width ?? 0, 0);
+      expect(paragraphWidth).toBeCloseTo(shell, 0);
   }
 });
 
