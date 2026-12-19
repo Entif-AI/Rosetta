@@ -13,20 +13,16 @@ const icon = z.enum([
 const intro = z
   .object({ eyebrow: publicCopy, title: publicCopy, description: publicCopy })
   .strict();
-const value = z
-  .object({ icon, title: publicCopy, description: publicCopy })
-  .strict();
 export const aboutSchema = z
   .object({
     heroImage: z.literal('about-hero'),
     heroAction: publicCopy,
     heroSecondaryAction: publicCopy,
-    mission: intro.extend({
-      note: publicCopy,
-      values: z.array(value).length(4),
-    }),
+    mission: intro,
     principles: intro.extend({
-      items: z.array(value.extend({ document: z.enum(doctrineIds) })).length(4),
+      items: z
+        .array(z.object({ icon, document: z.enum(doctrineIds) }).strict())
+        .length(4),
     }),
     founder: z
       .object({

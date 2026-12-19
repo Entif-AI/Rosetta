@@ -65,7 +65,6 @@ const ui = defineCollection({
     socialLabel: z.string().min(1),
     footer: z.string().min(1),
     copyright: z.string().min(1),
-    heroEyebrow: z.string().min(1),
     heroTitle: z.string().min(1),
     heroDescription: z.string().min(1),
     explore: z.string().min(1),

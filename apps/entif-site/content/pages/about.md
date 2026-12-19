@@ -16,63 +16,19 @@
         {
           'eyebrow': 'Our mission',
           'title': 'The Entif AI Foundation',
-          'description': 'As machines assume more of humanity’s intellectual work, questions about who controls the machines have enormous consequences for the lives of ordinary people. Entif exists to develop technology in the public interest, giving people access to the knowledge their systems acquire and a say in how it is put to use.',
-          'note': 'We’re working toward establishing Entif as a public-benefit nonprofit foundation.',
-          'values':
-            [
-              {
-                'icon': 'evidence',
-                'title': 'Provenance',
-                'description': 'Retain the source of a claim and the history of its interpretation.',
-              },
-              {
-                'icon': 'agency',
-                'title': 'Human agency',
-                'description': 'People retain the ability to consent to or refuse decisions affecting them.',
-              },
-              {
-                'icon': 'network',
-                'title': 'Open infrastructure',
-                'description': 'Independent developers should be able to exchange and interpret the same information.',
-              },
-              {
-                'icon': 'shield',
-                'title': 'Accountability',
-                'description': 'Give people affected by consequential decisions a means to seek correction and redress.',
-              },
-            ],
+          'description': 'An organization that has spent years teaching an AI about its operations should be free to take that knowledge to another provider. Much of what machines learn comes from the accumulated intellectual labor of humanity. Entif pursues research in the public interest so that those who contribute to advances in intelligence also share in their benefits.',
         },
       'principles':
         {
           'eyebrow': 'Institutional principles',
-          'title': 'What governs Entif’s work',
-          'description': 'The principles underlying our research also govern our plans for the foundation itself.',
+          'title': 'Governing Entif',
+          'description': 'Institutional authority comes with obligations to the people subject to it. Our doctrine sets out their right to inspect the evidence behind decisions, withhold consent and seek redress.',
           'items':
             [
-              {
-                'icon': 'evidence',
-                'title': 'Truth & verifiability',
-                'description': 'Anyone evaluating a material claim should have access to its evidence, acknowledged uncertainty and subsequent corrections, subject to applicable rights.',
-                'document': 'D07',
-              },
-              {
-                'icon': 'agency',
-                'title': 'Human agency & flourishing',
-                'description': 'Evaluate technology by its effect on human autonomy and the capabilities people retain over time, as well as its immediate usefulness.',
-                'document': 'D08',
-              },
-              {
-                'icon': 'network',
-                'title': 'Open & interoperable',
-                'description': 'Publish the specifications needed for independent systems to exchange meaning, while respecting rights, privacy and safety.',
-                'document': 'D02',
-              },
-              {
-                'icon': 'shield',
-                'title': 'Resilient governance',
-                'description': 'Distribute authority, protect dissent and establish procedures for identifying and correcting systemic failures.',
-                'document': 'D04',
-              },
+              { 'icon': 'evidence', 'document': 'D07' },
+              { 'icon': 'agency', 'document': 'D08' },
+              { 'icon': 'network', 'document': 'D02' },
+              { 'icon': 'shield', 'document': 'D04' },
             ],
         },
       'founder':
@@ -93,7 +49,7 @@
         {
           'eyebrow': 'Founding documents',
           'title': 'The Entif AI charter and standards',
-          'description': 'The founding rationale and covenant explain the purpose of the proposed foundation. The accompanying standards address consent, memory, research and institutional governance.',
+          'description': 'Beyond the charter, our standards address persistent memory, the moral status of other minds and research ethics. The governance criteria describe how to evaluate the institution itself.',
           'readLabel': 'Read document',
           'groups':
             {
@@ -106,19 +62,13 @@
         {
           'eyebrow': 'Research and development',
           'title': 'The architecture behind our research',
-          'description': 'Entif’s projects investigate how machines learn and retain knowledge, how independent systems exchange it, and how people govern actions taken on their behalf.',
+          'description': 'Rosetta, Bilqis, Akasha, Codito and IndraNet are among the systems that make up our Unified Cognitive Architecture.',
           'heroImage': 'closing-purpose',
           'action': 'Explore the architecture',
         },
     },
 }
 ---
-
-## The foundation and its research
-
-The foundation’s charter concerns the rights of the people who will live and work alongside intelligent machines: their autonomy, their attention, their access to knowledge and their recourse when institutions cause harm. It also addresses the duties that come with the development of intelligence, including moral precaution under uncertainty about the experiences of other minds.
-
-Our founding documents explore how to distribute authority, resist extractive practices and hold institutions accountable for the power they exercise. Those same concerns inform our research into independently governed intelligent systems.
 
 <figure>
   <img src="https://avatars.githubusercontent.com/u/1042730?v=4" alt="Crates McDade" width="240" loading="lazy" />

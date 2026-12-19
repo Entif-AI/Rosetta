@@ -29,7 +29,11 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
 ---
 
 <AboutPageLayout title={entry.data.title} description={entry.data.description}>
-  <ClaimHero slot="hero" title={entry.data.title} />
+  <ClaimHero
+    slot="hero"
+    title={entry.data.title}
+    eyebrow={entry.data.eyebrow}
+  />
 
   <section
     id="mission"
@@ -37,30 +41,10 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-mission-heading"
     data-test-id="about-mission"
   >
-    <div class="stage-shell about-split">
-      <div>
-        <p class="about-eyebrow">{content.mission.eyebrow}</p>
-        <h2 id="about-mission-heading">{content.mission.title}</h2>
-        <p class="about-lead">{content.mission.description}</p>
-        <p class="about-status-note">{content.mission.note}</p>
-      </div>
-      <ul class="about-values">
-        {
-          content.mission.values.map((value) => (
-            <li>
-              <>
-                <AboutIcon name={value.icon} />
-                <div>
-                  <>
-                    <h3>{value.title}</h3>
-                    <p>{value.description}</p>
-                  </>
-                </div>
-              </>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="stage-shell">
+      <p class="about-eyebrow">{content.mission.eyebrow}</p>
+      <h2 id="about-mission-heading">{content.mission.title}</h2>
+      <p class="about-lead reading-measure">{content.mission.description}</p>
     </div>
   </section>
 
@@ -88,8 +72,7 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
                   href={getDoctrinePath(doc.slug, import.meta.env.BASE_URL)}
                 >
                   <AboutIcon name={principle.icon} />
-                  <h3>{principle.title}</h3>
-                  <p>{principle.description}</p>
+                  <h3>{doc.title}</h3>
                   <>
                     <span class="about-principle-reference">
                       {doc.id}
