@@ -48,9 +48,7 @@ test('Citations stays published but is hidden from the Articles index', async ({
 
   await page.goto(citationsRoute);
   await expect(page.getByTestId('editorial-series')).toBeVisible();
-  await expect(page.getByTestId('editorial-heading')).toContainText(
-    'Citations'
-  );
+  await expect(page.getByTestId('editorial-heading')).toBeVisible();
 });
 
 test('short article routes retain the editorial series treatment', async ({

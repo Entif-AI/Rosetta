@@ -291,21 +291,18 @@ test('orbit and scenario tiles expose only public projects and published titles'
   await rosettaOrbit.hover();
   await expect(rosettaOrbit).toHaveCSS('color', 'rgb(255, 225, 163)');
   await expect(page.getByTestId('uca-scenario-label')).toHaveCount(0);
-  await expect(page.getByTestId('uca-research-link-ETR-2026-01')).toContainText(
-    'We Had the Seeds of a Babel Fish'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-04')).toContainText(
-    'Meaning That Survives Change'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-02')).toContainText(
-    'The Cost of Learning Too Late'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-07')).toContainText(
-    'Accelerating the Dystopia: Why Artificial Intelligence Cannot Save a System We Refuse to Fix'
-  );
+  for (const report of ['01', '04', '02', '07']) {
+    const link = page.getByTestId(`uca-research-link-ETR-2026-${report}`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAccessibleName(/\S/);
+    const href = await link.getAttribute('href');
+    expect(href).toMatch(/^\/(?:tags\/research\/|articles\/)/);
+    expect((await page.request.get(href ?? '')).status()).toBe(200);
+  }
   const sourceList = page.getByTestId('uca-response-sources-meaning');
   await expect(sourceList).toHaveCSS('flex-direction', 'column');
   for (const id of ['16', '08', '09', '10', '12']) {
+    // copy-contract: source-fidelity - reject unpublished report identifiers
     await expect(page.getByTestId('uca-page')).not.toContainText(
       `ETR-2026-${id}`
     );

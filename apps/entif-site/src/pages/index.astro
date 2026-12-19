@@ -29,7 +29,7 @@ const hero = about.data.about;
 
 <BaseLayout title={home.data.title} description={home.data.description}>
   <div data-test-id="entif-home">
-    <div class="about-surface">
+    <div class="about-surface home-hero-surface">
       <AboutHero
         title={home.data.title}
         eyebrow={home.data.eyebrow}
@@ -52,13 +52,13 @@ const hero = about.data.about;
             >{hero.heroSecondaryAction}<span aria-hidden="true">→</span></a
           >
         </div>
-        <p class="about-art-note">{copy.doctrine.illustration}</p>
       </AboutHero>
     </div>
     <div class="landing-surface">
       <section
         class="home-stage home-light home-research"
         id="research"
+        data-test-id="home-section-research"
         aria-labelledby="home-research-heading"
       >
         <div class="home-container">
@@ -91,6 +91,7 @@ const hero = about.data.about;
       <section
         class="home-stage home-dark home-projects"
         id="featured-projects"
+        data-test-id="home-section-projects"
         aria-labelledby="home-projects-heading"
       >
         <div class="home-container">
@@ -99,11 +100,12 @@ const hero = about.data.about;
               <p class="home-kicker">Featured projects</p><h2
                 id="home-projects-heading"
               >
-                From research to working foundations.
+                Intelligence beyond the model
               </h2>
             </div><p class="home-section-intro">
-              Explore public projects, protocols and research programs. Each has
-              its own scope and stage of development.
+              A common language for machines, new ways for models to learn and a
+              network for exchanging what they discover: three facets of the
+              architecture we are building.
             </p>
           </div>
           <div class="home-project-grid">

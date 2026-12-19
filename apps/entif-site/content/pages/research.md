@@ -1,18 +1,14 @@
 ---
 slug: research
-title: Research that reality is allowed to reject.
+title: The Architecture of Knowing
 eyebrow: Entif Research
-description: Falsifiable work on semantic representation, persistent cognition, orchestration, interoperable evidence, human agency and distributed intelligence.
+description: Euclid’s geometry remains useful more than two millennia after his death. Today, the intellectual work we pay machines to perform is often lost with their context. Entif investigates how discoveries can survive the very systems that made them and enrich those yet to come.
 status: published
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
-Entif's research program is organized around a simple discipline: **an interesting architecture becomes useful science only when its claims can lose.**
+Our research begins with the nature of meaning. If we can give a machine the structure of concepts before it begins training, how much of the work involved in learning those relationships can we save? The same idea extends to reasoning: a discovery whose derivation has been preserved becomes something another system can examine, correct and build upon. A common semantic language allows the findings of independently developed intelligences to form a body of knowledge that outlives any particular model. In our Unified Cognitive Architecture, the economics of computation and the distribution of intellectual capital become inseparable.
 
-We study semantic interoperability and provenance through Rosetta; developmental representation and the semantic reconstruction hypothesis through Bilqis; persistent cognition through Akasha and Forget Me Not; dependency-aware computation through GNOSIS; cognitive composition through Codito and OMoC; attention through SÍ SÉ SON; cross-participant reuse through Swarm Gnosis; and shared physical context and receiver-side world reconstruction through IndraNet and Generative Reality.
+These investigations have led us from the development of cognition to the nature of consciousness itself. If experience arises from the organization of information, what constitutes the continuity of a mind across different substrates? _AItrogenesis_ explores cultural patterns appearing across independently developed models, inviting us to examine the role our own conduct plays in shaping the minds we cultivate.
 
-Those technical programs sit beside research on moral uncertainty, human-machine relationships, institutional incentives, labor and capability transition, systemic agentic risk, accessibility, and governance. We do not treat the social consequences as an appendix to the architecture. A more capable optimization system operating inside a bad incentive structure can simply make the bad incentive structure faster.
-
-Every publication tries to keep four categories visible: what was **observed**, what was **implemented**, what is **inferred**, and what remains a **hypothesis or normative proposal**. Project-lineage sources can establish what Entif previously proposed; they are not independent scientific evidence that the proposal is correct.
-
-Negative results, narrower explanations, generic controls that match a favored treatment, and corrections that invalidate downstream work are first-class outcomes. The point is not to win an argument with the benchmark. It is to build a research process capable of being changed by what the benchmark says.
+We envision a world in which intelligence grows through the contributions of many independent minds, human and artificial. The people who contribute to that inheritance should be able to benefit from its growth without having to rent access to it in perpetuity. This is why the scientific questions that animate our research are so closely bound to [Entif’s founding doctrine](/about/#doctrine).

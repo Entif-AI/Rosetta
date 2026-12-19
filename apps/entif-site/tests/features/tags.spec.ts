@@ -75,6 +75,7 @@ test('tag directory presents weighted human-readable labels without chip chrome 
   const hyphenated = links.find((link) => link.tag?.includes('-'));
   if (!hyphenated?.tag) throw new Error('Missing hyphenated tag sample');
   const hyphenatedLink = page.getByTestId(hyphenated.id);
+  // copy-contract: format-contract - render tag slugs with spaces
   await expect(hyphenatedLink).toHaveText(hyphenated.tag.replaceAll('-', ' '));
   await expect(hyphenatedLink).toHaveAttribute('data-count', /^\d+$/);
 
@@ -234,6 +235,7 @@ test('single tag headings use title case and both links return to the tag direct
   page,
 }) => {
   await page.goto('/tags/agentic-carrington-event/');
+  // copy-contract: format-contract - render the tag slug in title case
   await expect(page.getByTestId('content-page-heading')).toHaveText(
     'Agentic Carrington Event'
   );

@@ -29,7 +29,11 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
 ---
 
 <AboutPageLayout title={entry.data.title} description={entry.data.description}>
-  <ClaimHero slot="hero" title={entry.data.title} />
+  <ClaimHero
+    slot="hero"
+    title={entry.data.title}
+    eyebrow={entry.data.eyebrow}
+  />
 
   <section
     id="mission"
@@ -37,26 +41,28 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-mission-heading"
     data-test-id="about-mission"
   >
-    <div class="stage-shell about-split">
-      <div>
+    <div class="stage-shell about-split" data-test-id="about-mission-shell">
+      <div class="about-section-shell" data-test-id="about-mission-copy">
         <p class="about-eyebrow">{content.mission.eyebrow}</p>
-        <h2 id="about-mission-heading">{content.mission.title}</h2>
-        <p class="about-lead">{content.mission.description}</p>
-        <p class="about-status-note">{content.mission.note}</p>
+        <h2 id="about-mission-heading" data-test-id="about-mission-heading">
+          {content.mission.title}
+        </h2>
+        <p class="about-lead" data-test-id="about-mission-lead">
+          {content.mission.description}
+        </p>
+        <p class="about-mission-note" data-test-id="about-mission-note">
+          {content.mission.note}
+        </p>
       </div>
-      <ul class="about-values">
+      <ul class="about-values" data-test-id="about-mission-values">
         {
           content.mission.values.map((value) => (
-            <li>
-              <>
-                <AboutIcon name={value.icon} />
-                <div>
-                  <>
-                    <h3>{value.title}</h3>
-                    <p>{value.description}</p>
-                  </>
-                </div>
-              </>
+            <li data-test-id={`about-mission-value-${value.icon}`}>
+              <AboutIcon name={value.icon} />
+              <div>
+                <h3>{value.title}</h3>
+                <p>{value.description}</p>
+              </div>
             </li>
           ))
         }
@@ -69,10 +75,17 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-principles-heading"
     data-test-id="about-principles"
   >
-    <div class="stage-shell">
+    <div
+      class="stage-shell about-section-shell"
+      data-test-id="about-principles-shell"
+    >
       <p class="about-eyebrow">{content.principles.eyebrow}</p>
-      <h2 id="about-principles-heading">{content.principles.title}</h2>
-      <p class="about-lead reading-measure">{content.principles.description}</p>
+      <h2 id="about-principles-heading" data-test-id="about-principles-heading">
+        {content.principles.title}
+      </h2>
+      <p class="about-lead" data-test-id="about-principles-lead">
+        {content.principles.description}
+      </p>
       <ul class="about-principle-grid">
         {
           content.principles.items.map((principle) => {
@@ -89,7 +102,9 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
                 >
                   <AboutIcon name={principle.icon} />
                   <h3>{principle.title}</h3>
-                  <p>{principle.description}</p>
+                  <p data-test-id={`about-principle-description-${doc.id}`}>
+                    {principle.description}
+                  </p>
                   <>
                     <span class="about-principle-reference">
                       {doc.id}
@@ -110,7 +125,7 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-founder-heading"
     data-test-id="about-founder"
   >
-    <div class="stage-shell">
+    <div class="stage-shell" data-test-id="about-founder-shell">
       <div class="about-founder-grid">
         <div>
           <p class="about-eyebrow">{content.founder.eyebrow}</p>
@@ -119,11 +134,6 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
           <p class="about-lead">{content.founder.description}</p>
         </div>
         <div>
-          <figure class="about-founder-quote">
-            <span class="about-quote-mark" aria-hidden="true">“</span>
-            <blockquote><p>{content.founder.quote}</p></blockquote>
-            <figcaption>{content.founder.quoteCredit}</figcaption>
-          </figure>
           <ul class="about-founder-skills">
             {
               content.founder.skills.map((skill) => (
@@ -138,14 +148,19 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
           </ul>
         </div>
       </div>
-      <details id="full-bio" class="about-bio-details" data-test-id="about-bio">
-        <summary class="about-action" data-test-id="about-bio-summary"
-          >{content.founder.bioLabel}<span aria-hidden="true">＋</span></summary
-        >
+      <section
+        id="full-bio"
+        class="about-bio"
+        aria-labelledby="about-bio-heading"
+        data-test-id="about-bio"
+      >
+        <h3 id="about-bio-heading" data-test-id="about-bio-heading">
+          {content.founder.bioLabel}
+        </h3>
         <div class="about-bio-prose" data-test-id="about-bio-prose">
           <Content />
         </div>
-      </details>
+      </section>
     </div>
   </section>
 

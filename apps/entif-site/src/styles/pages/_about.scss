@@ -63,6 +63,12 @@
       padding-block: clamp(3rem, 5vw, 5rem);
     }
 
+    .about-section-shell > :is(h2, .about-lead) {
+      width: 100%;
+      max-width: none;
+      text-wrap: wrap;
+    }
+
     .about-eyebrow {
       color: var(--about-amber);
       font-size: 0.875rem;
@@ -183,12 +189,6 @@
       font-size: clamp(2.3rem, 1.3rem + 2.4vw, 3.5rem);
     }
 
-    .about-art-note {
-      font-size: 0.8125rem;
-      color: var(--about-soft);
-      margin-top: 1rem;
-    }
-
     .about-breadcrumb {
       display: flex;
       flex-wrap: wrap;
@@ -244,7 +244,7 @@
       align-items: center;
     }
 
-    .about-status-note {
+    .about-mission-note {
       font-size: 1rem;
       color: var(--about-subtle);
       margin-top: 1.5rem;
@@ -360,37 +360,6 @@
       margin-top: 0.75rem;
     }
 
-    .about-founder-quote {
-      position: relative;
-      margin: 0;
-      padding: 2rem 2rem 2rem 3.5rem;
-      border: 1px solid #c6d5ef;
-      border-radius: 0.5rem;
-      background: #e7edf9;
-    }
-
-    .about-quote-mark {
-      position: absolute;
-      left: 1rem;
-      top: 0.25rem;
-      color: #5f77a1;
-      font-size: 4.5rem;
-      line-height: 1;
-    }
-
-    .about-founder-quote blockquote {
-      margin: 0;
-      font-size: 1.4rem;
-      font-style: italic;
-      line-height: 1.6;
-    }
-
-    .about-founder-quote figcaption {
-      margin-top: 1rem;
-      color: var(--about-subtle);
-      font-size: 0.875rem;
-    }
-
     .about-founder-skills {
       list-style: none;
       padding: 0;
@@ -415,31 +384,25 @@
       border-left: 1px solid var(--about-line);
     }
 
-    .about-bio-details {
-      margin-top: 1.5rem;
+    .about-bio {
+      margin-top: 2.5rem;
+      width: 100%;
     }
 
-    .about-bio-details summary {
-      cursor: pointer;
-      width: fit-content;
-    }
-
-    .about-bio-details[open] summary {
-      margin-bottom: 2rem;
-    }
-
-    .about-bio-details[open] summary span {
-      transform: rotate(45deg);
+    .about-bio h3,
+    .about-bio-prose h4 {
+      max-width: none;
+      text-wrap: wrap;
+      font-size: 2rem;
     }
 
     .about-bio-prose {
-      max-width: 46rem;
+      width: 100%;
       font-size: 1.125rem;
     }
 
-    .about-bio-prose h2 {
+    .about-bio-prose h4 {
       margin-top: 2.5rem;
-      font-size: 2rem;
     }
 
     .about-bio-prose p,
@@ -865,14 +828,6 @@
         height: 12rem;
       }
 
-      .about-founder-quote {
-        padding: 1.5rem 1.5rem 1.5rem 3rem;
-      }
-
-      .about-founder-quote blockquote {
-        font-size: 1.25rem;
-      }
-
       .about-founder-skills li {
         padding-inline: 0.5rem;
       }
@@ -914,8 +869,7 @@
     .about-hero::after,
     .about-closing::after,
     .doctrine-aside,
-    .about-actions,
-    .about-art-note {
+    .about-actions {
       display: none;
     }
 
@@ -953,12 +907,6 @@
       display: block;
     }
 
-    .about-bio-details::details-content,
-    .about-bio-prose {
-      display: block;
-      content-visibility: visible;
-    }
-
     .about-stage {
       padding-block: 1.5rem;
     }
@@ -981,7 +929,6 @@
     .about-reading,
     .about-principle-card,
     .about-document-card,
-    .about-founder-quote,
     .about-action,
     .doctrine-neighbor {
       color: CanvasText;

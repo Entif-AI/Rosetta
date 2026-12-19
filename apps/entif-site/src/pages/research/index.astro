@@ -1,5 +1,5 @@
 ---
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
 import ContentPageLayout from '../../layouts/ContentPageLayout.astro';
 import ContentCard from '../../components/ContentCard.astro';
 import { getPublishedEntries, toSummary } from '../../lib/site-data';
@@ -7,6 +7,7 @@ import { toContentCard, joinBasePath } from '../../lib/content';
 import { copy } from '../../lib/copy';
 const entry = await getEntry('pages', 'research');
 if (!entry) throw new Error('Missing page copy');
+const { Content } = await render(entry);
 const base = import.meta.env.BASE_URL;
 const entries = (await getPublishedEntries()).filter(
   (entry) => entry.data.kind === 'research'
@@ -19,8 +20,15 @@ const entries = (await getPublishedEntries()).filter(
   eyebrow={entry.data.eyebrow}
   heading={entry.data.title}
   lede={entry.data.description}
+  ledeClass="index-opening"
   pageClass="research-page"
 >
+  <div
+    class="prose index-introduction"
+    data-test-id="publication-index-introduction"
+  >
+    <Content />
+  </div>
   {
     entries.length ? (
       <div class="card-grid">
