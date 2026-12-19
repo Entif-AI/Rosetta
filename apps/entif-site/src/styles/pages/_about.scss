@@ -333,31 +333,25 @@
       border-left: 1px solid var(--about-line);
     }
 
-    .about-bio-details {
-      margin-top: 1.5rem;
+    .about-bio {
+      margin-top: 2.5rem;
+      width: 100%;
     }
 
-    .about-bio-details summary {
-      cursor: pointer;
-      width: fit-content;
-    }
-
-    .about-bio-details[open] summary {
-      margin-bottom: 2rem;
-    }
-
-    .about-bio-details[open] summary span {
-      transform: rotate(45deg);
+    .about-bio h3,
+    .about-bio-prose h4 {
+      max-width: none;
+      text-wrap: wrap;
+      font-size: 2rem;
     }
 
     .about-bio-prose {
-      max-width: 46rem;
+      width: 100%;
       font-size: 1.125rem;
     }
 
-    .about-bio-prose h2 {
+    .about-bio-prose h4 {
       margin-top: 2.5rem;
-      font-size: 2rem;
     }
 
     .about-bio-prose p,
@@ -859,12 +853,6 @@
 
     .doctrine-reading-grid {
       display: block;
-    }
-
-    .about-bio-details::details-content,
-    .about-bio-prose {
-      display: block;
-      content-visibility: visible;
     }
 
     .about-stage {

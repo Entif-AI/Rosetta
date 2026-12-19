@@ -93,7 +93,7 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
     aria-labelledby="about-founder-heading"
     data-test-id="about-founder"
   >
-    <div class="stage-shell">
+    <div class="stage-shell" data-test-id="about-founder-shell">
       <div class="about-founder-grid">
         <div>
           <p class="about-eyebrow">{content.founder.eyebrow}</p>
@@ -116,14 +116,19 @@ const projectPath = joinBasePath(import.meta.env.BASE_URL, 'projects/');
           </ul>
         </div>
       </div>
-      <details id="full-bio" class="about-bio-details" data-test-id="about-bio">
-        <summary class="about-action" data-test-id="about-bio-summary"
-          >{content.founder.bioLabel}<span aria-hidden="true">＋</span></summary
-        >
+      <section
+        id="full-bio"
+        class="about-bio"
+        aria-labelledby="about-bio-heading"
+        data-test-id="about-bio"
+      >
+        <h3 id="about-bio-heading" data-test-id="about-bio-heading">
+          {content.founder.bioLabel}
+        </h3>
         <div class="about-bio-prose" data-test-id="about-bio-prose">
           <Content />
         </div>
-      </details>
+      </section>
     </div>
   </section>
 

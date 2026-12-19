@@ -11,12 +11,12 @@ const ids = Array.from(
 ).concat('D16');
 const route = (slug: string) => `/about/doctrine/${slug}/`;
 
-test('print includes the closed biography and complete doctrine while suppressing decorative artwork', async ({
+test('print includes the biography and complete doctrine while suppressing decorative artwork', async ({
   page,
 }) => {
   await page.emulateMedia({ media: 'print' });
   await page.goto('/about/');
-  await expect(page.getByTestId('about-bio')).not.toHaveAttribute('open');
+  await expect(page.getByTestId('about-bio-heading')).toBeVisible();
   await expect(page.getByTestId('about-bio-prose')).toBeVisible();
   await expect(page.getByTestId('content-page-heading')).toHaveCSS(
     'color',
@@ -141,16 +141,36 @@ test('native source dates, all 52 criteria and honest publication states survive
   );
 });
 
+test('biography is immediately visible and uses the founder container width', async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/about/');
+    const shell = await page.getByTestId('about-founder-shell').boundingBox();
+    const bio = page.getByTestId('about-bio-prose');
+    await expect(bio).toBeVisible();
+    await expect(page.getByTestId('about-bio-heading')).toBeVisible();
+    expect((await bio.boundingBox())?.width).toBeCloseTo(shell?.width ?? 0, 0);
+    const paragraphWidths = await bio.evaluate((element) =>
+      Array.from(
+        element.getElementsByTagName('p'),
+        (p) => p.getBoundingClientRect().width
+      )
+    );
+    expect(paragraphWidths.length).toBeGreaterThan(0);
+    for (const paragraphWidth of paragraphWidths)
+      expect(paragraphWidth).toBeCloseTo(shell?.width ?? 0, 0);
+  }
+});
+
 test('full biography, contents and reading navigation work with JavaScript disabled', async ({
   browser,
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4322/about/');
-  const bio = page.getByTestId('about-bio');
-  await page.getByTestId('about-bio-summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(bio).toHaveAttribute('open', '');
+  await expect(page.getByTestId('about-bio-heading')).toBeVisible();
   await expect(page.getByTestId('about-bio-prose')).toBeVisible();
   await expect(page.getByTestId('about-bio-prose')).not.toBeEmpty();
   await page.getByTestId('doctrine-card-D11').click();
@@ -212,8 +232,7 @@ test('About keeps its library, biography and focus usable under enlarged text an
         document.documentElement.clientWidth
     )
   ).toBe(true);
-  await page.getByTestId('about-bio-summary').click();
-  await expect(page.getByTestId('about-bio')).toHaveAttribute('open', '');
+  await expect(page.getByTestId('about-bio-prose')).toBeVisible();
   await page.getByTestId('doctrine-card-D16').focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(new RegExp(`${route('governance-criteria')}$`));

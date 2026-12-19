@@ -75,7 +75,7 @@
   <figcaption>Crates McDade, Head of AI Research at Entif AI</figcaption>
 </figure>
 
-## Crates McDade
+#### Crates McDade
 
 I started coding in 1996 and doing it professionally in 1999. I've worked across application architecture, cloud and distributed systems, security, accessibility, data platforms, user experience, product engineering and AI. I've directed engineering teams across the United States, Europe, India and China in industries ranging from financial services to healthcare.
 
@@ -87,7 +87,7 @@ At PwC I also worked on micro-frontend architecture, accessibility, engineering 
 
 Earlier architecture work included OppenheimerFunds, where I worked on an investment platform supporting decisions across roughly $260 billion in assets under management, and Morgan Stanley Commercial Real Estate, where I built for a portfolio-management environment exceeding $100 billion in AUM. I also worked with Subway Global, Gartner, McKinsey & Company and Par Pharmaceutical. At Gartner I led front-end and mobile engineering for client-facing research products and helped develop engineering teams across several generations of web and mobile platforms.
 
-## Research and architecture
+#### Research and architecture
 
 I'm interested in what happens when a model participates in a system that accumulates knowledge and acts on it over an extended period. If an agent learns something from a document and that document is corrected six months later, how do we know which of its subsequent decisions relied on the original mistake?
 
@@ -97,11 +97,11 @@ That question is part of the motivation behind the [Rosetta Protocol](https://gi
 
 I also write about the relationship between AI development and the economic institutions deploying it, particularly in the [_Accelerating the Dystopia_](/tags/ai/) series.
 
-## Engineering leadership
+#### Engineering leadership
 
 Across the thirty-two written recommendations and performance reviews I have received, recurring themes include systems knowledge, rapid prototyping, mentorship and the ability to explain difficult technical subjects. My work has included building engineering teams, setting standards across multiple products and developing reusable platforms for large organizations.
 
-## Professional profiles
+#### Professional profiles
 
 - [GitHub](https://github.com/crates)
 - [X](https://x.com/cr8s)
