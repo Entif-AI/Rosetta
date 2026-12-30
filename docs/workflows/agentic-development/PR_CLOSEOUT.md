@@ -165,7 +165,7 @@ console.log(`<!-- entif-closeout-approval:v1 head=${pr.headRefOid} contract=${di
 Review the issue disposition list, relevant acceptance evidence, unresolved
 parent/Pack requirements and the exact commit before posting this comment.
 The marker alone is **not** authorization to merge. The post-merge worker
-independently checks its author against GitHub's recorded merger identity.
+independently checks its author against GitHub's recorded merger identity and requires the exact marker (including last edit) to predate the merge.
 Without this comment, no `accepted` issue is automatically closed. A status
 check passing does not substitute for this authorization.
 
@@ -173,12 +173,12 @@ check passing does not substitute for this authorization.
   validates the finite issue-to-disposition crosswalk and implements an
   idempotent, bounded post-merge reconciler.
 - [`.github/workflows/pr-closeout.yml`](../../../.github/workflows/pr-closeout.yml)
-  uses `pull_request_target` but checks out and runs **only trusted default
-  branch event-SHA code**, never the PR head. Its admission job can publish only a commit status to the
-  **actual PR head**; its post-merge job gets narrowly scoped issue write
-  access. The admission check's default-branch job SHA is not the PR head.
-  Admission is serialized per PR; issue mutation is serialized per repository
-  with GitHub Actions `queue: max` to avoid losing pending closeout jobs.
+  independently validates current candidate metadata from a trusted default-branch
+  workflow run; the ordinary unprivileged PR signal does not transmit authority,
+  artifacts or executable code. Admission can publish only the actual candidate-head
+  status, and default-branch push/recovery reconciliation has separate issue-write
+  permission. See [Secure PR closeout](SECURE_PR_CLOSEOUT.md) for exact binding,
+  bounded metadata, status snapshot and deployment/recovery contracts.
 - An actual default-branch merge with an admitted contract can add a
   deterministic completion receipt, close accepted issues and add one
   `CHILD_SYNOPSIS` only to each immediate parent. Replays suppress duplicate
@@ -191,15 +191,11 @@ check passing does not substitute for this authorization.
   closers are rejected rather than silently misclassified. Existing native
   sub-issues and closed-without-receipt state block automatic parent closeout.
 - Enable **required commit status** `rosetta/contract-closeout`, supplied by
-  GitHub Actions, in repository branch protection before claiming the pre-merge
-  gate is mandatory. **Do not require the `contract-admission` job**: its
-  `pull_request_target` workflow runs on the default branch SHA rather than
-  the candidate. A YAML file alone is not a protected merge gate.
-- GitHub's default `pull_request_target` restriction for public repositories
-  is scheduled for enforcement on **November 2, 2026**. The maintainer must
-  inspect the repository/organization Actions event policy and explicitly
-  permit this carefully scoped event if the default restriction would block
-  it. Do not assume a successful run today means future activation is safe.
+  GitHub Actions, only after real default-branch positive and negative exact-head
+  receipts have been observed. Do not require the trusted job's own default-branch
+  check instead. Keep the GitHub default public-repository event policy intact.
+  The [secure event boundary](SECURE_PR_CLOSEOUT.md) governs the candidate deployment
+  and its separate human activation decision.
 - The validator proves structural obligations and idempotent operations.
   It cannot independently authenticate a human's interpretation of Pack
   semantics, prove every evidence URL's claims, or certify WCAG/release readiness.
