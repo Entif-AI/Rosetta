@@ -1,3 +1,7 @@
+// Purpose Summary: Build and verify content-addressed Core Tile envelopes.
+// Rosetta Relevance: Preserve canonical artifact identity and explicit provenance.
+// Governing References: ROCK-3001; GitHub issue #160
+
 import { canonicalizeJson, type JsonValue } from '@entif-ai/rosetta-canon';
 import { makeContentId } from '@entif-ai/rosetta-cid';
 
