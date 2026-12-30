@@ -92,6 +92,10 @@ This is not yet a production ingestion platform:
 
 The honest label is: a working provenance-kernel prototype with source-aware bootstrap fixtures.
 
+## Semantic interchange research
+
+Inspect the source-qualified [research witness and fit/gap report](docs/spec/SEMANTIC_INTERCHANGE_RESEARCH.md) for comparisons among natural languages, formal proofs, program representations, and algebraic interfaces. The companion JSON includes exact source byte digests, scoped mapping contrasts, attempted judgments, and proposed validation cases.
+
 ## Workspace Commands
 
 ```bash
