@@ -267,3 +267,7 @@ returns compact TOON with readiness, controlling sources, governing principles,
 Git change base/head and issue/PR/commit locators. `expand <id> --section <heading>`
 addresses a requirement section; `--full` preserves exact source. Internal catalogs
 remain JSON. Git/GitHub retain chronology; no timeline database is copied here.
+
+## Traceability-header pilot
+
+The `headers-check` executor reads a source-owned workspace policy, validates leading comment fields and emits text or JSON findings. See [policy and operation](../../docs/governance/TRACEABILITY_HEADERS.md). Run `pnpm exec nx run rosetta-core:headers-check` after building the plugin.
