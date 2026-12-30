@@ -1,6 +1,6 @@
 # Plural semantic interchange: source-qualified witness and fit/gap report
 
-**Research disposition:** PARTIAL — bounded representation and loss contract demonstrated as inspectable test vectors; executable Core/adapter and native checker verification pending.
+**Research disposition:** PARTIAL — exact source constructors and bounded source recovery are proven; the five Lean checker cases have actual receipts. Independent adapter comparison and mapping-Profile conformance remain open.
 
 **Owner:** [Rosetta #1911](https://github.com/Entif-AI/Rosetta/issues/1911) · **Inspected baseline:** `4212f416a5a52608a722bd2c992a312ad320f5ab` · **Date:** 2026-12-30
 
@@ -16,7 +16,21 @@ For a manual inspection:
 2. Compare each scoped operation, operand, domain, result/attempt and declared loss against the source and target. Verify that the source can be retrieved byte-for-byte even where the target is lossy or absent.
 3. Apply the adversarial cases in `roundTrip.adversarial`. Same meaning does not make two source identities interchangeable; changed source bytes, omitted loss, a silently supplied unavailable target and invented checker output are distinct rejection cases.
 4. Read both revisions of `ambiguous`. The second is an attributed clarification; it does not replace the first. Retain the competing candidate interpretation until a subsequent interpretation record resolves it.
-5. Native checker fields in `attempt.observed` remain null with `executed: false`. A future ToolCall/Observation pair must supply actual checker inputs, version, imported environment, stdout/stderr, outcome and receipts. Neither a predicted type error nor a proposed proof is a completed tool run.
+5. Preserve the original prediction in `attempt.observed` (null with `executed: false`). The later [actual checker receipt](SEMANTIC_INTERCHANGE_CHECKER_RECEIPT.json) records the five executed cases, exact version, artifact and input digests, imported environment, exit, stdout and stderr. The witness constructs distinct ToolCall, Observation and Evaluation tiles from that recorded evidence. The initial fixture remains unchanged.
+
+### Execute the bounded source/receipt witness
+
+From the repository root using Node **24.14.1** (the repository's `.nvmrc`), run:
+
+```sh
+node docs/spec/SEMANTIC_INTERCHANGE_WITNESS.mjs
+```
+
+The script resolves four package names to the actual checked-in TypeScript sources using Node's built-in module hook; no dependency installation is required. It creates canonical Source System, Record, Manifestation and Observation tiles, reconstructs checker-event tiles from the actual receipt, and verifies exact byte recovery and negative cases. The [machine-readable execution receipt](SEMANTIC_INTERCHANGE_WITNESS_RECEIPT.json) records the exact source-packet hashes, toolchain, complete reported CIDs, both run IDs and 12 passing assertions; the two reported result objects were identical.
+
+To repeat the native Lean check independently, obtain the official **v4.37.1** release corresponding to the receipt, confirm its version and artifact digest, write each referenced source's exact UTF-8 bytes to its own `Witness.lean` (no extra newline/import), and run `lean Witness.lean` in that case's directory. Capture exit, stdout and stderr separately. The actual official ARM64 release yielded four exit-0 proofs and one exit-1 elaboration diagnostic, `HAdd Nat Colour ?m.4`. The Evaluation pass for that last case means the anticipated failure was observed; the attempted term itself failed to elaborate.
+
+The original vector and actual checker receipt are intentionally separate: the former records the prior prediction and the latter records an observed execution.
 
 The digest verifies the exact fixture text bytes. Rosetta CIDs must instead be derived from the canonical Tile content by the repository's actual contract. Fixture aliases and text digests must never occupy CID-typed fields.
 
@@ -41,7 +55,7 @@ The Core unit tests in `packages/rosetta-core/src/lib/rosetta-core.spec.ts` exer
 
 ## 3. Contrast matrix
 
-All checker/compiler/assembly outcomes below are expected from the stated language semantics or are explicit research hypotheses; no candidate file was passed to those tools.
+The Lean outcomes are observed in the actual checker receipt. Other compiler, proof-system and assembly outcomes remain expected from their stated semantics or explicit research hypotheses.
 
 | Group | Concrete contrast | What survives; what does not |
 | --- | --- | --- |
@@ -57,18 +71,18 @@ All checker/compiler/assembly outcomes below are expected from the stated langua
 
 ## 4. Smallest discrimination and next gate
 
-The research vectors make the principal distinction inspectable: byte recovery and semantic recoverability are different obligations. Recovering the exact text by its qualified source handle does not imply we can regenerate that text from a target expression. Conversely, losing source wording does not imply loss of the scoped mathematical proposition. The contrast matrix is a fit assessment, not a claim of universal coverage.
+The executed source witness establishes the principal distinction for this fixture: exact source-byte recovery and semantic recoverability are different obligations. Recovering the exact text by its qualified source handle does not imply we can regenerate that text from a target expression. Conversely, losing source wording does not imply loss of the scoped mathematical proposition. The contrast matrix is a fit assessment, not a claim of universal coverage.
 
 The remaining gap is interoperable **assertion-specific correspondence evidence**: source and target manifestations/revisions and offset units; comparison direction and scope, assumptions, relation version, exact fields preserved/lost/unavailable; evidence and authority for the mapping; actual checker attempt separately from appraisal; additive correction/adoption. A qualified crosswalk can compose existing source, Observation, Frame, Conjecture, Evaluation and Relation primitives. The current unconstrained relation label, scalar weight and lineage cannot alone make this full contract recoverable across independent implementations. First co-design a narrow composition with #1778 and #1221, without changing Core or making their drafts normative.
 
-Acceptance for the next implementation slice:
+Acceptance for the protocol-ready implementation slice (the repository-local witness now exercises the constructor, recovery, correction and negative cases; independent adapter admission remains to be proven):
 
 - In an independent local fixture-backed run, construct canonical Source Record and Manifestation tiles from the exact source vector bytes, create source Observations and preserve their CIDs; resolve the explicit span unit (particularly Japanese multibyte text).
 - Derive both candidate Frames for the ambiguous source and produce a distinct correction-linked record; traverse source and derived history after round-trip.
 - Emit candidate mapping records for M1/M5/M10/M12/M15/M16 with explicit direction/scope and loss. Reconstruct the original exact source, independently of the projected representation; reject each adversarial transformation. Assert both occurrence identity and content hash, not just matching strings.
-- Run pinned native checker only on trusted synthetic inputs when available, then preserve exact diagnostic bytes, tool identity/version/imports, exit and evidence. Intentionally undefined C++ execution remains a modeled case. Verify proposed AnTT imports and Rattle literal syntax before representing either as successfully checked. Repeat the identical fixture through independent adapters before claiming interoperability.
+- Preserve the actual pinned Lean checker result and its source-qualified reconstructed trace; execute any additional native checker only on trusted synthetic inputs. Intentionally undefined C++ execution remains a modeled case. Verify proposed AnTT imports and Rattle literal syntax before representing either as successfully checked. Repeat the fixture through independent adapters before claiming interoperability.
 
-**Validation boundary now:** static artifact integrity readback recomputed every one of the 22 source digests and UTF-8 byte spans, resolved all 17 mapping candidates by exact endpoint and digest, and checked correction lineage, unexecuted attempt fields and local links. No formal proof checker, Rosetta canonicalization/adapter, or repo conformance suite was exercised for this research slice. Native/adapter execution and normal repository checks remain review-gate prerequisites, not hidden success claims.
+**Validation:** two separate Node executions produced identical output: 22 source entries, 67 canonical source tiles, 17 research inspection views, separate competing Frames and a correction-linked resolved Frame, five canonical reconstructed checker-event chains and 12 passing assertions. Four positive Lean checks and the incompatible addition diagnostic were observed in the separately recorded native run. Actual Core integrity rejected the stale mutated Observation; freshly rehashed, self-consistent but incorrectly bound source/span records still passed that helper and were rejected by the witness recovery checks. The latter distinguishes content integrity from source-binding and span-unit validation. Independent mapping Profile/adapter comparison and normal repository-conformance checks remain outstanding.
 
 ## 5. Primary donors and consumers
 
