@@ -1,0 +1,768 @@
+{
+  "inspectedSourceBase": "920093cd79647e12d192fbd6667fb8ba79bfb094",
+  "observation": {
+    "cases": [
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "predicate_not_closed",
+          "refs": {
+            "contract": "cidv1-sha256-653b250aaeffb798ee3003d6a675fb76da2af4beb9e951cb11ad7f9beb71af44",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "predicate_not_closed"
+        },
+        "id": "same-missing-OWA"
+      },
+      {
+        "actual": {
+          "answer": "FALSE",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "scoped_closure",
+          "refs": {
+            "contract": "cidv1-sha256-13dccbd94156b6bd0811dfca3f97ada2a97a8a3d04fe0c8bf2ce5183227c80a1",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "FALSE",
+          "reason": "scoped_closure"
+        },
+        "id": "same-missing-CWA"
+      },
+      {
+        "actual": {
+          "answer": "FALSE",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "scoped_closure",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "FALSE",
+          "reason": "scoped_closure"
+        },
+        "id": "same-missing-LCWA"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": null,
+          "reason": "predicate_not_closed",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-f8b8a147b6b65beb881e196ebc515f3ba9f4b1278158b3c57e87661b2618f106",
+            "queryResult": null,
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "predicate_not_closed"
+        },
+        "id": "LCWA-other-predicate"
+      },
+      {
+        "actual": {
+          "answer": "TRUE",
+          "queryObservation": null,
+          "reason": "derived_positive",
+          "refs": {
+            "contract": "cidv1-sha256-653b250aaeffb798ee3003d6a675fb76da2af4beb9e951cb11ad7f9beb71af44",
+            "query": "cidv1-sha256-2796c54d7a4842173be74e773086628f8468439d64e5204a7250ad7ebe537135",
+            "queryResult": null,
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "TRUE",
+          "reason": "derived_positive"
+        },
+        "id": "derived-positive"
+      },
+      {
+        "actual": {
+          "answer": "FALSE",
+          "queryObservation": null,
+          "reason": "explicit_negative",
+          "refs": {
+            "contract": "cidv1-sha256-653b250aaeffb798ee3003d6a675fb76da2af4beb9e951cb11ad7f9beb71af44",
+            "query": "cidv1-sha256-a1ef45bd53caba2ebec6bcb22222d415ae735fd82c34a0ffaa352b5d746f0c1c",
+            "queryResult": null,
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "FALSE",
+          "reason": "explicit_negative"
+        },
+        "id": "explicit-negative"
+      },
+      {
+        "actual": {
+          "answer": "TRUE",
+          "queryObservation": null,
+          "reason": "asserted_positive",
+          "refs": {
+            "contract": "cidv1-sha256-653b250aaeffb798ee3003d6a675fb76da2af4beb9e951cb11ad7f9beb71af44",
+            "query": "cidv1-sha256-699d3796eb234c0aa1d5858e1c50b7fb7008e657c00e1a2cde51f38a2de34c62",
+            "queryResult": null,
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "TRUE",
+          "reason": "asserted_positive"
+        },
+        "id": "asserted-positive"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "contract_missing",
+          "refs": {
+            "contract": null,
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "contract_missing"
+        },
+        "id": "exhausted-query-without-closure"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "NOT_ESTABLISHED",
+          "reason": "query_coverage_unestablished",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:dde67c42d49cc9cbb2bafee41abc6b9f91011e683a40900e20614afb7803ff6a",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "query_coverage_unestablished"
+        },
+        "id": "partial-query"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "contract_scope_mismatch",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:bcb73a35b59b4fb3d98bb2a40308ea92065724cb9000c4ea75308f0bf139f202",
+            "source": "cidv1-sha256-fd6b488d3496b6ffb2e09170d79c55a5cc726d411190ce1964d1a3e1309b1455"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "contract_scope_mismatch"
+        },
+        "id": "other-source-cannot-inherit"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": null,
+          "reason": "contract_scope_mismatch",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": null,
+            "source": "cidv1-sha256-fc89b5f60d724da5f597670519df6364f49ee43eb37c929b09af1e47dc846941"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "contract_scope_mismatch"
+        },
+        "id": "same-source-new-revision-cannot-inherit"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "query_scope_mismatch",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:bcb73a35b59b4fb3d98bb2a40308ea92065724cb9000c4ea75308f0bf139f202",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "query_scope_mismatch"
+        },
+        "id": "wrong-query-source"
+      },
+      {
+        "actual": {
+          "answer": "FALSE",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "scoped_closure",
+          "refs": {
+            "contract": "cidv1-sha256-715cdf4b6565c1974961b482881c1af9d58d03726e9ecd8eac23be1a5c39b35c",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "FALSE",
+          "reason": "scoped_closure"
+        },
+        "id": "narrowing-retains-target"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "predicate_not_closed",
+          "refs": {
+            "contract": "cidv1-sha256-391c5dff83238426c3eae5c7655e36100e79518751e9530aa7389b144f3054bd",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "predicate_not_closed"
+        },
+        "id": "narrowing-reopens-target"
+      },
+      {
+        "actual": {
+          "answer": "REFUSED",
+          "queryObservation": null,
+          "reason": "contradictory_evidence",
+          "refs": {
+            "contract": "cidv1-sha256-3d6227608554ef9029ef4442f157c567f55fba7036db403f9cf01ecf72886553",
+            "query": "cidv1-sha256-2796c54d7a4842173be74e773086628f8468439d64e5204a7250ad7ebe537135",
+            "queryResult": null,
+            "source": "cidv1-sha256-67832d923d56d9636fcf436267e1d324b430fb046a54b74cdcbff28e67577984"
+          }
+        },
+        "expected": {
+          "answer": "REFUSED",
+          "reason": "contradictory_evidence"
+        },
+        "id": "contradiction-after-chaining"
+      },
+      {
+        "actual": {
+          "answer": "REFUSED",
+          "queryObservation": null,
+          "reason": "unsupported_fixture",
+          "refs": {
+            "contract": "cidv1-sha256-55c4d53e4aa3304b132852aaef7ff143176b1d04b6fc6f60a7c9603bf6f4f2c1",
+            "query": "cidv1-sha256-2796c54d7a4842173be74e773086628f8468439d64e5204a7250ad7ebe537135",
+            "queryResult": null,
+            "source": "cidv1-sha256-7774c5c032719a476bc51fc57e8c018235d637596d6f8ba15ac0068ae459f18d"
+          }
+        },
+        "expected": {
+          "answer": "REFUSED",
+          "reason": "unsupported_fixture"
+        },
+        "id": "unsupported-rule"
+      },
+      {
+        "actual": {
+          "answer": "UNKNOWN",
+          "queryObservation": null,
+          "reason": "source_missing",
+          "refs": {
+            "contract": null,
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": null,
+            "source": null
+          }
+        },
+        "expected": {
+          "answer": "UNKNOWN",
+          "reason": "source_missing"
+        },
+        "id": "missing-source"
+      },
+      {
+        "actual": {
+          "answer": "REFUSED",
+          "queryObservation": "OBSERVED_EMPTY_COMPLETE",
+          "reason": "contract_invalid",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "REFUSED",
+          "reason": "contract_invalid"
+        },
+        "id": "changed-contract-body"
+      },
+      {
+        "actual": {
+          "answer": "REFUSED",
+          "queryObservation": null,
+          "reason": "source_digest_mismatch",
+          "refs": {
+            "contract": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+            "query": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+            "queryResult": null,
+            "source": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+          }
+        },
+        "expected": {
+          "answer": "REFUSED",
+          "reason": "source_digest_mismatch"
+        },
+        "id": "changed-source-body"
+      }
+    ],
+    "contracts": [
+      {
+        "cid": "cidv1-sha256-653b250aaeffb798ee3003d6a675fb76da2af4beb9e951cb11ad7f9beb71af44",
+        "completePredicates": [],
+        "evidenceRef": "fixture:asserted-completeness-not-ratified",
+        "mode": "OWA",
+        "priorContractCid": null,
+        "source": {
+          "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+          "ref": "fixture:greenhouse",
+          "version": "v1"
+        }
+      },
+      {
+        "cid": "cidv1-sha256-13dccbd94156b6bd0811dfca3f97ada2a97a8a3d04fe0c8bf2ce5183227c80a1",
+        "completePredicates": [],
+        "evidenceRef": "fixture:asserted-completeness-not-ratified",
+        "mode": "CWA",
+        "priorContractCid": null,
+        "source": {
+          "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+          "ref": "fixture:greenhouse",
+          "version": "v1"
+        }
+      },
+      {
+        "cid": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+        "completePredicates": [
+          "wet",
+          "cold"
+        ],
+        "evidenceRef": "fixture:asserted-completeness-not-ratified",
+        "mode": "LCWA",
+        "priorContractCid": null,
+        "source": {
+          "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+          "ref": "fixture:greenhouse",
+          "version": "v1"
+        }
+      },
+      {
+        "cid": "cidv1-sha256-715cdf4b6565c1974961b482881c1af9d58d03726e9ecd8eac23be1a5c39b35c",
+        "completePredicates": [
+          "wet"
+        ],
+        "evidenceRef": "fixture:asserted-completeness-not-ratified",
+        "mode": "LCWA",
+        "priorContractCid": "cidv1-sha256-5bdf680a96da3f32abd539e60736cc035e88101e0b4b414347aa756f5b76fee3",
+        "source": {
+          "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+          "ref": "fixture:greenhouse",
+          "version": "v1"
+        }
+      },
+      {
+        "cid": "cidv1-sha256-391c5dff83238426c3eae5c7655e36100e79518751e9530aa7389b144f3054bd",
+        "completePredicates": [
+          "cold"
+        ],
+        "evidenceRef": "fixture:asserted-completeness-not-ratified",
+        "mode": "LCWA",
+        "priorContractCid": "cidv1-sha256-715cdf4b6565c1974961b482881c1af9d58d03726e9ecd8eac23be1a5c39b35c",
+        "source": {
+          "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+          "ref": "fixture:greenhouse",
+          "version": "v1"
+        }
+      }
+    ],
+    "immutableOldContractReplay": true,
+    "queryEvidence": [
+      {
+        "admittedUniverseRef": "fixture:bounded-admitted-universe",
+        "authority": {
+          "admissionRef": "fixture:unratified-admission",
+          "callerRef": "fixture:caller",
+          "policyRef": "fixture:policy",
+          "purposeRef": "fixture:lookup",
+          "scopeRef": "fixture:scope"
+        },
+        "bounds": {
+          "bytes": 1000,
+          "results": 10,
+          "tokens": null,
+          "traversals": 100
+        },
+        "candidates": [],
+        "continuation": null,
+        "coverage": "COMPLETE",
+        "currentness": "CURRENT_FOR_DECLARED_FRONTIER",
+        "domainProfileRef": "fixture:source-closure",
+        "invalidationRefs": [],
+        "observed": {
+          "bytes": 0,
+          "results": 0,
+          "tokens": null,
+          "traversals": 1
+        },
+        "ordering": {
+          "basisRef": "fixture:order",
+          "direction": "ASC",
+          "tieBreak": "CANDIDATE_REF_LEXICAL_ASC"
+        },
+        "profile": {
+          "id": "query.result.v1",
+          "version": "1.0.0"
+        },
+        "provenanceRefs": [
+          "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+        ],
+        "queryRef": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+        "receiptRefs": [],
+        "recordId": "sha256:7734a375bce8c6517379446649c1a78f6ef427c65d4f7f9a791bf45f2325fb50",
+        "replayRef": null,
+        "source": {
+          "frontierRef": "fixture:frontier",
+          "identity": {
+            "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+            "ref": "fixture:greenhouse",
+            "version": "v1"
+          },
+          "materializationRef": "fixture:view"
+        },
+        "supersedesRefs": [],
+        "termination": "EXHAUSTED"
+      },
+      {
+        "admittedUniverseRef": "fixture:bounded-admitted-universe",
+        "authority": {
+          "admissionRef": "fixture:unratified-admission",
+          "callerRef": "fixture:caller",
+          "policyRef": "fixture:policy",
+          "purposeRef": "fixture:lookup",
+          "scopeRef": "fixture:scope"
+        },
+        "bounds": {
+          "bytes": 1000,
+          "results": 10,
+          "tokens": null,
+          "traversals": 100
+        },
+        "candidates": [],
+        "continuation": null,
+        "coverage": "PARTIAL",
+        "currentness": "CURRENT_FOR_DECLARED_FRONTIER",
+        "domainProfileRef": "fixture:source-closure",
+        "invalidationRefs": [],
+        "observed": {
+          "bytes": 0,
+          "results": 0,
+          "tokens": null,
+          "traversals": 1
+        },
+        "ordering": {
+          "basisRef": "fixture:order",
+          "direction": "ASC",
+          "tieBreak": "CANDIDATE_REF_LEXICAL_ASC"
+        },
+        "profile": {
+          "id": "query.result.v1",
+          "version": "1.0.0"
+        },
+        "provenanceRefs": [
+          "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f"
+        ],
+        "queryRef": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+        "receiptRefs": [],
+        "recordId": "sha256:dde67c42d49cc9cbb2bafee41abc6b9f91011e683a40900e20614afb7803ff6a",
+        "replayRef": null,
+        "source": {
+          "frontierRef": "fixture:frontier",
+          "identity": {
+            "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+            "ref": "fixture:greenhouse",
+            "version": "v1"
+          },
+          "materializationRef": "fixture:view"
+        },
+        "supersedesRefs": [],
+        "termination": "RESULT_LIMIT"
+      },
+      {
+        "admittedUniverseRef": "fixture:bounded-admitted-universe",
+        "authority": {
+          "admissionRef": "fixture:unratified-admission",
+          "callerRef": "fixture:caller",
+          "policyRef": "fixture:policy",
+          "purposeRef": "fixture:lookup",
+          "scopeRef": "fixture:scope"
+        },
+        "bounds": {
+          "bytes": 1000,
+          "results": 10,
+          "tokens": null,
+          "traversals": 100
+        },
+        "candidates": [],
+        "continuation": null,
+        "coverage": "COMPLETE",
+        "currentness": "CURRENT_FOR_DECLARED_FRONTIER",
+        "domainProfileRef": "fixture:source-closure",
+        "invalidationRefs": [],
+        "observed": {
+          "bytes": 0,
+          "results": 0,
+          "tokens": null,
+          "traversals": 1
+        },
+        "ordering": {
+          "basisRef": "fixture:order",
+          "direction": "ASC",
+          "tieBreak": "CANDIDATE_REF_LEXICAL_ASC"
+        },
+        "profile": {
+          "id": "query.result.v1",
+          "version": "1.0.0"
+        },
+        "provenanceRefs": [
+          "cidv1-sha256-fd6b488d3496b6ffb2e09170d79c55a5cc726d411190ce1964d1a3e1309b1455"
+        ],
+        "queryRef": "cidv1-sha256-2c811ed20c9a5836f24dba4bf2f3019f996344cd7bdd7010e567dcb62d75ac65",
+        "receiptRefs": [],
+        "recordId": "sha256:bcb73a35b59b4fb3d98bb2a40308ea92065724cb9000c4ea75308f0bf139f202",
+        "replayRef": null,
+        "source": {
+          "frontierRef": "fixture:frontier",
+          "identity": {
+            "cid": "cidv1-sha256-fd6b488d3496b6ffb2e09170d79c55a5cc726d411190ce1964d1a3e1309b1455",
+            "ref": "fixture:field-notes",
+            "version": "v1"
+          },
+          "materializationRef": "fixture:view"
+        },
+        "supersedesRefs": [],
+        "termination": "EXHAUSTED"
+      }
+    ],
+    "repeatEqual": true,
+    "scope": "clean-room finite ground fixture, no native dataset or adopted Profile",
+    "sources": [
+      {
+        "cid": "cidv1-sha256-f7be9151cec45fbf47fc903bc9497f1021810553e090a7eb5097a28ec841cb0f",
+        "facts": [
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "awake"
+            },
+            "polarity": "positive"
+          },
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "cold"
+            },
+            "polarity": "negative"
+          }
+        ],
+        "ref": "fixture:greenhouse",
+        "rules": [
+          {
+            "ifAll": [
+              {
+                "individual": "fern",
+                "predicate": "awake"
+              }
+            ],
+            "kind": "ground-positive-horn",
+            "then": {
+              "individual": "fern",
+              "predicate": "lit"
+            }
+          }
+        ],
+        "version": "v1"
+      },
+      {
+        "cid": "cidv1-sha256-fd6b488d3496b6ffb2e09170d79c55a5cc726d411190ce1964d1a3e1309b1455",
+        "facts": [
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "awake"
+            },
+            "polarity": "positive"
+          }
+        ],
+        "ref": "fixture:field-notes",
+        "rules": [
+          {
+            "ifAll": [
+              {
+                "individual": "fern",
+                "predicate": "awake"
+              }
+            ],
+            "kind": "ground-positive-horn",
+            "then": {
+              "individual": "fern",
+              "predicate": "lit"
+            }
+          }
+        ],
+        "version": "v1"
+      },
+      {
+        "cid": "cidv1-sha256-fc89b5f60d724da5f597670519df6364f49ee43eb37c929b09af1e47dc846941",
+        "facts": [
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "awake"
+            },
+            "polarity": "positive"
+          },
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "cold"
+            },
+            "polarity": "negative"
+          },
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "wet"
+            },
+            "polarity": "positive"
+          }
+        ],
+        "ref": "fixture:greenhouse",
+        "rules": [
+          {
+            "ifAll": [
+              {
+                "individual": "fern",
+                "predicate": "awake"
+              }
+            ],
+            "kind": "ground-positive-horn",
+            "then": {
+              "individual": "fern",
+              "predicate": "lit"
+            }
+          }
+        ],
+        "version": "v2"
+      },
+      {
+        "cid": "cidv1-sha256-67832d923d56d9636fcf436267e1d324b430fb046a54b74cdcbff28e67577984",
+        "facts": [
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "awake"
+            },
+            "polarity": "positive"
+          },
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "lit"
+            },
+            "polarity": "negative"
+          }
+        ],
+        "ref": "fixture:greenhouse",
+        "rules": [
+          {
+            "ifAll": [
+              {
+                "individual": "fern",
+                "predicate": "awake"
+              }
+            ],
+            "kind": "ground-positive-horn",
+            "then": {
+              "individual": "fern",
+              "predicate": "lit"
+            }
+          }
+        ],
+        "version": "conflict"
+      },
+      {
+        "cid": "cidv1-sha256-7774c5c032719a476bc51fc57e8c018235d637596d6f8ba15ac0068ae459f18d",
+        "facts": [
+          {
+            "atom": {
+              "individual": "fern",
+              "predicate": "awake"
+            },
+            "polarity": "positive"
+          }
+        ],
+        "ref": "fixture:greenhouse",
+        "rules": [
+          {
+            "ifAll": [
+              {
+                "individual": "fern",
+                "predicate": "awake"
+              }
+            ],
+            "kind": "negation-as-failure",
+            "then": {
+              "individual": "fern",
+              "predicate": "lit"
+            }
+          }
+        ],
+        "version": "unsupported"
+      }
+    ]
+  },
+  "runtime": {
+    "jiti": "2.4.2",
+    "node": "24.14.1"
+  },
+  "witnessSha256": "2112b24c3a3c311cacd6cb069da04f1edfe91e6da52a1c2b49dbf4e3a337dc75"
+}
