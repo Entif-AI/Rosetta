@@ -127,7 +127,7 @@ node apps/rosetta-cli/dist/main.js inspect bootstrap-gate --scenario=pass
 node apps/rosetta-cli/dist/main.js tamper
 ```
 
-The `tamper` command changes only cloned in-memory fixture artifacts. It passes when Rosetta detects both a signature-to-CID binding mismatch and a missing receipt-bundle closure member.
+The `tamper` command changes only cloned in-memory fixture artifacts. It passes when Rosetta detects both a signature-to-CID binding mismatch and a missing receipt-bundle closure member. See the [bootstrap receipt-law proof](docs/spec/BOOTSTRAP_RECEIPT_LAW.md) for the separate step, closure and final gate outcomes; local missing-receipt and missing-closure-artifact fixtures require a blocked gate.
 
 Machine-readable variants are available for scripting and notebooks:
 
@@ -191,8 +191,8 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
   Current services, packages, and roles.
 - `docs/governance/UPSTREAM_AND_BACKUP_PLAN.md`
   Upstream authority posture and backup expectations.
-- `docs/backlog/BOOTSTRAP_EXECUTION_TRACK.md`
-  Current bootstrap delivery sequence and proof path.
+- [Bootstrap receipt law and guarded proof](docs/spec/BOOTSTRAP_RECEIPT_LAW.md)
+  Required receipt and closure evidence, exact guarded proof steps, failure reasons and replay commands.
 - `docs/packs/PACK_SUITE_INDEX.md`
   Pack inventory.
 - [Pack dependency-graph validation](docs/packs/PACK_DEPENDENCY_GRAPH.md)
