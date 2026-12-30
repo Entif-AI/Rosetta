@@ -187,6 +187,8 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
   Current bootstrap delivery sequence and proof path.
 - `docs/packs/PACK_SUITE_INDEX.md`
   Pack inventory.
+- [Pack dependency-graph validation](docs/packs/PACK_DEPENDENCY_GRAPH.md)
+  Run the local Pack graph checks and repair reported dependency paths.
 - `docs/handoffs/2026-04-13-bootstrap-handoff.md`
   Historical bootstrap handoff record.
 - `docs/handoffs/CURRENT_HANDOFF.md`
