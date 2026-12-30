@@ -8,24 +8,25 @@ Current PR at time of update: pending publication
 
 ## Purpose
 
-This file is the first document a fresh Codex session should read after `README.md`. It exists to reduce rediscovery cost when usage caps, accounts, machines, or sessions change.
+After `README.md`, read the current [architecture and implementation-status placard](../ARCHITECTURE.md), then this handoff. The branch, issue and intake history below records the handoff’s original May 2026 campaign; verify current branch, issue and available commands before resuming. It exists to reduce rediscovery cost when usage caps, accounts, machines, or sessions change.
 
 Update this file whenever a branch reaches a stable state, especially before pushing a PR update or handing work to another session.
 
 ## Resume Protocol
 
 1. Read `README.md`.
-2. Read this file.
-3. Check the active branch and worktree:
+2. Read [architecture and implementation status](../ARCHITECTURE.md).
+3. Read this file.
+4. Check the active branch and worktree:
    - `git status --short --branch`
    - `git log --oneline --decorate -8`
-4. If continuing merged work, sync `main` first:
+5. If continuing merged work, sync `main` first:
    - `git switch main`
    - `git fetch origin`
    - `git pull --ff-only origin main`
-5. Read the current issue/PR being worked.
-6. Run the narrowest validation that matches the changed surface.
-7. Before commit or merge, update this handoff and run `pnpm run docs:intake` if docs changed.
+6. Read the current issue/PR being worked.
+7. Run the narrowest validation that matches the changed surface.
+8. Before commit or merge, update this handoff as applicable and run the current `pnpm run docs:registry:check`, `pnpm run governance:authority`, and `pnpm run governance:semantic` checks for documentation changes.
 
 ## Branch And PR Practice
 
@@ -50,9 +51,11 @@ Update this file whenever a branch reaches a stable state, especially before pus
   - known warnings or deferred risks
 - After merge, close completed issues and update `docs/intake/github-issue-ledger.json` when issue states or URLs change.
 
-## Documentation Intake Protocol
+## Historical Documentation Intake Protocol
 
-The docs corpus is indexed by:
+At the original May 2026 handoff the docs corpus was indexed by the following pipeline. `docs:intake` and the `docs/intake` ledger paths are absent from the current tree; consult README and live `package.json` for present verification commands. This is historical context, not a current invocation instruction.
+
+The historical docs corpus was indexed by:
 
 - `pnpm run docs:intake`
 - `tools/doc-intake/build-doc-intake.mjs`
