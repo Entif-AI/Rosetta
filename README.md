@@ -176,6 +176,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 
 ## Repository Guide
 
+- [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
 - [Architecture and implementation status](docs/ARCHITECTURE.md)
   Brief layer map, current execution model, and explicit implemented / modeled / fixture-backed / deferred status.
 - `docs/governance/Genesis.md`

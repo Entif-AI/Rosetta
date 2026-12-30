@@ -1,0 +1,40 @@
+{
+  "name": "bootstrap-conformance",
+  "root": "tools/bootstrap-conformance",
+  "projectType": "library",
+  "tags": ["tooling", "validation"],
+  "implicitDependencies": [
+    "rosetta-schemas",
+    "ingress-refinery",
+    "pack-conformance"
+  ],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": ".",
+        "command": "vitest run tools/bootstrap-conformance/report.spec.mjs"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*",
+        "{workspaceRoot}/packages/**/*",
+        "{workspaceRoot}/tools/pack-conformance/**/*",
+        "{workspaceRoot}/packs/**/*",
+        "{workspaceRoot}/docs/**/*",
+        "{workspaceRoot}/vitest.config.ts",
+        "{workspaceRoot}/pnpm-lock.yaml"
+      ],
+      "outputs": []
+    },
+    "report": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": ".",
+        "command": "node tools/bootstrap-conformance/report.mjs"
+      },
+      "cache": false,
+      "outputs": []
+    }
+  }
+}
