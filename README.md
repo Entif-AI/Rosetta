@@ -216,7 +216,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-cid`
   Content hashing and CID string helpers.
 - `packages/rosetta-core`
-  Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934.
+  Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934. See also [candidate nonReplayable Conjecture justification](docs/spec/NONREPLAYABLE_CONJECTURE_CONTRACT.md) and scoped audit-fallback witness for #563.
 - `packages/rosetta-schemas`
   Lightweight payload validation and conformance bundle emission. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`

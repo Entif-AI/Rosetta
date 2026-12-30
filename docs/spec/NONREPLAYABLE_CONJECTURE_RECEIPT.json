@@ -1,0 +1,555 @@
+{
+  "inspectedSourceBase": "1712c78b3011d9643c453c3edfbfc43d4ff5f3f2",
+  "observation": {
+    "actualCore": {
+      "bareFlagIntegrityVerified": true,
+      "justificationAbsent": true,
+      "laterCID": "cidv1-sha256-628396169602d56b950bf536603f84f9bc0697e574a4078e70f09481d8175a36",
+      "laterId": "conj.2e96ffd92446",
+      "originalCID": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+      "originalId": "conj.2e96ffd92446",
+      "replayableCID": "cidv1-sha256-2e4f4fefe4541269d81feb02664183400b258bec7bd121dd9a6e09a331d93683"
+    },
+    "cases": [
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-a0f313c6844db3e379b996f3fe04f7a1ba53ec8ef4e080665601efe608f2f08e",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "expected": {
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "id": "external_model_dependency"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-5cf779d3c27f2bade068b27c2cd692b7a484a1763bda97ae5d9d015028f78afd",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-5efbb1ab252c3e44bd68d26c3bd9962abc76a5083fda65e006c1024bc44ffbe2",
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "expected": {
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "id": "randomized_sampler"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-67943ee2887e8731e980e0c650c7bafc047abcb4710620ea4c052451f244cd6b",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-2dde2b40f0eb2e3573dac78b80759173c347fab02b58e3b120a2592d31e969cc",
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "expected": {
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "id": "missing_reproducible_environment"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-3080151c9643629299c467b3a2b50c7ce1b1207a11aac2226c7516eed9fe02c4",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-315a5143b87538dc44c77f7828303093c7869654692828d686bd820fba43a8dd",
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "expected": {
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "unknown"
+        },
+        "id": "unavailable_transient_context"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-fa30215134a8c01ce93bcb2ad429b270e0b0b0d6e9ca78c7e2c43ce2182c7eaa",
+          "independentCheckCid": "cidv1-sha256-e0b0ff2ec6c5030b2986cc5cfda38a42bc82efd0a6f08591e8f8a0cdb6f73f89",
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "partial"
+        },
+        "expected": {
+          "outcome": "AUDIT_FALLBACK",
+          "reason": "partial"
+        },
+        "id": "bounded-independent-partial"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "HISTORICAL_ONLY",
+          "reason": "no_material_audit_dependency"
+        },
+        "expected": {
+          "outcome": "HISTORICAL_ONLY",
+          "reason": "no_material_audit_dependency"
+        },
+        "id": "history-without-material-dependency"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": null,
+          "outcome": "REFUSED",
+          "reason": "justification_missing_or_invalid"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "justification_missing_or_invalid"
+        },
+        "id": "bare-boolean-core-integrity-not-admission"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-70dac78a52afc1df822654052fe679dcb15285e7c89ed24084bc9ad65ef78153",
+          "outcome": "REFUSED",
+          "reason": "snapshot_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "snapshot_binding"
+        },
+        "id": "wrong-source-snapshot"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-a9d031155aeb4f530905446a009cb672cdc6f33ce9aafb30deb2dd70dfae5cf7",
+          "outcome": "REFUSED",
+          "reason": "snapshot_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "snapshot_binding"
+        },
+        "id": "missing-snapshot"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-874a5cc43b43c44e4879aa53d6b93a975ce8cc2500ae8534be0c33b5c751a7f5",
+          "outcome": "REFUSED",
+          "reason": "reason_invalid"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "reason_invalid"
+        },
+        "id": "runtime-gap-alone"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b73baa89b730ff42382cbb4a632646a45ab12fbc662097e23e02ddfd63f333d1",
+          "outcome": "REFUSED",
+          "reason": "reason_invalid"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "reason_invalid"
+        },
+        "id": "missing-method-version"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-9def0db941033468784210166b2440abf5289ebd1a76b85dbcacc72bb5972cb5",
+          "outcome": "REFUSED",
+          "reason": "dependency_evidence_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "dependency_evidence_binding"
+        },
+        "id": "wrong-dependency-evidence"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "justification_missing_or_invalid"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "justification_missing_or_invalid"
+        },
+        "id": "changed-justification-bytes"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "direct_audit_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "direct_audit_binding"
+        },
+        "id": "missing-fallback"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-7c3fad19576f55244371ea73edc421d74703fb9abe48ecbda47e565be5bde284",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "direct_audit_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "direct_audit_binding"
+        },
+        "id": "wrong-original-direct-link"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-f522123b59205a5eb5034a634b66c76db12cf554527cda1d54836ae68e6c1abd",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "fallback_verdict"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "fallback_verdict"
+        },
+        "id": "unsupported-full-pass"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": "cidv1-sha256-89f5451b196c55b01edb2e52dc6f265ad3b7de551c181af7bceed8f174f57a6d",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "independent_partial_evidence_required"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "independent_partial_evidence_required"
+        },
+        "id": "partial-without-independent-check"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-628396169602d56b950bf536603f84f9bc0697e574a4078e70f09481d8175a36",
+          "evaluationCid": "cidv1-sha256-a0f313c6844db3e379b996f3fe04f7a1ba53ec8ef4e080665601efe608f2f08e",
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "conjecture_binding"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "conjecture_binding"
+        },
+        "id": "old-justification-cannot-bind-new-revision"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-2e4f4fefe4541269d81feb02664183400b258bec7bd121dd9a6e09a331d93683",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "not_nonreplayable"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "not_nonreplayable"
+        },
+        "id": "replayable-is-distinct"
+      },
+      {
+        "actual": {
+          "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+          "evaluationCid": null,
+          "independentCheckCid": null,
+          "justificationCid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+          "outcome": "REFUSED",
+          "reason": "conjecture_integrity"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "conjecture_integrity"
+        },
+        "id": "tampered-conjecture"
+      }
+    ],
+    "dependency": {
+      "cid": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+      "evidenceRef": "fixture:dependency-check",
+      "kind": "fixture:dependency-observation",
+      "method": "fixture:model-interpretation",
+      "methodVersion": "fixture:v1",
+      "observedAvailable": [
+        "input_snapshot",
+        "method_version"
+      ]
+    },
+    "evidence": {
+      "cid": "cidv1-sha256-8ce5ea53838e409e618b2baaca0e5d4a61c55742d77dcb459c0cbd93674b5643",
+      "dependencyCid": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+      "kind": "fixture:unavailability-observation",
+      "missingComponents": [
+        "exact_model_revision_bytes",
+        "sampler_entropy_state",
+        "environment_lock",
+        "transient_context"
+      ],
+      "reason": "observed unavailable synthetic inputs"
+    },
+    "historicalOriginalPreserved": true,
+    "independentCheck": {
+      "canonical": "{\"kind\":\"rosetta.evaluation\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"],\"payload\":{\"evaluationId\":\"evaluation.ff5de25b06df\",\"summary\":\"Independent fixture check of source-text existence only\",\"verdict\":\"pass\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-e0b0ff2ec6c5030b2986cc5cfda38a42bc82efd0a6f08591e8f8a0cdb6f73f89",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.evaluation",
+      "pack": "rosetta.core",
+      "parents": [
+        "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      ],
+      "payload": {
+        "evaluationId": "evaluation.ff5de25b06df",
+        "summary": "Independent fixture check of source-text existence only",
+        "verdict": "pass"
+      },
+      "version": "0.1.0"
+    },
+    "justifications": [
+      {
+        "cid": "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+        "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+        "dependencyRef": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+        "explanation": "Exact reproducibility input unavailable in synthetic fixture",
+        "inputSnapshotCid": "cidv1-sha256-6954d58a44bf4e103b486be55a3345e5da10d156cb52918371b1f0033cb7876a",
+        "method": "fixture:model-interpretation",
+        "methodVersion": "fixture:v1",
+        "missingComponent": "exact_model_revision_bytes",
+        "reasonClass": "external_model_dependency",
+        "scope": "fixture:563-candidate",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+        "unavailabilityEvidenceRef": "cidv1-sha256-8ce5ea53838e409e618b2baaca0e5d4a61c55742d77dcb459c0cbd93674b5643"
+      },
+      {
+        "cid": "cidv1-sha256-5efbb1ab252c3e44bd68d26c3bd9962abc76a5083fda65e006c1024bc44ffbe2",
+        "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+        "dependencyRef": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+        "explanation": "Exact reproducibility input unavailable in synthetic fixture",
+        "inputSnapshotCid": "cidv1-sha256-6954d58a44bf4e103b486be55a3345e5da10d156cb52918371b1f0033cb7876a",
+        "method": "fixture:model-interpretation",
+        "methodVersion": "fixture:v1",
+        "missingComponent": "sampler_entropy_state",
+        "reasonClass": "randomized_sampler",
+        "scope": "fixture:563-candidate",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+        "unavailabilityEvidenceRef": "cidv1-sha256-8ce5ea53838e409e618b2baaca0e5d4a61c55742d77dcb459c0cbd93674b5643"
+      },
+      {
+        "cid": "cidv1-sha256-2dde2b40f0eb2e3573dac78b80759173c347fab02b58e3b120a2592d31e969cc",
+        "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+        "dependencyRef": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+        "explanation": "Exact reproducibility input unavailable in synthetic fixture",
+        "inputSnapshotCid": "cidv1-sha256-6954d58a44bf4e103b486be55a3345e5da10d156cb52918371b1f0033cb7876a",
+        "method": "fixture:model-interpretation",
+        "methodVersion": "fixture:v1",
+        "missingComponent": "environment_lock",
+        "reasonClass": "missing_reproducible_environment",
+        "scope": "fixture:563-candidate",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+        "unavailabilityEvidenceRef": "cidv1-sha256-8ce5ea53838e409e618b2baaca0e5d4a61c55742d77dcb459c0cbd93674b5643"
+      },
+      {
+        "cid": "cidv1-sha256-315a5143b87538dc44c77f7828303093c7869654692828d686bd820fba43a8dd",
+        "conjectureCid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+        "dependencyRef": "cidv1-sha256-01552de8e11ba9aae56aa493c63b0263499b6ec039eac1c8c8fec2c041865862",
+        "explanation": "Exact reproducibility input unavailable in synthetic fixture",
+        "inputSnapshotCid": "cidv1-sha256-6954d58a44bf4e103b486be55a3345e5da10d156cb52918371b1f0033cb7876a",
+        "method": "fixture:model-interpretation",
+        "methodVersion": "fixture:v1",
+        "missingComponent": "transient_context",
+        "reasonClass": "unavailable_transient_context",
+        "scope": "fixture:563-candidate",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+        "unavailabilityEvidenceRef": "cidv1-sha256-8ce5ea53838e409e618b2baaca0e5d4a61c55742d77dcb459c0cbd93674b5643"
+      }
+    ],
+    "later": {
+      "canonical": "{\"kind\":\"rosetta.conjecture\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\",\"cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47\"],\"payload\":{\"conjectureId\":\"conj.2e96ffd92446\",\"layer\":\"L2_lexeme_concept\",\"method\":\"fixture:model-interpretation\",\"nonReplayable\":true,\"options\":[{\"evidence\":\"fixture:context-a\",\"targetCid\":\"cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3\",\"weight\":0.45},{\"evidence\":\"fixture:context-b\",\"targetCid\":\"cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db\",\"weight\":0.55}],\"selectedCid\":\"cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db\",\"sourceCid\":\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-628396169602d56b950bf536603f84f9bc0697e574a4078e70f09481d8175a36",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.conjecture",
+      "pack": "rosetta.core",
+      "parents": [
+        "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+        "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47"
+      ],
+      "payload": {
+        "conjectureId": "conj.2e96ffd92446",
+        "layer": "L2_lexeme_concept",
+        "method": "fixture:model-interpretation",
+        "nonReplayable": true,
+        "options": [
+          {
+            "evidence": "fixture:context-a",
+            "targetCid": "cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3",
+            "weight": 0.45
+          },
+          {
+            "evidence": "fixture:context-b",
+            "targetCid": "cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db",
+            "weight": 0.55
+          }
+        ],
+        "selectedCid": "cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      },
+      "version": "0.1.0"
+    },
+    "original": {
+      "canonical": "{\"kind\":\"rosetta.conjecture\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"],\"payload\":{\"conjectureId\":\"conj.2e96ffd92446\",\"layer\":\"L2_lexeme_concept\",\"method\":\"fixture:model-interpretation\",\"nonReplayable\":true,\"options\":[{\"evidence\":\"fixture:context-a\",\"targetCid\":\"cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3\",\"weight\":0.6},{\"evidence\":\"fixture:context-b\",\"targetCid\":\"cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db\",\"weight\":0.4}],\"selectedCid\":\"cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3\",\"sourceCid\":\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.conjecture",
+      "pack": "rosetta.core",
+      "parents": [
+        "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      ],
+      "payload": {
+        "conjectureId": "conj.2e96ffd92446",
+        "layer": "L2_lexeme_concept",
+        "method": "fixture:model-interpretation",
+        "nonReplayable": true,
+        "options": [
+          {
+            "evidence": "fixture:context-a",
+            "targetCid": "cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3",
+            "weight": 0.6
+          },
+          {
+            "evidence": "fixture:context-b",
+            "targetCid": "cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db",
+            "weight": 0.4
+          }
+        ],
+        "selectedCid": "cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      },
+      "version": "0.1.0"
+    },
+    "partialEvaluation": {
+      "canonical": "{\"kind\":\"rosetta.evaluation\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab\",\"cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47\",\"cidv1-sha256-e0b0ff2ec6c5030b2986cc5cfda38a42bc82efd0a6f08591e8f8a0cdb6f73f89\"],\"payload\":{\"evaluationId\":\"evaluation.47d0549b34a5\",\"summary\":\"Fixture audit of replayability, not semantic correctness\",\"verdict\":\"partial\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-fa30215134a8c01ce93bcb2ad429b270e0b0b0d6e9ca78c7e2c43ce2182c7eaa",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.evaluation",
+      "pack": "rosetta.core",
+      "parents": [
+        "cidv1-sha256-b981f103ff6be7c599e7a7c64ea70444a7c1ac446610f75a8f889721be67a8ab",
+        "cidv1-sha256-d432418b3aafd877d43a2db5d913989c9da9de22ecdca5bc8bf9776ee8883e47",
+        "cidv1-sha256-e0b0ff2ec6c5030b2986cc5cfda38a42bc82efd0a6f08591e8f8a0cdb6f73f89"
+      ],
+      "payload": {
+        "evaluationId": "evaluation.47d0549b34a5",
+        "summary": "Fixture audit of replayability, not semantic correctness",
+        "verdict": "partial"
+      },
+      "version": "0.1.0"
+    },
+    "repeatEqual": true,
+    "replayable": {
+      "canonical": "{\"kind\":\"rosetta.conjecture\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"],\"payload\":{\"conjectureId\":\"conj.2e96ffd92446\",\"layer\":\"L2_lexeme_concept\",\"method\":\"fixture:model-interpretation\",\"nonReplayable\":false,\"options\":[{\"evidence\":\"fixture:context-a\",\"targetCid\":\"cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3\",\"weight\":0.6},{\"evidence\":\"fixture:context-b\",\"targetCid\":\"cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db\",\"weight\":0.4}],\"selectedCid\":\"cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3\",\"sourceCid\":\"cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-2e4f4fefe4541269d81feb02664183400b258bec7bd121dd9a6e09a331d93683",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.conjecture",
+      "pack": "rosetta.core",
+      "parents": [
+        "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      ],
+      "payload": {
+        "conjectureId": "conj.2e96ffd92446",
+        "layer": "L2_lexeme_concept",
+        "method": "fixture:model-interpretation",
+        "nonReplayable": false,
+        "options": [
+          {
+            "evidence": "fixture:context-a",
+            "targetCid": "cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3",
+            "weight": 0.6
+          },
+          {
+            "evidence": "fixture:context-b",
+            "targetCid": "cidv1-sha256-97dd75f69aa1d438f49f1a989643181de0a6163710ee42f5e8057526f13363db",
+            "weight": 0.4
+          }
+        ],
+        "selectedCid": "cidv1-sha256-fc6550b19023db69734fa9c9fd7c5e7f8f6a69b2d9e30a9c9fc904131831a5a3",
+        "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+      },
+      "version": "0.1.0"
+    },
+    "scope": "fixture-only candidate nonReplayable justification and audit fallback",
+    "snapshot": {
+      "cid": "cidv1-sha256-6954d58a44bf4e103b486be55a3345e5da10d156cb52918371b1f0033cb7876a",
+      "input": "a luminous bank",
+      "kind": "fixture:input-snapshot",
+      "method": "fixture:model-interpretation",
+      "methodVersion": "fixture:v1",
+      "sourceCid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c"
+    },
+    "source": {
+      "canonical": "{\"kind\":\"rosetta.observation\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"observationId\":\"observation.64b2ec35c68b\",\"signal\":\"a luminous bank\",\"source\":\"fixture:563\"},\"version\":\"0.1.0\"}",
+      "cid": "cidv1-sha256-b5b270853955924f615b8dfdde0e0557c2b15463629dc81f9261d2825fe0c93c",
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "kind": "rosetta.observation",
+      "pack": "rosetta.core",
+      "parents": [],
+      "payload": {
+        "observationId": "observation.64b2ec35c68b",
+        "signal": "a luminous bank",
+        "source": "fixture:563"
+      },
+      "version": "0.1.0"
+    }
+  },
+  "runtime": {
+    "jiti": "2.4.2",
+    "node": "24.14.1"
+  },
+  "witnessSha256": "6694d94b3ce9d5087fb4a603761f0864864beaa4910bb44a24b67dee02efe612"
+}
