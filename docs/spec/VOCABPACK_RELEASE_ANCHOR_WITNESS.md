@@ -1,0 +1,25 @@
+# VocabPack external release-anchor witness (#685)
+
+**Status: candidate interoperability evidence for the generic VocabPack design.** #685 owns the reusable format and anchor rules, #1028 the actual open lexical reference path, #680/#790 the Pack foundation/release gate, #1044 mapping structure, and #1123–#1126 downstream semantic grounding. No new registered Pack, Profile, schema, Core identity, lexical resource resolver, imported lexical content or ranking rule is introduced here.
+
+## Source-backed reason for this bounded witness
+
+The [Open English WordNet 2026 release](https://github.com/globalwordnet/english-wordnet/releases/tag/2026-edition), published 11 December 2026, follows [2025](https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition). The maintainers report additions/removals of synsets and changed definitions while retaining RDF identifiers for entries, forms, senses and synsets. The publisher points to its deprecation table and differentiates the standard and proper-name editions. A stable identifier can therefore be a legitimate cross-release join without uniquely identifying a particular released record or bytes. The [publisher release API metadata](https://api.github.com/repos/globalwordnet/english-wordnet/releases/tags/2026-edition) and [2025 equivalent](https://api.github.com/repos/globalwordnet/english-wordnet/releases/tags/2025-edition) identify version-specific JSON assets and publisher-reported SHA-256 values; the fixture preserves those pins as metadata only, without downloading or claiming verification of the asset bytes. OEWN's [license file](https://github.com/globalwordnet/english-wordnet/blob/main/LICENSE.md) and the underlying Princeton notice apply to actual material; this witness includes no OEWN lexical data.
+
+[Princeton's sense index manual](https://wordnet.princeton.edu/documentation/senseidx5wn) distinguishes sense keys from version-dependent sense numbers and synset byte offsets. [Global WordNet formats](https://globalwordnet.github.io/schemas/) carry lexicon identifiers and versions and distinguish extension references from new entries. The [OntoLex community report, Lexical Sense & Reference](https://www.w3.org/2016/05/ontolex/#semantics) separates lexical entries, lexical senses and referred ontology entities. Those are distinct interoperable identities, rather than interchangeable labels. The observations below use the actual Rosetta constructors and current Pack hash-input primitive, not imported provider records.
+
+## Candidate boundary and executable evidence
+
+A test-only coordinate `(resourceRef, release, kind, external ID)` demonstrates how an implementation *could* select one exact resource record without collapsing the resource's stable cross-release ID into a release instance. Artifact byte/source digest and release pin remain evidence in the candidate metadata, not a Rosetta-native RID. The selected encoding and where the release reference belongs in the reusable native Lexeme handoff remain owner decisions. An external deprecation mapping can be represented as an explicit source relationship; a successor is not an automatic rewrite of historical evidence. The same lemma can retain multiple senses; the witness neither ranks nor selects among them.
+
+The public [synthetic witness](../../tools/lexical-interop/release-anchor-witness.spec.mjs) shows: (1) distinct publisher-reported version pins; (2) ambiguity of an identifier without release and entity kind; (3) fail-closed missing release and independent lexical entity kinds; (4) retained ambiguous and deprecated occurrences without implicit substitution; (5) actual `createLexeme` gives identical native content CID when identical payloads differ only in an out-of-payload source release, while a changed definition changes CID but not its current display-like lexeme ID; (6) the current Pack hash-input function distinguishes two synthetic source-metadata versions, and `createConcept` distinguishes `xidPack` references to those candidate Pack IDs without introducing a native RID. These are bounded behavior observations, not a registered Pack or proof of dataset conformance. The unqualified lexeme anchor gap is an explicit design decision for #685; actual #1028 source import and mapping, successor authority and acceptance remain separate.
+
+## Reproduce
+
+```sh
+pnpm exec nx run lexical-interop:test
+# Direct, source-qualified equivalent:
+pnpm exec vitest run --config tools/lexical-interop/witness.config.mjs
+```
+
+The existing affected test lane discovers the lexical-interop project and includes Core, Canon, CID, Pack conformance, schema and lock inputs; the checked-in Vitest config resolves those native source modules instead of requiring prior dist builds. All lexical entries, identifiers and definitions in the fixture are synthetic; no provider call or dataset import occurs during the test. No new Core kind, identity law, Pack dialect, lexical source, rights/authority policy or inference algorithm is approved by this evidence.
