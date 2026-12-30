@@ -5,8 +5,7 @@ import {
   fstatSync,
   lstatSync,
   openSync,
-  readdirSync,
-  readFileSync,
+  opendirSync,
   readSync,
   realpathSync,
 } from 'node:fs';
@@ -44,6 +43,7 @@ export interface HeadersResult {
 
 const validate = new Ajv({ allErrors: true }).compile<HeadersConfig>(schema);
 const HEADER_BYTES = 128 * 1024;
+const CONFIG_BYTES = 1024 * 1024;
 const JS_EXT = new Set([
   '.ts',
   '.tsx',
@@ -74,18 +74,24 @@ function parts(pattern: string): string[] {
   return segments;
 }
 function segmentMatch(pattern: string, value: string): boolean {
-  const regex = [...pattern]
-    .map((c) =>
-      c === '*'
-        ? '.*'
-        : c === '?'
-        ? '.'
-        : /[\\^$.*+?()[\]{}|]/.test(c)
-        ? '\\' + c
-        : c
-    )
-    .join('');
-  return new RegExp('^' + regex + '$').test(value);
+  // Bounded dynamic programming: repeated wildcards cannot cause regex
+  // backtracking on a long nonmatching filename.
+  let previous = new Uint8Array(value.length + 1);
+  previous[0] = 1;
+  for (const token of pattern) {
+    const next = new Uint8Array(value.length + 1);
+    if (token === '*') next[0] = previous[0];
+    for (let j = 1; j <= value.length; j++) {
+      next[j] =
+        token === '*'
+          ? Number(previous[j] !== 0 || next[j - 1] !== 0)
+          : Number(
+              previous[j - 1] !== 0 && (token === '?' || token === value[j - 1])
+            );
+    }
+    previous = next;
+  }
+  return previous[value.length] === 1;
 }
 function matches(pattern: string, path: string): boolean {
   const p = parts(pattern),
@@ -158,15 +164,39 @@ function safeFile(root: string, path: string): string {
   return current;
 }
 
+function readPrefix(fd: number, maximum: number): Buffer {
+  const buffer = Buffer.alloc(maximum);
+  let length = 0;
+  while (length < maximum) {
+    const n = readSync(fd, buffer, length, maximum - length, length);
+    if (n === 0) break;
+    length += n;
+  }
+  return buffer.subarray(0, length);
+}
+
 export function readHeadersConfig(
   rootPath: string,
   configPath: string
 ): HeadersConfig {
   const root = realpathSync(rootPath);
   const path = safeFile(root, configPath);
-  if (!lstatSync(path).isFile())
-    throw new Error('Header configuration must be a regular file.');
-  return parseHeadersConfig(JSON.parse(readFileSync(path, 'utf8')));
+  const fd = openSync(path, constants.O_RDONLY | constants.O_NOFOLLOW);
+  try {
+    const stat = fstatSync(fd);
+    if (!stat.isFile())
+      throw new Error('Header configuration must be a regular file.');
+    if (stat.size > CONFIG_BYTES)
+      throw new Error('Header config exceeds byte bound.');
+    const data = readPrefix(fd, CONFIG_BYTES + 1);
+    if (data.length > CONFIG_BYTES)
+      throw new Error('Header config exceeds byte bound.');
+    return parseHeadersConfig(
+      JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(data))
+    );
+  } finally {
+    closeSync(fd);
+  }
 }
 
 function commentLines(
@@ -239,12 +269,10 @@ function inspect(
         path,
         'Selected path is not a regular file.'
       );
-    const buffer = Buffer.alloc(HEADER_BYTES);
-    const length = readSync(fd, buffer, 0, buffer.length, 0);
-    text = new TextDecoder('utf-8', { fatal: true }).decode(
-      buffer.subarray(0, length),
-      { stream: length === buffer.length }
-    );
+    const buffer = readPrefix(fd, HEADER_BYTES);
+    text = new TextDecoder('utf-8', { fatal: true }).decode(buffer, {
+      stream: buffer.length === HEADER_BYTES,
+    });
   } finally {
     closeSync(fd);
   }
@@ -339,6 +367,21 @@ export function checkHeaders(
           'Workspace traversal exceeded configured bound.'
         );
     };
+    const boundedNames = (directory: string, rel: string): string[] => {
+      const handle = opendirSync(directory);
+      const names: string[] = [];
+      try {
+        for (;;) {
+          const entry = handle.readSync();
+          if (entry === null) break;
+          charge(rel);
+          names.push(entry.name);
+        }
+      } finally {
+        handle.closeSync();
+      }
+      return names.sort(order);
+    };
     const walk = (file: string, index: number) => {
       const rel = relative(root, file).split(sep).join('/'),
         key = rel + ':' + index;
@@ -380,14 +423,12 @@ export function checkHeaders(
       if (segment === '**') {
         walk(file, index + 1);
         if (stat.isDirectory()) {
-          const names = readdirSync(file).sort(order);
-          charge(rel, names.length);
+          const names = boundedNames(file, rel);
           for (const name of names) walk(join(file, name), index);
         }
       } else if (stat.isDirectory()) {
         if (segment.includes('*') || segment.includes('?')) {
-          const names = readdirSync(file).sort(order);
-          charge(rel, names.length);
+          const names = boundedNames(file, rel);
           for (const name of names)
             if (segmentMatch(segment, name)) walk(join(file, name), index + 1);
         } else walk(join(file, segment), index + 1);

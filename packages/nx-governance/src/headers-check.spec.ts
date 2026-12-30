@@ -7,7 +7,9 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import type { ExecutorContext } from '@nx/devkit';
+import headersCheckExecutor from './executors/headers-check';
 import {
   checkHeaders,
   parseHeadersConfig,
@@ -231,6 +233,54 @@ describe('source-owned traceability header check', () => {
         expect(result.scanned).toEqual(['src/a.ts']);
       }
     );
+  });
+  it('rejects a policy JSON source larger than its explicit input budget', () => {
+    const oversized = JSON.stringify(cfg()) + ' '.repeat(1024 * 1024);
+    fixture({ 'policy.json': oversized }, (root) => {
+      expect(() => readHeadersConfig(root, 'policy.json')).toThrow(
+        /config.*byte bound/i
+      );
+    });
+  });
+  it('handles many wildcard segments without regex backtracking on a nonmatching filename', () => {
+    const c = cfg();
+    c.rules[0].globs = ['src/' + 'a*'.repeat(45) + 'b.ts'];
+    fixture({ ['src/' + 'a'.repeat(100) + '.ts']: header }, (root) => {
+      const result = checkHeaders(root, parseHeadersConfig(c));
+      expect(result.success).toBe(false);
+      expect(result.diagnostics).toContainEqual(
+        expect.objectContaining({ code: 'unmatched-rule' })
+      );
+    });
+  });
+  it('the actual executor returns the same pass/fail result and JSON diagnostics', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'headers-executor-'));
+    const output = vi
+      .spyOn(process.stdout, 'write')
+      .mockImplementation(() => true);
+    try {
+      mkdirSync(join(root, 'src'));
+      writeFileSync(join(root, 'policy.json'), JSON.stringify(cfg()));
+      writeFileSync(join(root, 'src', 'a.ts'), header);
+      const context = { root } as ExecutorContext;
+      const options = { configPath: 'policy.json', format: 'json' as const };
+      expect(await headersCheckExecutor(options, context)).toEqual({
+        success: true,
+      });
+      let report = JSON.parse(String(output.mock.calls.at(-1)?.[0]));
+      expect(report.scanned).toEqual(['src/a.ts']);
+      writeFileSync(join(root, 'src', 'a.ts'), 'export {};');
+      expect(await headersCheckExecutor(options, context)).toEqual({
+        success: false,
+      });
+      report = JSON.parse(String(output.mock.calls.at(-1)?.[0]));
+      expect(report.diagnostics).toContainEqual(
+        expect.objectContaining({ path: 'src/a.ts', code: 'missing-field' })
+      );
+    } finally {
+      output.mockRestore();
+      rmSync(root, { recursive: true, force: true });
+    }
   });
   it('bounds header search depth and rejects malformed leading block rather than scanning program text', () => {
     const c = cfg();
