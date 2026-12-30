@@ -84,8 +84,8 @@ This bootstrap is intentionally headless and receipts-first:
 
 This is not yet a production ingestion platform:
 
-- No live source adapters are fetching from DataCite, Crossref, Zenodo, or other upstream systems yet.
-- No durable database-backed cache exists yet.
+- Live source adapters for DataCite, Crossref, Zenodo and other listed scholarly providers are not yet implemented. The bounded [GitHub bearer REST acquisition adapter](packages/ingress-refinery/README.md) is implemented; host read-grant, deployment and durable custody remain separate.
+- No durable database-backed cache exists yet; local JSON-file persistence and fixture replay are implemented.
 - No evidence-derived trust scoring engine exists yet; the trust matrix is currently a formal model plus bootstrap fixture values.
 - No full SHACL or RDF execution engine is running yet; conformance is currently a lightweight required-field validator plus emitted SHACL-like shapes.
 - No real OB1 or Prism runtime integration exists yet beyond projection contracts.
@@ -145,13 +145,14 @@ See [`apps/rosetta-cli/README.md`](apps/rosetta-cli/README.md) for the command c
 New Codex or agent sessions should start here:
 
 1. Read this `README.md`.
-2. Read `docs/handoffs/CURRENT_HANDOFF.md`.
-3. Check branch state with `git status --short --branch`.
-4. If continuing merged work, sync `main` with `git fetch origin` and `git pull --ff-only origin main`.
-5. Read the active GitHub issue/PR named in the handoff.
-6. Run the narrowest validation that matches the changed surface.
+2. Read the [architecture/status placard](docs/ARCHITECTURE.md).
+3. Read `docs/handoffs/CURRENT_HANDOFF.md`.
+4. Check branch state with `git status --short --branch`.
+5. If continuing merged work, sync `main` with `git fetch origin` and `git pull --ff-only origin main`.
+6. Read the active GitHub issue/PR named in the handoff.
+7. Run the narrowest validation that matches the changed surface.
 
-Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its final push. If documentation changed, also run `pnpm run docs:intake` so the intake ledger stays current.
+Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its final push. For documentation changes, run the current `pnpm run docs:registry:check`, `pnpm run governance:authority`, and `pnpm run governance:semantic` checks. The historical `docs:intake` command is no longer in the current workspace.
 
 ## Handoff And Branch Protocol
 
@@ -175,8 +176,8 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 
 ## Repository Guide
 
-- `docs/ARCHITECTURE.md`
-  Brief layer map, current execution model, and explicit "real vs fixture-backed vs not yet" status.
+- [Architecture and implementation status](docs/ARCHITECTURE.md)
+  Brief layer map, current execution model, and explicit implemented / modeled / fixture-backed / deferred status.
 - `docs/governance/Genesis.md`
   Lean cross-project operating doctrine.
 - `docs/governance/genesis/README.md`
@@ -237,7 +238,12 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/projection-adapters`
   Read-only OB1, Prism, and Mission Control projection contracts.
 
-Each package now has its own `README.md` describing purpose, current functionality, roadmap, and known limits.
+- `packages/rosetta-pipeline`
+  Local observation-to-semantic-stage pipeline and typed run context.
+- `packages/nx-governance`
+  Source-owned repository mechanics and evidence gates, separate from runtime semantic authority.
+
+Package READMEs and source entrypoints describe current scope; see the [complete architecture/status inventory](docs/ARCHITECTURE.md).
 
 ## Current Apps
 
@@ -247,6 +253,8 @@ Each package now has its own `README.md` describing purpose, current functionali
   Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces.
 - `apps/rosetta-operator`
   Placeholder operator-shell surface, not the constitutional center.
+- `apps/entif-site`
+  Static public publication site, not a protocol execution surface.
 
 ## Commit Protocol
 
