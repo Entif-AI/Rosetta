@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1938-compiled-context-metadata-snapshot.json",
+  "issues": [
+    {
+      "number": 1938,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1938",
+      "sourceIssueBodySha256": "fe58514bdb5958fa5b82f3978da7eeae44818add538e02a3e39d79e3b32d8f7f",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1938#issuecomment-8228655214",
+        "https://github.com/Entif-AI/Rosetta/commit/18973cd6ef52cf81cb6dc04d9e17b481e5c99700"
+      ],
+      "parent": 1488,
+      "synopsis": "The existing public Compiled Context creator returns detached admitted metadata, preserving original bytes and digest when the producer reuses staging inputs for a successor. Exact guarded 39-fixture proof includes stable identity, distinct successor and additive history; existing Profile/rights/source/operational semantics remain unchanged."
+    },
+    {
+      "number": 1488,
+      "disposition": "pending_human",
+      "reason": "The broader Compiled Context public semantic ownership and independent acceptance remain with the existing parent; this child fixes only concrete creator metadata custody and does not reratify the Profile or consumer authority."
+    }
+  ]
+}

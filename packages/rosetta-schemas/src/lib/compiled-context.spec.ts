@@ -119,6 +119,25 @@ describe('compiled-context public outcomes #1729', () => {
     expect(() => parseCompiledContext({ ...first, coverage: 'unknown' })).toThrow(/digest/i);
     expect(() => appendCompiledContext([first], createCompiledContext({ ...body(), createdAt: next.createdAt }))).toThrow(/supersession/i);
   });
+  it('retains the exact created context when the producer reuses its input metadata', () => {
+    const producerInput = contradicted();
+    const first = createCompiledContext(producerInput);
+    const recorded = JSON.stringify(first);
+    const id = first.recordId;
+    expect(createCompiledContext(structuredClone(producerInput)).recordId).toBe(id);
+
+    // A compiler preparing a later revision can reuse its mutable staging object.
+    producerInput.blocks[0].representation.inlineContent = 'Later synthetic material.';
+    producerInput.blocks[0].sourceBindings[0].spanRefs.push('urn:synthetic:span:2');
+    producerInput.blocks[0].estimates.tokens = 8;
+    producerInput.createdAt = '2026-10-04T15:01:00Z';
+    producerInput.supersedesRefs.push(id);
+    expect(JSON.stringify(first)).toBe(recorded);
+    expect(parseCompiledContext(first)).toEqual(first);
+    const next = createCompiledContext(producerInput);
+    expect(next.recordId).not.toBe(id);
+    expect(appendCompiledContext([first], next)).toEqual([first, next]);
+  });
   it('retains unknown estimates and rejects negative or fractional token observations', () => {
     const data = body(); data.blocks[0].estimates.tokens = null; expect(createCompiledContext(data).blocks[0].estimates.tokens).toBeNull();
     data.blocks[0].estimates.tokens = -1; expect(() => createCompiledContext(data)).toThrow(/contract/i);

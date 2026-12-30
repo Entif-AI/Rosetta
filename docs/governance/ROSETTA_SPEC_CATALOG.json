@@ -1589,7 +1589,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/compiled-context.spec.ts",
-          "sha256": "693c0e39a5e1f136dbaf708695587df58fcb1675391e84b57414ce405393b51a",
+          "sha256": "8d9ac52f0f814cf9c32bebc2657e3648eff38fc4b92866a1f019018afa8aa67a",
           "availability": "checked-in"
         }
       ]
@@ -1679,7 +1679,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/compiled-context.spec.ts",
-          "sha256": "693c0e39a5e1f136dbaf708695587df58fcb1675391e84b57414ce405393b51a",
+          "sha256": "8d9ac52f0f814cf9c32bebc2657e3648eff38fc4b92866a1f019018afa8aa67a",
           "availability": "checked-in"
         }
       ]
