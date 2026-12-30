@@ -1,0 +1,602 @@
+{
+  "inspectedSourceBase": "24b381238427e9ece66c0ff19cdb91cb3569403e",
+  "observation": {
+    "actualRunner": {
+      "ambiguousConjectureCids": [
+        "cidv1-sha256-35b30c87816e44c39d0cb9934612de1e619b0cefc867f579379e67058b5ce785",
+        "cidv1-sha256-9676201002ae4c6dda71d80fff7dc2ae93f60db0613d294d0d9c616a146d51fd",
+        "cidv1-sha256-8600e30aa7058d82fc722b189ae9bcd3b05b828f98e56e66daf74f710a50eddf"
+      ],
+      "ambiguousDefaultLayer4": {
+        "episteme": {
+          "canonical": "{\"kind\":\"rosetta.episteme\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc\",\"cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc\",\"cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04\",\"cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04\",\"cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b\",\"cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b\",\"cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e\",\"cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e\",\"cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742\",\"cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742\"],\"payload\":{\"claim\":\"Interpretation of: Light bank 2026-04-24!\",\"confidence\":0.85,\"confidenceBreakdown\":{\"ethos\":0.7999999999999999,\"logos\":0.75,\"pathos\":0.5,\"quixote\":0.4},\"contestability\":\"high\",\"contradictingEvidenceCids\":[],\"epistemeId\":\"episteme.700d3ac75e97\",\"mode\":\"INFERENTIAL\",\"supportingEvidenceCids\":[\"cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04\",\"cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742\",\"cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b\",\"cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e\",\"cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc\"]},\"version\":\"0.1.0\"}",
+          "cid": "cidv1-sha256-cd275ad851031c4cc1407e01cac99dab481b701ef9c1f17f32f9819545a61934",
+          "createdAt": "2026-04-13T00:00:00.000Z",
+          "kind": "rosetta.episteme",
+          "pack": "rosetta.core",
+          "parents": [
+            "cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc",
+            "cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc",
+            "cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04",
+            "cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04",
+            "cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b",
+            "cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b",
+            "cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e",
+            "cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e",
+            "cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742",
+            "cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742"
+          ],
+          "payload": {
+            "claim": "Interpretation of: Light bank 2026-04-24!",
+            "confidence": 0.85,
+            "confidenceBreakdown": {
+              "ethos": 0.7999999999999999,
+              "logos": 0.75,
+              "pathos": 0.5,
+              "quixote": 0.4
+            },
+            "contestability": "high",
+            "contradictingEvidenceCids": [],
+            "epistemeId": "episteme.700d3ac75e97",
+            "mode": "INFERENTIAL",
+            "supportingEvidenceCids": [
+              "cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04",
+              "cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742",
+              "cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b",
+              "cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e",
+              "cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc"
+            ]
+          },
+          "version": "0.1.0"
+        },
+        "matrix": {
+          "canonical": "{\"kind\":\"rosetta.matrix\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc\",\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\",\"cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04\",\"cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b\",\"cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e\",\"cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742\"],\"payload\":{\"axisVersion\":\"1.0.0\",\"ethos\":{\"value\":0.7999999999999999},\"logos\":{\"value\":0.75},\"matrixId\":\"matrix.3fb817d9d10d\",\"overall\":0.85,\"pathos\":{\"value\":0.5},\"quixote\":{\"value\":0.4},\"subjectCid\":\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\"},\"version\":\"0.1.0\"}",
+          "cid": "cidv1-sha256-8bce98dd47b20ff0e7be18c8c97ee38adec626512171f281a6d802be5e823a8c",
+          "createdAt": "2026-04-13T00:00:00.000Z",
+          "kind": "rosetta.matrix",
+          "pack": "rosetta.core",
+          "parents": [
+            "cidv1-sha256-26fe58ffc2f6a9aaa59caeb1df2ea30402b62938deaa194e64de5af63b47c5dc",
+            "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198",
+            "cidv1-sha256-7c2b8419791eab5bb0e16e6c64d0cd7381f4ee85e7b4a8e425936302a38b0b04",
+            "cidv1-sha256-c25e5c8b0cdcb04832be38154d8cb4315acd460be1a4ee0f850282d2f90f462b",
+            "cidv1-sha256-caa491e7871c20a92fc5eff0c9171f7677b449d55e05300cb2195542141cd57e",
+            "cidv1-sha256-ef0f4d1871c4b03137f848a16947c824a586d37766ef7d579b04a3a5a2c03742"
+          ],
+          "payload": {
+            "axisVersion": "1.0.0",
+            "ethos": {
+              "value": 0.7999999999999999
+            },
+            "logos": {
+              "value": 0.75
+            },
+            "matrixId": "matrix.3fb817d9d10d",
+            "overall": 0.85,
+            "pathos": {
+              "value": 0.5
+            },
+            "quixote": {
+              "value": 0.4
+            },
+            "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+          },
+          "version": "0.1.0"
+        }
+      },
+      "explicitLowerOnlyLayer4Absent": true,
+      "lowerStagesExactlyEqual": true,
+      "separateEvaluationAbsent": true,
+      "unambiguousConjectureCount": 0,
+      "unambiguousDefaultLayer4": {
+        "episteme": {
+          "canonical": "{\"kind\":\"rosetta.episteme\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd\",\"cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd\",\"cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb\",\"cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb\"],\"payload\":{\"claim\":\"Interpretation of: fern\",\"confidence\":0.6,\"confidenceBreakdown\":{\"ethos\":0.7,\"logos\":0.6,\"pathos\":0.5,\"quixote\":0.4},\"contestability\":\"medium\",\"contradictingEvidenceCids\":[],\"epistemeId\":\"episteme.77bc38ac9d0c\",\"mode\":\"EMPIRICAL\",\"supportingEvidenceCids\":[\"cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd\",\"cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb\"]},\"version\":\"0.1.0\"}",
+          "cid": "cidv1-sha256-c79c23526f3fef46cae953908712df345193390a220ab78aca96c0d9e6539d93",
+          "createdAt": "2026-04-13T00:00:00.000Z",
+          "kind": "rosetta.episteme",
+          "pack": "rosetta.core",
+          "parents": [
+            "cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd",
+            "cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd",
+            "cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb",
+            "cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb"
+          ],
+          "payload": {
+            "claim": "Interpretation of: fern",
+            "confidence": 0.6,
+            "confidenceBreakdown": {
+              "ethos": 0.7,
+              "logos": 0.6,
+              "pathos": 0.5,
+              "quixote": 0.4
+            },
+            "contestability": "medium",
+            "contradictingEvidenceCids": [],
+            "epistemeId": "episteme.77bc38ac9d0c",
+            "mode": "EMPIRICAL",
+            "supportingEvidenceCids": [
+              "cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd",
+              "cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb"
+            ]
+          },
+          "version": "0.1.0"
+        },
+        "matrix": {
+          "canonical": "{\"kind\":\"rosetta.matrix\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd\",\"cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5\",\"cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb\"],\"payload\":{\"axisVersion\":\"1.0.0\",\"ethos\":{\"value\":0.7},\"logos\":{\"value\":0.6},\"matrixId\":\"matrix.9e80da68169c\",\"overall\":0.6,\"pathos\":{\"value\":0.5},\"quixote\":{\"value\":0.4},\"subjectCid\":\"cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5\"},\"version\":\"0.1.0\"}",
+          "cid": "cidv1-sha256-c55515299d9c5c29911e440c105ea8ba30aae5b14ba59ffd2e72de9f782c8846",
+          "createdAt": "2026-04-13T00:00:00.000Z",
+          "kind": "rosetta.matrix",
+          "pack": "rosetta.core",
+          "parents": [
+            "cidv1-sha256-1bc4b77b1eafa76b2a541acdb09dc8b8ce4bdd80370ca4bc77f9bcb355ac1ccd",
+            "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5",
+            "cidv1-sha256-d3edec6ad3eca3ac9db040134b7840006a09233bdc891eaeebf18ae43d479adb"
+          ],
+          "payload": {
+            "axisVersion": "1.0.0",
+            "ethos": {
+              "value": 0.7
+            },
+            "logos": {
+              "value": 0.6
+            },
+            "matrixId": "matrix.9e80da68169c",
+            "overall": 0.6,
+            "pathos": {
+              "value": 0.5
+            },
+            "quixote": {
+              "value": 0.4
+            },
+            "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+          },
+          "version": "0.1.0"
+        }
+      }
+    },
+    "cases": [
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-011a9e73c1c6b561bf853de359e6274eadbffbb8c6ab3534d6b8e3c75f0ceeef",
+          "evaluationCids": [
+            "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc"
+          ],
+          "outcome": "OMIT",
+          "reason": "profile_generation_omitted",
+          "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        },
+        "expected": {
+          "outcome": "OMIT",
+          "reason": "profile_generation_omitted"
+        },
+        "id": "light-no-layer"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-011a9e73c1c6b561bf853de359e6274eadbffbb8c6ab3534d6b8e3c75f0ceeef",
+          "evaluationCids": [
+            "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc"
+          ],
+          "outcome": "INSPECTION_CANDIDATE",
+          "reason": "read_only_existing_artifact",
+          "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        },
+        "expected": {
+          "outcome": "INSPECTION_CANDIDATE",
+          "reason": "read_only_existing_artifact"
+        },
+        "id": "light-read-layer"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-011a9e73c1c6b561bf853de359e6274eadbffbb8c6ab3534d6b8e3c75f0ceeef",
+          "evaluationCids": [
+            "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc"
+          ],
+          "outcome": "REFUSED",
+          "reason": "profile_generation_omitted",
+          "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "profile_generation_omitted"
+        },
+        "id": "light-explicit-generate"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-d685aae8eeaf25c5e84309cf9cd661bcdf7a1980a84b4b7181f2b02f464322e5",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "INSPECTION_CANDIDATE",
+          "reason": "read_only_existing_artifact",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "INSPECTION_CANDIDATE",
+          "reason": "read_only_existing_artifact"
+        },
+        "id": "auditor-read"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-d685aae8eeaf25c5e84309cf9cd661bcdf7a1980a84b4b7181f2b02f464322e5",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "REFUSED",
+          "reason": "profile_generation_omitted",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "profile_generation_omitted"
+        },
+        "id": "auditor-no-generation"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-7a4b12dd27eb99192953a95bf0bee6f2bf88e7c21ab822ae448fe1fce53200ff",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "REFUSED",
+          "reason": "extension_not_selected",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "REFUSED",
+          "reason": "extension_not_selected"
+        },
+        "id": "full-not-selected"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc"
+          ],
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices",
+          "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        },
+        "expected": {
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices"
+        },
+        "id": "full-ordinary-no-aggregate"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority"
+        },
+        "id": "full-conflicting-evaluation"
+      },
+      {
+        "actual": {
+          "conjectureCids": [
+            "cidv1-sha256-35b30c87816e44c39d0cb9934612de1e619b0cefc867f579379e67058b5ce785",
+            "cidv1-sha256-9676201002ae4c6dda71d80fff7dc2ae93f60db0613d294d0d9c616a146d51fd",
+            "cidv1-sha256-8600e30aa7058d82fc722b189ae9bcd3b05b828f98e56e66daf74f710a50eddf"
+          ],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [],
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority"
+        },
+        "id": "full-unresolved-ambiguity"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-aeae309f064fe8b281e32596483efeb7411b32c73e84b5788e6432221dbf44bd"
+          ],
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority"
+        },
+        "id": "full-explicit-independent-aggregate"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-aeae309f064fe8b281e32596483efeb7411b32c73e84b5788e6432221dbf44bd"
+          ],
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices"
+        },
+        "id": "distinct-ids-not-independence"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "OMIT",
+          "reason": "no_generation_request",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "OMIT",
+          "reason": "no_generation_request"
+        },
+        "id": "permitted-no-request"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-d62be9001a3edc388ece9227790dac6ab7400180c6c42547298e5778c7699eaf",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "REQUIRED_EVIDENCE_MISSING",
+          "reason": "trigger_requires_selected_profile_artifact",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "REQUIRED_EVIDENCE_MISSING",
+          "reason": "trigger_requires_selected_profile_artifact"
+        },
+        "id": "required-no-output"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-d62be9001a3edc388ece9227790dac6ab7400180c6c42547298e5778c7699eaf",
+          "evaluationCids": [
+            "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc"
+          ],
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices",
+          "subjectCid": "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        },
+        "expected": {
+          "outcome": "OMIT",
+          "reason": "ordinary_evaluation_suffices"
+        },
+        "id": "required-no-trigger"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-045a4f382523e1c7329e0f8ac8ae7a602d7ec953dc0788c726e19046d1a0b02a",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "GENERATION_CANDIDATE",
+          "reason": "explicit_extension_trigger_not_authority"
+        },
+        "id": "forge-trigger-no-authority"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-910b19ea13bb4c2b943f2aff32db4c8b16ec18f1185ef2b6a18db6e97a34eeee"
+          ],
+          "outcome": "UNRESOLVED",
+          "reason": "evidence_scope_or_integrity_invalid",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "UNRESOLVED",
+          "reason": "evidence_scope_or_integrity_invalid"
+        },
+        "id": "wrong-source-evaluation"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-62954e2bf057b6c866b5dbfeae5ed3d744b25e69e4b950637c60f0baf048c0fa",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843"
+          ],
+          "outcome": "UNRESOLVED",
+          "reason": "evidence_scope_or_integrity_invalid",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "UNRESOLVED",
+          "reason": "evidence_scope_or_integrity_invalid"
+        },
+        "id": "duplicate-evaluation"
+      },
+      {
+        "actual": {
+          "conjectureCids": [],
+          "declarationCid": "cidv1-sha256-f182a04dfe2e00919cd96b866102e3e5d50527ae8f73d1544f7066ba212cb6d3",
+          "evaluationCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843"
+          ],
+          "outcome": "UNRESOLVED",
+          "reason": "profile_or_request_unknown",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "expected": {
+          "outcome": "UNRESOLVED",
+          "reason": "profile_or_request_unknown"
+        },
+        "id": "unknown-profile"
+      }
+    ],
+    "example": {
+      "episteme": {
+        "canonical": "{\"kind\":\"rosetta.episteme\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\",\"cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d\",\"cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843\"],\"payload\":{\"claim\":\"Fixture disputed interpretation\",\"confidence\":0.5,\"contestability\":\"high\",\"contradictingEvidenceCids\":[\"cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d\"],\"epistemeId\":\"episteme.09d9ba3ccdde\",\"mode\":\"INFERENTIAL\",\"supportingEvidenceCids\":[\"cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843\"]},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-d5dca75b321dede77da486244a9956dbee02b5c95fd4d23130d26fd07186dc37",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.episteme",
+        "pack": "rosetta.core",
+        "parents": [
+          "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198",
+          "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d",
+          "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843"
+        ],
+        "payload": {
+          "claim": "Fixture disputed interpretation",
+          "confidence": 0.5,
+          "contestability": "high",
+          "contradictingEvidenceCids": [
+            "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d"
+          ],
+          "epistemeId": "episteme.09d9ba3ccdde",
+          "mode": "INFERENTIAL",
+          "supportingEvidenceCids": [
+            "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843"
+          ]
+        },
+        "version": "0.1.0"
+      },
+      "matrix": {
+        "canonical": "{\"kind\":\"rosetta.matrix\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\",\"cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d\",\"cidv1-sha256-d5dca75b321dede77da486244a9956dbee02b5c95fd4d23130d26fd07186dc37\",\"cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843\"],\"payload\":{\"axisVersion\":\"1.0.0\",\"logos\":{\"errorBars\":[0.2,0.2],\"method\":\"fixture:synthetic-dispute\",\"value\":0.5},\"matrixId\":\"matrix.3fb817d9d10d\",\"subjectCid\":\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-faa481f761fe5137c0fbde0caba1330b2f1225ff462bae9bc67920d68c01dbab",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.matrix",
+        "pack": "rosetta.core",
+        "parents": [
+          "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198",
+          "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d",
+          "cidv1-sha256-d5dca75b321dede77da486244a9956dbee02b5c95fd4d23130d26fd07186dc37",
+          "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843"
+        ],
+        "payload": {
+          "axisVersion": "1.0.0",
+          "logos": {
+            "errorBars": [
+              0.2,
+              0.2
+            ],
+            "method": "fixture:synthetic-dispute",
+            "value": 0.5
+          },
+          "matrixId": "matrix.3fb817d9d10d",
+          "subjectCid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        },
+        "version": "0.1.0"
+      },
+      "oppose": {
+        "canonical": "{\"kind\":\"rosetta.evaluation\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\"],\"payload\":{\"evaluationId\":\"evaluation.24a91287eabb\",\"summary\":\"Fixture check B: contradicts scoped interpretation\",\"verdict\":\"fail\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-9f03d9278ff6dae7b25fea6d3c5687b140ed69d59e0b874b8e5e7bc07c91b37d",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.evaluation",
+        "pack": "rosetta.core",
+        "parents": [
+          "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        ],
+        "payload": {
+          "evaluationId": "evaluation.24a91287eabb",
+          "summary": "Fixture check B: contradicts scoped interpretation",
+          "verdict": "fail"
+        },
+        "version": "0.1.0"
+      },
+      "ordinary": {
+        "canonical": "{\"kind\":\"rosetta.evaluation\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5\"],\"payload\":{\"evaluationId\":\"evaluation.270715199f68\",\"summary\":\"Fixture: bounded ordinary observation check\",\"verdict\":\"pass\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-5b491129a99187c40604b1bb4cc6d38f9631d0708656d7d70c8e26ac8ea16ddc",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.evaluation",
+        "pack": "rosetta.core",
+        "parents": [
+          "cidv1-sha256-1fc61ac1483957f4730685bb457ae88d1c91bb9be6069f5994857a872170dae5"
+        ],
+        "payload": {
+          "evaluationId": "evaluation.270715199f68",
+          "summary": "Fixture: bounded ordinary observation check",
+          "verdict": "pass"
+        },
+        "version": "0.1.0"
+      },
+      "source": {
+        "canonical": "{\"kind\":\"rosetta.observation\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"observationId\":\"observation.50b9a3f974c7\",\"signal\":\"Light bank 2026-04-24!\",\"source\":\"fixture:932\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.observation",
+        "pack": "rosetta.core",
+        "parents": [],
+        "payload": {
+          "observationId": "observation.50b9a3f974c7",
+          "signal": "Light bank 2026-04-24!",
+          "source": "fixture:932"
+        },
+        "version": "0.1.0"
+      },
+      "support": {
+        "canonical": "{\"kind\":\"rosetta.evaluation\",\"pack\":\"rosetta.core\",\"parents\":[\"cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198\"],\"payload\":{\"evaluationId\":\"evaluation.451c913d2eac\",\"summary\":\"Fixture check A: supports scoped interpretation\",\"verdict\":\"pass\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-f4e4e3222131f32a0aa8e301ece58a57f79435ef4788af32db1f4a7808c0c843",
+        "createdAt": "2026-04-13T00:00:00.000Z",
+        "kind": "rosetta.evaluation",
+        "pack": "rosetta.core",
+        "parents": [
+          "cidv1-sha256-3cc2fbd4038fb783cc92ad60e1c22e11c9f8bed658539e6a5cddfc4006948198"
+        ],
+        "payload": {
+          "evaluationId": "evaluation.451c913d2eac",
+          "summary": "Fixture check A: supports scoped interpretation",
+          "verdict": "pass"
+        },
+        "version": "0.1.0"
+      }
+    },
+    "repeatEqual": true,
+    "scope": "candidate Layer4 profile/trigger fixture; no production profile or authority"
+  },
+  "runtime": {
+    "jiti": "2.4.2",
+    "node": "24.14.1"
+  },
+  "witnessSha256": "b6b1457d5a4fcc1a9636406f39e9c9b8a4c29dcd1dd60f30dd96f7a0de548498"
+}
