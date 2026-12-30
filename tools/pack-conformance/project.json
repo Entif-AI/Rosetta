@@ -8,7 +8,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run tools/pack-conformance/validate-packs.spec.mjs"
+        "command": "vitest run tools/pack-conformance/validate-packs.spec.mjs tools/pack-conformance/validate-pack-graph.spec.mjs"
       },
       "cache": true,
       "inputs": [
