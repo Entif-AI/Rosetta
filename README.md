@@ -98,6 +98,8 @@ The [JCS-001 acceptance replay](docs/spec/JCS_CONFORMANCE_REPLAY.md) documents t
 
 The [Pack-ID locale differential witness](docs/spec/PACK_ID_DIFFERENTIAL_CONFORMANCE.md) compares actual Core JCS and Pack-root identity over the same synthetic inputs across two locales, with reproducible commands and exact evidence.
 
+The [source-scoped closure witness](docs/spec/SOURCE_SCOPED_CLOSURE_WITNESS.md) compares missing, explicit-negative, rule-derived and scoped-closure answers against actual bounded-query absence evidence in a clean-room fixture.
+
 ## Workspace Commands
 
 ```bash
