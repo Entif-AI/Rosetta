@@ -223,7 +223,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-store`
   In-memory tile store with rights checks.
 - `packages/source-substrate`
-  Source-system, record, manifestation, package, correction, and trust-matrix models.
+  Source-system, record, manifestation, package, correction, and trust-matrix models. See [TRACE-SRC disclosure admission](docs/governance/TRACE_SRC_DISCLOSURE_ADMISSION.md) for synthetic-only checks and immutable fixture custody.
 - `packages/source-registry`
   Bootstrap registry/profile fixtures for Tier 0 and Tier 1 sources.
 - `packages/ingress-refinery`
