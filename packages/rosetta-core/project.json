@@ -26,6 +26,13 @@
       "outputs": [
         "{projectRoot}/coverage"
       ]
+    },
+    "headers-check": {
+      "executor": "@entif-ai/nx-governance:headers-check",
+      "options": {
+        "configPath": "docs/governance/TRACEABILITY_HEADERS.json"
+      },
+      "cache": false
     }
   }
 }
