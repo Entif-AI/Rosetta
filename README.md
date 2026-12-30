@@ -242,7 +242,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
   Read-only OB1, Prism, and Mission Control projection contracts.
 
 - `packages/rosetta-pipeline`
-  Local observation-to-semantic-stage pipeline and typed run context. See the [candidate optional Layer 4 profile and trigger contract](docs/spec/OPTIONAL_LAYER4_PROFILE_CONTRACT.md) for actual reference-runner characterization and bounded fixture posture (#932).
+  Local observation-to-semantic-stage pipeline and typed run context. See [native form-token UTF-8 source coordinates](docs/spec/FORM_TOKEN_UTF8_SOURCE_COORDINATES.md) for the existing byte contract and focused verification (#1936). See the [candidate optional Layer 4 profile and trigger contract](docs/spec/OPTIONAL_LAYER4_PROFILE_CONTRACT.md) for actual reference-runner characterization and bounded fixture posture (#932).
 - `packages/nx-governance`
   Source-owned repository mechanics and evidence gates, separate from runtime semantic authority.
 
