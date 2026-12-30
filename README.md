@@ -92,6 +92,10 @@ This is not yet a production ingestion platform:
 
 The honest label is: a working provenance-kernel prototype with source-aware bootstrap fixtures.
 
+## Canonical JSON conformance
+
+The [JCS-001 acceptance replay](docs/spec/JCS_CONFORMANCE_REPLAY.md) documents the historical integer-key repair, complete RFC 8785 numeric and UTF-8 octet vectors, and the focused canonicalizer/Core/CID/trace verification command.
+
 ## Workspace Commands
 
 ```bash
