@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { createJiti } from 'jiti';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, URL } from 'node:url';
+import console from 'node:console';
 import process from 'node:process';
 import { validateWorkspacePacks } from '../pack-conformance/validate-packs.mjs';
 
