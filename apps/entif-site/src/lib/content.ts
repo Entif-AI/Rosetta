@@ -57,6 +57,16 @@ const intersectionCount = (
 export const isPublished = (item: ContentSummary): boolean =>
   item.status === 'published';
 
+const publicationDateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+export const formatPublicationDate = (date: Date): string =>
+  publicationDateFormatter.format(date);
+
 export const getPublicationDateParts = (date: Date): PublicationDateParts => ({
   year: String(date.getUTCFullYear()),
   month: String(date.getUTCMonth() + 1).padStart(2, '0'),

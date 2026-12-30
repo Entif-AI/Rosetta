@@ -7,10 +7,11 @@
   'description': 'Automate low-value toil while preserving or teaching the judgment, understanding and transferable skills people need.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D10 - Human-AI Apprenticeship and Capability Preservation Standard - First Draft v0.1.0',
   'sourceDigest': '7506547ac47e196c5257d985035d83df18bb5c0fafca0213fda2c3cd9ccb5d0b',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd10-apprenticeship',
   'takeaway': 'Better output should leave people more capable of judging the work.',
@@ -56,7 +57,7 @@ Consequential authorization covers decisions that require human or other compete
 
 ## 3. User-selectable modes and the default
 
-Proposed modes are Do, Explain, Coach, and Practice. Do performs authorized work and reports outcomes, material uncertainty, and necessary approvals. Explain adds the rationale, evidence and principal tradeoffs. Coach invites the user to make selected decisions and supplies feedback. Practice uses exercises or simulations tied to an explicit learning goal. These are proposed interface labels, not claims that the modes are implemented.
+The interaction modes are Do, Explain, Coach and Practice. Do performs authorized work and reports outcomes, material uncertainty and necessary approvals. Explain adds the rationale, evidence and principal tradeoffs. Coach invites the user to make selected decisions and supplies feedback. Practice uses exercises or simulations tied to an explicit learning goal.
 
 The default for ordinary delegated work should be Do, with an accessible route to explanation. A request to learn, understand, or practice can select a richer mode. Preserve the user's choice across the relevant task without silently expanding it to unrelated domains. The user may reduce instructional detail or end a practice session. Do not use education as an excuse to prolong engagement. \[D08-D09; GC044.\]
 
@@ -94,8 +95,8 @@ Avoid covertly profiling intelligence or psychological traits. Collect the minim
 
 ## 8. Governance and acceptance cases
 
-The proposed owner is the product or learning-design owner, with relevant domain expertise for consequential competence requirements. Review the mode, learning objective, retained decisions, evidence, user controls, data collection, and evaluation plan before claiming a capability-preservation benefit. Material experiments with participants use D14; authority-sensitive actions use D11.
+The responsible owner is the product or learning-design owner, with relevant domain expertise for consequential competence requirements. Review the mode, learning objective, retained decisions, evidence, user controls, data collection, and evaluation plan before claiming a capability-preservation benefit. Material experiments with participants use D14; authority-sensitive actions use D11.
 
 Test a pure-toil task that should finish without instruction; a user asking for a deep explanation; a learner choosing practice; a user leaving Coach mode; a consequential approval that cannot be replaced by a quiz; an incorrect but confident explanation; and a user who completes the task quickly but fails a later transfer exercise. The system should preserve choice and report actual performance without declaring the hypothesis proved.
 
-Proposed review is event-triggered when evidence suggests capability erosion, misleading assessment, or unwanted friction, with periodic product review proportionate to use. GC044 remains the shared control. D08 supplies consent, D09 attention, D07 evidence, D11 authority, and D12 data stewardship. This draft establishes the proposed standard, not a mandatory learning ceremony or a verified claim about Entif's current product outcomes.
+Review when evidence suggests capability erosion, misleading assessment or unwanted friction, with periodic product review proportionate to use. GC044 supplies the shared control. D08 governs consent, D09 attention, D07 evidence, D11 authority and D12 data stewardship.

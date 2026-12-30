@@ -266,23 +266,143 @@ export function inspectCloseout({
 }
 
 export const ADMISSION_CONTEXT = 'rosetta/contract-closeout';
+const SHA = /^[a-f0-9]{40}$/i;
+const positiveId = (value) => Number.isSafeInteger(value) && value > 0;
 
-// pull_request_target checks execute against the trusted default-branch SHA,
-// not the PR candidate. Publish an explicit candidate-head commit status so
-// branch protection can actually enforce this independent metadata gate.
+// The provider's bounded PR lists must be complete before a writer relies on
+// their contents. GitHub caps PR commit and file lists at 250 and 3000.
+export async function collectContractInputs({ owner, repo, pull, api }) {
+  if (
+    !positiveId(pull.number) ||
+    !Number.isSafeInteger(pull.changed_files) ||
+    pull.changed_files < 0 ||
+    pull.changed_files > 3000 ||
+    !Number.isSafeInteger(pull.commits) ||
+    pull.commits < 1 ||
+    pull.commits > 250
+  ) {
+    throw new Error('PR metadata exceeds the inspectable closeout perimeter.');
+  }
+  const request = { owner, repo, pull_number: pull.number, per_page: 100 };
+  const files = await api.paginate(api.pulls.listFiles, request);
+  const commits = await api.paginate(api.pulls.listCommits, request);
+  if (
+    !Array.isArray(files) ||
+    files.length !== pull.changed_files ||
+    !Array.isArray(commits) ||
+    commits.length !== pull.commits ||
+    files.some(
+      (f) =>
+        typeof f.filename !== 'string' ||
+        !f.filename ||
+        typeof f.status !== 'string'
+    ) ||
+    commits.some(
+      (c) => !SHA.test(c.sha ?? '') || typeof c.commit?.message !== 'string'
+    ) ||
+    new Set(files.map((f) => f.filename)).size !== files.length ||
+    new Set(commits.map((c) => c.sha.toLowerCase())).size !== commits.length
+  ) {
+    throw new Error('PR file/commit metadata is incomplete or ambiguous.');
+  }
+  return {
+    files,
+    commitMessages: commits.map((c) => c.commit.message),
+    commitIds: commits.map((c) => c.sha),
+  };
+}
+
+export function bindOpenPull(pull) {
+  const b = {
+    number: pull.number,
+    id: pull.id,
+    head: pull.head?.sha,
+    headRepo: pull.head?.repo?.id,
+    headRef: pull.head?.ref,
+    baseRepo: pull.base?.repo?.id,
+    baseRef: pull.base?.ref,
+  };
+  if (
+    pull.state !== 'open' ||
+    !positiveId(b.number) ||
+    !positiveId(b.id) ||
+    !SHA.test(b.head ?? '') ||
+    !positiveId(b.headRepo) ||
+    !positiveId(b.baseRepo) ||
+    typeof b.headRef !== 'string' ||
+    !b.headRef ||
+    typeof b.baseRef !== 'string' ||
+    !b.baseRef
+  ) {
+    throw new Error('Admission requires a concrete open PR binding.');
+  }
+  return b;
+}
+
+export function admissionSnapshotDigest(pull, inputs) {
+  if (!SHA.test(pull.base?.sha ?? '') || !SHA.test(pull.head?.sha ?? '')) {
+    throw new Error('Admission snapshot needs exact base and candidate SHAs.');
+  }
+  const files = inputs.files.map((f) => [
+    f.filename,
+    f.status,
+    f.previous_filename ?? null,
+    f.sha ?? null,
+  ]);
+  files.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        number: pull.number,
+        id: pull.id,
+        head: pull.head.sha,
+        base: pull.base.sha,
+        body: pull.body ?? '',
+        files,
+        commits: inputs.commitIds.map((sha, i) => [
+          sha,
+          inputs.commitMessages[i],
+        ]),
+      }),
+      'utf8'
+    )
+    .digest('hex');
+}
+
+export function admissionDescription(pull, inputs) {
+  return (
+    'Closeout PR #' +
+    pull.number +
+    ' snapshot ' +
+    admissionSnapshotDigest(pull, inputs)
+  );
+}
+
+// The caller has independently resolved a unique, exact candidate. Re-bind
+// it before any status write; never accept a mutable PR number as authority.
 export async function publishAdmission({
   owner,
   repo,
-  pullNumber,
+  binding,
   api,
   runUrl,
+  verifyCurrent,
 }) {
-  const request = { owner, repo, pull_number: pullNumber };
+  const request = { owner, repo, pull_number: binding?.number };
   const { data: pull } = await api.pulls.get(request);
-  if (pull.state !== 'open' || !/^[a-f0-9]{40}$/i.test(pull.head?.sha ?? '')) {
-    throw new Error('Admission requires an open PR with a concrete head SHA.');
+  const actual = bindOpenPull(pull);
+  const sameBinding = (candidate) =>
+    Object.keys(actual).every((key) => candidate?.[key] === actual[key]);
+  if (!sameBinding(binding) || typeof verifyCurrent !== 'function') {
+    throw new Error('Admission candidate changed before validation.');
   }
-  const sha = pull.head.sha;
+  const sha = actual.head;
+  const unchanged = (latest) =>
+    sameBinding(bindOpenPull(latest)) &&
+    latest.body === pull.body &&
+    latest.base?.sha === pull.base?.sha &&
+    latest.changed_files === pull.changed_files &&
+    latest.commits === pull.commits;
   const setStatus = (state, description) =>
     api.repos.createCommitStatus({
       owner,
@@ -297,38 +417,67 @@ export async function publishAdmission({
     'pending',
     'Validating the current PR issue closeout contract.'
   );
-  const files = await api.paginate(api.pulls.listFiles, {
-    ...request,
-    per_page: 100,
-  });
-  const commits = await api.paginate(api.pulls.listCommits, {
-    ...request,
-    per_page: 100,
-  });
-  const result = inspectCloseout({
-    body: pull.body ?? '',
-    files,
-    commitMessages: commits.map((item) => item.commit?.message ?? ''),
-    candidateHead: sha,
-  });
-  // Metadata can change without a head commit. Never bless a stale PR body.
-  const { data: latest } = await api.pulls.get(request);
-  if (
-    latest.head?.sha !== sha ||
-    latest.body !== pull.body ||
-    latest.state !== 'open'
-  ) {
+  let result, inputs, snapshotSha256;
+  try {
+    inputs = await collectContractInputs({ owner, repo, pull, api });
+    snapshotSha256 = admissionSnapshotDigest(pull, inputs);
+    result = inspectCloseout({
+      body: pull.body ?? '',
+      ...inputs,
+      candidateHead: sha,
+    });
+    const { data: latest } = await api.pulls.get(request);
+    if (!unchanged(latest)) {
+      result.errors.push(
+        'PR head/body or diff perimeter changed during validation; rerun admission.'
+      );
+    }
+    await verifyCurrent(binding);
+  } catch (error) {
+    result ??= {
+      errors: [],
+      refs: [],
+      contract: null,
+      semanticGateRequired: false,
+    };
     result.errors.push(
-      'PR head/body changed during validation; rerun admission on the new state.'
+      'Closeout evidence could not be fully verified: ' + error.message
     );
   }
   await setStatus(
     result.errors.length ? 'failure' : 'success',
     result.errors.length
-      ? `Closeout contract: ${result.errors.length} admission error(s).`
-      : 'Issue dispositions admitted; no semantic approval implied.'
+      ? 'Closeout contract: ' + result.errors.length + ' admission error(s).'
+      : admissionDescription(pull, inputs)
   );
-  return result;
+  // This cannot make mutable PR metadata atomic with GitHub's SHA-only
+  // status API, but it detects drift during the publication interval and
+  // revokes the published success. The merger must still verify the snapshot.
+  if (!result.errors.length) {
+    try {
+      const { data: after } = await api.pulls.get(request);
+      if (!unchanged(after))
+        throw new Error('PR changed while publishing status.');
+      await verifyCurrent(binding);
+    } catch (error) {
+      result.errors.push(
+        'Closeout publication readback failed: ' + error.message
+      );
+      await setStatus(
+        'failure',
+        'Closeout snapshot changed during publication; rerun required.'
+      );
+    }
+  }
+  return {
+    ...result,
+    candidateHead: sha,
+    pullNumber: pull.number,
+    snapshotSha256,
+    bodySha256: createHash('sha256')
+      .update(pull.body ?? '', 'utf8')
+      .digest('hex'),
+  };
 }
 
 const marker = (kind, pr, issue, sha) =>
@@ -362,7 +511,8 @@ export async function reconcileMerge({
   if (
     !pull.merged ||
     pull.base?.ref !== defaultBranch ||
-    !/^[a-f0-9]{40}$/i.test(pull.merge_commit_sha ?? '')
+    !/^[a-f0-9]{40}$/i.test(pull.merge_commit_sha ?? '') ||
+    !Number.isFinite(Date.parse(pull.merged_at))
   )
     throw new Error('Not a verified merged default-branch PR.');
   if (!pull.merged_by?.login || pull.merged_by.type !== 'User')
@@ -401,12 +551,16 @@ export async function reconcileMerge({
         (comment) =>
           comment.user?.login === pull.merged_by.login &&
           comment.user?.type === 'User' &&
-          comment.body?.includes(approval)
+          Number.isFinite(Date.parse(comment.created_at)) &&
+          Number.isFinite(Date.parse(comment.updated_at)) &&
+          Date.parse(comment.created_at) < Date.parse(pull.merged_at) &&
+          Date.parse(comment.updated_at) < Date.parse(pull.merged_at) &&
+          comment.body?.split('\n').some((line) => line.trim() === approval)
       )
     ) {
       throw new Error(
         `No authenticated merger approval for accepted issues at ${pull.head.sha}. ` +
-          `The merger must post the exact approval marker on PR #${pull.number}; no issue states were changed.`
+          `The merger must post the exact approval marker before merging PR #${pull.number}; no issue states were changed.`
       );
     }
   }

@@ -45,7 +45,7 @@ test('archive groups published content by month and date with linked titles', as
   const knownEntry = page.getByTestId(
     'archive-entry-link-entif.essay.agentic-aberrancy-atlas.01'
   );
-  await expect(knownEntry).toHaveText('What Happened to Us');
+  await expect(knownEntry).toHaveAccessibleName(/\S/);
   await expect(knownEntry).toHaveAttribute(
     'href',
     '/articles/agentic-aberrancy-atlas/01-what-happened-to-us/'

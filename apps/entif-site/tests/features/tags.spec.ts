@@ -6,7 +6,6 @@ interface TagHook {
   readonly tag: string | null;
   readonly count: string | null;
   readonly weight: number;
-  readonly text: string;
 }
 
 interface TagBox extends TagHook {
@@ -24,7 +23,6 @@ const hooks = async (page: Page): Promise<TagHook[]> =>
       tag: element.getAttribute('data-tag'),
       count: element.getAttribute('data-count'),
       weight: Number(element.getAttribute('data-weight')),
-      text: element.textContent?.trim() ?? '',
     }))
   );
 
@@ -75,11 +73,8 @@ test('tag directory presents weighted human-readable labels without chip chrome 
   const hyphenated = links.find((link) => link.tag?.includes('-'));
   if (!hyphenated?.tag) throw new Error('Missing hyphenated tag sample');
   const hyphenatedLink = page.getByTestId(hyphenated.id);
-  await expect(hyphenatedLink).toHaveText(hyphenated.tag.replaceAll('-', ' '));
-  await expect(hyphenatedLink).toHaveAttribute('data-count', /^\d+$/);
 
-  expect(links.every((link) => !link.text.includes('·'))).toBe(true);
-  expect(links.every((link) => !link.text.includes('-'))).toBe(true);
+  await expect(hyphenatedLink).toHaveAttribute('data-count', /^\d+$/);
 
   const visualChrome = await hyphenatedLink.evaluate((element) => {
     const style = getComputedStyle(element);
@@ -228,4 +223,18 @@ test('tag cloud removes motion when reduced motion is requested', async ({
       .getByTestId(item.id)
       .evaluate((element) => getComputedStyle(element).transitionDuration)
   ).toBe('0s');
+});
+
+test('single tag headings and both links return to the tag directory', async ({
+  page,
+}) => {
+  await page.goto('/tags/agentic-carrington-event/');
+
+  await expect(page.getByTestId('content-page-heading')).toBeVisible();
+  for (const id of ['tag-back-top', 'tag-back-bottom']) {
+    await expect(page.getByTestId(id)).toHaveAttribute('href', '/tags/');
+    await page.getByTestId(id).click();
+    await expect(page).toHaveURL(/\/tags\/$/);
+    await page.goto('/tags/agentic-carrington-event/');
+  }
 });

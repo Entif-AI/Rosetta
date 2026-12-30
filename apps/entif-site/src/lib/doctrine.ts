@@ -38,11 +38,12 @@ export const doctrineSchema = z
     description: publicCopy.pipe(z.string().min(20).max(280)),
     group: z.enum(['foundations', 'standards', 'research']),
     version: z.string().regex(/^\d+\.\d+\.\d+$/),
-    documentState: z.enum(['candidate-draft', 'public-overview']),
+    publicationScope: z.enum(['full-text', 'public-overview']),
     sourceKind: z.literal('document'),
     sourceTitle: publicCopy,
     sourceDigest: z.string().regex(/^[a-f0-9]{64}$/),
     snapshotDate: z.iso.date(),
+    editionDate: z.iso.date(),
     heroImage: z
       .string()
       .regex(/^d(?:0[1-9]|1[0-6])-[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -53,10 +54,10 @@ export const doctrineSchema = z
   })
   .strict()
   .superRefine((data, ctx) => {
-    if (data.id === 'D05' && data.documentState !== 'public-overview')
+    if (data.id === 'D05' && data.publicationScope !== 'public-overview')
       ctx.addIssue({
         code: 'custom',
-        path: ['documentState'],
+        path: ['publicationScope'],
         message:
           'The internal counsel brief has a public overview, not a public full-text mirror.',
       });

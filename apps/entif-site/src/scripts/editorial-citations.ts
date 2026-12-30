@@ -56,13 +56,11 @@ export function enhanceCitations(): void {
     };
     const dismiss = (restore: boolean) => {
       cancelLeave();
+      restoringFocus = true;
       panel.hidePopover();
       trigger.setAttribute('aria-expanded', 'false');
-      if (restore) {
-        restoringFocus = true;
-        trigger.focus({ preventScroll: true });
-        restoringFocus = false;
-      }
+      if (restore) trigger.focus({ preventScroll: true });
+      restoringFocus = false;
     };
     trigger.addEventListener('focus', open);
     trigger.addEventListener('click', (event) => {
@@ -92,6 +90,13 @@ export function enhanceCitations(): void {
       }
     });
     close.addEventListener('click', () => dismiss(true));
+    panel.addEventListener('click', (event) => {
+      if (
+        event.target instanceof Element &&
+        event.target.closest('a[href^="#"]')
+      )
+        dismiss(false);
+    });
     panel.addEventListener('toggle', () => {
       const expanded = panel.matches(':popover-open');
       trigger.setAttribute('aria-expanded', String(expanded));

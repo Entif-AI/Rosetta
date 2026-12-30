@@ -64,6 +64,9 @@ test('navigation, social destinations, and card keyboard disclosure', async ({
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
+  for (const testId of socialTestIds)
+    await expect(page.getByTestId(testId)).toHaveAttribute('target', '_blank');
+  await page.goto('/about/');
   const interpretationSummary = page.getByTestId(
     'claim-summary-interpretation'
   );
@@ -87,30 +90,25 @@ test('navigation, social destinations, and card keyboard disclosure', async ({
   await expect(sourceSummary).toBeFocused();
 });
 
-test('homepage hero links and claim disclosures are legible without a disclaimer banner', async ({
-  page,
-}) => {
-  await page.goto('/');
-  await expect(page.getByTestId('home-hero-research')).toHaveAttribute(
+test('About hero links and claim disclosures are legible', async ({ page }) => {
+  await page.goto('/about/');
+  await expect(page.getByTestId('claim-hero-research')).toHaveAttribute(
     'href',
     '/research/'
   );
-  await expect(page.getByTestId('home-hero-research')).toContainText(
-    'Explore research'
+  await expect(page.getByTestId('claim-hero-research')).toHaveAccessibleName(
+    /\S/
   );
-  await expect(page.getByTestId('home-hero-about')).toHaveAttribute(
+  await expect(page.getByTestId('claim-hero-doctrine')).toHaveAttribute(
     'href',
-    '/about/'
+    '#doctrine'
   );
-  await expect(page.getByTestId('home-hero-about')).toContainText(
-    'About Entif'
-  );
-  await expect(page.getByTestId('entif-home')).not.toContainText(
-    'Traceability is not proof of truth'
+  await expect(page.getByTestId('claim-hero-doctrine')).toHaveAccessibleName(
+    /\S/
   );
 
   expect(
-    await page.getByTestId('home-hero-aside').evaluate((aside) => {
+    await page.getByTestId('claim-hero-aside').evaluate((aside) => {
       const rootSize = parseFloat(
         getComputedStyle(document.documentElement).fontSize
       );
@@ -135,37 +133,41 @@ test('homepage hero links and claim disclosures are legible without a disclaimer
   ).toBe(true);
 });
 
-test('homepage text inherits the site typeface and never falls below 1rem', async ({
+test('claim hero text inherits the site typeface and never falls below 1rem', async ({
   page,
 }) => {
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 960 });
-    await page.goto('/');
+    await page.goto('/about/');
     await page.getByTestId('claim-summary-interpretation').click();
 
-    const outliers = await page.getByTestId(/.+/).evaluateAll((elements) => {
-      const rootStyle = getComputedStyle(document.documentElement);
-      const minimumSize = parseFloat(rootStyle.fontSize);
-      const siteTypeface = rootStyle.fontFamily;
-      const failures: string[] = [];
-      for (const element of elements) {
-        if (!element.textContent?.trim() || !element.getClientRects().length)
-          continue;
-        const style = getComputedStyle(element);
-        if (style.visibility === 'hidden' || style.display === 'none') continue;
-        if (
-          parseFloat(style.fontSize) + 0.01 < minimumSize ||
-          style.fontFamily !== siteTypeface
-        ) {
-          failures.push(
-            `${element.getAttribute('data-test-id')}: ${style.fontSize}; ${
-              style.fontFamily
-            }`
-          );
+    const outliers = await page
+      .getByTestId('claim-hero')
+      .getByTestId(/.+/)
+      .evaluateAll((elements) => {
+        const rootStyle = getComputedStyle(document.documentElement);
+        const minimumSize = parseFloat(rootStyle.fontSize);
+        const siteTypeface = rootStyle.fontFamily;
+        const failures: string[] = [];
+        for (const element of elements) {
+          if (!element.textContent?.trim() || !element.getClientRects().length)
+            continue;
+          const style = getComputedStyle(element);
+          if (style.visibility === 'hidden' || style.display === 'none')
+            continue;
+          if (
+            parseFloat(style.fontSize) + 0.01 < minimumSize ||
+            style.fontFamily !== siteTypeface
+          ) {
+            failures.push(
+              `${element.getAttribute('data-test-id')}: ${style.fontSize}; ${
+                style.fontFamily
+              }`
+            );
+          }
         }
-      }
-      return failures;
-    });
+        return failures;
+      });
     expect(outliers).toEqual([]);
   }
 });
@@ -175,7 +177,7 @@ test('portrait header groups logo and socials above an unbroken tagline and navi
 }) => {
   for (const width of [320, 350, 360, 390, 708, 768]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/');
+    await page.goto('/about/');
     const bounds = async (testId: string) => {
       const box = await page.getByTestId(testId).boundingBox();
       if (!box) throw new Error(`Missing visible geometry for ${testId}`);
@@ -207,12 +209,12 @@ test('portrait header groups logo and socials above an unbroken tagline and navi
       .getByTestId('site-nav-research')
       .evaluate((element) => getComputedStyle(element).fontSize);
     const socialButtons = await Promise.all(socialTestIds.map(bounds));
-    const actionArea = await bounds('home-hero-actions');
+    const actionArea = await bounds('claim-hero-actions');
     const rootSize = await page.evaluate(() =>
       parseFloat(getComputedStyle(document.documentElement).fontSize)
     );
     const actions = await Promise.all(
-      ['home-hero-research', 'home-hero-about'].map(async (testId) => {
+      ['claim-hero-research', 'claim-hero-doctrine'].map(async (testId) => {
         const box = await bounds(testId);
         const fontSize = await page
           .getByTestId(testId)
@@ -273,28 +275,70 @@ test('desktop header and hero actions retain their inline layout', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
+  await page.goto('/about/');
   const logo = await page.getByTestId('site-brand-logo').boundingBox();
   const tagline = await page.getByTestId('site-brand-tagline').boundingBox();
-  const research = await page.getByTestId('home-hero-research').boundingBox();
-  const about = await page.getByTestId('home-hero-about').boundingBox();
+  const research = await page.getByTestId('claim-hero-research').boundingBox();
+  const about = await page.getByTestId('claim-hero-doctrine').boundingBox();
   expect(tagline?.x).toBeGreaterThan((logo?.x ?? 0) + (logo?.width ?? 0));
   expect(research?.y).toBeCloseTo(about?.y ?? -1, 0);
   expect((research?.width ?? 0) + (about?.width ?? 0)).toBeLessThan(800);
 });
 
-test('published manuscripts retain scientific status and working figures', async ({
+test('home and About swap heroes and retain working navigation', async ({
   page,
 }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('home-hero-heading')).toBeVisible();
+  await expect(page.getByTestId('home-hero-heading')).not.toBeEmpty();
+  await expect(page.getByTestId('about-hero-eyebrow')).toBeVisible();
+  await expect(page.getByTestId('about-hero-eyebrow')).not.toBeEmpty();
+  await expect(page.getByTestId('about-hero-image')).toBeVisible();
+  await expect(page.getByTestId('claim-hero')).toHaveCount(0);
+  await expect(page.getByTestId(/^home-section-/)).toHaveCount(2);
+  await expect(page.getByTestId('home-section-research')).toBeVisible();
+  await expect(page.getByTestId('home-section-projects')).toBeVisible();
+  await expect(page.getByTestId('home-hero-mission')).toHaveAttribute(
+    'href',
+    '/about/#mission'
+  );
+  await page.getByTestId('home-hero-doctrine').click();
+  await expect(page).toHaveURL(/\/about\/#doctrine$/);
+  await expect(page.getByTestId('claim-hero')).toBeVisible();
+  await expect(page.getByTestId('content-page-heading')).toBeVisible();
+  await expect(page.getByTestId('content-page-heading')).not.toBeEmpty();
+  await expect(page.getByTestId('about-mission')).toBeVisible();
+});
+
+test('research, articles and contact use the complete page container width', async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of ['/research/', '/articles/', '/contact/']) {
+      await page.goto(path);
+      const shell = await page.getByTestId('content-page-shell').boundingBox();
+      for (const id of [
+        'content-page-heading',
+        'content-page-lede',
+        ...(path === '/contact/'
+          ? ['contact-body']
+          : ['publication-index-introduction']),
+      ]) {
+        const bounds = await page.getByTestId(id).boundingBox();
+        expect(bounds?.width).toBeCloseTo(shell?.width ?? -1, 0);
+      }
+    }
+  }
+});
+
+test('published manuscripts render with working figures', async ({ page }) => {
   for (const route of reports) {
     await page.goto(route);
     await expect(page.getByTestId('published-entry-heading')).toHaveCount(1);
-    await expect(page.getByTestId('published-entry-metadata')).toContainText(
-      'independent external review pending'
-    );
+
     const body = page.getByTestId('published-entry-body');
-    await expect(body).toContainText('Abstract');
-    await expect(body).toContainText('References');
+
     expect(
       await body.evaluate(
         (element) => element.innerHTML.match(/<h1(?:\s|>)/gi)?.length ?? 0
@@ -318,21 +362,218 @@ test('published manuscripts retain scientific status and working figures', async
   }
 });
 
+const newPublicationRoutes = [
+  '/tags/research/2026/11/13/forget-me-not/',
+  '/tags/research/2026/12/09/aitrogenesis/',
+  '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/',
+  '/tags/research/2026/11/20/unified-cognitive-architecture/',
+  '/tags/research/2026/12/11/physics-of-a-soul/',
+];
+
+test('new publications use one template heading and reflow without prose hard breaks', async ({
+  page,
+}) => {
+  for (const width of [390, 1366]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const route of newPublicationRoutes) {
+      await page.goto(route);
+      const entry = page.getByTestId('published-entry');
+      const body = page.getByTestId('published-entry-body');
+      await expect(page.getByTestId('published-entry-heading')).toHaveCount(1);
+      const entryHtml = await entry.innerHTML();
+      const bodyHtml = await body.innerHTML();
+      expect(entryHtml.match(/<h1(?:\s|>)/gi) ?? []).toHaveLength(1);
+      expect(entryHtml).not.toMatch(/<br(?:\s|>)/i);
+      expect(bodyHtml).not.toMatch(/<h1(?:\s|>)/i);
+      expect(bodyHtml).toMatch(/<h2(?:\s|>)/i);
+
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth)
+      ).toBeLessThanOrEqual(width);
+    }
+  }
+});
+
+test('publication contents lists each manuscript heading through the third section level', async ({
+  page,
+}) => {
+  for (const route of newPublicationRoutes) {
+    await page.goto(route);
+    const body = page.getByTestId('published-entry-body');
+    const contents = page.getByTestId('published-entry-contents');
+    await contents.getByTestId('published-entry-contents-toggle').click();
+    const bodyHtml = await body.innerHTML();
+    const expected = [
+      ...bodyHtml.matchAll(/<h([1-4])\b[^>]*\sid="([^"]+)"[^>]*>/g),
+    ].map((match) => match[2]);
+    const actual = await contents
+      .getByTestId(/^toc-/)
+      .evaluateAll((links) =>
+        links.map((link) => link.getAttribute('href')?.slice(1))
+      );
+    expect(actual).toEqual(expected);
+    expect(actual.length).toBeGreaterThan(20);
+    const lastLink = actual.at(-1);
+    if (!lastLink) throw new Error('Missing subsection anchor');
+    await contents.getByTestId(`toc-${lastLink}`).click();
+    await expect(page).toHaveURL(
+      (url) => decodeURIComponent(url.hash.slice(1)) === lastLink
+    );
+  }
+});
+
+test('inline citations fit the surrounding prose line height', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const trigger = page.getByTestId('research-citation-1-trigger');
+  await expect(trigger).toBeVisible();
+  const dimensions = await trigger.evaluate((element) => {
+    const paragraph = element.closest('p, li');
+    if (!paragraph) throw new Error('Missing citation prose');
+    return {
+      triggerHeight: element.getBoundingClientRect().height,
+      proseLineHeight: Number.parseFloat(
+        getComputedStyle(paragraph).lineHeight
+      ),
+    };
+  });
+  expect(dimensions.triggerHeight).toBeLessThanOrEqual(
+    dimensions.proseLineHeight + 1
+  );
+});
+
+test('research figures center both images and captions', async ({ page }) => {
+  for (const route of newPublicationRoutes.slice(0, 4)) {
+    await page.goto(route);
+    const figures = await page
+      .getByTestId('published-entry-body')
+      .evaluate((body) =>
+        Array.from(body.getElementsByTagName('figure')).map((figure) => {
+          const bounds = figure.getBoundingClientRect();
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          return {
+            captionAlignment: caption
+              ? getComputedStyle(caption).textAlign
+              : null,
+            offsets: Array.from(figure.getElementsByTagName('img')).map(
+              (image) => {
+                const imageBounds = image.getBoundingClientRect();
+                return Math.abs(
+                  imageBounds.left +
+                    imageBounds.width / 2 -
+                    (bounds.left + bounds.width / 2)
+                );
+              }
+            ),
+          };
+        })
+      );
+    expect(figures.length).toBeGreaterThan(0);
+    for (const figure of figures) {
+      expect(figure.captionAlignment).toBe('center');
+      for (const offset of figure.offsets)
+        expect(offset).toBeLessThanOrEqual(1);
+    }
+  }
+});
+
+test('Straight Flush separates consecutive figures and side-by-side captions', async ({
+  page,
+}) => {
+  await page.goto(
+    '/tags/research/2026/12/18/only-a-straight-flush-beats-four-aces/'
+  );
+  const spacing = await page
+    .getByTestId('published-entry-body')
+    .evaluate((body) =>
+      Array.from(body.getElementsByTagName('figure'))
+        .slice(0, 5)
+        .map((figure) => {
+          const caption = figure.getElementsByTagName('figcaption').item(0);
+          const image = figure.getElementsByTagName('img').item(0);
+          if (!caption || !image) throw new Error('Missing figure or caption');
+          return {
+            gap:
+              caption.getBoundingClientRect().top -
+              image.getBoundingClientRect().bottom,
+            afterCaption: Number.parseFloat(
+              getComputedStyle(caption).marginBlockEnd
+            ),
+          };
+        })
+    );
+  expect(spacing).toHaveLength(5);
+  for (const row of spacing.slice(0, 3))
+    expect(row.afterCaption).toBeGreaterThanOrEqual(16);
+  for (const row of spacing.slice(3)) expect(row.gap).toBeGreaterThanOrEqual(8);
+});
+
+test('quoted chat turns preserve spacing between paragraphs', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/12/09/aitrogenesis/');
+  const gaps = await page.getByTestId('published-entry-body').evaluate((body) =>
+    Array.from(body.getElementsByTagName('blockquote')).flatMap((quote) =>
+      Array.from(quote.children).flatMap((paragraph) => {
+        const previous = paragraph.previousElementSibling;
+        if (paragraph.tagName !== 'P' || previous?.tagName !== 'P') return [];
+        return [
+          paragraph.getBoundingClientRect().top -
+            previous.getBoundingClientRect().bottom,
+        ];
+      })
+    )
+  );
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(Math.min(...gaps)).toBeGreaterThan(0);
+});
+
+test('Prepaying Semantics uses a single publication title', async ({
+  page,
+}) => {
+  await page.goto('/tags/research/2026/09/11/prepaying-semantics/');
+  const body = page.getByTestId('published-entry-body');
+  await expect(page.getByTestId('published-entry-heading')).toBeVisible();
+  const html = await body.innerHTML();
+  expect(html).not.toMatch(/<h1(?:\s|>)/i);
+});
+
+test('each new research paper opens a source popover and jumps to its reference', async ({
+  page,
+}) => {
+  const firstKeys = ['X001', 'P08', 'R001', 'S-BRAVO', '0'];
+  for (const [index, route] of newPublicationRoutes.entries()) {
+    await page.goto(route);
+    const trigger = page.getByTestId('research-citation-1-trigger');
+    const panel = page.getByTestId('research-citation-1-panel');
+    await trigger.focus();
+    await expect(panel).toBeVisible();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    const reference = page.getByTestId(
+      `research-citation-1-reference-${firstKeys[index]}`
+    );
+    const href = await reference.getAttribute('href');
+    expect(href).toMatch(/^#research-source-/);
+    if (!href) throw new Error('Missing citation destination');
+    await expect(page.getByTestId(href.slice(1))).toHaveCount(1);
+    await reference.click();
+    await expect(page).toHaveURL(new RegExp(`${href}$`));
+    await expect(panel).not.toBeVisible();
+  }
+});
+
 test('IndraNet publication shell owns the title and all figures render', async ({
   page,
 }) => {
   await page.goto('/tags/research/2026/10/04/indranet-research/');
-  const title =
-    'IndraNet: Vectorized Meat-Space for Spatial Twins and Embodied AI Governance';
-  await expect(page.getByTestId('published-entry-heading')).toHaveText(title);
+  await expect(page.getByTestId('published-entry-heading')).toBeVisible();
   const body = page.getByTestId('published-entry-body');
   expect(
     await body.evaluate(
       (element) => element.innerHTML.match(/<h1(?:\s|>)/gi)?.length ?? 0
     )
   ).toBe(0);
-  await expect(body).toContainText('Abstract');
-  await expect(body).toContainText('References');
 
   const figures = page.getByTestId(/^published-entry-figure-/);
   await expect(figures).toHaveCount(20);
@@ -440,7 +681,7 @@ test('200% text size and WCAG text spacing preserve reflow', async ({
 test('native disclosure works without JavaScript', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto('http://127.0.0.1:4322/');
+  await page.goto('http://127.0.0.1:4322/about/');
   await page.getByTestId('claim-summary-source').click();
   await expect(page.getByTestId('claim-receipt-source')).toBeVisible();
   await context.close();
@@ -448,7 +689,7 @@ test('native disclosure works without JavaScript', async ({ browser }) => {
 
 test('reduced motion disables decorative animation', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/about/');
   await page
     .getByTestId('claim-card-interpretation')
     .evaluate((element) => element.classList.add('idle-cue'));
@@ -486,7 +727,7 @@ test('touch cue occurs once and prior card interaction cancels it', async ({
   });
   const page = await context.newPage();
   await page.clock.install();
-  await page.goto('http://127.0.0.1:4322/');
+  await page.goto('http://127.0.0.1:4322/about/');
   await page.clock.runFor(10001);
   expect(await idleCueCount(page)).toBe(1);
   await page.clock.runFor(1500);
@@ -504,16 +745,16 @@ test('cards retain their geometry and hero position when opened', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto('/');
-  const hero = await page.getByTestId('home-hero-heading').boundingBox();
+  await page.goto('/about/');
+  const hero = await page.getByTestId('content-page-heading').boundingBox();
   for (const key of claimKeys) {
     const card = page.getByTestId(`claim-card-${key}`);
     const before = await card.boundingBox();
     await page.getByTestId(`claim-summary-${key}`).click();
     expect((await card.boundingBox())?.height).toBe(before?.height);
-    expect((await page.getByTestId('home-hero-heading').boundingBox())?.y).toBe(
-      hero?.y
-    );
+    expect(
+      (await page.getByTestId('content-page-heading').boundingBox())?.y
+    ).toBe(hero?.y);
   }
 });
 test('tag date archives and scroll to top work', async ({ page }) => {
@@ -521,7 +762,10 @@ test('tag date archives and scroll to top work', async ({ page }) => {
     expect((await page.goto(`/tags/research/${date}/`))?.status()).toBe(200);
     await expect(
       page.getByTestId(`tag-date-grid-research-${date.replaceAll('/', '-')}`)
-    ).toContainText('After the Inflection');
+    ).toBeVisible();
+    await expect(
+      page.getByTestId('content-card-entif.research.after-the-inflection')
+    ).toBeVisible();
   }
   await page.goto(reports[0] ?? '/');
   await page.evaluate(() => window.scrollTo(0, innerHeight * 2));

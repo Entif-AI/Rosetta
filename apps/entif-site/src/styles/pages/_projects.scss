@@ -26,11 +26,11 @@
     h3 {
       line-height: 1.12;
       font-weight: 650;
+      text-wrap: wrap;
     }
 
     h2 {
       font-size: clamp(2.25rem, 1.25rem + 3.5vw, 4.5rem);
-      max-width: 72rem;
     }
 
     h3 {
@@ -132,11 +132,6 @@
       color: var(--uca-highlight);
       font-size: clamp(2.75rem, 1.75rem + 4vw, 6rem);
       letter-spacing: -0.04em;
-      max-width: 13ch;
-    }
-
-    .uca-hero .uca-introduction {
-      max-width: 34rem;
     }
 
     .uca-agency-note {
@@ -331,10 +326,6 @@
 
     .uca-architecture {
       background: #0d121d;
-    }
-
-    .uca-architecture h2 {
-      white-space: pre-line;
     }
 
     .uca-explorer {
@@ -628,14 +619,6 @@
       .uca-hero-grid,
       .uca-split {
         grid-template-columns: minmax(0, 1fr);
-      }
-
-      .uca-hero h1 {
-        max-width: 18ch;
-      }
-
-      .uca-hero .uca-introduction {
-        max-width: var(--reading);
       }
 
       .uca-orbit {

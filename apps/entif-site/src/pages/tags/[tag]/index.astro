@@ -5,6 +5,7 @@ import ContentPageLayout from '../../../layouts/ContentPageLayout.astro';
 import {
   countTopics,
   getTaxonomyTerms,
+  joinBasePath,
   toContentCard,
 } from '../../../lib/content';
 import {
@@ -33,16 +34,26 @@ const baseUrl = import.meta.env.BASE_URL;
 const matching = entries
   .map(toSummary)
   .filter((item) => getTaxonomyTerms(item).includes(tag));
+const tagLabel = tag
+  .split('-')
+  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(' ');
+const tagsHref = joinBasePath(baseUrl, 'tags/');
 const lede = formatCopy(copy.tagCount, { count: matching.length });
 ---
 
 <ContentPageLayout
-  title={formatCopy(copy.tagTitle, { tag })}
+  title={formatCopy(copy.tagTitle, { tag: tagLabel })}
   description={`Published Entif AI work connected to the ${tag} tag.`}
   eyebrow={copy.tags}
-  heading={tag}
+  heading={tagLabel}
   lede={lede}
 >
+  <a
+    class="button secondary tag-back"
+    href={tagsHref}
+    data-test-id="tag-back-top"><span aria-hidden="true">←</span> All tags</a
+  >
   <div class="card-grid" data-test-id="tag-page-grid">
     {
       matching.map((item, index) => (
@@ -54,4 +65,9 @@ const lede = formatCopy(copy.tagCount, { count: matching.length });
       ))
     }
   </div>
+  <a
+    class="button secondary tag-back"
+    href={tagsHref}
+    data-test-id="tag-back-bottom"><span aria-hidden="true">←</span> All tags</a
+  >
 </ContentPageLayout>

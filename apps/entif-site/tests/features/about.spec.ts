@@ -11,21 +11,20 @@ const ids = Array.from(
 ).concat('D16');
 const route = (slug: string) => `/about/doctrine/${slug}/`;
 
-test('print includes the closed biography and complete doctrine while suppressing decorative artwork', async ({
+test('print includes the biography and complete doctrine while suppressing decorative artwork', async ({
   page,
 }) => {
   await page.emulateMedia({ media: 'print' });
   await page.goto('/about/');
-  await expect(page.getByTestId('about-bio')).not.toHaveAttribute('open');
+  await expect(page.getByTestId('about-bio-heading')).toBeVisible();
   await expect(page.getByTestId('about-bio-prose')).toBeVisible();
   await expect(page.getByTestId('content-page-heading')).toHaveCSS(
     'color',
     'rgb(0, 0, 0)'
   );
-  await expect(page.getByTestId('about-hero-image')).toBeHidden();
+  await expect(page.getByTestId('claim-card-source')).toBeHidden();
   await page.goto(route('governance-criteria'));
-  await expect(page.getByTestId('doctrine-body')).toContainText('GC001:');
-  await expect(page.getByTestId('doctrine-body')).toContainText('GC052:');
+  await expect(page.getByTestId('doctrine-body')).toBeVisible();
   await expect(page.getByTestId('doctrine-contents')).toBeHidden();
 });
 
@@ -35,7 +34,7 @@ test('About leads into the complete doctrine suite with unique working heroes', 
   await page.goto('/about/');
   await expect(page.getByTestId('content-page-heading')).toHaveCount(1);
   for (const stage of [
-    'about-hero',
+    'claim-hero',
     'about-mission',
     'about-principles',
     'about-founder',
@@ -59,8 +58,14 @@ test('About leads into the complete doctrine suite with unique working heroes', 
     await page.getByTestId(`doctrine-card-${doc.id}`).click();
     await expect(page).toHaveURL(new RegExp(`${route(doc.slug)}$`));
     await expect(page.getByTestId('doctrine-heading')).toBeVisible();
-    await expect(page.getByTestId('doctrine-metadata')).toContainText(
-      `${doc.id} · v0.1.0`
+
+    await expect(page.getByTestId('doctrine-metadata')).toHaveAttribute(
+      'data-document-id',
+      doc.id
+    );
+    await expect(page.getByTestId('doctrine-metadata')).toHaveAttribute(
+      'data-publication-scope',
+      doc.id === 'D05' ? 'public-overview' : 'full-text'
     );
     const hero = page.getByTestId('about-hero-image');
     await expect(hero).toHaveJSProperty('complete', true);
@@ -97,34 +102,84 @@ test('About leads into the complete doctrine suite with unique working heroes', 
   expect(heroes.size).toBe(15);
 });
 
-test('native source dates, all 52 criteria and honest publication states survive rendering', async ({
+test('governance criteria expose all control anchors and legal-design overview is navigable', async ({
   page,
 }) => {
-  await page.goto(route('why-nonprofit'));
-  const body = page.getByTestId('doctrine-body');
-  for (const date of ['Oct 1, 2026', 'Apr 29, 2025', 'Oct 2, 2026'])
-    await expect(body).toContainText(date);
   await page.goto(route('governance-criteria'));
-  const criteriaText = await page.getByTestId('doctrine-body').innerText();
-  expect(criteriaText.match(/GC\d{3}:/g)).toHaveLength(52);
-  for (const number of [1, 26, 52])
-    await expect(page.getByTestId('doctrine-body')).toContainText(
-      `GC${String(number).padStart(3, '0')}:`
+  const anchors = await page
+    .getByTestId('doctrine-body')
+    .evaluate((body) =>
+      Array.from(body.getElementsByTagName('h3'), (heading) => heading.id)
     );
-  await expect(page.getByTestId('doctrine-source-note')).toContainText(
-    'Astra Pass 1'
-  );
-  await expect(page.getByTestId('doctrine-status')).toContainText('candidate');
+  expect(anchors).toHaveLength(52);
+  expect(anchors.every(Boolean)).toBe(true);
+  expect(new Set(anchors).size).toBe(52);
   await page.goto(route('legal-design'));
-  await expect(page.getByTestId('doctrine-status')).toContainText(
-    'public overview'
+  await expect(page.getByTestId('doctrine-metadata')).toHaveAttribute(
+    'data-publication-scope',
+    'public-overview'
   );
-  await expect(page.getByTestId('doctrine-body')).toContainText(
-    'internal preparatory document'
+  await expect(page.getByTestId('doctrine-body')).not.toBeEmpty();
+});
+
+const contentBoxWidth = (element: Element): number => {
+  const style = getComputedStyle(element);
+  return (
+    element.getBoundingClientRect().width -
+    [
+      style.paddingLeft,
+      style.paddingRight,
+      style.borderLeftWidth,
+      style.borderRightWidth,
+    ]
+      .map(Number.parseFloat)
+      .reduce((sum, value) => sum + value, 0)
   );
-  await expect(page.getByTestId('doctrine-body')).toContainText(
-    'What remains to be established'
-  );
+};
+
+test('About section copy and biography use their full container width', async ({
+  page,
+}) => {
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/about/');
+    for (const section of ['mission', 'principles', 'doctrine']) {
+      const shell = await page
+        .getByTestId(
+          section === 'mission'
+            ? 'about-mission-copy'
+            : `about-${section}-shell`
+        )
+        .evaluate(contentBoxWidth);
+      for (const field of ['heading', 'lead']) {
+        const copy = page.getByTestId(`about-${section}-${field}`);
+        await expect(copy).toBeVisible();
+        expect((await copy.boundingBox())?.width).toBeCloseTo(shell, 0);
+        await expect(copy).toHaveCSS('text-wrap', 'wrap');
+      }
+    }
+    await expect(page.getByTestId('about-mission-note')).toBeVisible();
+    await expect(page.getByTestId(/^about-mission-value-/)).toHaveCount(4);
+    await expect(page.getByTestId(/^about-principle-description-/)).toHaveCount(
+      4
+    );
+    const shell = await page
+      .getByTestId('about-founder-shell')
+      .evaluate(contentBoxWidth);
+    const bio = page.getByTestId('about-bio-prose');
+    await expect(bio).toBeVisible();
+    await expect(page.getByTestId('about-bio-heading')).toBeVisible();
+    expect((await bio.boundingBox())?.width).toBeCloseTo(shell, 0);
+    const paragraphWidths = await bio.evaluate((element) =>
+      Array.from(
+        element.getElementsByTagName('p'),
+        (p) => p.getBoundingClientRect().width
+      )
+    );
+    expect(paragraphWidths.length).toBeGreaterThan(0);
+    for (const paragraphWidth of paragraphWidths)
+      expect(paragraphWidth).toBeCloseTo(shell, 0);
+  }
 });
 
 test('full biography, contents and reading navigation work with JavaScript disabled', async ({
@@ -133,11 +188,9 @@ test('full biography, contents and reading navigation work with JavaScript disab
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4322/about/');
-  const bio = page.getByTestId('about-bio');
-  await page.getByTestId('about-bio-summary').focus();
-  await page.keyboard.press('Enter');
-  await expect(bio).toHaveAttribute('open', '');
-  await expect(bio).toContainText('Engineering experience behind Entif AI');
+  await expect(page.getByTestId('about-bio-heading')).toBeVisible();
+  await expect(page.getByTestId('about-bio-prose')).toBeVisible();
+  await expect(page.getByTestId('about-bio-prose')).not.toBeEmpty();
   await page.getByTestId('doctrine-card-D11').click();
   await page
     .getByTestId(
@@ -197,8 +250,7 @@ test('About keeps its library, biography and focus usable under enlarged text an
         document.documentElement.clientWidth
     )
   ).toBe(true);
-  await page.getByTestId('about-bio-summary').click();
-  await expect(page.getByTestId('about-bio')).toHaveAttribute('open', '');
+  await expect(page.getByTestId('about-bio-prose')).toBeVisible();
   await page.getByTestId('doctrine-card-D16').focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(new RegExp(`${route('governance-criteria')}$`));

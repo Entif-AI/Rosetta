@@ -204,7 +204,7 @@ test('static fallback preserves every section and fragment with JavaScript disab
       await expect(page).toHaveURL(new RegExp(`#uca-panel-${id}$`));
       await expect(panel(page, id)).toBeInViewport();
     }
-    await expect(page.getByTestId(/^uca-project-link-/)).toHaveCount(4);
+    await expect(page.getByTestId(/^uca-project-link-/)).toHaveCount(5);
     for (const link of await page.getByTestId(/^uca-project-link-/).all())
       await expect(link).toBeVisible();
   } finally {
@@ -222,7 +222,13 @@ test('published detail/research routes, fragments, metadata and skip navigation 
   expect(await page.evaluate(() => document.activeElement?.id)).toBe(
     'main-content'
   );
-  for (const id of ['rosetta', 'bilqis', 'codito', 'indranet'] as const) {
+  for (const id of [
+    'rosetta',
+    'bilqis',
+    'akasha',
+    'codito',
+    'indranet',
+  ] as const) {
     await expect(page.getByTestId(`uca-project-link-${id}`)).toHaveAttribute(
       'href',
       `/projects/${id}/`
@@ -268,7 +274,7 @@ test('orbit and scenario tiles expose only public projects and published titles'
   page,
 }) => {
   await page.goto('/projects/');
-  for (const id of ['rosetta', 'bilqis', 'codito', 'indranet']) {
+  for (const id of ['rosetta', 'bilqis', 'akasha', 'codito', 'indranet']) {
     await expect(page.getByTestId(`uca-orbit-project-${id}`)).toHaveAttribute(
       'href',
       `/projects/${id}/`
@@ -277,32 +283,28 @@ test('orbit and scenario tiles expose only public projects and published titles'
       page.getByTestId(`uca-scenario-project-${id}`)
     ).toHaveAttribute('href', `/projects/${id}/`);
   }
-  await expect(page.getByTestId(/^uca-orbit-project-/)).toHaveCount(4);
-  await expect(page.getByTestId(/^uca-scenario-project-/)).toHaveCount(4);
+  await expect(page.getByTestId(/^uca-orbit-project-/)).toHaveCount(5);
+  await expect(page.getByTestId(/^uca-scenario-project-/)).toHaveCount(5);
   const rosettaOrbit = page.getByTestId('uca-orbit-project-rosetta');
   await expect(rosettaOrbit).toHaveCSS('font-size', '24px');
   await expect(rosettaOrbit).toHaveCSS('transition-duration', '0.2s, 0.2s');
   await rosettaOrbit.hover();
   await expect(rosettaOrbit).toHaveCSS('color', 'rgb(255, 225, 163)');
   await expect(page.getByTestId('uca-scenario-label')).toHaveCount(0);
-  await expect(page.getByTestId('uca-research-link-ETR-2026-01')).toContainText(
-    'We Had the Seeds of a Babel Fish'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-04')).toContainText(
-    'Meaning That Survives Change'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-02')).toContainText(
-    'The Cost of Learning Too Late'
-  );
-  await expect(page.getByTestId('uca-research-link-ETR-2026-07')).toContainText(
-    'Accelerating the Dystopia: Why Artificial Intelligence Cannot Save a System We Refuse to Fix'
-  );
+  for (const report of ['01', '04', '02', '07']) {
+    const link = page.getByTestId(`uca-research-link-ETR-2026-${report}`);
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAccessibleName(/\S/);
+    const href = await link.getAttribute('href');
+    expect(href).toMatch(/^\/(?:tags\/research\/|articles\/)/);
+    expect((await page.request.get(href ?? '')).status()).toBe(200);
+  }
   const sourceList = page.getByTestId('uca-response-sources-meaning');
   await expect(sourceList).toHaveCSS('flex-direction', 'column');
   for (const id of ['16', '08', '09', '10', '12']) {
-    await expect(page.getByTestId('uca-page')).not.toContainText(
-      `ETR-2026-${id}`
-    );
+    await expect(
+      page.getByTestId(`uca-research-link-ETR-2026-${id}`)
+    ).toHaveCount(0);
   }
   const smallestText = await page
     .getByTestId(

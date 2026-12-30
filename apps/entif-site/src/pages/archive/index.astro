@@ -2,7 +2,11 @@
 import { getEntry } from 'astro:content';
 import ContentPageLayout from '../../layouts/ContentPageLayout.astro';
 import ContentCard from '../../components/ContentCard.astro';
-import { joinBasePath, toContentCard } from '../../lib/content';
+import {
+  formatPublicationDate,
+  joinBasePath,
+  toContentCard,
+} from '../../lib/content';
 import {
   getPublishedEntries,
   toSummary,
@@ -13,12 +17,6 @@ if (!page) throw new Error('Missing archive copy');
 
 const monthFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
-const dateFormatter = new Intl.DateTimeFormat('en-US', {
-  month: 'long',
-  day: 'numeric',
   year: 'numeric',
   timeZone: 'UTC',
 });
@@ -70,7 +68,7 @@ const archiveMonths: readonly ArchiveMonthGroup[] = [...grouped.entries()].map(
       label: monthFormatter.format(monthDate),
       dates: [...dates.entries()].map(([date, dateEntries]) => ({
         date,
-        label: dateFormatter.format(
+        label: formatPublicationDate(
           dateEntries[0]?.data.published ?? monthDate
         ),
         entries: dateEntries,

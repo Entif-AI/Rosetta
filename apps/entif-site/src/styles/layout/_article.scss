@@ -60,7 +60,8 @@
   }
 
   .toc {
-    padding-left: 1.25rem;
+    padding-inline-start: 0;
+    list-style: none;
   }
 
   .contents-disclosure summary {
@@ -72,6 +73,18 @@
 
   .toc li {
     margin-top: 0.6rem;
+  }
+
+  .toc li[data-indent='1'] {
+    padding-inline-start: 0.75rem;
+  }
+
+  .toc li[data-indent='2'] {
+    padding-inline-start: 1.5rem;
+  }
+
+  .toc li[data-indent='3'] {
+    padding-inline-start: 2.25rem;
   }
 
   .toc a {

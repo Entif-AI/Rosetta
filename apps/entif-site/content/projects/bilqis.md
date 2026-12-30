@@ -5,6 +5,7 @@ title: Bilqis
 kind: project
 status: published
 published: 2026-09-12
+updated: 2026-10-30
 authors:
   - Entif AI
 description: Bilqis is Entif AI's experimental research program for testing whether explicit semantic structure can reduce the cost of relational and compositional learning.

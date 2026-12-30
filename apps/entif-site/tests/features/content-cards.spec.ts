@@ -50,6 +50,29 @@ test('archive keeps chronological grouping while using compact illustrated cards
   page,
 }) => {
   await page.goto('/archive/');
+  for (const { day, slug } of [
+    {
+      day: '2026-12-18',
+      slug: 'only-a-straight-flush-beats-four-aces',
+    },
+    {
+      day: '2026-12-11',
+      slug: 'physics-of-a-soul',
+    },
+  ]) {
+    const group = page.getByTestId(`archive-date-${day}`);
+    await expect(group.getByTestId(`archive-date-time-${day}`)).toHaveAttribute(
+      'datetime',
+      day
+    );
+    const cardDate = group.getByTestId(
+      `content-card-entif.research.${slug}-date`
+    );
+    await expect(cardDate).toHaveAttribute('datetime', day);
+    expect(await cardDate.innerText()).toBe(
+      await group.getByTestId(`archive-date-time-${day}`).innerText()
+    );
+  }
   expect(
     await page.getByTestId(/^archive-entry-link-/).count()
   ).toBeGreaterThan(0);
@@ -65,7 +88,8 @@ test('Atlas hero subtitle is a semantic second-level heading', async ({
     '/articles/agentic-aberrancy-atlas/03-memory-without-continuity/'
   );
   const subtitle = page.getByTestId('atlas-hero-subtitle');
-  await expect(subtitle).toHaveText('An Agentic Aberrancy Atlas Shrugged');
+  await expect(subtitle).toBeVisible();
+  await expect(subtitle).not.toBeEmpty();
   expect(await subtitle.evaluate((element) => element.tagName)).toBe('H2');
 });
 

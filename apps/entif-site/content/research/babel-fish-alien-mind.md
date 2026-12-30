@@ -23,7 +23,6 @@
   'routeTag': 'research',
   'report': 'ETR-2026-01',
   'version': '0.5.2',
-  'review': 'Public working-paper edition · independent external review, confirmatory experiments, and replication pending',
   'evidenceCutoff': '2026-09-10',
   'sourceRefs':
     [
@@ -47,7 +46,7 @@ _Semantic preconditioning, relational calibration, and a falsifiable program for
 
 Author and research-program originator: Crates McDade, Entif.ai. Research reconstruction, analysis, and production were AI-assisted. This edition implements the active blueprint in research/production package v0.5.2. Its historical reference point is 1978; its external-evidence cutoff is September 10, 2026. The headline is a historical metaphor, not a claim that a working universal translator, an AGI safety solution, or today's Ithkuil grammar existed in 1978.
 
-**Publication posture: screened for web publication.** Public working-paper edition; independent external review and confirmatory replication remain pending. The manuscript is a qualitative forensic study, mechanistic synthesis, and experimental prospectus. It is not a clinical assessment of its author, a population survey of model failures, or a report of a completed large-scale training intervention. Local engineering checks are identified separately from prospective scientific experiments.
+The manuscript is a qualitative forensic study, mechanistic synthesis, and experimental prospectus. It is not a clinical assessment of its author, a population survey of model failures, or a report of a completed large-scale training intervention. Local engineering checks are identified separately from prospective scientific experiments.
 
 The evidence classes used throughout are deliberately distinct. An _observation_ records something present in the supplied source or measured by a stated procedure. A _behavioral finding_ summarizes a bounded pattern across those observations. A _supported interpretation_ describes a pattern without claiming an identified hidden cause. A _mechanistic candidate_ imports a possible explanation from independent work. A _hypothesis_ specifies a proposition still requiring a discriminating test. An _architectural proposal_ specifies a system to build and evaluate. An _allegation_ is attributed to its claimant rather than reported as adjudicated fact. A model's explanation of its own hidden processes remains generated content unless independently instrumented.
 
@@ -689,7 +688,7 @@ Access determines what can be tested. The author export provides observable text
 
 Source access also limits breadth. Some current publications were available only as indexed primary abstracts; the registry identifies that depth. The complete structured 588-record export was not recovered, although the available 190-record tail aligns with the full Markdown rendering. Referenced screenshots absent from the structured export are not treated as visually verified evidence. Backend labels conflict and the event clock is incomplete. These gaps limit causal and attribution claims without preventing the bounded observed-output findings.
 
-The manuscript and its derivative media are frozen as a public working-paper edition. Independent external review, confirmatory experimentation, and third-party replication remain outstanding. Unresolved review and replication conditions are recorded in the relevant method, source and handoff files. They do not authorize invention of results or indefinite expansion of the scope. The excluded historical branch remains excluded; uncertainty in an active branch is not a reason to reopen it.
+The published manuscript and its derivative media retain a fixed evidence record. The method and source files describe the conditions for confirmatory experiments and independent replication.
 
 ![F16: Where the theory can lose](/research-assets/babel-fish-alien-mind/graphics/F16.svg)
 
@@ -949,4 +948,4 @@ Evidence/hypothesis-registry.json contains all 66 active hypotheses with stable 
 
 Technical/ supplies formal null arguments, synthetic invariant fixtures and a local typed-state reference. Notes/adversarial-review.md records 18 internal challenges; Notes/reviewer-handoff.md is an unexecuted independent-review packet. Training/replication/ORACLE_LIMITATIONS.md and cold-run-report.md preserve unresolved semantic and independent-operator limitations.
 
-The restricted recovery archive additionally retains original private sources and is not part of the public working-paper distribution. A SHA-256 digest establishes byte identity, not consent, source completeness, or the truth of a claim. Public release of restricted source material requires a separate author decision; the unresolved scientific reviews described in this edition remain outstanding.
+The restricted recovery archive additionally retains original private sources and is not part of the published edition. A SHA-256 digest establishes byte identity, not consent, source completeness, or the truth of a claim. Public release of restricted source material requires a separate author decision.

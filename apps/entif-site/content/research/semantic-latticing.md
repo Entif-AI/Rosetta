@@ -33,7 +33,7 @@
       'docs/PRDs/20251024 - PRD - Rosetta - Cognitive Tapestries via Semantic Latticing.md',
       'Rosetta v3.0.0 Core Spine Specification',
       'ETR-2026-05 - Prepaying Semantics',
-      'ETR-2026-09 - Forget Me Not - Stage 2 near-final publication draft',
+      'NTF-2026-09 - Forget Me Not (Stage 2 source manuscript; published 13 November 2026)',
       'https://arxiv.org/abs/2412.08821',
       'https://arxiv.org/abs/2412.06769',
       'https://aclanthology.org/2022.acl-long.415/',
@@ -238,7 +238,7 @@ It can change cognition.
 
 ## Context compilation is a governed transformation
 
-Our current ETR-2026-09 research, _Forget Me Not_, makes this point much harder to ignore.
+Our current NTF-2026-09 research, _Forget Me Not_, makes this point much harder to ignore.
 
 Retrieval results should not flow directly into prompts.
 

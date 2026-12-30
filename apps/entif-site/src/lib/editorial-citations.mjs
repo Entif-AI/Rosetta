@@ -29,6 +29,97 @@ const element = (tagName, properties, children) => ({
   properties,
   children,
 });
+// Shared presentation contract for inline citations and their no-JS links.
+export function citationPopover({ id, label, sources }) {
+  return element(
+    'span',
+    {
+      className: ['editorial-citation'],
+      'data-citation-root': '',
+      'data-test-id': id,
+    },
+    [
+      ...sources.map((source, index) =>
+        element(
+          'a',
+          {
+            href: source.href,
+            'data-citation-fallback': '',
+            'data-test-id': `${id}-fallback-${source.key || index}`,
+          },
+          [text(sources.length === 1 ? label : `[${source.key}]`)]
+        )
+      ),
+      element(
+        'button',
+        {
+          type: 'button',
+          hidden: true,
+          'data-citation-trigger': '',
+          'data-test-id': `${id}-trigger`,
+          'aria-label': `Sources ${sources
+            .map((s) => s.key || s.title)
+            .join(', ')}`,
+          'aria-expanded': 'false',
+          'aria-controls': id,
+        },
+        [text(label)]
+      ),
+      element(
+        'span',
+        {
+          id,
+          popover: 'auto',
+          className: ['editorial-citation-panel'],
+          'data-citation-panel': '',
+          'data-test-id': `${id}-panel`,
+          role: 'group',
+          'aria-label': 'Citation sources',
+        },
+        [
+          ...sources.map((source, index) =>
+            element(
+              'span',
+              {
+                className: ['editorial-citation-source'],
+              },
+              [
+                element(
+                  'a',
+                  {
+                    href: source.href,
+                    'data-test-id': `${id}-reference-${source.key || index}`,
+                  },
+                  [
+                    text(
+                      source.key
+                        ? `${source.key} · ${source.title}`
+                        : source.title
+                    ),
+                  ]
+                ),
+                ...source.details.map((detail) =>
+                  element('span', {}, [text(detail)])
+                ),
+              ]
+            )
+          ),
+          element(
+            'button',
+            {
+              type: 'button',
+              'data-citation-close': '',
+              'data-test-id': `${id}-close`,
+              'aria-label': 'Close citation',
+            },
+            [text('Close')]
+          ),
+        ]
+      ),
+    ]
+  );
+}
+
 const marker =
   /\[S\d{3}(?:\s*[,;]\s*S\d{3})*\](?:\s*\[S\d{3}(?:\s*[,;]\s*S\d{3})*\])*/g;
 
@@ -66,92 +157,19 @@ export function rehypeEditorial() {
           const resolved = resolveSources(citationKeys(match[0]));
           const id = `editorial-citation-${series.order}-${++sequence}`;
           result.push(
-            element(
-              'span',
-              {
-                className: ['editorial-citation'],
-                'data-citation-root': '',
-                'data-test-id': id,
-              },
-              [
-                ...resolved.map((source) =>
-                  element(
-                    'a',
-                    {
-                      href: reference + '#source-' + source.Source_ID,
-                      'data-citation-fallback': '',
-                      'data-test-id': `${id}-fallback-${source.Source_ID}`,
-                    },
-                    [text(`[${source.Source_ID}]`)]
-                  )
-                ),
-                element(
-                  'button',
-                  {
-                    type: 'button',
-                    hidden: true,
-                    'data-citation-trigger': '',
-                    'data-test-id': `${id}-trigger`,
-                    'aria-label': `Sources ${resolved
-                      .map((s) => s.Source_ID)
-                      .join(', ')}`,
-                    'aria-expanded': 'false',
-                    'aria-controls': id,
-                  },
-                  [text(match[0])]
-                ),
-                element(
-                  'span',
-                  {
-                    id,
-                    popover: 'auto',
-                    className: ['editorial-citation-panel'],
-                    'data-citation-panel': '',
-                    'data-test-id': `${id}-panel`,
-                    role: 'group',
-                    'aria-label': 'Citation sources',
-                  },
-                  [
-                    ...resolved.map((source) =>
-                      element(
-                        'span',
-                        { className: ['editorial-citation-source'] },
-                        [
-                          element(
-                            'a',
-                            {
-                              href: reference + '#source-' + source.Source_ID,
-                              'data-test-id': `${id}-reference-${source.Source_ID}`,
-                            },
-                            [text(`${source.Source_ID} · ${source.Title}`)]
-                          ),
-                          element('span', {}, [
-                            text(
-                              `${source.Author_or_Institution} · ${source.Year}`
-                            ),
-                          ]),
-                          element('span', {}, [
-                            text(
-                              `${source.Source_Type} · ${source.Authority_Role}`
-                            ),
-                          ]),
-                        ]
-                      )
-                    ),
-                    element(
-                      'button',
-                      {
-                        type: 'button',
-                        'data-citation-close': '',
-                        'data-test-id': `${id}-close`,
-                        'aria-label': 'Close citation',
-                      },
-                      [text('Close')]
-                    ),
-                  ]
-                ),
-              ]
-            )
+            citationPopover({
+              id,
+              label: match[0],
+              sources: resolved.map((source) => ({
+                key: source.Source_ID,
+                title: source.Title,
+                href: reference + '#source-' + source.Source_ID,
+                details: [
+                  `${source.Author_or_Institution} · ${source.Year}`,
+                  `${source.Source_Type} · ${source.Authority_Role}`,
+                ],
+              })),
+            })
           );
           end = match.index + match[0].length;
         }

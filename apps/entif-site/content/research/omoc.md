@@ -32,7 +32,7 @@
     [
       'docs/RFCs/ontological_mixture_of_concepts_research_spec.md',
       'ETR-2026-05 - Prepaying Semantics',
-      'ETR-2026-09 - Forget Me Not - Stage 2 near-final publication draft',
+      'NTF-2026-09 - Forget Me Not (Stage 2 source manuscript; published 13 November 2026)',
       'https://typesafe.ai/blog/introducing-system-one-models-and-jev',
       'https://github.com/NandhaKishorM/laya',
       'https://huggingface.co/convaiinnovations/laya',

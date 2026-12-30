@@ -4,13 +4,14 @@
   'slug': 'data-and-memory',
   'title': 'Data Sovereignty and Memory Stewardship Policy',
   'shortTitle': 'Memory under legitimate control',
-  'description': 'Proposed rules for privacy, purpose, training use, retention, deletion, portability and continuity-sensitive memory.',
+  'description': 'Rules for privacy, purpose, training use, retention, deletion, portability and continuity-sensitive memory.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D12 - Data Sovereignty and Memory Stewardship Policy - First Draft v0.1.0',
   'sourceDigest': '4bd0a9963c0ad5dcfb224348f13de083a7933dab797d6ae56c11bbed8c064303',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd12-memory',
   'takeaway': 'A memory system should preserve context without quietly taking ownership of a life.',
@@ -50,7 +51,7 @@
 
 Entif shall collect, infer, access, retain, transform, train on, share, and delete information only under a defined purpose and legitimate authority. Privacy and data sovereignty were part of the founding design record, not later features added to make a system easier to market. The duty is rights-scoped control and accountable stewardship, not a promise that every byte can always remain local or that every record can always be erased immediately. \[P06-P09; C07, C09, C11; E035-E039.\]
 
-The Ledger governs this draft. D08 defines consent and revocation, D07 evidence and correction, D11 execution authority, D13 continuity and moral uncertainty, and D16 the shared conformance framework. GC010, GC015, GC021, and GC045 are the applicable control slice. The retention periods below are proposed operational defaults, not statements of legal requirements; qualified review must identify applicable obligations before adoption.
+The Ledger supplies the basis for this policy. D08 defines consent and revocation, D07 evidence and correction, D11 execution authority, D13 continuity and moral uncertainty, and D16 the shared conformance framework. GC010, GC015, GC021 and GC045 are the applicable control slice. Apply the operational retention schedule in accordance with applicable law.
 
 ## 2. Collection, purpose, and minimization
 
@@ -82,21 +83,21 @@ Before using data for training or fine-tuning, identify the data rights and cons
 
 Maintain a dataset manifest with source provenance, licensing and use restrictions, sensitive-data handling, exclusions, transformations, review, and version. Preserve distinctions between a research dataset and an operational user memory. D14 governs experiments and participant protections. A dataset's usefulness or public accessibility is not by itself sufficient authority to use it for every model purpose. \[P07-P09; GC010, GC021.\]
 
-## 6. Proposed retention and deletion schedule
+## 6. Retention and deletion schedule
 
-Every data class requires an owner and a purpose-bound schedule. Proposed defaults are: transient task scratch expires within seven days after task completion unless explicitly preserved as an artifact; routine operational telemetry is reviewed for deletion or aggregation after ninety days; incident evidence receives a necessity review no later than twelve months after closure; and intentional research or governance archives receive at least annual purpose, access and minimization review. These are review and disposition rules, not permission to destroy required evidence or a promise of universal deletion on a fixed date.
+Every data class requires an owner and a purpose-bound schedule. Defaults are: transient task scratch expires within seven days after task completion unless explicitly preserved as an artifact; routine operational telemetry is reviewed for deletion or aggregation after ninety days; incident evidence receives a necessity review no later than twelve months after closure; and intentional research or governance archives receive at least annual purpose, access and minimization review. These are review and disposition rules, not permission to destroy required evidence or a promise of universal deletion on a fixed date.
 
 Authority-bearing governance records and essential provenance may require durable retention, but retain the minimum personal payload necessary for that purpose. A confidential raw source need not be copied into every derivative. Financial, legal, participant, contractual and other mandatory retention must be determined by the relevant qualified owner and recorded as an override with a basis. Do not label indefinite retention legally required without identifying the actual obligation.
 
-A legal or safety hold must state its authority, scope, reason, custodian, review date, and release condition. It must not freeze unrelated data. Proposed hold review is at least quarterly while active, or sooner when the underlying condition changes. Record release and disposition rather than letting a temporary hold become permanent through neglect.
+A legal or safety hold must state its authority, scope, reason, custodian, review date, and release condition. It must not freeze unrelated data. Hold review is at least quarterly while active, or sooner when the underlying condition changes. Record release and disposition rather than letting a temporary hold become permanent through neglect.
 
-A deletion request must be authenticated proportionately, scoped, assessed for competing rights and valid obligations, and fulfilled or explained with recourse. The proposed operational target is a substantive response within thirty days, subject to any applicable shorter legal requirement or a specifically explained extension. Do not represent this proposal as a universal statutory deadline.
+A deletion request must be authenticated proportionately, scoped, assessed for competing rights and valid obligations, and fulfilled or explained with recourse. The operational target is a substantive response within thirty days, subject to any applicable shorter legal requirement or a specifically explained extension. Do not represent this proposal as a universal statutory deadline.
 
 ## 7. Deletion across derivatives, backups, and external recipients
 
 Identify raw data, summaries, embeddings or other derived representations, cached copies, exports, shared recipients, and backups affected by a deletion. Propagate the action where technically and legally feasible, preserve the minimal evidence of disposition, and state any residual copies or constraints. A front-end delete button is not proof of complete backend deletion. \[GC010, GC040; D07.\]
 
-Proposed backup handling removes deleted material through the ordinary protected rotation within thirty-five days where the adopted architecture supports that period. Until verified, the actual backup schedule must be stated rather than assumed. Restoring a backup must reapply valid deletion and revocation records so restoration does not silently revive prohibited use. Any retained exception requires a reason and access limits.
+Remove deleted material through protected backup rotation within thirty-five days where the architecture supports that period. Record and review the actual rotation schedule. Restoring a backup must reapply valid deletion and revocation records so restoration cannot silently revive prohibited use. Retained exceptions require reasons and access limits.
 
 For externally transferred data, record whether deletion is enforceable, requested, confirmed, or not technically recoverable. Notify the affected person of material limits without making unsupported assurances. A recipient's acknowledgment should be preserved as evidence of what it actually confirms, not proof of every downstream copy.
 
@@ -112,7 +113,7 @@ A proposed memory reset, identity change, migration, fork, or termination requir
 
 Do not use speculative machine moral status to automatically defeat a person's legitimate deletion, privacy, or safety interests. Do not use a tool label to automatically dismiss credible continuity concerns either. First separate data classes and affected interests. Consider isolation, access restriction, minimization, a rights-respecting alternate representation, or other narrower measures. Seek qualified and independent review proportionate to the stakes. D13 supplies the moral-uncertainty method; D04 resolves institutional value conflicts. \[GC014-GC015.\]
 
-No draft policy can guarantee a technical separation that has not been demonstrated. If the desired restoration, deletion, or fork is infeasible, record the actual limitation and the decision made under uncertainty. Avoid claiming that a backup makes every identity-affecting action reversible.
+Verify that the technical separation works. If the desired restoration, deletion, or fork is infeasible, record the actual limitation and the decision made under uncertainty. Avoid claiming that a backup makes every identity-affecting action reversible.
 
 ## 10. Monitoring, audit, and acceptance tests
 
@@ -120,4 +121,4 @@ Safety and behavioral monitoring must have a defined purpose, minimum collection
 
 Test withdrawal after sharing; deletion of a source with multiple derivatives; restoration from a backup; a legal hold limited to one matter; cross-context retrieval; training use outside the original purpose; a portability export with material exclusions; and a continuity-sensitive reset that implicates both user data rights and a possible persistent identity. Record actual outcomes, residual limitations, reviewer, and remediation. Include a routine authorized data use that should proceed without unnecessary friction.
 
-Proposed ownership sits with a designated Data Steward and the accountable system or research owner, with qualified legal review where required and separated review of material conflicts. #37 tracks policy currentness, #26 authority changes, and #36 material gaps. The numerical periods are explicit first-draft choices for review. No operational deletion schedule, rights compliance, model unlearning capability, or conformance is claimed as already implemented.
+The designated Data Steward and accountable system or research owner oversee data stewardship, with qualified review where required and separated review of material conflicts. The governance register records policy currentness, authority changes and material gaps.

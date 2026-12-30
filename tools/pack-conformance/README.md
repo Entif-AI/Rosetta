@@ -11,3 +11,5 @@ Declared entrypoint, export, Profile and schema paths must remain inside the Pac
 Run `pnpm exec nx run pack-conformance:test` for the focused negative vectors and `pnpm run packs:conformance` for current workspace roots. The conformance command verifies declared Pack structure and identity. It does **not** by itself provide a complete release decision, execute every Pack example and test vector, prove cryptographic signatures, admit an installation, or authorize a registry/promotion change.
 
 The composed Pack release gate, bootstrap workspace proof, deterministic release report, CI integration, and any later admission/write workflow remain owned by [#790](https://github.com/Entif-AI/Rosetta/issues/790) and its downstream accepted work. This first step has no new Core semantics or Pack-ID algorithm.
+
+For the repo-local graph law, diagnostic paths and focused regressions, see [Pack dependency-graph validation](../../docs/packs/PACK_DEPENDENCY_GRAPH.md) (issue #74).

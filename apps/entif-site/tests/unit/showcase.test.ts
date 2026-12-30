@@ -20,6 +20,7 @@ const showcase: Showcase = page.showcase;
 const projectEntries: ContentSummary[] = [
   'rosetta',
   'bilqis',
+  'akasha',
   'codito',
   'indranet',
 ].map((slug) => ({
@@ -60,9 +61,7 @@ describe('Projects content admission', () => {
     expect(showcase.architecture.systems.map((s) => s.id)).toEqual(systemIds);
     expect(showcase.responses).toHaveLength(6);
     expect(showcase.scenario.steps).toHaveLength(7);
-    expect(`${showcase.closing.headline} ${showcase.closing.emphasis}`).toBe(
-      'Let knowledge grow. Keep people in control.'
-    );
+    expect(showcase.closing.ctaTarget).toBe('#uca-hero');
   });
   it('requires showcase only for Projects, preserving other existing pages', () => {
     expect(
@@ -196,11 +195,12 @@ describe('Projects content admission', () => {
 });
 
 describe('public destination resolution', () => {
-  it('derives only four published project links and honors a repository base path', () => {
+  it('derives only five published project links and honors a repository base path', () => {
     const links = resolveShowcaseLinks(showcase, projectEntries, '/preview/');
     expect([...links.projects.keys()]).toEqual([
       'rosetta',
       'bilqis',
+      'akasha',
       'codito',
       'indranet',
     ]);

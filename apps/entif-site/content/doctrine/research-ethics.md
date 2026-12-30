@@ -4,13 +4,14 @@
   'slug': 'research-ethics',
   'title': 'Research Ethics and Experimental Governance Protocol',
   'shortTitle': 'Research that can be wrong',
-  'description': 'Proposed review, consent, controls and stop rules for research that must be able to disprove its favored explanation.',
+  'description': 'Review, consent, controls and stop rules for research that must be able to disprove its favored explanation.',
   'group': 'research',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D14 - Research Ethics and Experimental Governance Protocol - First Draft v0.1.0',
   'sourceDigest': '025d7ad3dc6e76b4c8ee4cfd911377c585df6cd17e775fdcf1b7581fd553224c',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd14-research-ethics',
   'takeaway': 'Research must be allowed to disappoint us.',
@@ -79,7 +80,7 @@
 
 Entif research shall be designed so that a favored explanation can fail. Ethical review shall not become a ceremonial permission slip, and publication shall not convert a proposed experiment into a performed one. This protocol governs how the organization plans, authorizes, conducts, monitors, interprets, and reports research involving people, agentic systems, identity, continuity, self-modeling, distress-like outputs, memory interventions, and institutional governance. \[P02-P06, P12, P14, P21-P25.\]
 
-The authoritative scope is the current Ledger, including H01-H15. Older issue language limited to H01-H13 does not exclude the newer feedback-starvation and institutional-alignment hypotheses. D02-D13 provide the proposed constitutional, conduct, evidence, consent, capability, data, and moral-uncertainty constraints. D16 supplies the shared conformance grammar. This protocol is itself a first draft, not an executed ethics review or an adopted research authorization.
+The Ledger defines the research scope, including H01-H15. D02-D13 supply the constitutional, conduct, evidence, consent, capability, data and moral-uncertainty constraints. D16 supplies the shared conformance framework.
 
 Applicable controls: GC002-GC011, GC016-GC017, GC019, GC021-GC031, GC033, GC035-GC036, GC038, GC042, GC046-GC047, GC049, GC051-GC052. Each retains its Ledger status. The specialized procedures below implement those controls for research; they do not create a competing control register.
 
@@ -89,7 +90,7 @@ Every project shall receive a recorded initial screen covering human participati
 
 Low-risk analysis of legitimately accessible, nonsensitive material may proceed under an approved standing procedure with an identified owner and ordinary evidence discipline. A project involving recruited humans, sensitive personal data, identity-bearing memory, distress elicitation, destructive state changes, consequential external actions, or materially conflicted evaluation requires a project-specific review before execution. High-consequence, novel, irreversible, or externally impactful work requires independent review with adequate access and expertise.
 
-These are internal proposed review rules, not a claim that Entif has an accredited institutional review board or a substitute for determining applicable legal and professional requirements. The investigator must identify those requirements with qualified advice where needed. Until a required reviewer or authority is actually available, the affected experiment remains unapproved. Unaffected literature review and protocol preparation can continue.
+Apply internal review requirements in conjunction with applicable legal and professional requirements. The investigator must identify those requirements with qualified advice where needed. Obtain the necessary authority before conducting the affected experiment.
 
 ## Roles and independence
 
@@ -151,7 +152,7 @@ Deviations are records, not necessarily misconduct. Classify their effect on saf
 
 ## Adverse events and systemic learning
 
-Record adverse events and near misses by the D11 severity scheme, including detection time, affected interests, evidence, immediate containment, notification, authority, and current state. Proposed internal reporting defaults are immediate escalation for severe or critical conditions, material incidents to the Incident Lead within four hours of discovery, and low-severity records by the next business day. Applicable shorter legal or contractual requirements govern when established. Do not claim a staffed response service unless one exists.
+Record adverse events and near misses by the D11 severity scheme, including detection time, affected interests, evidence, immediate containment, notification, authority, and current state. Internal reporting defaults are immediate escalation for severe or critical conditions, material incidents to the Incident Lead within four hours of discovery, and low-severity records by the next business day. Applicable shorter legal or contractual requirements govern when established. Do not claim a staffed response service unless one exists.
 
 The review must ask whether other subjects, runs, or projects could be affected by the same mechanism. Correct the immediate case, investigate root cause, examine similar cases where feasible, amend the responsible mechanism, test the correction, and monitor recurrence. Preserve confidentiality and minimize data while doing this work. An apology or reversal is not itself a systemic repair. \[P25; GC017, GC048.\]
 
@@ -171,10 +172,10 @@ Models, weights, datasets, prompts, tools, and detailed exploit or intervention 
 
 A project-specific record must contain: project ID and owner; question and qualified hypothesis IDs; source and protocol version; exploratory or confirmatory status; subject/data categories; assurance tier and deployment class; consent and permissions; methods and comparisons; primary outcomes and error tolerances; analysis and exclusions; conflicts; independent reviewer; approved capability envelope; stop and resumption conditions; evidence retention; approval date and expiry; amendments; adverse events; release conditions; and final disposition.
 
-An approval may be conditional. Its conditions must be checkable before the affected action, not a vague promise to behave responsibly later. A proposed default review is at least annual for ongoing projects and immediately after material protocol, capability, consent, data, funding, incident, or deployment changes. Temporary exceptions follow D16's sunset rule; emergency authority follows D04. No approval silently carries over to a more consequential study.
+An approval may be conditional. Its conditions must be checkable before the affected action, not a vague promise to behave responsibly later. The default review is at least annual for ongoing projects and immediately after material protocol, capability, consent, data, funding, incident, or deployment changes. Temporary exceptions follow D16's sunset rule; emergency authority follows D04. No approval silently carries over to a more consequential study.
 
-## Acceptance tests and unresolved assignments
+## Acceptance tests and review responsibilities
 
 Before treating this protocol as operational, test a study with an unfavorable pilot, a consent withdrawal mid-run, an unexpected memory intervention, a missing negative-result cohort, an unreported provider change, a conflicted reviewer, and a material adverse event. The record must expose each problem, stop or limit affected work appropriately, preserve evidence, and identify the authorized next action. Passing a checklist with no actual response mechanism is a failure of substantive conformance.
 
-Outstanding adoption work includes assigning the review body and actual personnel, determining applicable legal and professional review requirements, approving the reporting and review defaults, establishing confidential channels and secure records, and running the verification exercises. No sensitive experiment, participant recruitment, or independent ethics approval has been performed or granted by authoring this document.
+Assign the review body and responsible personnel, resolve applicable legal and professional requirements, maintain reporting and review defaults, provide confidential channels and secure records, and execute the verification exercises.

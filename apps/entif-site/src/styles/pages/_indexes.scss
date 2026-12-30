@@ -11,6 +11,33 @@
     margin-top: 2rem;
   }
 
+  :is(.research-page, .articles-page, .contact-page) > :is(h1, .lede),
+  .topic-page .index-opening,
+  .contact-page .prose,
+  .topic-page .index-introduction {
+    max-width: none;
+    width: 100%;
+    text-wrap: wrap;
+  }
+
+  .topic-page .index-opening {
+    color: var(--accent);
+    margin-top: 1.5rem;
+  }
+
+  .topic-page .index-introduction {
+    margin-top: 1.25rem;
+  }
+
+  .contact-page .prose :is(h2, h3, h4) {
+    text-wrap: wrap;
+  }
+
+  .tag-back {
+    margin-block: 2rem 0;
+    gap: 0.5rem;
+  }
+
   .archive-list {
     list-style: none;
     margin: 0;
