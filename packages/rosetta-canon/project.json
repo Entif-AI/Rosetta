@@ -10,7 +10,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run packages/rosetta-canon/src/lib/rosetta-canon.spec.ts"
+        "command": "vitest run packages/rosetta-canon/src"
       },
       "cache": true,
       "inputs": [
