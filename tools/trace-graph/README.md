@@ -18,7 +18,7 @@ Historical #1667/#1669 and PR #1725 evidence remains in `evidence/neo4j-proof.js
 
 Provider-neutral fixture tools remain:
 
-- `derive-source.mjs PRIVATE_INPUT PRIVATE_RECEIPT` reproduces the public captured derivative; private paths must be outside the repository.
+- `derive-source.mjs PRIVATE_INPUT PRIVATE_RECEIPT` is an operator-only derivation that writes the captured derivative, manifest and source-bundle files. Private paths must be outside the repository. Unsupported disclosure inputs abort before writes. See [TRACE-SRC disclosure admission](../../docs/governance/TRACE_SRC_DISCLOSURE_ADMISSION.md) for read-only synthetic test commands and the immutable historical-fixture boundary.
 - `generate-edges.mjs` regenerates the synthetic six-snapshot fixture.
 - `normalize-fixtures.mjs` regenerates normalized reports/schema.
 - `measure.mjs` regenerates deterministic trace-kin-v1 series/schema.
