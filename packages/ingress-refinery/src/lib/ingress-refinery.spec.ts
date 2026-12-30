@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { createPolicy, type TileEnvelope } from '@entif-ai/rosetta-core';
+import { createPolicy, verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import { verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
 import { InMemoryTileStore } from '@entif-ai/rosetta-store';
 
@@ -283,6 +283,40 @@ describe('ingress-refinery', () => {
     expect(result.closureArtifact.cid).toBe(result.tapestry?.cid);
     expect(result.steps.map((step) => step.artifactCid)).toEqual(repeated.steps.map((step) => step.artifactCid));
     expect(result.receiptBundle.closureCids).toEqual(repeated.receiptBundle.closureCids);
+  });
+
+  it('preserves the actual bootstrap receipt-derived tapestry when the caller mutates bundle lists', () => {
+    const snapshot = buildBootstrapGateSnapshot();
+    const repeated = buildBootstrapGateSnapshot();
+    const { receiptBundle, tapestry } = snapshot;
+    expect(snapshot.receiptBundleVerification.ok).toBe(true);
+    expect(tapestry).toBeDefined();
+    if (!tapestry) throw new Error('Expected the positive fixture tapestry');
+
+    const subjects = [...receiptBundle.subjectCids];
+    const evidence = [...receiptBundle.evidenceCids];
+    const policies = [...receiptBundle.policyCids];
+    const canonical = tapestry.canonical;
+    const cid = tapestry.cid;
+    expect(tapestry.payload.receiptCid).toBe(receiptBundle.receiptCid);
+    expect(tapestry.payload.tapestries).toEqual([receiptBundle.receiptCid]);
+    expect(tapestry.payload.subjectCids).toEqual(subjects);
+    expect(tapestry.payload.stablePrefix).toEqual(subjects);
+    expect(tapestry.payload.dynamicTail).toEqual([...evidence, ...policies]);
+    expect(tapestry.payload.totalTokens).toBe(subjects.length * 8 + evidence.length * 6 + policies.length * 4);
+    expect(repeated.tapestry?.canonical).toBe(canonical);
+    expect(repeated.tapestry?.cid).toBe(cid);
+
+    receiptBundle.subjectCids.splice(0, 1);
+    receiptBundle.evidenceCids.reverse();
+    receiptBundle.policyCids.length = 0;
+
+    expect(tapestry.payload.subjectCids).toEqual(subjects);
+    expect(tapestry.payload.stablePrefix).toEqual(subjects);
+    expect(tapestry.payload.dynamicTail).toEqual([...evidence, ...policies]);
+    expect(tapestry.canonical).toBe(canonical);
+    expect(tapestry.cid).toBe(cid);
+    expect(verifyTileIntegrity(tapestry).ok).toBe(true);
   });
 
   it('denies Bootstrap Green when the builtin.echo guard denies execution', () => {

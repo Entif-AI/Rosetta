@@ -25,7 +25,7 @@ export function compileReceiptBundleTapestry(
       receiptCid,
       requiredScope,
       stablePrefix: [...subjectCids],
-      subjectCids,
+      subjectCids: [...subjectCids],
       tapestries: [receiptCid],
       tenant: 'bootstrap',
       totalTokens: subjectCids.length * 8 + evidenceCids.length * 6 + policyCids.length * 4
