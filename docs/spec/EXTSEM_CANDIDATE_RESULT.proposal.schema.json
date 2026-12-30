@@ -1,0 +1,512 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "extsem.candidate-result.v1",
+  "title": "Proposed external semantic worker candidate result",
+  "description": "Research candidate wire shape; no admitted Pack/Profile or canonical Tile. All result identities are worker-local unless explicitly matched against caller-owned pinned references.",
+  "x-research-status": "proposed-fixture-contract",
+  "type": "object",
+  "properties": {
+    "profile": {
+      "const": "extsem.candidate-result.v1"
+    },
+    "posture": {
+      "const": "candidate-only"
+    },
+    "resultId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourcePackageCid": {
+      "type": "string",
+      "pattern": "^cidv1-sha256-[a-f0-9]{64}$"
+    },
+    "contractBundleCid": {
+      "type": "string",
+      "pattern": "^cidv1-sha256-[a-f0-9]{64}$"
+    },
+    "methodRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "workerReportedRef": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sourceSupportRefs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "target": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "bound"
+                  },
+                  "profileRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "supportRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "profileRef",
+                  "supportRefs"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "proposed"
+                  },
+                  "profileRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "representation": {}
+                },
+                "required": [
+                  "kind",
+                  "profileRef",
+                  "representation"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "unavailable"
+                  },
+                  "profileRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minimumMissingEvidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "profileRef",
+                  "reason",
+                  "minimumMissingEvidence"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "correspondence": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "enum": [
+                  "exact-equivalence",
+                  "directional-refinement",
+                  "lossy-correspondence",
+                  "contextual-interpretation",
+                  "failed-mapping",
+                  "unavailable-mapping"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "bidirectional",
+                  "source-to-target",
+                  "target-to-source",
+                  "not-applicable"
+                ]
+              },
+              "scope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "preserved": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "lost": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              },
+              "unknown": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 0,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "kind",
+              "direction",
+              "scope",
+              "assumptions",
+              "preserved",
+              "lost",
+              "unknown"
+            ],
+            "additionalProperties": false
+          },
+          "workerAssessment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "alternativeCandidateIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "attempt": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "not-reported"
+                  }
+                },
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "const": "worker-reported"
+                  },
+                  "tool": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "inputSupportRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  },
+                  "outcome": {
+                    "enum": [
+                      "passed",
+                      "failed",
+                      "unavailable",
+                      "unknown"
+                    ]
+                  },
+                  "reportRef": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  },
+                  "localReceiptRef": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "status",
+                  "tool",
+                  "version",
+                  "inputSupportRefs",
+                  "outcome",
+                  "reportRef",
+                  "localReceiptRef"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "correction": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "priorResultRef": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "priorCandidateId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "clarifyingSupportRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "priorResultRef",
+                  "priorCandidateId",
+                  "clarifyingSupportRefs"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slotRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "sourceSupportRefs",
+          "target",
+          "correspondence",
+          "workerAssessment",
+          "alternativeCandidateIds",
+          "attempt",
+          "correction",
+          "slotRef"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class": {
+            "enum": [
+              "SOURCE_AMBIGUITY",
+              "MISSING_CONTEXT",
+              "SCHEMA_GAP_CANDIDATE",
+              "VOCAB_GAP_CANDIDATE",
+              "CONFLICTING_INTERPRETATIONS",
+              "UNSUPPORTED_RELATION",
+              "CHRONOLOGY_UNCLEAR",
+              "AUTHORITY_UNCLEAR",
+              "SOURCE_SPAN_UNRESOLVED",
+              "WORKER_UNCERTAIN",
+              "CONTRACT_MISMATCH"
+            ]
+          },
+          "source": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "qualified"
+                  },
+                  "supportRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "supportRefs"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "unresolved"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "knownPartialSupportRefs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 0,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reason",
+                  "knownPartialSupportRefs"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "attemptedTargetProfileRef": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "candidateIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "whyInsufficient": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minimumMissingEvidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "workerAssessment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "slotRef": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "class",
+          "source",
+          "attemptedTargetProfileRef",
+          "candidateIds",
+          "whyInsufficient",
+          "minimumMissingEvidence",
+          "workerAssessment",
+          "slotRef"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "profile",
+    "posture",
+    "resultId",
+    "sourcePackageCid",
+    "contractBundleCid",
+    "methodRef",
+    "workerReportedRef",
+    "candidates",
+    "diagnostics"
+  ],
+  "additionalProperties": false,
+  "anyOf": [
+    {
+      "properties": {
+        "candidates": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "properties": {
+        "diagnostics": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

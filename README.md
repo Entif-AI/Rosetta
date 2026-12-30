@@ -92,6 +92,10 @@ This is not yet a production ingestion platform:
 
 The honest label is: a working provenance-kernel prototype with source-aware bootstrap fixtures.
 
+## Candidate translation contract research
+
+See the proposed [EXTSEM-004 returned-result boundary](docs/spec/EXTSEM_CANDIDATE_RESULT_PROPOSAL.md) for an executable, candidate-only reference fixture covering pinned source assignments, correspondence scope/loss, structured gap diagnostics and locally bound attempted-evidence references. The proposal introduces no admitted runtime schema or write authority.
+
 ## Workspace Commands
 
 ```bash

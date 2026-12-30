@@ -1,0 +1,146 @@
+{
+  "status": "proposed fixture wire contract; actual two guarded validation executions, identical reported result",
+  "toolchain": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "arm64",
+    "glibc": "2.36",
+    "pnpm": "10.34.10",
+    "source": {
+      "at": "2026-12-30T10:04:04.138834+00:00",
+      "node_layers": [
+        {
+          "digest": "sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 28116166
+        },
+        {
+          "digest": "sha256:e1f9ac703c9e1599d00a93d4c8d305fe4cd258e573328c3363cfe127518f97fa",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 49418002
+        }
+      ],
+      "node_manifest": "sha256:fdf1c60c166aaf02dd124c08a1c67b5df800766d3c00661427b84d26138a5432",
+      "pnpm_integrity": "sha512-0/VP2B0ZRYbSINWus5ieYnqjzQrYomFiuuKkpuCkF41emQVtjTP2MDSwYz2pQsf1n4Q7q6Nxapg3qCbJqqAeSg==",
+      "pnpm_version": "10.34.10"
+    }
+  },
+  "sourcePacket": {
+    "at": "2026-12-30T10:28:24.778998+00:00",
+    "base": "4212f416a5a52608a722bd2c992a312ad320f5ab",
+    "deps": {
+      "ajv": {
+        "integrity": "sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g==",
+        "runtime_regular_files": 146,
+        "source": "https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz",
+        "version": "8.17.1"
+      },
+      "fast-deep-equal": {
+        "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+        "runtime_regular_files": 5,
+        "source": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+        "version": "3.1.3"
+      },
+      "fast-uri": {
+        "integrity": "sha512-iPeeDKJSWf4IEOasVVrknXpaBV0IApz/gp7S2bb7Z4Lljbl2MGJRqInZiUrQwV16cpzw/D3S5j5Julj/gT52AA==",
+        "runtime_regular_files": 23,
+        "source": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.0.tgz",
+        "version": "3.1.0"
+      },
+      "json-schema-traverse": {
+        "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+        "runtime_regular_files": 4,
+        "source": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+        "version": "1.0.0"
+      },
+      "require-from-string": {
+        "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+        "runtime_regular_files": 2,
+        "source": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+        "version": "2.0.2"
+      }
+    },
+    "file_sha256": {
+      "docs/spec/EXTSEM_CANDIDATE_RESULT.proposal.mjs": "418f3a18f452fa66000278b1f46e6d8a77d20474e8ce9a6dc113eaf30a6d388e",
+      "docs/spec/EXTSEM_CANDIDATE_RESULT.proposal.schema.json": "8827196bbd5193b946f0525f2f76ba6c85eec97f0f5eaa42cb61159b3be66ecf",
+      "docs/spec/EXTSEM_CANDIDATE_RESULT_WITNESS.mjs": "d07e64fc053637c3a669b00b8b582c0e5aec62cdb9c1cfd644bccd6eda3bc393",
+      "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+      "packages/rosetta-cid/src/lib/rosetta-cid.ts": "1b301d7d3f5d0b2d204de993d1a840014cfa1225c88fba5fee76793e3e4fad02",
+      "packages/rosetta-core/src/lib/rosetta-core.ts": "66dcf63635fd29e350faf8b1727218f40229f22fdf063a03d401f073f9e645c4",
+      "packages/source-substrate/src/lib/source-substrate.ts": "b007a888c36fa3c54725b7b3f8aaf441fa3f7eef031f9afe3e45df2884c63f6a"
+    },
+    "lockSha256": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07"
+  },
+  "runs": [
+    {
+      "executionId": "47c1e977babc43829ad22f305cb17658",
+      "ended": "2026-12-30T10:28:29.800799+00:00",
+      "memoryBytes": 2147483648,
+      "exit": 0,
+      "seconds": 2.389,
+      "consoleSha256": "02d7b8fbae4e8d72b9f925faed2ac08b4d4ecbf17716eb3975349435fc343b12"
+    },
+    {
+      "executionId": "8ebeab94bd674896a09d0f3fd364d527",
+      "ended": "2026-12-30T10:28:33.764979+00:00",
+      "memoryBytes": 2147483648,
+      "exit": 0,
+      "seconds": 2.459,
+      "consoleSha256": "f485e5efbb81592773401e21203bf0fdbf0995c957c953721267f636854864fd"
+    }
+  ],
+  "deterministicResult": {
+    "proposal": "extsem.candidate-result.v1",
+    "posture": "candidate-only",
+    "checks": [
+      "valid candidate/gap result remains candidate-only and deeply immutable",
+      "actual native fixture supports preserve exact source text and occurrence",
+      "native fixture byte-offset counterexample remains distinct from string indexing",
+      "same-proposition source substitution in a pinned slot is rejected",
+      "target support substitution is rejected",
+      "unknown source reference cannot enter a candidate",
+      "local unresolved support fails closed",
+      "local stale package support fails closed",
+      "wrong support role fails closed",
+      "worker byte offsets and native CIDs cannot extend the candidate shape",
+      "matching-looking external package CID is not local custody",
+      "wrong pinned contract bundle fails",
+      "method not pinned fails",
+      "unassigned target profile fails",
+      "silently promoted candidate authority fails shape",
+      "claimed canonical result CID is not admitted",
+      "omitted semantic loss field fails shape",
+      "explicit lossy correspondence requires nonempty loss",
+      "blank comparison scope fails",
+      "exact correspondence cannot silently become directional",
+      "unavailable mapping cannot materialize a target",
+      "unavailable target requires explicit unknownness",
+      "worker-reported checker status cannot become locally verified",
+      "unrelated admitted checker input cannot support the candidate",
+      "caller-owned checker reference cannot be repurposed to another verdict",
+      "unknown receipt reference cannot become native proof",
+      "cross-slot candidate reference cannot establish alternative identity",
+      "correction cannot substitute unrelated prior candidate",
+      "correction must reference scoped clarifying source",
+      "diagnostic cannot attribute source from other slot",
+      "diagnostic cannot substitute unrelated candidate",
+      "duplicate candidate or diagnostic local IDs are rejected",
+      "unknown diagnostic class fails shape",
+      "explicit directional and lossy source-to-target proposals are allowed without semantic adoption",
+      "missing-context, candidate schema/vocabulary gap and worker uncertainty diagnostics stay distinct",
+      "raw JSON digest distinguishes exact captured bytes independently of lossy parsed numeric inspection",
+      "opaque proposed content cannot grant canonical authority",
+      "duplicate JSON keys including escaped equivalents fail before shape validation",
+      "duplicate keys inside opaque target JSON are still rejected",
+      "unpaired surrogate strings cannot enter the candidate",
+      "caller-controlled finite resource budgets are applied",
+      "standalone unresolved-source diagnostic can be returned without fabricating a candidate"
+    ],
+    "fixturePackageCid": "cidv1-sha256-143b8c43188bdf22587191f9c343a815f16445c372bc4d6b45e775bcff676fdb",
+    "fixtureContractBindingCid": "cidv1-sha256-ff7e3e01ce36436bd7efb1e275fe55091befc50b28744615292f5f82438f64e3",
+    "nativeFixtureSourceCount": 7,
+    "validatedCandidateCount": 6,
+    "validatedDiagnosticCount": 2,
+    "boundary": "Synthetic locally verified binding fixture and reference validation only. No production export package/contract bundle, worker authorization, normative Profile, local canonicalization or write admission. Lean was not rerun in this packet."
+  }
+}
