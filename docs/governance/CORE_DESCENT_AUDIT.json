@@ -24,11 +24,24 @@
   ],
   "rows": [
     {
+      "schemaId": "activation.candidate-evaluation.v1",
+      "coreDescent": "derived-projection",
+      "authority": {
+        "path": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
+        "sha256": "283e25e0c05fe3abfdf3579dec9c519e68918bf3c83c8735876282a5d82b14cd"
+      },
+      "findings": [],
+      "review": "Classification reviewed against owning contract.",
+      "knownGaps": [
+        "Proposed pending human ratification. Metadata consistency does not authenticate evidence, determine rights, validate supersession chain, grant execution authority or reveal private ranking."
+      ]
+    },
+    {
       "schemaId": "adapter.capability_manifest",
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -183,7 +196,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -197,7 +210,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -211,7 +224,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -225,7 +238,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -239,7 +252,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -253,7 +266,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -266,7 +279,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -279,7 +292,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -293,7 +306,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -307,7 +320,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -321,7 +334,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -335,7 +348,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Transport/application labels, including TASK_RECEIPT and INCIDENT_ENVELOPE, do not prove canonical Receipt/Incident semantics.",
@@ -349,7 +362,7 @@
       "coreDescent": "derived-projection",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -375,7 +388,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -401,7 +414,7 @@
       "coreDescent": "external-contract-ref",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Classification reviewed against owning contract.",
@@ -414,7 +427,7 @@
       "coreDescent": "external-contract-ref",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Classification reviewed against owning contract.",
@@ -427,7 +440,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -453,7 +466,7 @@
       "coreDescent": "external-contract-ref",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [],
       "review": "Classification reviewed against owning contract.",
@@ -466,7 +479,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -518,7 +531,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -595,7 +608,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -619,7 +632,7 @@
       "coreDescent": "derived-projection",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -708,7 +721,7 @@
       "coreDescent": "derived-projection",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -758,7 +771,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {
@@ -818,7 +831,7 @@
       "coreDescent": "implementation-local",
       "authority": {
         "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-        "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285"
+        "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9"
       },
       "findings": [
         {

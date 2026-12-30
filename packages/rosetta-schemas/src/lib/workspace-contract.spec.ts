@@ -1,39 +1,50 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { inspectWorkspaceBootstrapContract } from './workspace-contract.js';
 
 describe('workspace bootstrap contracts', () => {
   it('contains the required governance authorities and pack manifests', () => {
-    const root = process.cwd();
-    const requiredFiles = [
-      'docs/governance/AUTHORITY_STACK.md',
-      'docs/governance/REPO_SHAPE_AND_CONSTRAINTS.md',
-      'docs/governance/DONOR_FIT_MAP.md',
-      'docs/governance/SERVICE_INVENTORY.md',
-      'docs/governance/UPSTREAM_AND_BACKUP_PLAN.md',
-      'docs/governance/PUBLIC_COMMONS_AND_PRIVATE_OPERATION_BOUNDARY.md',
-      'docs/governance/AUTHORITY_CLOSURE_AND_REQUIREMENTS_TRACEABILITY.md',
-      'docs/packs/PACK_SUITE_INDEX.md',
-      'packs/rrp/pack.json',
-      'packs/stdpack-source-substrate/pack.json',
-      'packs/vocabpack-source-taxonomy/pack.json'
-    ];
-
-    expect(requiredFiles.every((file) => existsSync(resolve(root, file)))).toBe(true);
+    const report = inspectWorkspaceBootstrapContract(process.cwd());
+    expect(report.files.filter((file) => !file.present)).toEqual([]);
   });
-
   it('declares the expected pack identifiers', () => {
-    const root = process.cwd();
-    const packs = [
-      ['packs/rrp/pack.json', 'rrp'],
-      ['packs/stdpack-source-substrate/pack.json', 'stdpack-source-substrate'],
-      ['packs/vocabpack-source-taxonomy/pack.json', 'vocabpack-source-taxonomy']
-    ] as const;
-
-    for (const [relativePath, expectedId] of packs) {
-      const manifest = JSON.parse(readFileSync(resolve(root, relativePath), 'utf8')) as { id: string };
-      expect(manifest.id).toBe(expectedId);
+    const report = inspectWorkspaceBootstrapContract(process.cwd());
+    expect(
+      report.packs.filter((pack) => pack.actualId !== pack.expectedId)
+    ).toEqual([]);
+    expect(report.ok).toBe(true);
+  });
+  it('reports missing files, malformed manifests and incorrect pack IDs deterministically', () => {
+    const root = mkdtempSync(join(tmpdir(), 'rosetta-workspace-contract-'));
+    try {
+      mkdirSync(join(root, 'packs/rrp'), { recursive: true });
+      mkdirSync(join(root, 'packs/stdpack-source-substrate'), {
+        recursive: true,
+      });
+      writeFileSync(join(root, 'packs/rrp/pack.json'), '{"id":"wrong"}');
+      writeFileSync(
+        join(root, 'packs/stdpack-source-substrate/pack.json'),
+        '{bad'
+      );
+      const report = inspectWorkspaceBootstrapContract(root);
+      expect(report.ok).toBe(false);
+      expect(report.errors).toContainEqual({
+        path: 'docs/governance/AUTHORITY_STACK.md',
+        code: 'required-file-missing',
+      });
+      expect(report.errors).toContainEqual({
+        path: 'packs/rrp/pack.json',
+        code: 'manifest-id-mismatch',
+      });
+      expect(report.errors).toContainEqual({
+        path: 'packs/stdpack-source-substrate/pack.json',
+        code: 'manifest-unreadable-or-invalid-json',
+      });
+      expect(report).toEqual(inspectWorkspaceBootstrapContract(root));
+    } finally {
+      rmSync(root, { recursive: true });
     }
   });
 });

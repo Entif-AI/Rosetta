@@ -204,6 +204,21 @@ test('information-only references do not authorize closure', () => {
   );
 });
 
+test('a rename out of a normative path retains semantic-gate obligations', () => {
+  const files = [
+    {
+      filename: 'docs/archive/manifest.json',
+      previous_filename: 'packs/x/pack.json',
+      status: 'renamed',
+    },
+  ];
+  assert.equal(requiresSemanticGate(files), true);
+  assert.match(
+    inspectCloseout({ body: body(contract()), files }).errors.join(' '),
+    /semanticGate/
+  );
+});
+
 test('requires distinct Core/Pack authority, conformance and acceptance evidence when those files change', () => {
   assert.equal(
     requiresSemanticGate([{ filename: 'packs/rrp/pack.json' }]),

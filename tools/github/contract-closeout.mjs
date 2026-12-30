@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { TextDecoder } from 'node:util';
 
 export const DISPOSITIONS = [
   'accepted',
@@ -14,8 +15,15 @@ const NATIVE_CLOSE_GROUP =
   /\b(?:Close(?:s|d)?|Fix(?:es|ed)?|Resolve(?:s|d)?)\s*:?\s+((?:(?:[\w.-]+\/[\w.-]+)?#\d+[\s,;]*)+)/gi;
 const PACK_PATH =
   /^(?:packs\/|docs\/RFCs\/(?:ROCK-|Rosetta v3\.0\.0 Core Spine Specification\.md))/;
+// The approval authority itself is never an ordinary immutable-merge child.
+const CLOSEOUT_AUTHORITY_PATH =
+  /^(?:\.github\/workflows\/pr-closeout(?:-signal)?\.yml|tools\/github\/(?:contract-closeout|closeout-trigger)(?:\.spec)?\.mjs|docs\/workflows\/agentic-development\/(?:PR_CLOSEOUT|SECURE_PR_CLOSEOUT|IMMUTABLE_TECHNICAL_CLOSEOUT)\.md)$/;
 const HEX = /^[a-f0-9]{64}$/;
 const LEGACY_ROOT_WORKLOGS = new Set(['FEATURE_LOG.md', 'FEATURE_MAP.md']);
+const MANIFEST_PREFIX = 'docs/governance/closeout/contracts/';
+const MANIFEST_PATH =
+  /^docs\/governance\/closeout\/contracts\/[a-z0-9][a-z0-9-]{0,79}\.json$/;
+const MANIFEST_LIMIT = 65536;
 
 const isObject = (value) =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -56,8 +64,14 @@ export function readContract(body = '') {
   }
 }
 
+const touches = (files, pattern) =>
+  files.some(
+    (file) =>
+      pattern.test(file.filename ?? file.path ?? '') ||
+      pattern.test(file.previous_filename ?? '')
+  );
 export function requiresSemanticGate(files = []) {
-  return files.some((file) => PACK_PATH.test(file.filename ?? file.path ?? ''));
+  return touches(files, PACK_PATH);
 }
 
 export function inspectCloseout({
@@ -122,12 +136,12 @@ export function inspectCloseout({
   }
   if (
     !isObject(contract) ||
-    contract.version !== 1 ||
+    ![1, 2].includes(contract.version) ||
     !Array.isArray(contract.issues) ||
     !['general', 'core-engineering'].includes(contract.program)
   ) {
     errors.push(
-      'Contract requires version: 1, program: general|core-engineering, and issues: [].'
+      'Contract requires version: 1|2, program: general|core-engineering, and issues: [].'
     );
     return {
       errors,
@@ -140,6 +154,66 @@ export function inspectCloseout({
     errors.push('At most 100 issue dispositions are permitted.');
   const seen = new Set();
   const semantic = requiresSemanticGate(files);
+  if (contract.version === 2) {
+    const block = [...body.matchAll(CONTRACT_BLOCK)][0]?.[1];
+    if (
+      Object.keys(contract).some(
+        (key) =>
+          ![
+            'version',
+            'program',
+            'approvalMode',
+            'manifestPath',
+            'issues',
+          ].includes(key)
+      )
+    )
+      errors.push('Version 2 contract contains unsupported fields.');
+    if (
+      contract.program !== 'general' ||
+      contract.approvalMode !== 'immutable-technical-merge' ||
+      semantic ||
+      touches(files, CLOSEOUT_AUTHORITY_PATH) ||
+      contract.worklog !== undefined ||
+      contract.checkpoint !== undefined
+    )
+      errors.push(
+        'Immutable technical approval is restricted to general implementation contracts without semantic-gate, closeout-authority or Core-engineering changes.'
+      );
+    if (
+      !MANIFEST_PATH.test(contract.manifestPath ?? '') ||
+      typeof contract.manifestPath !== 'string'
+    )
+      errors.push(
+        'Immutable contract needs a bounded repository-local manifest path.'
+      );
+    if (
+      block !== JSON.stringify(contract, null, 2) ||
+      Buffer.byteLength(block ?? '', 'utf8') + 1 > MANIFEST_LIMIT
+    )
+      errors.push(
+        'Version 2 contract block must be canonical pretty JSON within 64 KiB.'
+      );
+    const declarations = files.filter(
+      (f) =>
+        (f.filename ?? f.path ?? '').startsWith(MANIFEST_PREFIX) ||
+        (f.previous_filename ?? '').startsWith(MANIFEST_PREFIX)
+    );
+    if (
+      declarations.length !== 1 ||
+      declarations[0].filename !== contract.manifestPath ||
+      declarations[0].status !== 'added' ||
+      declarations[0].previous_filename != null ||
+      !/^[a-f0-9]{40}$/.test(declarations[0].sha ?? '')
+    )
+      errors.push(
+        'Version 2 requires exactly one new manifest with provider Git blob SHA.'
+      );
+    if (!contract.issues.some((issue) => issue?.disposition === 'accepted'))
+      errors.push(
+        'Version 2 is reserved for completed technical issue dispositions.'
+      );
+  }
   for (const issue of contract.issues) {
     if (
       !isObject(issue) ||
@@ -166,6 +240,38 @@ export function inspectCloseout({
         issue.parent === issue.number)
     )
       errors.push(`Invalid parent for #${issue.number}.`);
+    if (
+      contract.version === 2 &&
+      Object.keys(issue).some(
+        (key) =>
+          ![
+            'number',
+            'disposition',
+            'closureAuthority',
+            'evidence',
+            'parent',
+            'synopsis',
+            'acceptanceScope',
+            'authorityUrl',
+            'sourceIssueBodySha256',
+            'reason',
+          ].includes(key)
+      )
+    )
+      errors.push(
+        `Immutable technical issue #${issue.number} contains unsupported fields.`
+      );
+    if (
+      contract.version === 2 &&
+      (issue.semanticGate !== undefined ||
+        (issue.disposition === 'accepted' &&
+          (issue.acceptanceScope !== 'technical-implementation' ||
+            !validUrl(issue.authorityUrl) ||
+            !HEX.test(issue.sourceIssueBodySha256 ?? ''))))
+    )
+      errors.push(
+        `Immutable technical closeout #${issue.number} requires explicit implementation-only scope and source issue authority; semantic acceptance stays on the existing path.`
+      );
     if (issue.disposition === 'accepted') {
       if (
         !Array.isArray(issue.evidence) ||
@@ -312,6 +418,241 @@ export async function collectContractInputs({ owner, repo, pull, api }) {
   };
 }
 
+// These REST Git object reads are bounded, same-repository data reads. Never
+// dereference a URL or execute bytes from a candidate. Walk exact commit trees
+// so a symlink, submodule or renamed/pre-existing manifest cannot be authority.
+async function readManifestAt({
+  owner,
+  repo,
+  api,
+  ref,
+  path,
+  expectedBlob,
+  signedMerge = false,
+  mustBeAbsent = false,
+}) {
+  if (
+    !/^[a-f0-9]{40}$/.test(ref) ||
+    !MANIFEST_PATH.test(path) ||
+    !/^[a-f0-9]{40}$/.test(expectedBlob)
+  )
+    throw new Error('Invalid immutable contract identity.');
+  const { data: commit } = await api.git.getCommit({
+    owner,
+    repo,
+    commit_sha: ref,
+  });
+  if (
+    commit.sha !== ref ||
+    !/^[a-f0-9]{40}$/.test(commit.tree?.sha ?? '') ||
+    (signedMerge && commit.verification?.verified !== true)
+  )
+    throw new Error(
+      'Immutable contract commit identity or signed merge not verified.'
+    );
+  let treeSha = commit.tree.sha;
+  let treeSize;
+  const parts = path.split('/');
+  for (const [i, name] of parts.entries()) {
+    const { data: tree } = await api.git.getTree({
+      owner,
+      repo,
+      tree_sha: treeSha,
+    });
+    if (
+      tree.sha !== treeSha ||
+      tree.truncated !== false ||
+      !Array.isArray(tree.tree) ||
+      tree.tree.length > 5000
+    )
+      throw new Error('Immutable contract tree listing incomplete.');
+    const matches = tree.tree.filter((entry) => entry.path === name);
+    if (mustBeAbsent && matches.length === 0) return null;
+    if (matches.length !== 1)
+      throw new Error('Immutable contract path absent or ambiguous.');
+    const entry = matches[0];
+    if (i < parts.length - 1) {
+      if (
+        entry.type !== 'tree' ||
+        entry.mode !== '040000' ||
+        !/^[a-f0-9]{40}$/.test(entry.sha ?? '')
+      )
+        throw new Error(
+          'Immutable contract path does not traverse ordinary trees.'
+        );
+      treeSha = entry.sha;
+    } else if (mustBeAbsent) {
+      throw new Error(
+        'Immutable contract manifest already exists at the base or actual integration parent.'
+      );
+    } else if (
+      entry.type !== 'blob' ||
+      entry.mode !== '100644' ||
+      entry.sha !== expectedBlob ||
+      !Number.isSafeInteger(entry.size) ||
+      entry.size < 1 ||
+      entry.size > MANIFEST_LIMIT
+    ) {
+      throw new Error(
+        'Immutable contract is not the exact bounded regular Git blob.'
+      );
+    } else {
+      treeSize = entry.size;
+    }
+  }
+  const { data: blob } = await api.git.getBlob({
+    owner,
+    repo,
+    file_sha: expectedBlob,
+  });
+  if (
+    blob.sha !== expectedBlob ||
+    blob.encoding !== 'base64' ||
+    !Number.isSafeInteger(blob.size) ||
+    blob.size < 1 ||
+    blob.size > MANIFEST_LIMIT ||
+    typeof blob.content !== 'string' ||
+    blob.content.length > 2 * MANIFEST_LIMIT ||
+    !/^[A-Za-z0-9+/=\r\n]+$/.test(blob.content)
+  )
+    throw new Error('Invalid immutable contract blob response.');
+  const encoded = blob.content.replace(/[\r\n]/g, '');
+  const bytes = Buffer.from(encoded, 'base64');
+  if (
+    bytes.length !== blob.size ||
+    bytes.length !== treeSize ||
+    bytes.toString('base64') !== encoded ||
+    createHash('sha1')
+      .update('blob ' + bytes.length + '\0')
+      .update(bytes)
+      .digest('hex') !== expectedBlob
+  )
+    throw new Error('Immutable contract Git blob digest mismatch.');
+  return {
+    text: new TextDecoder('utf-8', { fatal: true }).decode(bytes),
+    parents: commit.parents,
+  };
+}
+
+function verifyTechnicalIssueBody(issue, entry, mustBeOpen) {
+  if (
+    issue.number !== entry.number ||
+    issue.pull_request ||
+    (mustBeOpen && issue.state !== 'open') ||
+    typeof issue.body !== 'string' ||
+    Buffer.byteLength(issue.body, 'utf8') > 262144 ||
+    createHash('sha256').update(issue.body, 'utf8').digest('hex') !==
+      entry.sourceIssueBodySha256
+  )
+    throw new Error(
+      `Immutable technical source issue #${entry.number} changed or is not inspectable.`
+    );
+}
+
+async function verifyImmutableSourceIssues({
+  owner,
+  repo,
+  api,
+  contract,
+  merged = false,
+}) {
+  for (const issue of contract.issues.filter(
+    (i) => i.disposition === 'accepted'
+  )) {
+    if (
+      issue.authorityUrl.toLowerCase() !==
+      `https://github.com/${owner}/${repo}/issues/${issue.number}`.toLowerCase()
+    )
+      throw new Error(
+        `Immutable technical source issue authority mismatch for #${issue.number}.`
+      );
+    const { data: sourceIssue } = await api.issues.get({
+      owner,
+      repo,
+      issue_number: issue.number,
+    });
+    verifyTechnicalIssueBody(sourceIssue, issue, !merged);
+  }
+}
+
+async function verifyImmutableTechnicalContract({
+  owner,
+  repo,
+  pull,
+  files,
+  api,
+  contract,
+  merged = false,
+}) {
+  if (contract.version !== 2) return;
+  if (
+    !positiveId(pull.base?.repo?.id) ||
+    pull.head?.repo?.id !== pull.base.repo.id
+  )
+    throw new Error(
+      'Immutable technical closeout is same-repository only; use version 1 for forks.'
+    );
+  const path = contract.manifestPath;
+  const expectedBlob = files.find((f) => f.filename === path)?.sha;
+  const canonical = JSON.stringify(contract, null, 2) + '\n';
+  await verifyImmutableSourceIssues({ owner, repo, api, contract, merged });
+  await readManifestAt({
+    owner,
+    repo,
+    api,
+    ref: pull.base.sha,
+    path,
+    expectedBlob,
+    mustBeAbsent: true,
+  });
+  const candidate = await readManifestAt({
+    owner,
+    repo,
+    api,
+    ref: pull.head.sha,
+    path,
+    expectedBlob,
+  });
+  if (candidate.text !== canonical)
+    throw new Error(
+      'Immutable candidate manifest differs from the exact typed contract.'
+    );
+  if (merged) {
+    const integrated = await readManifestAt({
+      owner,
+      repo,
+      api,
+      ref: pull.merge_commit_sha,
+      path,
+      expectedBlob,
+      signedMerge: true,
+    });
+    if (integrated.text !== candidate.text)
+      throw new Error(
+        'Immutable integrated manifest differs from the admitted candidate.'
+      );
+    const parents = integrated.parents;
+    if (
+      !Array.isArray(parents) ||
+      ![1, 2].includes(parents.length) ||
+      !/^[a-f0-9]{40}$/.test(parents[0]?.sha ?? '') ||
+      (parents.length === 2 && parents[1]?.sha !== pull.head.sha)
+    )
+      throw new Error(
+        'Immutable contract requires a signed merge or squash with exact candidate binding.'
+      );
+    await readManifestAt({
+      owner,
+      repo,
+      api,
+      ref: parents[0].sha,
+      path,
+      expectedBlob,
+      mustBeAbsent: true,
+    });
+  }
+}
+
 export function bindOpenPull(pull) {
   const b = {
     number: pull.number,
@@ -426,6 +767,15 @@ export async function publishAdmission({
       ...inputs,
       candidateHead: sha,
     });
+    if (!result.errors.length && result.contract?.version === 2)
+      await verifyImmutableTechnicalContract({
+        owner,
+        repo,
+        pull,
+        ...inputs,
+        api,
+        contract: result.contract,
+      });
     const { data: latest } = await api.pulls.get(request);
     if (!unchanged(latest)) {
       result.errors.push(
@@ -433,6 +783,13 @@ export async function publishAdmission({
       );
     }
     await verifyCurrent(binding);
+    if (!result.errors.length && result.contract?.version === 2)
+      await verifyImmutableSourceIssues({
+        owner,
+        repo,
+        api,
+        contract: result.contract,
+      });
   } catch (error) {
     result ??= {
       errors: [],
@@ -459,6 +816,13 @@ export async function publishAdmission({
       if (!unchanged(after))
         throw new Error('PR changed while publishing status.');
       await verifyCurrent(binding);
+      if (result.contract?.version === 2)
+        await verifyImmutableSourceIssues({
+          owner,
+          repo,
+          api,
+          contract: result.contract,
+        });
     } catch (error) {
       result.errors.push(
         'Closeout publication readback failed: ' + error.message
@@ -536,7 +900,19 @@ export async function reconcileMerge({
   // An arbitrary PR author can type closureAuthority into an untrusted PR
   // body. Only the authenticated human who actually merged this exact PR may
   // separately approve closing the exact contract at the exact feature head.
-  if (
+  if (audit.contract.version === 2) {
+    // Ordinary technical acceptance is the actual human merge of the admitted
+    // immutable declaration, not a caller-supplied boolean or mutable body.
+    await verifyImmutableTechnicalContract({
+      owner,
+      repo,
+      pull,
+      files,
+      api,
+      contract: audit.contract,
+      merged: true,
+    });
+  } else if (
     audit.contract.issues.some(({ disposition }) => disposition === 'accepted')
   ) {
     const approval = approvalMarker(pull, audit.contract);
@@ -576,6 +952,8 @@ export async function reconcileMerge({
       issue_number: number,
     });
     const issue = response.data;
+    if (audit.contract.version === 2 && entry.disposition === 'accepted')
+      verifyTechnicalIssueBody(issue, entry, false);
     if (issue.pull_request)
       throw new Error(`#${number} is a PR, not an issue.`);
     if (entry.disposition === 'accepted' && issue.state === 'closed') {
@@ -661,6 +1039,18 @@ export async function reconcileMerge({
         per_page: 100,
       });
     if (entry.disposition === 'accepted') {
+      if (audit.contract.version === 2) {
+        const { data: currentIssue } = await api.issues.get({
+          owner,
+          repo,
+          issue_number: number,
+        });
+        verifyTechnicalIssueBody(currentIssue, entry, false);
+        if (currentIssue.state !== issue.state)
+          throw new Error(
+            `Immutable technical source issue #${number} state changed after preflight.`
+          );
+      }
       const tag = marker(
         'accepted',
         pull.number,
@@ -676,6 +1066,9 @@ export async function reconcileMerge({
             tag,
             `Accepted implementation closeout for [PR #${pull.number}](${url}) at merge \`${pull.merge_commit_sha}\`.`,
             ...entry.evidence.map((item) => `- Evidence: ${item}`),
+            audit.contract.version === 2
+              ? `- Approval: human integration of exact immutable technical contract ${audit.contract.manifestPath} at candidate ${pull.head.sha}.`
+              : '',
             audit.contract.checkpoint
               ? '- Final issue checkpoint: ' +
                 audit.contract.checkpoint.commentUrl +
@@ -698,6 +1091,14 @@ export async function reconcileMerge({
         });
       }
       if (issue.state !== 'closed') {
+        if (audit.contract.version === 2) {
+          const { data: currentIssue } = await api.issues.get({
+            owner,
+            repo,
+            issue_number: number,
+          });
+          verifyTechnicalIssueBody(currentIssue, entry, true);
+        }
         await api.issues.update({
           owner,
           repo,

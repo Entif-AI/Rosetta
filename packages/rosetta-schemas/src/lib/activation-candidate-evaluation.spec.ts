@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { ACTIVATION_CANDIDATE_EVALUATION_SCHEMA, createActivationCandidateEvaluation, parseActivationCandidateEvaluation, type ActivationCandidateEvaluation } from './activation-candidate-evaluation.js';
+import { governedRecordId } from './governed-evidence-identity.js';
+import { ROSETTA_SCHEMA_CATALOG } from './schema-catalog.js';
+
+type Body = Omit<ActivationCandidateEvaluation, 'recordId'>;
+const fixture = (overrides: Partial<Body> = {}): Body => ({
+  profile: { id: 'activation.candidate-evaluation.v1', version: '1.0.0' }, evaluationRef: 'fixture:evaluation:1', queryRef: 'fixture:query:1', taskRef: null, conceptSignatureRefs: [],
+  candidate: { ref: 'fixture:memory:fern', version: 'r1', cid: null }, candidateProfileRef: 'fixture:memory-profile',
+  observations: [{ dimensionRef: 'fixture:task-relatedness', state: 'observed', value: true, unitRef: null, evidenceRefs: ['fixture:source-span'], reasonRefs: ['fixture:relevant'] }],
+  freshness: { state: 'current', evidenceRefs: ['fixture:revision'] }, rights: { outcome: 'admissible', scopeRef: 'fixture:scope', policyRef: 'fixture:policy', evidenceRefs: ['fixture:rights-receipt'] },
+  hydration: { requirement: 'not_required', outcome: 'avoided', tokenEstimate: null, latencyMs: null, costRef: null, evidenceRefs: ['fixture:hydration'] },
+  ambiguity: { state: 'clear', comparisonRefs: [], evidenceRefs: ['fixture:comparison'] }, disposition: 'selected', reasonRefs: ['fixture:relevant'], rationaleRef: 'fixture:rationale',
+  evidenceRefs: ['fixture:source-span'], evaluationRefs: ['fixture:ordinary-evaluation'], policyRefs: ['fixture:policy'], provenanceRefs: ['fixture:source'], receiptRefs: ['fixture:receipt'], observedAt: '2026-01-01T00:00:00.000Z', recordedAt: '2026-01-01T00:00:01.000Z', supersedesRef: null, ...overrides
+});
+const roundTrip = (b: Body) => { const v = createActivationCandidateEvaluation(b); expect(parseActivationCandidateEvaluation(JSON.parse(JSON.stringify(v)))).toEqual(v); return v; };
+const denied = { ...fixture().rights, outcome: 'denied' as const };
+const hydrate = { requirement: 'required', outcome: 'completed', tokenEstimate: 0, latencyMs: 12, costRef: null, evidenceRefs: ['fixture:measure'] } as const;
+describe('activation candidate evidence Profile', () => {
+  it('retains current selected exact candidate and is deterministic', () => { const v = roundTrip(fixture()); expect(v.recordId).toBe(roundTrip(fixture()).recordId); });
+  it('retains near-tie alternatives', () => { const v = roundTrip(fixture({ ambiguity: { state: 'near_tie', comparisonRefs: ['fixture:alternate'], evidenceRefs: ['fixture:comparison'] }, disposition: 'deferred' })); expect(v.ambiguity.comparisonRefs).toEqual(['fixture:alternate']); });
+  it('retains stale rejection despite relatedness', () => { const v = roundTrip(fixture({ freshness: { state: 'stale', evidenceRefs: ['fixture:old-revision'] }, disposition: 'rejected' })); expect(v.observations[0].value).toBe(true); });
+  it('keeps rights denial as explicit suppression', () => expect(roundTrip(fixture({ rights: denied, disposition: 'suppressed' })).rights.outcome).toBe('denied'));
+  it('preserves measured zero distinct from unavailable resource values', () => { const v = roundTrip(fixture({ hydration: { ...hydrate, evidenceRefs: [...hydrate.evidenceRefs] } })); expect(v.hydration.tokenEstimate).toBe(0); expect(v.hydration.costRef).toBeNull(); });
+  it('hydrates failed candidate with deferred disposition', () => expect(roundTrip(fixture({ hydration: { ...hydrate, outcome: 'failed', evidenceRefs: [...hydrate.evidenceRefs] }, disposition: 'deferred' })).hydration.outcome).toBe('failed'));
+  it('retains unknown observation as unknown and insufficient evidence as abstention', () => expect(roundTrip(fixture({ observations: [{ ...fixture().observations[0], state: 'unknown', value: null, evidenceRefs: [] }], ambiguity: { state: 'insufficient_evidence', comparisonRefs: [], evidenceRefs: [] }, disposition: 'abstained' })).observations[0].value).toBeNull());
+  it('allows different private producer strategies to serialize identical public observations', () => { const a = (rank: number) => fixture({ disposition: rank > 1 ? 'selected' : 'rejected' }); const b = (rank: number) => fixture({ disposition: rank < 10 ? 'selected' : 'rejected' }); expect(roundTrip(a(2))).toEqual(roundTrip(b(8))); });
+  it('rejects a selection passed off as canonical truth or private weight export', () => { expect(() => createActivationCandidateEvaluation({ ...fixture(), canonicalTruth: true } as Body)).toThrow(); expect(() => createActivationCandidateEvaluation({ ...fixture(), weights: [0.8] } as Body)).toThrow(); });
+  it('rejects denied or unknown rights hidden by selection', () => { expect(() => createActivationCandidateEvaluation(fixture({ rights: denied }))).toThrow(/selected/i); expect(() => createActivationCandidateEvaluation(fixture({ rights: { outcome: 'unknown', scopeRef: 'fixture:scope', policyRef: null, evidenceRefs: [] } }))).toThrow(/selected/i); });
+  it('rejects missing governing policy/rights evidence', () => { expect(() => createActivationCandidateEvaluation(fixture({ rights: { ...denied, evidenceRefs: [] }, disposition: 'suppressed' }))).toThrow(/rights/i); expect(() => createActivationCandidateEvaluation(fixture({ policyRefs: [] }))).toThrow(/policy/i); });
+  it('rejects unknown measured value and unsupported numeric dimension', () => { const o = fixture().observations[0]; expect(() => createActivationCandidateEvaluation(fixture({ observations: [{ ...o, state: 'unknown', value: 0 }] }))).toThrow(/unknown/i); expect(() => createActivationCandidateEvaluation(fixture({ observations: [{ ...o, value: 0 }] }))).toThrow(/unit/i); });
+  it('rejects selection after failed/pending required hydration', () => { for (const outcome of ['failed','unmeasured'] as const) expect(() => createActivationCandidateEvaluation(fixture({ hydration: { ...hydrate, outcome, evidenceRefs: [...hydrate.evidenceRefs] } }))).toThrow(/selected/i); });
+  it('rejects unknown exact candidate and missing request', () => { expect(() => createActivationCandidateEvaluation(fixture({ candidate: { ref: 'fixture:memory', version: null, cid: null } }))).toThrow(/exact/i); expect(() => createActivationCandidateEvaluation(fixture({ queryRef: null }))).toThrow(/query/i); });
+  it('rejects invented comparison and duplicate dimensions', () => { expect(() => createActivationCandidateEvaluation(fixture({ ambiguity: { state: 'near_tie', comparisonRefs: [], evidenceRefs: [] } }))).toThrow(/ambiguity/i); expect(() => createActivationCandidateEvaluation(fixture({ observations: [fixture().observations[0], fixture().observations[0]] }))).toThrow(/duplicate/i); });
+  it('appends changed record with exact predecessor, refuses tampering', () => { const a = roundTrip(fixture()); const b = roundTrip(fixture({ disposition: 'rejected', supersedesRef: a.recordId, recordedAt: '2026-01-01T00:00:02.000Z' })); expect(b.recordId).not.toBe(a.recordId); expect(b.supersedesRef).toBe(a.recordId); expect(() => parseActivationCandidateEvaluation({ ...a, disposition: 'deferred' })).toThrow(/digest/i); });
+  it('rejects a correctly rehashed structurally contradictory record', () => { const b = fixture({ rights: denied }); expect(() => parseActivationCandidateEvaluation({ ...b, recordId: governedRecordId(b) })).toThrow(/selected/i); });
+  it('binds public JSON schema and catalog owner to actual export', () => { expect(JSON.parse(readFileSync(new URL('../../docs/activation-candidate-evaluation-v1.schema.json', import.meta.url), 'utf8'))).toEqual(ACTIVATION_CANDIDATE_EVALUATION_SCHEMA); expect(ROSETTA_SCHEMA_CATALOG.find(x => x.schemaId === 'activation.candidate-evaluation.v1')).toMatchObject({ exposureStatus: 'fixture-only', coreDescent: 'derived-projection', validator: 'parseActivationCandidateEvaluation' }); });
+});

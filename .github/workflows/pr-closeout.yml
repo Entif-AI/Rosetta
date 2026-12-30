@@ -39,6 +39,7 @@ jobs:
     permissions:
       actions: read
       contents: read
+      issues: read
       pull-requests: read
       statuses: write
     concurrency:
@@ -57,7 +58,7 @@ jobs:
             const result = await runAdmission({
               context,
               api: { actions: github.rest.actions, pulls: github.rest.pulls,
-                repos: github.rest.repos, paginate: github.paginate.bind(github) },
+                repos: github.rest.repos, git: github.rest.git, issues: github.rest.issues, paginate: github.paginate.bind(github) },
               runUrl: `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`
             });
             await core.summary.addHeading('Contract-aware closeout admission', 2)
@@ -95,6 +96,6 @@ jobs:
             const { runReconciliation } = await import(`${process.env.GITHUB_WORKSPACE}/tools/github/closeout-trigger.mjs`);
             const result = await runReconciliation({ context,
               api: { actions: github.rest.actions, pulls: github.rest.pulls, repos: github.rest.repos,
-                issues: github.rest.issues, paginate: github.paginate.bind(github) } });
+                issues: github.rest.issues, git: github.rest.git, paginate: github.paginate.bind(github) } });
             await core.summary.addHeading('Post-merge issue disposition', 2)
               .addCodeBlock(JSON.stringify(result, null, 2), 'json').write();

@@ -252,6 +252,14 @@ const AGENTIC_MESSAGE_CATALOG_ENTRIES = Object.entries(AGENTIC_MESSAGE_TYPE_PROF
 
 const BOUNDARY_CATALOG_ENTRIES: SchemaCatalogSourceEntry[] = [
   {
+    authorityTier: 'memory-context-cache', boundaryKind: 'owned-schema', consumerPackages: ['@entif-ai/rosetta-schemas'],
+    docs: [AUTHORITY_MAP, 'packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md', 'packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.schema.json'],
+    exposureStatus: 'fixture-only', family: 'activation-evaluation',
+    knownGaps: ['Proposed pending human ratification. Metadata consistency does not authenticate evidence, determine rights, validate supersession chain, grant execution authority or reveal private ranking.'],
+    ownerPackage: '@entif-ai/rosetta-schemas', rfcPrdAnchors: [ROSETTA_CORE_SPEC], schemaId: 'activation.candidate-evaluation.v1', sourceIssues: ['#1500'], sourcePrs: [],
+    tests: ['packages/rosetta-schemas/src/lib/activation-candidate-evaluation.spec.ts'], validator: 'parseActivationCandidateEvaluation'
+  },
+  {
     authorityTier: 'governance-admission', boundaryKind: 'owned-schema', consumerPackages: ['@entif-ai/rosetta-schemas'],
     docs: [AUTHORITY_MAP, 'packages/rosetta-schemas/docs/decision-record-v1.md', 'packages/rosetta-schemas/docs/decision-record-v1.schema.json'],
     exposureStatus: 'fixture-only', family: 'decision-evidence',

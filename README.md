@@ -166,7 +166,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - Do not add or refine functionality without tests covering the behavior and important failure/resilience cases.
 - Keep `docs/handoffs/CURRENT_HANDOFF.md` current enough that a new account or machine can resume without rereading the whole docs corpus.
 - [Traceability-header pilot](docs/governance/TRACEABILITY_HEADERS.md): run the source-owned Nx header check and inspect explicit diagnostics before broadening coverage.
-- Use [secure contract-aware PR closeout](docs/workflows/agentic-development/SECURE_PR_CLOSEOUT.md) for the trusted status, exact recovery commands and human activation gate.
+- Use [secure contract-aware PR closeout](docs/workflows/agentic-development/SECURE_PR_CLOSEOUT.md) for the trusted status, exact recovery commands and human activation gate. See [immutable technical closeout](docs/workflows/agentic-development/IMMUTABLE_TECHNICAL_CLOSEOUT.md) for the optional v2 same-repo technical disposition candidate and exact manifest workflow.
 - Record published GitHub issue URLs and state changes in `docs/intake/github-issue-ledger.json`.
 - Use local issue drafts under `docs/intake/issue-drafts/` as the review gate before creating remote GitHub issues.
 - Do not perform large-scale Rosetta-native semantic corpus ingest until the Ingress Refinery and canonical corpus cache are ready.
@@ -176,6 +176,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 
 ## Repository Guide
 
+- [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
 - [Architecture and implementation status](docs/ARCHITECTURE.md)
   Brief layer map, current execution model, and explicit implemented / modeled / fixture-backed / deferred status.
 - `docs/governance/Genesis.md`
@@ -217,7 +218,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
   Content hashing and CID string helpers.
 - `packages/rosetta-core`
   Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934. See also [candidate nonReplayable Conjecture justification](docs/spec/NONREPLAYABLE_CONJECTURE_CONTRACT.md) and scoped audit-fallback witness for #563.
-- `packages/rosetta-schemas`
+- `packages/rosetta-schemas` (see [candidate activation evaluation Profile and public fixtures](packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md) for #1500)
   Lightweight payload validation and conformance bundle emission. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`
   Receipt creation, signing, bundle construction, and verification.
