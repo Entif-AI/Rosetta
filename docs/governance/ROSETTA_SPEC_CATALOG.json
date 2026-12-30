@@ -5977,7 +5977,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/trace-normalization-v1.md",
-          "sha256": "7ea5aa9aa71a0301dacd564945ff7f31da3225a021050dc03a65b089c25128fd",
+          "sha256": "c3095519bf59df39c9160b4569509a9c8fac280809f3c71d0f2205d32a4b96ee",
           "availability": "checked-in"
         }
       ],
@@ -5989,7 +5989,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/trace-normalization-v1.md",
-          "sha256": "7ea5aa9aa71a0301dacd564945ff7f31da3225a021050dc03a65b089c25128fd",
+          "sha256": "c3095519bf59df39c9160b4569509a9c8fac280809f3c71d0f2205d32a4b96ee",
           "availability": "checked-in"
         },
         {
@@ -6001,7 +6001,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/trace-normalization.spec.ts",
-          "sha256": "f58c82bb187d9fff78ebd4fc3284cd67b0608e31bea7bbd38d421c1d6f5fb2fb",
+          "sha256": "bbdb9bba78f0d8ab053136e69a6dac046cde2b54989573b6ea30ff082e0b52fa",
           "availability": "checked-in"
         },
         {

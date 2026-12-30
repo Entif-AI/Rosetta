@@ -1133,7 +1133,7 @@
       "coreDescent": "derived-projection",
       "authority": {
         "path": "packages/rosetta-schemas/docs/trace-normalization-v1.md",
-        "sha256": "7ea5aa9aa71a0301dacd564945ff7f31da3225a021050dc03a65b089c25128fd"
+        "sha256": "c3095519bf59df39c9160b4569509a9c8fac280809f3c71d0f2205d32a4b96ee"
       },
       "findings": [],
       "review": "Classification reviewed against owning contract.",

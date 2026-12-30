@@ -215,7 +215,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-core`
   Tile envelope construction and integrity verification.
 - `packages/rosetta-schemas`
-  Lightweight payload validation and conformance bundle emission.
+  Lightweight payload validation and conformance bundle emission. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`
   Receipt creation, signing, bundle construction, and verification.
 - `packages/rosetta-guard`
