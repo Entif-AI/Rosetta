@@ -62,6 +62,7 @@ describe('TRACE-SRC v1 disclosure admission (#1665)', () => {
     rejectWithoutEcho([{ metadata: { p: '/message/parts/0' } }]);
     rejectWithoutEcho([{ p: '/message/parts/999999999999999999999' }]);
     rejectWithoutEcho([{ p: '/message/parts/000' }]);
+    rejectWithoutEcho([{ p: '/message/parts/0\n' }]);
   });
 
   it('preserves explicit controls, redacts text and drops unknown data without altering admitted v1 output', () => {

@@ -24,7 +24,7 @@ const enums = new Set(['v1', 'input_message', 'resume_conversation_token', 'stre
 const containers = new Set(['message', 'input_message', 'author', 'metadata', 'content', 'parts', 'v']);
 const enumFields = new Set(['type', 'role', 'channel', 'status', 'content_type', 'o']);
 const messagePaths = new Set(['$.message', '$.input_message', '$.v.message', '$.v.input_message']);
-const structuralPointer = /^\/(message|content|parts|status)(\/(content|parts|status|\d+))*(?![\s\S])/;
+const structuralPointer = /^\/(message|content|parts|status)(\/(content|parts|status|\d+))*$/;
 
 function disclosureInputError(): never {
   // Never include the rejected value or source text in a public diagnostic.
@@ -84,11 +84,11 @@ export function deriveTraceFixture(raw: string, window: { start: number; count: 
           out[key] = child; record(`${path}.${key}`, 'preserved');
         } else if ((key === 'error' || key === 'error_code') && child === null) {
           out[key] = child; record(`${path}.${key}`, 'preserved');
-        } else if (key === 'p' && typeof child === 'string' && structuralPointer.test(child)) {
+        } else if (key === 'p' && typeof child === 'string') {
           const unsafeIndex = child.split('/').some(segment =>
             /^\d+$/.test(segment) && (!/^(0|[1-9]\d*)$/.test(segment) || !Number.isSafeInteger(Number(segment)))
           );
-          if (path !== '$' || unsafeIndex) disclosureInputError();
+          if (path !== '$' || structuralPointer.exec(child)?.[0] !== child || unsafeIndex) disclosureInputError();
           out[key] = child; record(`${path}.p`, 'preserved');
         } else {
           record(`${path}.*`, 'dropped');

@@ -28,5 +28,3 @@ Defines the source-aware artifact model used by the repository.
 ## Roadmap
 
 - keep expanding the model as live adapters, corrections, and rights handling become real
-
-For the capture-derived SSE fixture admission and synthetic-only disclosure regressions, see [TRACE-SRC disclosure admission](../../docs/governance/TRACE_SRC_DISCLOSURE_ADMISSION.md).
