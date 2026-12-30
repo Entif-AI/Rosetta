@@ -1734,7 +1734,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/decision-record-v1.md",
-          "sha256": "16df821feaefda1b5f7de4389aec0274d83c067fc84648127d2c60f0989360b7",
+          "sha256": "ba1e982525e916603eead026d6ee05879690f9c668b8701d01aa21a68ba80e25",
           "availability": "checked-in"
         }
       ],
@@ -1746,7 +1746,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/decision-record-v1.md",
-          "sha256": "16df821feaefda1b5f7de4389aec0274d83c067fc84648127d2c60f0989360b7",
+          "sha256": "ba1e982525e916603eead026d6ee05879690f9c668b8701d01aa21a68ba80e25",
           "availability": "checked-in"
         },
         {
@@ -1763,7 +1763,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
-          "sha256": "5ed91a3fd825a8731a4978a5de76fc910697ff0c0555f6bde4e10f278d95c693",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
@@ -3233,7 +3233,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/governance-module-v1.md",
-          "sha256": "d13f4bb4108c1ec7a5caa41216f65abe7e55ef6d89b54c53aa4eabc7f4845cf0",
+          "sha256": "fb71574ced549cd6739eb1b3afdd5e594bda200bd7633d9cc7f522f0059f9210",
           "availability": "checked-in"
         }
       ],
@@ -3245,7 +3245,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/governance-module-v1.md",
-          "sha256": "d13f4bb4108c1ec7a5caa41216f65abe7e55ef6d89b54c53aa4eabc7f4845cf0",
+          "sha256": "fb71574ced549cd6739eb1b3afdd5e594bda200bd7633d9cc7f522f0059f9210",
           "availability": "checked-in"
         },
         {
@@ -3262,7 +3262,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
-          "sha256": "5ed91a3fd825a8731a4978a5de76fc910697ff0c0555f6bde4e10f278d95c693",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
@@ -3647,7 +3647,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
-          "sha256": "2cab2b8bf2d5e8f5cc2cfb48be06fc7eb0dab308875880309b26654e75b02751",
+          "sha256": "793fecbb5268737d9d627a1bd8a7b6e043851971c737a2be8063085f847b8ac0",
           "availability": "checked-in"
         }
       ],
@@ -3659,12 +3659,12 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
-          "sha256": "2cab2b8bf2d5e8f5cc2cfb48be06fc7eb0dab308875880309b26654e75b02751",
+          "sha256": "793fecbb5268737d9d627a1bd8a7b6e043851971c737a2be8063085f847b8ac0",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.schema.json",
-          "sha256": "ed14d7c56d05e8d3210830d88df79227fdec998b8fa3a07eb309b29a82b45913",
+          "sha256": "921c48dbfdad59a1209da875539730209bdb30248d95ad536b1ab5c37819e9d6",
           "availability": "checked-in"
         },
         {
@@ -3676,7 +3676,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
-          "sha256": "5ed91a3fd825a8731a4978a5de76fc910697ff0c0555f6bde4e10f278d95c693",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
