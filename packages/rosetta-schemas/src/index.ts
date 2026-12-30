@@ -22,3 +22,4 @@ export type { JsonValue } from '@entif-ai/rosetta-canon';
 export * from './lib/decision-record.js';
 export * from './lib/governance-module.js';
 export * from './lib/bounded-query-result.js';
+export * from './lib/activation-candidate-evaluation.js';

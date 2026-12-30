@@ -259,3 +259,5 @@ with #803, #1211 and #240; the audit does not reopen those owners.
 The #1667 `trace.projection.v1` exchange Profile is a derived projection of normalized trace/source evidence. Neo4j runtime storage and indexes are adapter mechanics; no Core/store authority is replaced. Five lifecycle dispositions and shared explicit request IDs remain source mechanics, without inferred causal edges.
 
 The #1669 `trace-kin-v1` observable metrics Profile is a derived projection. Candidate labels are bounded to client-visible representation dynamics, with a required serialized caveat and explicit reset/run/window criteria; no protected scoring, causal ordering or provider-memory authority is created.
+
+`activation.candidate-evaluation.v1` (#1500) is a fixture-only derived projection of Observation/Evaluation/Receipt references. Public disposition and visible constraints do not constitute truth, rights or execution authority; no Core kind or private ranking law is introduced. The owning contract is [activation-candidate-evaluation-v1.md](../../../packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md).
