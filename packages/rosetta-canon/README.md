@@ -13,6 +13,8 @@ Canonical JSON inputs must be `JsonValue` data: null, booleans, finite IEEE 754 
 
 Canonicalization follows [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785.html). The corrected serializer changes historical digest output for objects with integer-like property names; recompute affected digests because canonical JSON does not preserve legacy hash equivalence.
 
+See [JCS-001 conformance replay](../../docs/spec/JCS_CONFORMANCE_REPLAY.md) for the historical red/green byte proof, RFC 8785 Appendix B and UTF-8 vectors, and a focused reproducible test command. This extends regression coverage without altering canonicalization behavior.
+
 ## Fixture Status
 
 - fully executable
