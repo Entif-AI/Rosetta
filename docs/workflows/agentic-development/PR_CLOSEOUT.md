@@ -200,6 +200,10 @@ check passing does not substitute for this authorization.
   It cannot independently authenticate a human's interpretation of Pack
   semantics, prove every evidence URL's claims, or certify WCAG/release readiness.
 
+## Candidate version 2 immutable technical approval
+
+See [immutable technical closeout](IMMUTABLE_TECHNICAL_CLOSEOUT.md) (#1928). This optional new same-repository `general` technical mode binds a newly added typed manifest to the exact candidate and signed integrated commit, preserving ordinary review, current trusted status, human identity and existing issue/parent gates. The actual recorded human merge accepts those immutable technical dispositions without a separate v1 marker. Existing version 1 mutable-body declarations continue to require the exact authenticated marker; central Core-engineering and Pack/semantic approval remain on the existing path. No retroactive change to prior merged contracts is implied.
+
 ## Recovery and legacy merges
 
 If issue status lags a previously merged PR, recover its source issue
