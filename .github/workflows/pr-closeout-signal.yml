@@ -1,0 +1,25 @@
+name: PR closeout signal
+
+# This PR-owned workflow is only an unprivileged wake-up signal. The
+# default-branch consumer independently reads and validates live PR metadata.
+on:
+  pull_request:
+    types:
+      [
+        opened,
+        reopened,
+        synchronize,
+        edited,
+        ready_for_review,
+        converted_to_draft,
+      ]
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Signal closeout metadata check
+        run: printf '%s\n' 'Trusted closeout admission independently verifies the exact PR.'
