@@ -15,6 +15,9 @@ const NATIVE_CLOSE_GROUP =
   /\b(?:Close(?:s|d)?|Fix(?:es|ed)?|Resolve(?:s|d)?)\s*:?\s+((?:(?:[\w.-]+\/[\w.-]+)?#\d+[\s,;]*)+)/gi;
 const PACK_PATH =
   /^(?:packs\/|docs\/RFCs\/(?:ROCK-|Rosetta v3\.0\.0 Core Spine Specification\.md))/;
+// The approval authority itself is never an ordinary immutable-merge child.
+const CLOSEOUT_AUTHORITY_PATH =
+  /^(?:\.github\/workflows\/pr-closeout(?:-signal)?\.yml|tools\/github\/(?:contract-closeout|closeout-trigger)(?:\.spec)?\.mjs|docs\/workflows\/agentic-development\/(?:PR_CLOSEOUT|SECURE_PR_CLOSEOUT|IMMUTABLE_TECHNICAL_CLOSEOUT)\.md)$/;
 const HEX = /^[a-f0-9]{64}$/;
 const LEGACY_ROOT_WORKLOGS = new Set(['FEATURE_LOG.md', 'FEATURE_MAP.md']);
 const MANIFEST_PREFIX = 'docs/governance/closeout/contracts/';
@@ -61,8 +64,14 @@ export function readContract(body = '') {
   }
 }
 
+const touches = (files, pattern) =>
+  files.some(
+    (file) =>
+      pattern.test(file.filename ?? file.path ?? '') ||
+      pattern.test(file.previous_filename ?? '')
+  );
 export function requiresSemanticGate(files = []) {
-  return files.some((file) => PACK_PATH.test(file.filename ?? file.path ?? ''));
+  return touches(files, PACK_PATH);
 }
 
 export function inspectCloseout({
@@ -164,11 +173,12 @@ export function inspectCloseout({
       contract.program !== 'general' ||
       contract.approvalMode !== 'immutable-technical-merge' ||
       semantic ||
+      touches(files, CLOSEOUT_AUTHORITY_PATH) ||
       contract.worklog !== undefined ||
       contract.checkpoint !== undefined
     )
       errors.push(
-        'Immutable technical approval is restricted to general implementation contracts without semantic-gate or Core-engineering authority.'
+        'Immutable technical approval is restricted to general implementation contracts without semantic-gate, closeout-authority or Core-engineering changes.'
       );
     if (
       !MANIFEST_PATH.test(contract.manifestPath ?? '') ||
@@ -539,6 +549,32 @@ function verifyTechnicalIssueBody(issue, entry, mustBeOpen) {
     );
 }
 
+async function verifyImmutableSourceIssues({
+  owner,
+  repo,
+  api,
+  contract,
+  merged = false,
+}) {
+  for (const issue of contract.issues.filter(
+    (i) => i.disposition === 'accepted'
+  )) {
+    if (
+      issue.authorityUrl.toLowerCase() !==
+      `https://github.com/${owner}/${repo}/issues/${issue.number}`.toLowerCase()
+    )
+      throw new Error(
+        `Immutable technical source issue authority mismatch for #${issue.number}.`
+      );
+    const { data: sourceIssue } = await api.issues.get({
+      owner,
+      repo,
+      issue_number: issue.number,
+    });
+    verifyTechnicalIssueBody(sourceIssue, issue, !merged);
+  }
+}
+
 async function verifyImmutableTechnicalContract({
   owner,
   repo,
@@ -559,23 +595,7 @@ async function verifyImmutableTechnicalContract({
   const path = contract.manifestPath;
   const expectedBlob = files.find((f) => f.filename === path)?.sha;
   const canonical = JSON.stringify(contract, null, 2) + '\n';
-  for (const issue of contract.issues.filter(
-    (i) => i.disposition === 'accepted'
-  )) {
-    if (
-      issue.authorityUrl.toLowerCase() !==
-      `https://github.com/${owner}/${repo}/issues/${issue.number}`.toLowerCase()
-    )
-      throw new Error(
-        `Immutable technical source issue authority mismatch for #${issue.number}.`
-      );
-    const { data: sourceIssue } = await api.issues.get({
-      owner,
-      repo,
-      issue_number: issue.number,
-    });
-    verifyTechnicalIssueBody(sourceIssue, issue, !merged);
-  }
+  await verifyImmutableSourceIssues({ owner, repo, api, contract, merged });
   await readManifestAt({
     owner,
     repo,
@@ -763,6 +783,13 @@ export async function publishAdmission({
       );
     }
     await verifyCurrent(binding);
+    if (!result.errors.length && result.contract?.version === 2)
+      await verifyImmutableSourceIssues({
+        owner,
+        repo,
+        api,
+        contract: result.contract,
+      });
   } catch (error) {
     result ??= {
       errors: [],
@@ -789,6 +816,13 @@ export async function publishAdmission({
       if (!unchanged(after))
         throw new Error('PR changed while publishing status.');
       await verifyCurrent(binding);
+      if (result.contract?.version === 2)
+        await verifyImmutableSourceIssues({
+          owner,
+          repo,
+          api,
+          contract: result.contract,
+        });
     } catch (error) {
       result.errors.push(
         'Closeout publication readback failed: ' + error.message
@@ -1005,6 +1039,18 @@ export async function reconcileMerge({
         per_page: 100,
       });
     if (entry.disposition === 'accepted') {
+      if (audit.contract.version === 2) {
+        const { data: currentIssue } = await api.issues.get({
+          owner,
+          repo,
+          issue_number: number,
+        });
+        verifyTechnicalIssueBody(currentIssue, entry, false);
+        if (currentIssue.state !== issue.state)
+          throw new Error(
+            `Immutable technical source issue #${number} state changed after preflight.`
+          );
+      }
       const tag = marker(
         'accepted',
         pull.number,
@@ -1045,6 +1091,14 @@ export async function reconcileMerge({
         });
       }
       if (issue.state !== 'closed') {
+        if (audit.contract.version === 2) {
+          const { data: currentIssue } = await api.issues.get({
+            owner,
+            repo,
+            issue_number: number,
+          });
+          verifyTechnicalIssueBody(currentIssue, entry, true);
+        }
         await api.issues.update({
           owner,
           repo,

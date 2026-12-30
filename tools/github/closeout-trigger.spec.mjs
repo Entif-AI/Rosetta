@@ -997,6 +997,18 @@ test('immutable admission fails on missing, reused, malformed and wrong-scope de
       f.files[0].filename = 'packs/test/pack.json';
     },
     (f) => {
+      f.files[0].status = 'renamed';
+      f.files[0].previous_filename = 'packs/test/pack.json';
+    },
+    (f) => {
+      f.files[0].filename = 'tools/github/contract-closeout.mjs';
+    },
+    (f) => {
+      f.files[0].status = 'renamed';
+      f.files[0].previous_filename =
+        'docs/workflows/agentic-development/PR_CLOSEOUT.md';
+    },
+    (f) => {
       f.declaration.program = 'core-engineering';
       f.pull.body = f.render();
     },
@@ -1115,6 +1127,27 @@ test('immutable admission verifies exact Git object path, kind, bounded data and
   }
 });
 
+test('immutable source issue drift during admission and publication revokes success', async () => {
+  for (const when of [2, 3]) {
+    const f = immutableFixture();
+    const get = f.api.issues.get;
+    let count = 0;
+    f.api.issues.get = async (args) => {
+      if (++count === when)
+        f.issueBody = 'Source issue scope changed during admission.';
+      return get(args);
+    };
+    const result = await f.admission();
+    assert.ok(result.errors.length);
+    assert.equal(f.writes.at(-1).state, 'failure');
+    assert.equal(f.issueWrites.length, 0);
+    assert.deepEqual(
+      f.writes.map((x) => x.state),
+      when === 2 ? ['pending', 'failure'] : ['pending', 'success', 'failure']
+    );
+  }
+});
+
 test('immutable reconciliation refuses wrong, missing, pre-existing or unsigned integrated data without issue mutation', async () => {
   const bad = [
     (f) => {
@@ -1166,6 +1199,23 @@ test('immutable reconciliation refuses wrong, missing, pre-existing or unsigned 
     tamper(f);
     await assert.rejects(f.reconciliation());
     assert.equal(f.issueWrites.length, 0);
+  }
+});
+
+test('immutable source issue scope changed after preflight or after receipt cannot close', async () => {
+  for (const when of [3, 4]) {
+    const f = immutableFixture();
+    await f.integrate();
+    const get = f.api.issues.get;
+    let count = 0;
+    f.api.issues.get = async (args) => {
+      if (++count === when)
+        f.issueBody = 'Source issue changed after preflight.';
+      return get(args);
+    };
+    await assert.rejects(f.reconciliation(), /source issue/);
+    assert.equal(f.issueState, 'open');
+    assert.equal(f.issueWrites.filter((x) => x.type === 'state').length, 0);
   }
 });
 
