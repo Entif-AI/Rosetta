@@ -68,12 +68,18 @@ export function parseTraceNormalization(value: unknown): TraceNormalizationRepor
     const bytes = canonicalTraceJson(payload.value);
     if (traceHash(bytes) !== payload.sha256 || payload.payloadRef !== `sha256:${payload.sha256}` || Buffer.byteLength(bytes) !== payload.byteLength) throw new Error('Payload identity mismatch.');
   }
+  const recordsBySequence = new Map(value.records.map((record, index) => [record.sourceSequence, { record, recordCount: index + 1 }]));
   const snapshotIds = new Set(value.snapshots.map(s => s.snapshotId));
   if (snapshotIds.size !== value.snapshots.length) throw new Error('Duplicate snapshot identity.');
   for (const [index, snapshot] of value.snapshots.entries()) {
     const objectIds = snapshot.objects.map(o => o.objectId);
     if (canonicalTraceJson(snapshot.objectIds) !== canonicalTraceJson([...objectIds].sort()) || canonicalTraceJson(objectIds) !== canonicalTraceJson(snapshot.objectIds)) throw new Error('Snapshot membership mismatch.');
     if (index > 0 && snapshot.sourceSequence <= value.snapshots[index - 1].sourceSequence) throw new Error('Unordered snapshots.');
+    const source = recordsBySequence.get(snapshot.sourceSequence);
+    if (!source) throw new Error('Snapshot source record is missing.');
+    if (source.record.runRef !== snapshot.runRef || source.record.windowRef !== snapshot.windowRef) throw new Error('Snapshot source record scope mismatch.');
+    if (snapshot.recordCount !== source.recordCount) throw new Error('Snapshot cumulative record count mismatch.');
+    if (snapshot.sourceBytes <= (value.snapshots[index - 1]?.sourceBytes ?? 0)) throw new Error('Snapshot cumulative source bytes must advance.');
     if (snapshot.emittedIds.some(id => !snapshot.objectIds.includes(id))) throw new Error('Snapshot emission outside membership.');
     const reconstructed = snapshot.objects.map(state => {
       if (state.content.kind === 'inline') return { ...state, content: state.content.value };

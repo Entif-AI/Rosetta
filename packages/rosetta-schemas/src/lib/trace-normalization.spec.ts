@@ -59,4 +59,29 @@ describe('normalized trace public boundary', () => {
     const dictionary = good(); dictionary.payloadDictionary[0].value = 'tampered';
     expect(() => parseTraceNormalization(rehash(dictionary))).toThrow('Payload identity');
   });
+  it.each([
+    ['unbound source sequence', (r: TraceNormalizationReport) => { r.snapshots.at(-1)!.sourceSequence = r.records.at(-1)!.sourceSequence + 1; }],
+    ['wrong run', (r: TraceNormalizationReport) => { r.snapshots[4].runRef = 'invented-reset-run'; }],
+    ['wrong window', (r: TraceNormalizationReport) => { r.snapshots[1].windowRef = 'invented-window'; }],
+    ['wrong cumulative record count', (r: TraceNormalizationReport) => { r.snapshots.at(-1)!.recordCount -= 1; }],
+    ['nonadvancing cumulative source bytes', (r: TraceNormalizationReport) => { r.snapshots[2].sourceBytes = r.snapshots[1].sourceBytes; }],
+    ['empty first materialized source', (r: TraceNormalizationReport) => { r.snapshots[0].sourceBytes = 0; }]
+  ] satisfies [string, (r: TraceNormalizationReport) => void][])('rejects %s despite a valid report digest', (_name, mutate) => {
+    const report = good();
+    mutate(report);
+    expect(() => parseTraceNormalization(rehash(report))).toThrow('Snapshot');
+  });
+  it('accepts noncontiguous source sequences without confusing them with record counts', () => {
+    const report = good();
+    const remap = (x: number) => x * 3 + 7;
+    for (const record of report.records) {
+      record.sourceSequence = remap(record.sourceSequence);
+      record.recordId = `${report.sourceFixtureRef}:record:${record.sourceSequence}`;
+    }
+    for (const snapshot of report.snapshots) snapshot.sourceSequence = remap(snapshot.sourceSequence);
+    for (const loss of report.loss) if (loss.sourceSequence !== undefined) loss.sourceSequence = remap(loss.sourceSequence);
+    const actual = parseTraceNormalization(rehash(report));
+    expect(actual.snapshots.map(snapshot => snapshot.recordCount)).toEqual(report.snapshots.map(snapshot => snapshot.recordCount));
+    expect(actual.snapshots[0].sourceSequence).toBe(7);
+  });
 });
