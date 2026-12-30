@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/901-contributor-done-language.json",
+  "issues": [
+    {
+      "number": 901,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/901",
+      "sourceIssueBodySha256": "c63596a681837424c0dae9b9eb07d0f60694b04f581bc1ae9bbe108ef77eebea",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/901#issuecomment-8226265398",
+        "https://github.com/Entif-AI/Rosetta/commit/bbcb035b04a67a63f7a608f06b748bcd55811281",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/52784544423",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/52784544420"
+      ]
+    }
+  ]
+}

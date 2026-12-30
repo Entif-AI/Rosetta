@@ -145,7 +145,7 @@ See [`apps/rosetta-cli/README.md`](apps/rosetta-cli/README.md) for the command c
 New Codex or agent sessions should start here:
 
 1. Read this `README.md`.
-2. Read the [architecture/status placard](docs/ARCHITECTURE.md).
+2. Read the [architecture/status placard](docs/ARCHITECTURE.md). Use the [contributor Done Language guide](docs/workflows/agentic-development/CONTRIBUTOR_DONE_LANGUAGE.md) when describing readiness in docs, issues or PRs.
 3. Read `docs/handoffs/CURRENT_HANDOFF.md`.
 4. Check branch state with `git status --short --branch`.
 5. If continuing merged work, sync `main` with `git fetch origin` and `git pull --ff-only origin main`.
