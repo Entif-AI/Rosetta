@@ -96,6 +96,8 @@ The honest label is: a working provenance-kernel prototype with source-aware boo
 
 The [JCS-001 acceptance replay](docs/spec/JCS_CONFORMANCE_REPLAY.md) documents the historical integer-key repair, complete RFC 8785 numeric and UTF-8 octet vectors, and the focused canonicalizer/Core/CID/trace verification command.
 
+The [Pack-ID locale differential witness](docs/spec/PACK_ID_DIFFERENTIAL_CONFORMANCE.md) compares actual Core JCS and Pack-root identity over the same synthetic inputs across two locales, with reproducible commands and exact evidence.
+
 ## Workspace Commands
 
 ```bash
