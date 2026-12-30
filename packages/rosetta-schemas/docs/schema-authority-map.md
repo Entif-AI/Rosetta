@@ -120,5 +120,6 @@ The following are **proposed, fixture-only** contracts. The catalog is their dis
 - [Decision record v1](decision-record-v1.md) (#1875): governed extension; attributed immutable decision evidence and effective-state projection.
 - [Governance module v1](governance-module-v1.md) (#1876): governed extension; exact module metadata and owner-observed registry resolution.
 - [Bounded query result v1](bounded-query-result-v1.md) (#1877): derived projection; bounds, coverage, source/currentness evidence and continuation.
+- [Activation candidate evaluation v1](activation-candidate-evaluation-v1.md) (#1500): derived projection; attributed candidate disposition, scoped rights, visible evidence, missingness, hydration and ambiguity without private ranking.
 
 All reuse Core identity and receipt references without creating new Core tile kinds or a new authority spine. Owner authentication, authorization and human semantic acceptance remain distinct from successful parsing.
