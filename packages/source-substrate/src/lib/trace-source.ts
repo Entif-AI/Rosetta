@@ -23,7 +23,13 @@ const enums = new Set(['v1', 'input_message', 'resume_conversation_token', 'stre
   'text', 'in_progress', 'finished_successfully', 'all', 'add', 'replace', 'append', 'remove']);
 const containers = new Set(['message', 'input_message', 'author', 'metadata', 'content', 'parts', 'v']);
 const enumFields = new Set(['type', 'role', 'channel', 'status', 'content_type', 'o']);
-const boolFields = new Set(['end_turn']);
+const messagePaths = new Set(['$.message', '$.input_message', '$.v.message', '$.v.input_message']);
+const structuralPointer = /^\/(message|content|parts|status)(\/(content|parts|status|\d+))*(?![\s\S])/;
+
+function disclosureInputError(): never {
+  // Never include the rejected value or source text in a public diagnostic.
+  throw new Error('Unsupported trace fixture disclosure input.');
+}
 
 /** Disclosure allowlist. Unknown fields are dropped even when their value looks harmless. */
 export function deriveTraceFixture(raw: string, window: { start: number; count: number }): { fixture: string; manifest: TraceRedactionManifest } {
@@ -46,12 +52,12 @@ export function deriveTraceFixture(raw: string, window: { start: number; count: 
     return id;
   };
   let timeBase: number | undefined;
-  const clean = (value: JsonValue, path: string, text = false): JsonValue => {
+  const clean = (value: JsonValue, path: string): JsonValue => {
     if (typeof value === 'string') {
       record(path, 'substituted');
       return ordinal('redacted-text', value);
     }
-    if (Array.isArray(value)) return value.map(x => clean(x, `${path}[]`, text));
+    if (Array.isArray(value)) return value.map(x => clean(x, `${path}[]`));
     if (value && typeof value === 'object') {
       const out: { [key: string]: JsonValue } = {};
       for (const [key, child] of Object.entries(value)) {
@@ -60,14 +66,29 @@ export function deriveTraceFixture(raw: string, window: { start: number; count: 
         } else if (enumFields.has(key) && typeof child === 'string' && enums.has(child)) {
           out[key] = child; record(`${path}.${key}`, 'preserved');
         } else if (containers.has(key)) {
-          out[key] = clean(child, `${path}.${key}`, key === 'parts');
+          if (key === 'parts' && (!Array.isArray(child) || !child.every(part => typeof part === 'string'))) {
+            disclosureInputError();
+          }
+          out[key] = clean(child, `${path}.${key}`);
         } else if ((key === 'create_time' || key === 'update_time') && typeof child === 'number') {
           timeBase ??= child;
           out[key] = new Date(Date.UTC(2000, 0, 1) + Math.round((child - timeBase) * 1000)).toISOString();
           record(`${path}.${key}`, 'substituted');
-        } else if ((key === 'c' && typeof child === 'number') || (boolFields.has(key) && typeof child === 'boolean') || ((key === 'error' || key === 'error_code') && child === null)) {
+        } else if (key === 'c' && typeof child === 'number') {
+          if (path !== '$' || !Object.hasOwn(value, 'v') || !Number.isSafeInteger(child) || child < 0 || child >= frames.length) {
+            disclosureInputError();
+          }
           out[key] = child; record(`${path}.${key}`, 'preserved');
-        } else if (key === 'p' && typeof child === 'string' && /^\/(message|content|parts|status)(\/(content|parts|status|\d+))*$/.test(child)) {
+        } else if (key === 'end_turn' && typeof child === 'boolean') {
+          if (!messagePaths.has(path)) disclosureInputError();
+          out[key] = child; record(`${path}.${key}`, 'preserved');
+        } else if ((key === 'error' || key === 'error_code') && child === null) {
+          out[key] = child; record(`${path}.${key}`, 'preserved');
+        } else if (key === 'p' && typeof child === 'string' && structuralPointer.test(child)) {
+          const unsafeIndex = child.split('/').some(segment =>
+            /^\d+$/.test(segment) && (!/^(0|[1-9]\d*)$/.test(segment) || !Number.isSafeInteger(Number(segment)))
+          );
+          if (path !== '$' || unsafeIndex) disclosureInputError();
           out[key] = child; record(`${path}.p`, 'preserved');
         } else {
           record(`${path}.*`, 'dropped');
@@ -75,7 +96,7 @@ export function deriveTraceFixture(raw: string, window: { start: number; count: 
       }
       return out;
     }
-    return value;
+    return disclosureInputError();
   };
   const output = frames.slice(window.start, window.start + window.count).map((frame, index) => {
     const lines = frame.split('\n');
@@ -85,8 +106,13 @@ export function deriveTraceFixture(raw: string, window: { start: number; count: 
       record('$.transport_comment', 'dropped');
       return `event: message\ndata: ${canonicalizeJson({ source_sequence: window.start + index, captured: { type: 'transport_comment' } })}\n\n`;
     }
-    const parsed: unknown = JSON.parse(data);
-    if (!jsonValue(parsed)) throw new Error('Captured event is not JSON.');
+    let parsed: unknown;
+    try {
+      parsed = JSON.parse(data);
+    } catch {
+      disclosureInputError();
+    }
+    if (!jsonValue(parsed)) disclosureInputError();
     const safe = typeof parsed === 'string' && enums.has(parsed) ? parsed : clean(parsed, '$');
     return `event: message\ndata: ${canonicalizeJson({ source_sequence: window.start + index, captured: safe })}\n\n`;
   }).join('');
