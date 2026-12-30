@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { runAdmission, runReconciliation } from './closeout-trigger.mjs';
 import {
   ADMISSION_CONTEXT,
@@ -270,6 +271,7 @@ function fixture({ fork = false, acceptedIssue = false } = {}) {
         return result({
           number: 1911,
           state: f.issueState,
+          body: f.issueBody ?? 'Original source issue contract.',
           state_reason: f.issueState === 'closed' ? 'completed' : null,
         });
       },
@@ -762,4 +764,415 @@ test('workflow sources retain execution/data/token boundaries', () => {
     (trusted.match(/uses: actions\/[^@\n]+@[0-9a-f]{40}/g) ?? []).length,
     4
   );
+});
+
+// Version 2 admission and merge exercise the real trigger and reconciler; the
+// provider fixture supplies bounded Git object data, never a trust boolean.
+function immutableFixture({ fork = false, parent = false } = {}) {
+  const f = fixture({ fork });
+  const manifestPath = 'docs/governance/closeout/contracts/fixture-1911.json';
+  const declaration = {
+    version: 2,
+    program: 'general',
+    approvalMode: 'immutable-technical-merge',
+    manifestPath,
+    issues: [
+      {
+        ...accepted,
+        acceptanceScope: 'technical-implementation',
+        authorityUrl: 'https://github.com/Entif-AI/Rosetta/issues/1911',
+        sourceIssueBodySha256: createHash('sha256')
+          .update('Original source issue contract.')
+          .digest('hex'),
+      },
+    ],
+  };
+  if (parent) {
+    declaration.issues[0].parent = 1912;
+    declaration.issues[0].synopsis =
+      'Verified completed implementation, independent parent acceptance pending.';
+    declaration.issues.push({
+      number: 1912,
+      disposition: 'pending_human',
+      reason: 'Independent parent semantic decision remains pending.',
+    });
+    f.comments.set(1912, []);
+    const original = f.api.issues.get;
+    f.api.issues.get = async (args) =>
+      args.issue_number === 1912
+        ? {
+            data: {
+              number: 1912,
+              state: 'open',
+              body: 'Recorded child #1911.',
+            },
+          }
+        : original(args);
+  }
+  const render = () =>
+    'Refs ' +
+    declaration.issues.map((i) => '#' + i.number).join(', ') +
+    '\n\n' +
+    fence +
+    'closeout-contract\n' +
+    JSON.stringify(declaration, null, 2) +
+    '\n' +
+    fence;
+  const digest = (data) => createHash('sha1').update(data).digest('hex');
+  const data = Buffer.from(JSON.stringify(declaration, null, 2) + '\n');
+  const blobSha = digest(
+    Buffer.concat([Buffer.from('blob ' + data.length + '\0'), data])
+  );
+  f.pull.body = render();
+  f.files.push({ filename: manifestPath, status: 'added', sha: blobSha });
+  f.pull.changed_files = f.files.length;
+  f.declaration = declaration;
+  f.render = render;
+  f.blobSha = blobSha;
+  f.gitCommits = new Map();
+  f.gitTrees = new Map();
+  f.gitBlobs = new Map([
+    [
+      blobSha,
+      {
+        sha: blobSha,
+        encoding: 'base64',
+        size: data.length,
+        content: data.toString('base64'),
+      },
+    ],
+  ]);
+  const parts = manifestPath.split('/');
+  const install = (ref, exists, parents = [base]) => {
+    const ids = parts.map((_, i) => digest(ref + ':' + i));
+    f.gitCommits.set(ref, {
+      sha: ref,
+      tree: { sha: ids[0] },
+      verification: { verified: true },
+      parents: parents.map((sha) => ({ sha })),
+    });
+    for (let i = 0; i < parts.length; i++) {
+      const entry =
+        i === parts.length - 1
+          ? {
+              path: parts[i],
+              type: 'blob',
+              mode: '100644',
+              sha: blobSha,
+              size: data.length,
+            }
+          : { path: parts[i], type: 'tree', mode: '040000', sha: ids[i + 1] };
+      f.gitTrees.set(ids[i], {
+        sha: ids[i],
+        truncated: false,
+        tree: exists || i !== 3 ? [entry] : [],
+      });
+    }
+    return f.gitTrees.get(ids.at(-1));
+  };
+  f.headManifest = install(head, true);
+  f.baseManifest = install(base, false);
+  f.mergeManifest = install(merge, true, [base, head]);
+  f.api.git = {
+    getCommit: async ({ owner: o, repo: r, commit_sha }) => {
+      assert.equal(o, owner);
+      assert.equal(r, repo);
+      assert.ok(f.gitCommits.has(commit_sha));
+      return { data: clone(f.gitCommits.get(commit_sha)) };
+    },
+    getTree: async ({ owner: o, repo: r, tree_sha }) => {
+      assert.equal(o, owner);
+      assert.equal(r, repo);
+      assert.ok(f.gitTrees.has(tree_sha));
+      return { data: clone(f.gitTrees.get(tree_sha)) };
+    },
+    getBlob: async ({ owner: o, repo: r, file_sha }) => {
+      assert.equal(o, owner);
+      assert.equal(r, repo);
+      assert.ok(f.gitBlobs.has(file_sha));
+      return { data: clone(f.gitBlobs.get(file_sha)) };
+    },
+  };
+  f.integrate = async () => {
+    assert.deepEqual((await f.admission()).errors, []);
+    const liveStatus = f.writes.at(-1);
+    assert.equal(liveStatus.state, 'success');
+    f.merge({ approval: false });
+    f.statusHistory[0].description = liveStatus.description;
+    assert.equal(f.comments.get(1914).length, 0);
+  };
+  return f;
+}
+
+test('immutable technical contract closes on authenticated human merge without version 1 marker and replays idempotently', async () => {
+  const f = immutableFixture();
+  await f.integrate();
+  const out = await f.reconciliation();
+  assert.equal(out.outcomes[0].outcomes[0].state, 'closed');
+  assert.equal(f.issueState, 'closed');
+  assert.equal(f.issueWrites.filter((x) => x.type === 'state').length, 1);
+  assert.match(
+    f.issueWrites.find((x) => x.type === 'comment').body,
+    /Approval: human integration of exact immutable technical contract/
+  );
+  const count = f.issueWrites.length;
+  await f.reconciliation(f.dispatch('reconciliation', merge));
+  assert.equal(f.issueWrites.length, count);
+});
+
+test('immutable technical child closes with one immediate-parent synopsis while independent parent remains open', async () => {
+  const f = immutableFixture({ parent: true });
+  await f.integrate();
+  await f.reconciliation();
+  assert.equal(f.issueWrites.filter((x) => x.type === 'state').length, 1);
+  assert.equal(
+    f.issueWrites.find((x) => x.type === 'state').issue_number,
+    1911
+  );
+  assert.equal(
+    f.comments.get(1912).filter((x) => x.body.includes('CHILD_SYNOPSIS #1911'))
+      .length,
+    1
+  );
+  assert.equal(
+    f.comments
+      .get(1912)
+      .filter((x) => x.body.includes('remains **pending_human**')).length,
+    1
+  );
+  const count = f.issueWrites.length;
+  await f.reconciliation();
+  assert.equal(f.issueWrites.length, count);
+});
+
+test('immutable technical parent-link preflight prevents partial closure', async () => {
+  const f = immutableFixture({ parent: true });
+  await f.integrate();
+  const get = f.api.issues.get;
+  f.api.issues.get = async (args) =>
+    args.issue_number === 1912
+      ? { data: { number: 1912, state: 'open', body: 'Unrelated issue.' } }
+      : get(args);
+  await assert.rejects(f.reconciliation(), /no recorded link/);
+  assert.equal(f.issueWrites.length, 0);
+});
+
+test('immutable technical mode also supports signed squash with newly introduced exact manifest', async () => {
+  const f = immutableFixture();
+  f.gitCommits.get(merge).parents = [{ sha: base }];
+  await f.integrate();
+  await f.reconciliation();
+  assert.equal(f.issueState, 'closed');
+});
+
+test('immutable admission fails on missing, reused, malformed and wrong-scope declarations', async () => {
+  const bad = [
+    (f) => {
+      f.files.pop();
+      f.pull.changed_files--;
+    },
+    (f) => {
+      f.files[1].status = 'modified';
+    },
+    (f) => {
+      f.files[1].status = 'renamed';
+      f.files[1].previous_filename = 'old.json';
+    },
+    (f) => {
+      f.files[1].sha = drift;
+    },
+    (f) => {
+      f.files.push({
+        ...f.files[1],
+        filename: 'docs/governance/closeout/contracts/other.json',
+      });
+      f.pull.changed_files++;
+    },
+    (f) => {
+      f.files[0].status = 'renamed';
+      f.files[0].previous_filename =
+        'docs/governance/closeout/contracts/old.json';
+    },
+    (f) => {
+      f.files[0].filename = 'packs/test/pack.json';
+    },
+    (f) => {
+      f.declaration.program = 'core-engineering';
+      f.pull.body = f.render();
+    },
+    (f) => {
+      f.declaration.issues[0].semanticGate = { disposition: 'accepted' };
+      f.pull.body = f.render();
+    },
+    (f) => {
+      f.declaration.issues[0].acceptanceScope = 'semantic';
+      f.pull.body = f.render();
+    },
+    (f) => {
+      f.declaration.issues[0].authorityUrl =
+        'https://github.com/Entif-AI/Rosetta/issues/1912';
+      f.pull.body = f.render();
+    },
+    (f) => {
+      f.declaration.manifestPath =
+        'docs/governance/closeout/contracts/../fixture.json';
+      f.pull.body = f.render();
+    },
+    (f) => {
+      f.pull.body =
+        'Refs #1911\n\n' +
+        fence +
+        'closeout-contract\n' +
+        JSON.stringify(f.declaration) +
+        '\n' +
+        fence;
+    },
+    (f) => {
+      f.declaration.extraAuthority = true;
+      f.pull.body = f.render();
+    },
+  ];
+  for (const tamper of bad) {
+    const f = immutableFixture();
+    tamper(f);
+    assert.ok((await f.admission()).errors.length);
+    assert.equal(f.writes.at(-1).state, 'failure');
+    assert.equal(f.issueWrites.length, 0);
+  }
+  const fork = immutableFixture({ fork: true });
+  assert.match((await fork.admission()).errors.join(' '), /same-repository/);
+  assert.equal(fork.issueWrites.length, 0);
+});
+
+test('immutable admission verifies exact Git object path, kind, bounded data and byte-identity', async () => {
+  const bad = [
+    (f) => {
+      f.issueBody = 'Source issue scope changed.';
+    },
+    (f) => {
+      f.headManifest.tree[0].mode = '120000';
+    },
+    (f) => {
+      f.headManifest.tree[0].mode = '100755';
+    },
+    (f) => {
+      f.headManifest.tree[0].type = 'commit';
+    },
+    (f) => {
+      f.headManifest.truncated = true;
+    },
+    (f) => {
+      f.headManifest.tree.push(clone(f.headManifest.tree[0]));
+    },
+    (f) => {
+      f.headManifest.tree[0].size = 65537;
+    },
+    (f) => {
+      f.gitBlobs.get(f.blobSha).content =
+        Buffer.from('tamper').toString('base64');
+    },
+    (f) => {
+      f.gitBlobs.get(f.blobSha).encoding = 'utf8';
+    },
+    (f) => {
+      f.gitBlobs.get(f.blobSha).size++;
+    },
+    (f) => {
+      f.gitCommits.get(head).sha = drift;
+    },
+    (f) => {
+      const parent = [...f.gitTrees.values()].find(
+        (x) =>
+          x.sha ===
+          createHash('sha1')
+            .update(base + ':3')
+            .digest('hex')
+      );
+      parent.tree = [
+        {
+          path: 'contracts',
+          mode: '040000',
+          type: 'tree',
+          sha: createHash('sha1')
+            .update(base + ':4')
+            .digest('hex'),
+        },
+      ];
+    },
+    (f) => {
+      f.declaration.issues[0].evidence.push(
+        'https://github.com/Entif-AI/Rosetta/actions/runs/2'
+      );
+      f.pull.body = f.render();
+    },
+  ];
+  for (const tamper of bad) {
+    const f = immutableFixture();
+    tamper(f);
+    assert.ok((await f.admission()).errors.length);
+    assert.equal(f.writes.at(-1).state, 'failure');
+    assert.equal(f.issueWrites.length, 0);
+  }
+});
+
+test('immutable reconciliation refuses wrong, missing, pre-existing or unsigned integrated data without issue mutation', async () => {
+  const bad = [
+    (f) => {
+      f.mergeManifest.tree = [];
+    },
+    (f) => {
+      f.mergeManifest.tree[0].sha = drift;
+    },
+    (f) => {
+      f.mergeManifest.tree[0].mode = '120000';
+    },
+    (f) => {
+      f.gitCommits.get(merge).verification.verified = false;
+    },
+    (f) => {
+      f.gitCommits.get(merge).parents = [{ sha: base }, { sha: drift }];
+    },
+    (f) => {
+      f.gitCommits.get(merge).parents = [{ sha: head }];
+    },
+    (f) => {
+      f.gitCommits.get(merge).parents = [];
+    },
+    (f) => {
+      f.issueBody = 'Source issue scope changed.';
+    },
+    (f) => {
+      f.statusHistory = [];
+    },
+    (f) => {
+      f.statusHistory[0].state = 'pending';
+    },
+    (f) => {
+      f.statusHistory[0].description = 'old version 1 success';
+    },
+    (f) => {
+      f.pull.merged_by.type = 'Bot';
+    },
+    (f) => {
+      f.pull.body = f.pull.body.replace(
+        'Refs #1911',
+        'Refs #1911\nbody changed'
+      );
+    },
+  ];
+  for (const tamper of bad) {
+    const f = immutableFixture();
+    await f.integrate();
+    tamper(f);
+    await assert.rejects(f.reconciliation());
+    assert.equal(f.issueWrites.length, 0);
+  }
+});
+
+test('version 1 approval cannot be downgraded by a caller-supplied flag', async () => {
+  const f = fixture({ acceptedIssue: true });
+  f.merge({ approval: false });
+  f.pull.immutableTechnicalApproval = true;
+  await assert.rejects(f.reconciliation(), /No authenticated merger approval/);
+  assert.equal(f.issueWrites.length, 0);
 });
