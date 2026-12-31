@@ -126,7 +126,7 @@ Since the historical baseline, the native [trace normalization Profile](../../pa
 The owner integrated the existing cold bootstrap CI correction #1943 via
 [#1944](https://github.com/Entif-AI/Rosetta/pull/1944), signed merge
 `61791994125a39a96c0c8f79bc58e612f2612f1a`, retaining the full existing report
-and raising the bounded cold test timeout to 15 seconds. This removed the
+and raising the bounded cold test timeout to 15 seconds. This addresses the
 unrelated repository test timeout that affected the prior Ready #1912 candidate.
 The signed owner baseline `9835929e29cfa26ad09e1f88f0101a1dc8108d42` (tree
 `987fed7edaf568e7110dc91283cb5d83b0ada976`) now includes the previously reviewed
