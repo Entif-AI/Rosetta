@@ -22,3 +22,7 @@ pnpm exec vitest run apps/rosetta-api/src/lib/rosetta-api.spec.ts
 ```
 
 Issue: [#1945](https://github.com/Entif-AI/Rosetta/issues/1945). This fix has no effect on existing process-stage status, receipt verification, closure proof, or operator/transport authority.
+
+## Verified corrected behavior
+
+The exact implementation candidate `5b103bc4c73d0d0f424a782e03ed50c32effc9dd` passed all 14 pure API tests using pinned Node 24.14.1 / Vitest 4.1.4 in a bounded offline Linux arm64 guest. The independent repeat probe confirmed the same complete valid/default report SHA-256 digests, unchanged single-invalid responses and explicit 400 responses with no report for all five duplicate selections. Specification catalog/Pack Map, Core descent, DocID registry, authority closure and genesis semantics also passed. [Source-linked technical evidence](https://github.com/Entif-AI/Rosetta/issues/1945#issuecomment-8241891977).
