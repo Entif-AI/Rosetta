@@ -243,7 +243,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/ingress-refinery` (see [source span snapshot custody](docs/spec/SOURCE_SPAN_SNAPSHOT_CUSTODY.md) for existing Observation and derived-artifact conformance); see [first composed Text-Core proof](docs/spec/TEXT_CORE_FIRST_COMPOSED_PROOF.md)
   Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts. See [whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) for the exact supplied-text byte extent shared across observation, derived artifacts and transform-receipt evidence (#1949).
 - `packages/canonical-cache`
-  In-memory clustering and lifecycle event retention. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) for the existing four-layer and JSON-replay conformance checks.
+  In-memory clustering and lifecycle event retention, JSON-file and optional local SQLite cache persistence. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) and [first durable local cache parity](docs/spec/CANONICAL_CACHE_SQLITE_PARITY.md) for the scoped inspection and fresh-process fixture.
 - `packages/projection-adapters`
   Read-only OB1, Prism, and Mission Control projection contracts.
 

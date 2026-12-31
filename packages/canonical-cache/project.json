@@ -10,15 +10,17 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run packages/canonical-cache/src/lib/*.spec.ts"
+        "command": "vitest run packages/canonical-cache/src/lib/*.spec.ts && node packages/canonical-cache/tools/reopen-parity.mjs"
       },
       "cache": true,
       "inputs": [
         "default",
         "^production",
         "{workspaceRoot}/vitest.config.ts",
+        "{workspaceRoot}/.nvmrc",
+        "{workspaceRoot}/packages/ingress-refinery/src/lib/text-core-first-composed.fixture.ts",
         {
-          "externalDependencies": ["vitest"]
+          "externalDependencies": ["vitest", "jiti"]
         }
       ],
       "outputs": ["{projectRoot}/coverage"]
