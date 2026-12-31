@@ -1,4 +1,4 @@
-import { fileURLToPath } from 'node:url';
+import { URL, fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const alias = Object.fromEntries(['rosetta-canon', 'rosetta-cid', 'rosetta-core'].map((name) => [

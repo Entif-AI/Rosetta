@@ -1,4 +1,6 @@
 import { readFileSync } from 'node:fs';
+import { URL } from 'node:url';
+import { Buffer } from 'node:buffer';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { createObservation, createFormToken, createLexeme, createConcept, verifyTileIntegrity } from '../../packages/rosetta-core/src/index.ts';
@@ -68,7 +70,7 @@ describe('candidate external release anchor evidence (#685, not an adopted contr
   });
   it('uses the existing pack hash primitive to distinguish two explicit source-metadata versions', () => {
     const pa = syntheticPackHash(editionA); const pb = syntheticPackHash(editionB);
-    expect(syntheticPackHash(structuredClone(editionA))).toBe(pa);
+    expect(syntheticPackHash(JSON.parse(JSON.stringify(editionA)))).toBe(pa);
     expect(pa).not.toBe(pb);
     const a = createConcept('Synthetic financial concept', 'fixture', { xid: first.conceptRef, xidPack: pa });
     const b = createConcept('Synthetic financial concept', 'fixture', { xid: first.conceptRef, xidPack: pb });
