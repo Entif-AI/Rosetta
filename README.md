@@ -177,7 +177,6 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 ## Repository Guide
 
 - [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
-- [Ingress whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md): exact supplied-text byte extent shared across existing observation, derived artifacts and transform-receipt evidence (#1949).
 - [Receipt-bundle Tapestry snapshot integrity](docs/spec/TAPESTRY_SUBJECT_SNAPSHOT.md): unchanged content identity when caller-owned lists mutate, with focused synthetic fixture replay (#1932).
 - [DocID registry source-dependency validation](docs/spec/DOCID_SOURCE_DEPENDENCY_OCCURRENCES.md): reject duplicate source occurrences before registry projection and verify unchanged Core-suite registry (#1934).
 - [Architecture and implementation status](docs/ARCHITECTURE.md)
@@ -236,7 +235,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/source-registry`
   Bootstrap registry/profile fixtures for Tier 0 and Tier 1 sources.
 - `packages/ingress-refinery`
-  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts.
+  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts. See [whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) for the exact supplied-text byte extent shared across observation, derived artifacts and transform-receipt evidence (#1949).
 - `packages/canonical-cache`
   In-memory clustering and lifecycle event retention.
 - `packages/projection-adapters`
