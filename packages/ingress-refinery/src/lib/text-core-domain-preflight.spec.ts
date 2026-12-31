@@ -13,7 +13,7 @@ import {
   type CompoundCacheKeyInput,
   type DomainRefInput,
 } from '@entif-ai/rosetta-schemas';
-import { InMemoryTileStore } from '@entif-ai/rosetta-store';
+import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
 import {
   allowedScope,
