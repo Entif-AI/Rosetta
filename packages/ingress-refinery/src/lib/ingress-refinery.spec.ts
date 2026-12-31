@@ -1,8 +1,11 @@
+import { createHash } from 'node:crypto';
+
 import { describe, expect, it, vi } from 'vitest';
 
 import { createPolicy, verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import { verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
 import { InMemoryTileStore } from '@entif-ai/rosetta-store';
+import { createSourceManifestationTile, createSourceRecordTile } from '@entif-ai/source-substrate';
 
 import {
   buildBootstrapDemoSnapshot,
@@ -104,6 +107,76 @@ describe('ingress-refinery', () => {
       { cid: refined.canonicalArtifact.cid }
     ]);
     expect(verifyReceiptBundle(refined.transformReceiptBundle, store).ok).toBe(true);
+  });
+
+  it.each([
+    ['ascii', 'Alpha beta. Gamma delta.', 24],
+    ['bmp', 'café 漢字.\r\n  α', 19],
+    ['astral-combining', 'A🙂B. cafe\u0301\r\n\tß', 19]
+  ])('binds whole supplied %s text spans and receipt evidence to raw UTF-8 bytes', (id, rawText, byteLength) => {
+    const rawBytes = new TextEncoder().encode(rawText);
+    const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+    const rawHash = hash(rawBytes);
+    expect(rawBytes.length).toBe(byteLength);
+
+    const record = createSourceRecordTile({
+      sourceSystemId: 'fixture.local',
+      recordLocalId: 'span-' + id,
+      stableLocators: ['local://fixture/' + id],
+      recordType: 'text',
+      publicationStatus: 'fixture',
+      metadataBlob: { title: 'Synthetic ' + id }
+    });
+    const manifestation = createSourceManifestationTile({
+      sourceRecordCid: record.cid,
+      manifestationId: 'span-' + id + '-utf8',
+      manifestationKind: 'text',
+      mediaType: 'text/plain',
+      byteHashes: { sha256: rawHash },
+      accessRequirements: ['public'],
+      structureProfile: 'text/plain@v1'
+    }, [record.cid]);
+    const upstream = refineTextArtifact(record, manifestation, rawText);
+    const refined = refineTextToObservationArtifacts(record, manifestation, rawText);
+    const span = {
+      startOffset: 0,
+      endOffset: byteLength,
+      sourceRecordCid: record.cid,
+      sourceManifestationCid: manifestation.cid,
+      textHash: rawHash
+    };
+    expect(refined.observation.payload.sourceSpans).toEqual([span]);
+    const actualSpan = refined.observation.payload.sourceSpans![0];
+    const selected = rawBytes.slice(actualSpan.startOffset, actualSpan.endOffset);
+    expect(new TextDecoder('utf-8', { fatal: true }).decode(selected)).toBe(rawText);
+    expect(hash(selected)).toBe(actualSpan.textHash);
+    expect(refined.canonicalArtifact.payload.byteHash).toBe(rawHash);
+    expect(refined.canonicalArtifact).toEqual(upstream.canonicalArtifact);
+    expect(refined.fetchReceipt).toEqual(upstream.fetchReceipt);
+    expect(refined.normalizationReceipt).toEqual(upstream.normalizationReceipt);
+    expect(refined.evaluationReceipt).toEqual(upstream.evaluationReceipt);
+    expect(refined.trustMatrix).toEqual(upstream.trustMatrix);
+    expect(refined.observation.payload.signal).toBe(upstream.canonicalArtifact.payload.normalizedText);
+    expect(refined.observation.parents).toEqual(expect.arrayContaining([record.cid, manifestation.cid, upstream.canonicalArtifact.cid]));
+
+    expect(refined.derivedArtifacts.map((artifact) => artifact.payload.derivationKind)).toEqual(['summary', 'extract']);
+    for (const artifact of refined.derivedArtifacts) {
+      expect(artifact.payload.sourceSpans).toEqual([span]);
+      expect(artifact.payload.sourceObservationCid).toBe(refined.observation.cid);
+      expect(verifyTileIntegrity(artifact).ok).toBe(true);
+    }
+    const receipt = refined.transformReceipt;
+    expect(receipt.payload.claims[0].evidence).toEqual([
+      { cid: manifestation.cid, span: 'bytes:0-' + byteLength },
+      { cid: upstream.canonicalArtifact.cid }
+    ]);
+    expect(receipt.payload.subjects[0].cid).toBe(refined.observation.cid);
+    expect(verifyTileIntegrity(refined.observation).ok).toBe(true);
+    expect(verifyTileIntegrity(receipt).ok).toBe(true);
+    const replay = refineTextToObservationArtifacts(record, manifestation, rawText);
+    expect(replay.observation).toEqual(refined.observation);
+    expect(replay.derivedArtifacts).toEqual(refined.derivedArtifacts);
+    expect(replay.transformReceipt).toEqual(receipt);
   });
 
   it('stores distinct content and revision fingerprints on canonical artifacts', () => {
