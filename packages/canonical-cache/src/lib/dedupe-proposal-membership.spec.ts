@@ -105,6 +105,17 @@ describe('dedupe proposal membership custody', () => {
     expect(cache.getRawEvidenceCids(first.cid)).toEqual([first.cid, second.cid]);
   });
 
+  it('does not turn a singleton into a merge-eligible match through caller edits', () => {
+    const [first] = artifacts();
+    const cache = new CanonicalCorpusCache();
+    const proposals = cache.ingest(first);
+    for (const proposal of proposals) {
+      proposal.memberArtifactCids.push(absentCid);
+    }
+
+    expectMembers(cache.ingest(first), [first.cid]);
+  });
+
   it('preserves index memberships through actual JSON file replay after proposal edits', () => {
     const [first, second] = artifacts();
     const tmp = mkdtempSync(join(tmpdir(), 'rosetta-cache-membership-'));
