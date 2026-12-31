@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1965-text-core-domain-preflight.json",
+  "issues": [
+    {
+      "number": 1965,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1965",
+      "sourceIssueBodySha256": "8d99cef8be8c278207147147b2ff461434cef659135d5058c4fb00d680cd0071",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1965#issuecomment-8263507873",
+        "https://github.com/Entif-AI/Rosetta/commit/551a7b64db89ab28088f378a5a6443c2c7bbd6c0"
+      ],
+      "parent": 11,
+      "synopsis": "Existing exact one-scope source/promotion/Tapestry fixture now proves full 19-reference retrieval only with explicit owner fixture scope/domain and exact receipt closure; known denied/missing members refused before read, actual store mismatch normalized same opaque typed unavailable; six scoped key variants, 34 focused cases, 344/344 regression and independent review. No operational authority or durable query acceptance."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "The bounded synthetic fixture is done; broader authenticated current source/rights authority, production composed retrieval/cache-domain integration and durable parity still separately owned. No new policy/representation or release acceptance."
+    }
+  ]
+}
