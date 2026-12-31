@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1947-receipt-payload-custody.json",
+  "issues": [
+    {
+      "number": 1947,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1947",
+      "sourceIssueBodySha256": "cf6cb9849a5792a973d889e00318aa1b2b03ed6ba205e65c26777ea8ff492046",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1947#issuecomment-8245273628",
+        "https://github.com/Entif-AI/Rosetta/commit/ba2285d53d7dfcd3d66f520f03c9ea334abbd40d"
+      ],
+      "parent": 158,
+      "synopsis": "Typed RRP receipt creation captures detached producer staging before the unchanged Core Tile builder. Exact guarded 82-test and independent synthetic proof preserves the prior receipt payload/CID/canonical and pure bundle projection after staging reuse, exact measured successor identity and existing intentional tamper detection. No receipt-family semantic or authority revision."
+    },
+    {
+      "number": 158,
+      "disposition": "pending_human",
+      "reason": "Broader receipt-family lifecycle mapping and source-owner acceptance remain separate from this concrete technical producer-custody repair."
+    }
+  ]
+}

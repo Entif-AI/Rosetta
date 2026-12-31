@@ -24,3 +24,7 @@ pnpm exec nx test rosetta-receipts
 ```
 
 The fixtures are synthetic; no real provider, policy decision, external acquisition or live operation is invoked. [Issue 1947](https://github.com/Entif-AI/Rosetta/issues/1947).
+
+## Verified corrected behavior
+
+The exact implementation candidate `ba2285d53d7dfcd3d66f520f03c9ea334abbd40d` passed 82/82 receipt, promotion, Core, Tapestry and ingress tests in a bounded offline Linux arm64 guest using Node 24.14.1 and Vitest 4.1.4. The independent synthetic projection retained exactly the measured baseline original and successor CIDs/canonical digests while the prior payload and bundle projection stayed unchanged after producer reuse. Pinned formatting, catalog/Pack Map, Core descent, DocID registry, authority closure and genesis semantics passed. [Source-linked technical evidence](https://github.com/Entif-AI/Rosetta/issues/1947#issuecomment-8245273628).
