@@ -1,0 +1,268 @@
+{
+  "posture": "Captured results from two separately launched, bounded synthetic executions; equality of complete reported witness JSON observed. No independent adapter/Profile or full suite conformance.",
+  "toolchain": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "arm64",
+    "glibc": "2.36",
+    "pnpm": "10.34.10",
+    "source": {
+      "at": "2026-12-30T10:04:04.138834+00:00",
+      "node_layers": [
+        {
+          "digest": "sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 28116166
+        },
+        {
+          "digest": "sha256:e1f9ac703c9e1599d00a93d4c8d305fe4cd258e573328c3363cfe127518f97fa",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 49418002
+        }
+      ],
+      "node_manifest": "sha256:fdf1c60c166aaf02dd124c08a1c67b5df800766d3c00661427b84d26138a5432",
+      "pnpm_integrity": "sha512-0/VP2B0ZRYbSINWus5ieYnqjzQrYomFiuuKkpuCkF41emQVtjTP2MDSwYz2pQsf1n4Q7q6Nxapg3qCbJqqAeSg==",
+      "pnpm_version": "10.34.10"
+    },
+    "guest": "no NIC, read-only input, isolated capped guest"
+  },
+  "sourcePacket": {
+    "at": "2026-12-30T10:08:08.405359+00:00",
+    "base": "62b5ee7fa8ac94352323284e1e68a8e792d7f6ad",
+    "file_sha256": {
+      "docs/spec/SEMANTIC_INTERCHANGE_CHECKER_RECEIPT.json": "ccfd1d822b741036fe4c35019acbd8d6f42d0eaf9991062549644df7ef6becd0",
+      "docs/spec/SEMANTIC_INTERCHANGE_WITNESS.mjs": "4cea35f0973647e7a13df6ae684992027505ded0196e5c3d717237c379da4eb2",
+      "docs/spec/SEMANTIC_INTERCHANGE_WITNESSES.json": "60c8bda80b4040b060ef5d8267ee5cb7b2ef82cac72580f6673de0988dba380b",
+      "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+      "packages/rosetta-cid/src/lib/rosetta-cid.ts": "1b301d7d3f5d0b2d204de993d1a840014cfa1225c88fba5fee76793e3e4fad02",
+      "packages/rosetta-core/src/lib/rosetta-core.ts": "66dcf63635fd29e350faf8b1727218f40229f22fdf063a03d401f073f9e645c4",
+      "packages/source-substrate/src/lib/source-substrate.ts": "b007a888c36fa3c54725b7b3f8aaf441fa3f7eef031f9afe3e45df2884c63f6a"
+    }
+  },
+  "runs": [
+    {
+      "executionId": "b7b5ad4e955a4049a5eb8acea60ffdec",
+      "ended": "2026-12-30T10:08:12.823667+00:00",
+      "guestBytes": 2147483648,
+      "exit": 0,
+      "seconds": 2.783,
+      "consoleSha256": "cfb35f5094515ac461fc0e29ee26620dcdeb763f378cb8a60b700423844f476c"
+    },
+    {
+      "executionId": "5ab7373b9599444eb96a0068e8a0aad3",
+      "ended": "2026-12-30T10:08:16.819858+00:00",
+      "guestBytes": 2147483648,
+      "exit": 0,
+      "seconds": 2.389,
+      "consoleSha256": "2ae0ad497fbdfb414a714d6aa3059e0e4721567959ff5c6e30e968e9ed2db9e0"
+    }
+  ],
+  "deterministicResult": {
+    "sourceEntries": 22,
+    "actualSourceTiles": 67,
+    "candidateMappingViews": 17,
+    "sourceCidPairs": [
+      {
+        "key": "en-add@1",
+        "record": "cidv1-sha256-8a3df4dde6205e379ad727cbce15e85418dc9e51152a8c719a4f96e8952cf5f3",
+        "manifestation": "cidv1-sha256-5cb420e3489e87bf394c6aa338481b85cf7a36fc675d2e19f718867d74eddf75",
+        "observation": "cidv1-sha256-9e2abadc65457bc5730cb9c7d0196e85d9d50c890aca83076e3dcd2fb3273ef8"
+      },
+      {
+        "key": "ja-add@1",
+        "record": "cidv1-sha256-85d8ae5b49754bf35bad9011887ce138c8f67e7a7dadad1163da7ee14e769845",
+        "manifestation": "cidv1-sha256-e997948bd1c0c9bd653a64caa553c6f8596a0681af3dce89427c9587b9627702",
+        "observation": "cidv1-sha256-7a751d705a2f2eaf5129821675a6e54dfe4169c8e2686254403046cdae37b226"
+      },
+      {
+        "key": "lean-add@1",
+        "record": "cidv1-sha256-816b011e0cdaf79dc99914e1bf2907129266383e6323a291723432ff2e59f4d2",
+        "manifestation": "cidv1-sha256-dcdeb2e711449a0ed4f01fbadda9e6e77ee779c4b3d5b9b8dca878f6241a7287",
+        "observation": "cidv1-sha256-52ce3b078e3fa3ba2ba4959997c83eeff4228e9ff285cc529e53f42eae124c15"
+      },
+      {
+        "key": "antt-add@1",
+        "record": "cidv1-sha256-59040e74d5b452e66d50e9139f55b86655dce1303850ab8dc78692b239c32c13",
+        "manifestation": "cidv1-sha256-c58432e7ee762f30fe1a5038feeebdf2248befb77dcfc4c4cdf99a63182f5aae",
+        "observation": "cidv1-sha256-f4ff05ebfb97b5658ac7a36e389440784aeb29edf14484bdedc51b9cb4960192"
+      },
+      {
+        "key": "cpp-add@1",
+        "record": "cidv1-sha256-7a1bba9156ad1129499ebb58a15780bc3b79085cd9d67906c536a4439f3952fa",
+        "manifestation": "cidv1-sha256-4f5679e399484a6243bf0126d0480a4907d3ed447c8dad55cf224cbc926e7295",
+        "observation": "cidv1-sha256-ddbe3a76201c16c454a7707bb1c8c0f3c9f135efc4aa1f78fb07ba32cf30e941"
+      },
+      {
+        "key": "cpp-boundary@1",
+        "record": "cidv1-sha256-08a17764107ef79e5bb59a457fba6510889a93e3bb18d25fa0f086db3a98dd88",
+        "manifestation": "cidv1-sha256-efb8fda63539492d141250dbf77c55f1dc36b8f32dac4256cbe3a81ce166196a",
+        "observation": "cidv1-sha256-c9a469494ca503eb15c86c2970f2914955b72f6e8fd4ced8acd933bbf472abda"
+      },
+      {
+        "key": "lean-boundary@1",
+        "record": "cidv1-sha256-67df2899d15b11c201879f3d21ad8120cad70888d481bf612f2c3cfeb74da991",
+        "manifestation": "cidv1-sha256-890d00d2fd4ade4ba11568672ec8f38aa46ff875c0109e1952406691ea9aa54b",
+        "observation": "cidv1-sha256-3616e17b47c5ad4aece061d835f6c02e1253f7998c4b986e60e1e6b576797148"
+      },
+      {
+        "key": "x86-boundary@1",
+        "record": "cidv1-sha256-754d677ee1a8257a409dfcf27d0efeeedaad032911a6f2ba9be84793d9b0186e",
+        "manifestation": "cidv1-sha256-d02f37a79ff4f78eec780746fe95f44cc3c787ec75c7081e8bea2b4dcacc41a0",
+        "observation": "cidv1-sha256-b067b5f925487361b20dbe83f6595bbc01305cb3955459ebb60ace114a5f93a6"
+      },
+      {
+        "key": "rattle-add@1",
+        "record": "cidv1-sha256-a6813072290cb310d3edd17020b58721740c41e83e6877db4ea7dc7b9e7bdd70",
+        "manifestation": "cidv1-sha256-da3f8457e4ace5918a00afe15039ad63ea7ab8e6cfdee7f8c59390605d3f35a5",
+        "observation": "cidv1-sha256-f78760b008997944ef903b6d74cf3f8a1c97913873502263cc709b0f5d49918b"
+      },
+      {
+        "key": "rattle-boundary@1",
+        "record": "cidv1-sha256-aec8c274c670b0b0eefa4e819d5e0404326683a13ecbc02e823550f0a062569a",
+        "manifestation": "cidv1-sha256-d37c4013390b239710d0b9abd28f9855fd609dcca31892fbb4709132e4cfe125",
+        "observation": "cidv1-sha256-2b684b0c71141ac361865314f81c302158071c8d72b030ab70a8e3507a006c89"
+      },
+      {
+        "key": "fl-add@1",
+        "record": "cidv1-sha256-1d755c8a8b454509ae4f83fa124501547ae567557423a354d45265d8b882b435",
+        "manifestation": "cidv1-sha256-bd94930b96f0b8e5c5678beaf5a7de4e574f655fa10b34537ee4808f39969c2d",
+        "observation": "cidv1-sha256-14744359a99ffd7da51c5181e2a0f3fca6b2af1e0edcfa596160658203b12423"
+      },
+      {
+        "key": "attempt-original@1",
+        "record": "cidv1-sha256-b0cef31f061310b89e580453388e1d669dbe0557367eeb10ae536382199feef9",
+        "manifestation": "cidv1-sha256-8c1d01af8339ba6d466fa819ac71a3f269737330730807e39f053cba5d108d10",
+        "observation": "cidv1-sha256-3c65d4f1e599b4f1789f43a3adfeadae7b1e38300e74cbf739d7fb04d1c7d2ab"
+      },
+      {
+        "key": "attempt-lean@1",
+        "record": "cidv1-sha256-bf164d2867d2cea3d02df7716a068e29877502762eff5491e3b8a371ae532412",
+        "manifestation": "cidv1-sha256-8fd64f2e37a70a21762355788006a28a0b89b5856baffc9fbc581e82a3a3820d",
+        "observation": "cidv1-sha256-da3a2fa3c5ec8ee62027ab1540aa6667b11e32702fff89c201054559d8edaf40"
+      },
+      {
+        "key": "painting@1",
+        "record": "cidv1-sha256-05b67b37143b6ee619e96a14dc529c2a9e15b68faa77c0e80ee32c9401919bc8",
+        "manifestation": "cidv1-sha256-2c085bbb8d96b253eed120b4563eb56e862ec121176937a1450cf1f1b786d700",
+        "observation": "cidv1-sha256-28827a749279e5efb780996caeb77cf62e2b767440ca8defabed7e8b65c9baaa"
+      },
+      {
+        "key": "ordinary-division@1",
+        "record": "cidv1-sha256-ef706203a89679a6b7a8a2cd26654d20bc94df0d5db64ff97f57518643c5cf2d",
+        "manifestation": "cidv1-sha256-31843e2204f30759229d432872f7139b13a70622823c33f093f91658134128e1",
+        "observation": "cidv1-sha256-97f50f0168b835d94e8eb153907b1614e5d8a3399a75d20560c3655066847929"
+      },
+      {
+        "key": "ja-division@1",
+        "record": "cidv1-sha256-270c05526644f398ddc54d146ed61189c7df2963b2be176747c8e9fe813bee18",
+        "manifestation": "cidv1-sha256-6f05cc3c3bbbba7918b7447db51d5499fa91b1af14b35fd64ffadd97a5c51e68",
+        "observation": "cidv1-sha256-10755a8bbac3502b87c821b2fa6b5551c488a1d0deac70a33de50c91322c52f9"
+      },
+      {
+        "key": "lean-division@1",
+        "record": "cidv1-sha256-e9e8212d7d39167e36a024e69deb3a038ab27b2a8c8a63eba90d9744817f1b39",
+        "manifestation": "cidv1-sha256-aa185cf0fa63256b56b2e836a8ab1bf94d8f10e8419a863a59de4c541fface79",
+        "observation": "cidv1-sha256-5ee66204016c854c937054b9dc78c0bd4f57a8b179b3434b512ca64717d81e4c"
+      },
+      {
+        "key": "cpp-division@1",
+        "record": "cidv1-sha256-f71c3a4502bc8b9ce154634fccb620ba870f591f84fb3efb29e1e32190f2e364",
+        "manifestation": "cidv1-sha256-18c7dcd1508872d6a6eae6909292cbb9f91d179b8b740a4ff456eb6da98a56fd",
+        "observation": "cidv1-sha256-5f3d08cc70ba9c39e2e7e20ea5e6f3a0f828a75cb7300f30bec51279d7532a14"
+      },
+      {
+        "key": "ambiguous@1",
+        "record": "cidv1-sha256-3ab516f2727e9286275a5696331d0fa891407437a9617b3667ecfa8599061dee",
+        "manifestation": "cidv1-sha256-f3a8daf7843f937f9804111956bb6c4de01bf8dfb625809f116f0d9e8f1fb9b6",
+        "observation": "cidv1-sha256-b3af63604762762d34d9531413b0d075bcf90444f951bae38ae299839ef66a3b"
+      },
+      {
+        "key": "ambiguous@2",
+        "record": "cidv1-sha256-a19326935c0c074d1254b93dddc78a4af5d4ee48b515d69bd781cd683cf1c32b",
+        "manifestation": "cidv1-sha256-b617b03b7c4ca190559662a6b78ebb26803d0188a3c3d6dda5416456d1c46291",
+        "observation": "cidv1-sha256-7b42fc01c4861f09c4587f0e8a7af098809cb8646f8a11daff2639ff191134e9"
+      },
+      {
+        "key": "lean-u8-boundary@1",
+        "record": "cidv1-sha256-58ca612daaa1789533acf70925b34f7925a9a31a386a9ef39884751945eea571",
+        "manifestation": "cidv1-sha256-5ea8f7cfd4ee8ec690bd3b735149fc39ef6996bccf85b9e79a1aa1e33f21f098",
+        "observation": "cidv1-sha256-42003e332579fa1195d7da28c2348e84a9d6bd69ca30c56834e503e0098ab76a"
+      },
+      {
+        "key": "ithkuil-root-one@1",
+        "record": "cidv1-sha256-a1dc56282972141ffbaac2d8860ed402130ff6992e52dd6afd0bc6be99352944",
+        "manifestation": "cidv1-sha256-9d8c179ef466056ce0e1501d47a4a5a09257c8022911f7720837b6719a73fc3e",
+        "observation": "cidv1-sha256-8256e04e7214b0ecfbe9b1425bdee30d9dbe801e438850ece6d068509c42a701"
+      }
+    ],
+    "clarification": {
+      "alternatives": [
+        "cidv1-sha256-7624d941bc7aca434a488b99dd30efd6614228e2868283454d9eccf971b36985",
+        "cidv1-sha256-08ebbda2b0a723d8e0073e63b1f3e93d19be92427b31efc258f6bf9d3edc4985"
+      ],
+      "correction": "cidv1-sha256-34016003091a8c7aec3901b449cba1ecc70356af8be7d5e2846dc6ae6c12f8c2",
+      "resolvedFrame": "cidv1-sha256-be378fb53c8172f0f5f9a361f45ce166f9488c8bce76da66253e25f5e3f85fbe"
+    },
+    "checkerTrace": {
+      "run": "cidv1-sha256-37be8d6a884750cfa90566146b2ef7d9ccea7b46473fe593f5126947ef0ea9f8",
+      "cases": [
+        {
+          "source": "lean-add@1",
+          "exit": 0,
+          "action": "cidv1-sha256-3690b9b959c3ff3709deb0a2183552e0b1a10290c02a4d10473f69f4a8b74f7e",
+          "toolCall": "cidv1-sha256-23ff3c05715e3b99059f6481c8f831b9ac5e54e81497e69582452bc1c8e41bcc",
+          "observation": "cidv1-sha256-e64d84f37764472f997d35e7a438913147e08d773af63d0d1d0dd5a9dbe754e2",
+          "evaluation": "cidv1-sha256-3536de31ef08ec50463be9dbb96af4f0aaeee19909643ebcd749b122a57ff14f"
+        },
+        {
+          "source": "lean-boundary@1",
+          "exit": 0,
+          "action": "cidv1-sha256-25e1f3c02c4ad9a16a0e41200a29e8ba40acde4e32923d110bd2df98a0b060cf",
+          "toolCall": "cidv1-sha256-de499114e5d2e94ad6581e3d355a54cede995fef7760ec24a9e415a1fa93f83d",
+          "observation": "cidv1-sha256-7197037b78ca9bf9ff3f0d2bd501a23e8df3a7afeab217b17919bdd1e25cca35",
+          "evaluation": "cidv1-sha256-910d44426880811940234a47732a86f563583e931ac55046257bd4389e609287"
+        },
+        {
+          "source": "attempt-lean@1",
+          "exit": 1,
+          "action": "cidv1-sha256-818bc557d8a6fbe7dd8879937ebb3e30639f985311206425872beba66dfa1cef",
+          "toolCall": "cidv1-sha256-941a020896328d04b46404d2bbfd1f41be0c426726da6adab0c09f95b87bb033",
+          "observation": "cidv1-sha256-f2dcdae13a565174a172276e0ffd184dfa0870bc52938d57cbd5d7c952c74b9c",
+          "evaluation": "cidv1-sha256-582f74220c3eaad58834cddf1091eeb5a6d7ae2403e0ef93a617d3f576dd0dfc"
+        },
+        {
+          "source": "lean-division@1",
+          "exit": 0,
+          "action": "cidv1-sha256-677ccdfedb151bc5b5856df25c30fc73c8aaeef1ae37b2ebc59ded812c011118",
+          "toolCall": "cidv1-sha256-1d5d1d3e6f47fd55c9db83ee04be81a33dffb09601ce56b763e05a9b9870f037",
+          "observation": "cidv1-sha256-fdf037ced6d96190b969faea40769f3ae4169b0370ad38d2877558d8e41551fb",
+          "evaluation": "cidv1-sha256-54ff1aff630a11cd9615d4be79001a99f596dc24c674661843f2118c2c6a3cb3"
+        },
+        {
+          "source": "lean-u8-boundary@1",
+          "exit": 0,
+          "action": "cidv1-sha256-17e2e00699e96a72ac0365db07eab93f3d86fd9ffdc6dca28cdc85a27909be56",
+          "toolCall": "cidv1-sha256-93c1307369a3f3bc477ffd42193841f1836caf74c32fabfe2898918506df7b80",
+          "observation": "cidv1-sha256-ad3c937a685b6a9c616c81cf4f7b759083abb757cfaf201e52035809aff5cff6",
+          "evaluation": "cidv1-sha256-4612ace842b8ffeae045d7116f16d4b0342301fa118c36495d4ac3155f14c76a"
+        }
+      ],
+      "posture": "canonical reconstruction of actual captured checker receipt"
+    },
+    "passed": [
+      "all source record/manifestation/Observation tiles close over exact bytes",
+      "all candidate mapping views retain exact named endpoint and loss fields",
+      "same scoped proposition is not interchangeable source identity",
+      "identical source bytes from separate occurrences retain distinct native identity",
+      "stale attempted-expression payload fails actual Core integrity",
+      "rehashed observation with mismatched source still fails bounded witness admission",
+      "UTF-8 byte offsets are not silently accepted as JS string indices",
+      "mapping scope/loss and unavailable target cannot disappear",
+      "unexecuted checker cannot become observed verdict",
+      "competing frames and attributed correction survive without overwriting history",
+      "native invalid expression round-trips without performing its type judgment",
+      "actual checker receipt reconstructs separate canonical ToolCall, Observation and witness Evaluation"
+    ],
+    "boundary": "Exact source constructors and local fixed-fixture assertions only; recorded native Lean outcome reconstructed from exact receipt; no admitted mapping Profile, full schema conformance or independent adapter."
+  }
+}

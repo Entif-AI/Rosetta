@@ -1,0 +1,93 @@
+{
+  "posture": "Actual synthetic checker observation, separate from initial prediction in original witness vector; not protocol adoption or proof transfer.",
+  "executionId": "b3d195bd9dcc4f1ab1d723c7154eff76",
+  "observedAt": "2026-12-30T10:07:34.379103+00:00",
+  "checker": {
+    "versionStdout": "Lean (version 4.37.1, aarch64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+    "versionStderr": "",
+    "versionExit": 0,
+    "artifact": "https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux_aarch64.tar.zst",
+    "artifactSha256": "58a922df91f3ffb084639f0cacc2cf370716c520a41d26c2a4da7e22fc31078f",
+    "selectedBundleBytes": 705878425,
+    "selectedBundleFiles": 2732,
+    "leanPath": "selected standard Init library in verified official release; no user-defined HAdd instance; input has no extra imports",
+    "invocation": "Linux ARM64 official Lean binary invoked with explicit glibc loader, selected sysroot, no network; guest memory 4294967296 bytes"
+  },
+  "cases": [
+    {
+      "exit": 0,
+      "id": "lean-add",
+      "inputSha256": "9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331",
+      "stderr": "",
+      "stdout": "",
+      "sourceRef": "lean-add@1",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "lean",
+        "Witness.lean"
+      ],
+      "observed": true
+    },
+    {
+      "exit": 0,
+      "id": "lean-boundary",
+      "inputSha256": "d225c1a4783df08e6f8cc7e66086388f8560336f81228ac38a0a8ca123050c6c",
+      "stderr": "",
+      "stdout": "",
+      "sourceRef": "lean-boundary@1",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "lean",
+        "Witness.lean"
+      ],
+      "observed": true
+    },
+    {
+      "exit": 1,
+      "id": "attempt-lean",
+      "inputSha256": "14cc838af13d15cbfaa3a56d4a8cd765f320b641d8d2b4edffb4b2ff12b9b4ef",
+      "stderr": "",
+      "stdout": "Witness.lean:2:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAdd Nat Colour ?m.4\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\n",
+      "sourceRef": "attempt-lean@1",
+      "stdoutSha256": "fc6094e35c56866817235f43aa8c6513e8474fafab85aee128b961734142975a",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "lean",
+        "Witness.lean"
+      ],
+      "observed": true
+    },
+    {
+      "exit": 0,
+      "id": "lean-division",
+      "inputSha256": "0a793f77abe3d765118c56b05b301b8f6ac003596e81b14722901a65cfa60df2",
+      "stderr": "",
+      "stdout": "",
+      "sourceRef": "lean-division@1",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "lean",
+        "Witness.lean"
+      ],
+      "observed": true
+    },
+    {
+      "exit": 0,
+      "id": "lean-u8-boundary",
+      "inputSha256": "1e59014398e30bb79772a639d4e098dbb7b230483196e5f3c27eaf3052415b52",
+      "stderr": "",
+      "stdout": "",
+      "sourceRef": "lean-u8-boundary@1",
+      "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "lean",
+        "Witness.lean"
+      ],
+      "observed": true
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "researchDisposition": "PARTIAL, scoped Rosetta fit/gap report complete; no normative adoption",
+  "date": "2026-12-31",
+  "previousQualifiedHead": "9230b100f14766049e2eefb2abd3b8503cfac527",
+  "signedOwnerMain": "9835929e29cfa26ad09e1f88f0101a1dc8108d42",
+  "signedOwnerMainTree": "987fed7edaf568e7110dc91283cb5d83b0ada976",
+  "reconciledFeatureHead": "c162dcad575be036d197967495d96e7b4176b981",
+  "reconciledFeatureTree": "73caaaaacbf9d14868e3394b5cf1301744028b29",
+  "ownerIntegratedColdTestFix": {
+    "pr": 1944,
+    "issue": 1943,
+    "signedMerge": "61791994125a39a96c0c8f79bc58e612f2612f1a",
+    "testTimeoutMs": 15000,
+    "previousUnrelatedTimeout": "52877384823"
+  },
+  "originalResearchFileSha256": {
+    "docs/spec/SEMANTIC_INTERCHANGE_CHECKER_RECEIPT.json": "ccfd1d822b741036fe4c35019acbd8d6f42d0eaf9991062549644df7ef6becd0",
+    "docs/spec/SEMANTIC_INTERCHANGE_PROJECTION_RECEIPT.json": "6948eeb52362824cb2be1c589c162707cc26b5c49bee48b46b91dd6396cf3624",
+    "docs/spec/SEMANTIC_INTERCHANGE_PROJECTION_WITNESS.mjs": "4e66baece5e9b274bedea280f1709b558444bc5b6f8afa9a65b794a7246d8663",
+    "docs/spec/SEMANTIC_INTERCHANGE_REQUALIFICATION_RECEIPT.json": "d603eaeb272af5482d33f8e69bd93dc4a19fab20dbfd04457c08169d207b9081",
+    "docs/spec/SEMANTIC_INTERCHANGE_RESEARCH.md": "23cca65d83f4a10300091d8c11705250593dd59c036892f2d6e7cbfc7e6ff39f",
+    "docs/spec/SEMANTIC_INTERCHANGE_WITNESS.mjs": "4cea35f0973647e7a13df6ae684992027505ded0196e5c3d717237c379da4eb2",
+    "docs/spec/SEMANTIC_INTERCHANGE_WITNESSES.json": "60c8bda80b4040b060ef5d8267ee5cb7b2ef82cac72580f6673de0988dba380b",
+    "docs/spec/SEMANTIC_INTERCHANGE_WITNESS_RECEIPT.json": "bff2baee4b28fb35749415953780bb305b77bc1fa5a30173f1ff431c6978301e"
+  },
+  "toolchain": {
+    "node": "24.14.1",
+    "pnpm": "10.34.10",
+    "platform": "Linux arm64",
+    "guest": "2 GiB, one vCPU, no NIC, read-only input"
+  },
+  "sourceReplay": {
+    "completeResultSha256SortedUtf8Json": "198cec9a5e5688318f841195471032843cd3f7582c89a120ec3ffa6ab1bd89ca",
+    "normalizedRawStdoutSha256": "62d71559d5d289fd7d39ef2a2adde818734c5d4a107380adee525176d34407e1",
+    "equalToPreviousReplay": true
+  },
+  "projectionReplay": {
+    "completeResultSha256SortedUtf8Json": "56bbd8ca27e8b2fb45df74ea050178ca97f7eaf6e8cd5472b74018f97a8dd28a",
+    "normalizedRawStdoutSha256": "e7c4e13bea692009f9190ae0e84bd04ea16fb684f1f8e27915672e5171ade02c",
+    "equalToPreviousReplay": true
+  },
+  "governanceChecks": [
+    "Specification catalog and Pack Map verified.",
+    "Core-descent audit passed: 72 entries.",
+    "Core suite registry verified: 9 declared identities; availability is explicit.",
+    "Authority-closure governance check passed.",
+    "Semantic governance checks passed.",
+    "registry unit 5/5",
+    "authority unit 5/5"
+  ],
+  "historicalLeanChecker": "Original four observed Lean proofs and one failed elaboration preserved; no new checker execution",
+  "scope": "Exact existing Rosetta source and trace projection witness only. Owner-integrated independent ingestion/cache/receipt fixes do not alter complete measured results; no new Core/Pack law, external checker/implementation claims or Codito synthesis."
+}
