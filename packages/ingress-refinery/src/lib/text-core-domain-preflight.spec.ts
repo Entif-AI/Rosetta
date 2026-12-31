@@ -1,6 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
-import { buildReceiptBundle, verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
+import {
+  buildReceiptBundle,
+  verifyReceiptBundle,
+} from '@entif-ai/rosetta-receipts';
 import {
   buildCompoundCacheKey,
   compareDomainRefs,
@@ -12,7 +15,14 @@ import {
 } from '@entif-ai/rosetta-schemas';
 import { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
-import { allowedScope, deniedScope, sha256, composeFixture, fixtureStore, type Fixture } from './text-core-first-composed.fixture.js';
+import {
+  allowedScope,
+  deniedScope,
+  sha256,
+  composeFixture,
+  fixtureStore,
+  type Fixture,
+} from './text-core-first-composed.fixture.js';
 
 // The trusted side of this synthetic fixture receives its decisions independently
 // from its owner. These structures are local test inputs, not a public Profile,
@@ -65,7 +75,9 @@ function fixtureReadRequest(fixture: Fixture): FixtureReadRequest {
     policyVersion: 'fixture-policy-v1',
     // A fixture oracle over the exact source member references only; this
     // is not a new source-bundle canonicalization or a rights grant.
-    sourceBundleHash: sha256(JSON.stringify(fixture.sourceTiles.map((tile) => tile.cid))),
+    sourceBundleHash: sha256(
+      JSON.stringify(fixture.sourceTiles.map((tile) => tile.cid))
+    ),
     semanticIntent: 'inspect-source',
   };
 }
@@ -151,20 +163,24 @@ function readFixtureManifest(
       return unavailableQueryResponse();
     }
     const required = [manifest.cid, ...bundle.closureCids];
-    const decisions = new Map(owner.memberDecisions.map((decision) => [decision.memberCid, decision]));
+    const decisions = new Map(
+      owner.memberDecisions.map((decision) => [decision.memberCid, decision])
+    );
     if (
       decisions.size !== owner.memberDecisions.length ||
       decisions.size !== required.length ||
       !required.every((cid) => {
         const decision = decisions.get(cid);
-        return decision?.allowed === true &&
+        return (
+          decision?.allowed === true &&
           decision.decisionRef.trim().length > 0 &&
           decision.consumerRef === request.consumerRef &&
           decision.taskRef === request.taskRef &&
           decision.purposeRef === request.purposeRef &&
           decision.scope === request.scope &&
           decision.rightsDomainRef === owner.rightsDomainRef &&
-          decision.policyRef === owner.policyRef;
+          decision.policyRef === owner.policyRef
+        );
       }) ||
       !store.has(manifest.cid) ||
       !verifyReceiptBundle(bundle, store).ok
@@ -176,7 +192,10 @@ function readFixtureManifest(
     const tiles = store.resolveMany(required, [request.scope]);
     if (
       tiles.length !== required.length ||
-      !tiles.every((tile, index) => tile.cid === required[index] && verifyTileIntegrity(tile).ok)
+      !tiles.every(
+        (tile, index) =>
+          tile.cid === required[index] && verifyTileIntegrity(tile).ok
+      )
     ) {
       return unavailableQueryResponse();
     }
@@ -201,14 +220,19 @@ function assertUnavailable(result: FixtureReadResult): void {
   expect(JSON.stringify(result)).toBe('{"status":"unavailable"}');
 }
 
-function monitoredFixtureStore(fixture: Fixture, options: Parameters<typeof fixtureStore>[1] = {}) {
+function monitoredFixtureStore(
+  fixture: Fixture,
+  options: Parameters<typeof fixtureStore>[1] = {}
+) {
   const store = fixtureStore(fixture, options);
   const retrieve = vi.spyOn(store, 'resolveMany');
   const get = vi.spyOn(store, 'get');
   return { store, retrieve, get };
 }
 
-const noConsumerReads = (monitored: ReturnType<typeof monitoredFixtureStore>) => {
+const noConsumerReads = (
+  monitored: ReturnType<typeof monitoredFixtureStore>
+) => {
   expect(monitored.retrieve).not.toHaveBeenCalled();
   expect(monitored.get).not.toHaveBeenCalled();
 };
@@ -219,129 +243,354 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     const consumer = fixtureReadRequest(fixture);
     const owner = fixtureOwnerSnapshot(fixture);
     const monitored = monitoredFixtureStore(fixture);
-    const result = readFixtureManifest(fixture, monitored.store, consumer, owner);
-    if (result.status !== 'available') throw new Error('Expected the complete admitted fixture.');
+    const result = readFixtureManifest(
+      fixture,
+      monitored.store,
+      consumer,
+      owner
+    );
+    if (result.status !== 'available')
+      throw new Error('Expected the complete admitted fixture.');
     expect(result.tiles.map((tile) => tile.cid)).toEqual(fixture.requested);
-    expect(result.tiles).toEqual(fixture.requested.map((cid) => fixture.tiles.find((tile) => tile.cid === cid)));
+    expect(result.tiles).toEqual(
+      fixture.requested.map((cid) =>
+        fixture.tiles.find((tile) => tile.cid === cid)
+      )
+    );
     expect(result.tiles).toHaveLength(19);
-    expect(sha256(JSON.stringify(fixture.tiles))).toBe('a37b6c04f32eae396d4ac32cdabc566e19612cf7f441b434913dec891d7d032e');
-    expect(monitored.retrieve).toHaveBeenCalledExactlyOnceWith(fixture.requested, [allowedScope]);
+    expect(sha256(JSON.stringify(fixture.tiles))).toBe(
+      'a37b6c04f32eae396d4ac32cdabc566e19612cf7f441b434913dec891d7d032e'
+    );
+    expect(monitored.retrieve).toHaveBeenCalledExactlyOnceWith(
+      fixture.requested,
+      [allowedScope]
+    );
     expect(monitored.get).toHaveBeenCalledTimes(19);
     const expectedKey = buildCompoundCacheKey({
-      dataClassification: 'internal', rightsDomain: owner.rightsDomainRef,
-      semanticIntent: owner.semanticIntent, policyVersion: owner.policyVersion,
+      dataClassification: 'internal',
+      rightsDomain: owner.rightsDomainRef,
+      semanticIntent: owner.semanticIntent,
+      policyVersion: owner.policyVersion,
       sourceBundleHash: owner.sourceBundleHash,
     });
     expect(result.cacheLookupKey).toBe(expectedKey.lookupKey);
     const same = readFixtureManifest(fixture, monitored.store, consumer, owner);
     expect(same).toEqual(result);
-    console.log('TEXT_CORE_DOMAIN_ALLOWED ' + JSON.stringify({
-      closureMembers: 18, returnedCount: result.tiles.length,
-      sameExactReplay: true, fixtureSha256: sha256(JSON.stringify(fixture.tiles)),
-      sourceBundleHash: owner.sourceBundleHash,
-    }));
+    console.log(
+      'TEXT_CORE_DOMAIN_ALLOWED ' +
+        JSON.stringify({
+          closureMembers: 18,
+          returnedCount: result.tiles.length,
+          sameExactReplay: true,
+          fixtureSha256: sha256(JSON.stringify(fixture.tiles)),
+          sourceBundleHash: owner.sourceBundleHash,
+        })
+    );
   });
 
-  const requestChanges: [string, (request: FixtureReadRequest) => FixtureReadRequest][] = [
-    ['tenant', (r) => ({ ...r, domain: { ...r.domain, tenantId: 'fixture-beta' } })],
-    ['classification', (r) => ({ ...r, domain: { ...r.domain, classification: 'restricted' } })],
-    ['ABAC', (r) => ({ ...r, domain: { ...r.domain, abacLabels: [{ key: 'project', value: 'other' }] } })],
-    ['vendor route', (r) => ({ ...r, domain: { ...r.domain, vendorRoute: 'fixture-other' } })],
+  const requestChanges: [
+    string,
+    (request: FixtureReadRequest) => FixtureReadRequest
+  ][] = [
+    [
+      'tenant',
+      (r) => ({ ...r, domain: { ...r.domain, tenantId: 'fixture-beta' } }),
+    ],
+    [
+      'classification',
+      (r) => ({ ...r, domain: { ...r.domain, classification: 'restricted' } }),
+    ],
+    [
+      'ABAC',
+      (r) => ({
+        ...r,
+        domain: {
+          ...r.domain,
+          abacLabels: [{ key: 'project', value: 'other' }],
+        },
+      }),
+    ],
+    [
+      'vendor route',
+      (r) => ({ ...r, domain: { ...r.domain, vendorRoute: 'fixture-other' } }),
+    ],
     ['consumer', (r) => ({ ...r, consumerRef: 'urn:fixture:consumer:beta' })],
     ['task', (r) => ({ ...r, taskRef: 'urn:fixture:task:other' })],
     ['purpose', (r) => ({ ...r, purposeRef: 'urn:fixture:purpose:other' })],
     ['scope', (r) => ({ ...r, scope: deniedScope })],
-    ['rights domain', (r) => ({ ...r, rightsDomainRef: 'urn:fixture:domain:other' })],
+    [
+      'rights domain',
+      (r) => ({ ...r, rightsDomainRef: 'urn:fixture:domain:other' }),
+    ],
     ['policy version', (r) => ({ ...r, policyVersion: 'fixture-policy-v2' })],
-    ['source bundle', (r) => ({ ...r, sourceBundleHash: sha256('different source bundle') })],
+    [
+      'source bundle',
+      (r) => ({ ...r, sourceBundleHash: sha256('different source bundle') }),
+    ],
     ['semantic intent', (r) => ({ ...r, semanticIntent: 'different-intent' })],
-    ['manifest identity', (r) => ({ ...r, manifestCid: 'urn:fixture:not-the-manifest' })],
+    [
+      'manifest identity',
+      (r) => ({ ...r, manifestCid: 'urn:fixture:not-the-manifest' }),
+    ],
   ];
-  it.each(requestChanges)('refuses independently changed %s before any consumer retrieval', (_name, change) => {
-    const fixture = composeFixture();
-    const monitored = monitoredFixtureStore(fixture);
-    assertUnavailable(readFixtureManifest(fixture, monitored.store, change(fixtureReadRequest(fixture)), fixtureOwnerSnapshot(fixture)));
-    noConsumerReads(monitored);
-  });
+  it.each(requestChanges)(
+    'refuses independently changed %s before any consumer retrieval',
+    (_name, change) => {
+      const fixture = composeFixture();
+      const monitored = monitoredFixtureStore(fixture);
+      assertUnavailable(
+        readFixtureManifest(
+          fixture,
+          monitored.store,
+          change(fixtureReadRequest(fixture)),
+          fixtureOwnerSnapshot(fixture)
+        )
+      );
+      noConsumerReads(monitored);
+    }
+  );
 
-  const decisionChanges: [string, (decisions: FixtureMemberDecision[], cid: string) => FixtureMemberDecision[]][] = [
+  const decisionChanges: [
+    string,
+    (decisions: FixtureMemberDecision[], cid: string) => FixtureMemberDecision[]
+  ][] = [
     ['missing', (ds, cid) => ds.filter((d) => d.memberCid !== cid)],
-    ['denied', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, allowed: false } : d)],
-    ['ambiguous', (ds, cid) => [...ds, ...ds.filter((d) => d.memberCid === cid)]],
-    ['missing attribution', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, decisionRef: '' } : d)],
-    ['wrong consumer', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, consumerRef: 'urn:fixture:consumer:other' } : d)],
-    ['wrong task', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, taskRef: 'urn:fixture:task:other' } : d)],
-    ['wrong purpose', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, purposeRef: 'urn:fixture:purpose:other' } : d)],
-    ['wrong scope', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, scope: deniedScope } : d)],
-    ['wrong right domain', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, rightsDomainRef: 'urn:fixture:domain:other' } : d)],
-    ['wrong policy binding', (ds, cid) => ds.map((d) => d.memberCid === cid ? { ...d, policyRef: 'urn:fixture:policy:wrong' } : d)],
+    [
+      'denied',
+      (ds, cid) =>
+        ds.map((d) => (d.memberCid === cid ? { ...d, allowed: false } : d)),
+    ],
+    [
+      'ambiguous',
+      (ds, cid) => [...ds, ...ds.filter((d) => d.memberCid === cid)],
+    ],
+    [
+      'missing attribution',
+      (ds, cid) =>
+        ds.map((d) => (d.memberCid === cid ? { ...d, decisionRef: '' } : d)),
+    ],
+    [
+      'wrong consumer',
+      (ds, cid) =>
+        ds.map((d) =>
+          d.memberCid === cid
+            ? { ...d, consumerRef: 'urn:fixture:consumer:other' }
+            : d
+        ),
+    ],
+    [
+      'wrong task',
+      (ds, cid) =>
+        ds.map((d) =>
+          d.memberCid === cid ? { ...d, taskRef: 'urn:fixture:task:other' } : d
+        ),
+    ],
+    [
+      'wrong purpose',
+      (ds, cid) =>
+        ds.map((d) =>
+          d.memberCid === cid
+            ? { ...d, purposeRef: 'urn:fixture:purpose:other' }
+            : d
+        ),
+    ],
+    [
+      'wrong scope',
+      (ds, cid) =>
+        ds.map((d) => (d.memberCid === cid ? { ...d, scope: deniedScope } : d)),
+    ],
+    [
+      'wrong right domain',
+      (ds, cid) =>
+        ds.map((d) =>
+          d.memberCid === cid
+            ? { ...d, rightsDomainRef: 'urn:fixture:domain:other' }
+            : d
+        ),
+    ],
+    [
+      'wrong policy binding',
+      (ds, cid) =>
+        ds.map((d) =>
+          d.memberCid === cid
+            ? { ...d, policyRef: 'urn:fixture:policy:wrong' }
+            : d
+        ),
+    ],
   ];
-  it.each(decisionChanges)('refuses %s member decision even when the root and receipt membership exist', (_name, change) => {
-    const fixture = composeFixture();
-    const owner = fixtureOwnerSnapshot(fixture);
-    const monitored = monitoredFixtureStore(fixture);
-    expect(monitored.store.has(fixture.tapestry.cid)).toBe(true);
-    expect(verifyReceiptBundle(fixture.bundle, monitored.store).ok).toBe(true);
-    assertUnavailable(readFixtureManifest(fixture, monitored.store, fixtureReadRequest(fixture), { ...owner, memberDecisions: change(owner.memberDecisions, fixture.manifestation.cid) }));
-    noConsumerReads(monitored);
-  });
+  it.each(decisionChanges)(
+    'refuses %s member decision even when the root and receipt membership exist',
+    (_name, change) => {
+      const fixture = composeFixture();
+      const owner = fixtureOwnerSnapshot(fixture);
+      const monitored = monitoredFixtureStore(fixture);
+      expect(monitored.store.has(fixture.tapestry.cid)).toBe(true);
+      expect(verifyReceiptBundle(fixture.bundle, monitored.store).ok).toBe(
+        true
+      );
+      assertUnavailable(
+        readFixtureManifest(
+          fixture,
+          monitored.store,
+          fixtureReadRequest(fixture),
+          {
+            ...owner,
+            memberDecisions: change(
+              owner.memberDecisions,
+              fixture.manifestation.cid
+            ),
+          }
+        )
+      );
+      noConsumerReads(monitored);
+    }
+  );
 
   it('withholds the readable root and all members when the fixture owner reports an inaccessible member', () => {
     const fixture = composeFixture();
     const owner = fixtureOwnerSnapshot(fixture);
-    const store = fixtureStore(fixture, { deniedCid: fixture.manifestation.cid });
+    const store = fixtureStore(fixture, {
+      deniedCid: fixture.manifestation.cid,
+    });
     // Authorized fixture-side observation: the root itself is readable and
     // direct member presence succeeds, independently of composed permission.
-    expect(store.get(fixture.tapestry.cid, [allowedScope])).toEqual(fixture.tapestry);
+    expect(store.get(fixture.tapestry.cid, [allowedScope])).toEqual(
+      fixture.tapestry
+    );
     expect(verifyReceiptBundle(fixture.bundle, store).ok).toBe(true);
     const retrieve = vi.spyOn(store, 'resolveMany');
     const get = vi.spyOn(store, 'get');
-    const result = readFixtureManifest(fixture, store, fixtureReadRequest(fixture), {
-      ...owner,
-      memberDecisions: owner.memberDecisions.map((decision) => decision.memberCid === fixture.manifestation.cid ? { ...decision, allowed: false } : decision),
-    });
+    const result = readFixtureManifest(
+      fixture,
+      store,
+      fixtureReadRequest(fixture),
+      {
+        ...owner,
+        memberDecisions: owner.memberDecisions.map((decision) =>
+          decision.memberCid === fixture.manifestation.cid
+            ? { ...decision, allowed: false }
+            : decision
+        ),
+      }
+    );
     assertUnavailable(result);
     noConsumerReads({ store, retrieve, get });
-    console.log('TEXT_CORE_DOMAIN_KNOWN_DENIAL ' + JSON.stringify({rootReadable: true, membership: true, outward: result, actualStoreAttempt: false}));
+    console.log(
+      'TEXT_CORE_DOMAIN_KNOWN_DENIAL ' +
+        JSON.stringify({
+          rootReadable: true,
+          membership: true,
+          outward: result,
+          actualStoreAttempt: false,
+        })
+    );
   });
 
   it('refuses a present root and inaccessible member under the actual per-Tile store even after a stale supplied decision', () => {
     const fixture = composeFixture();
-    const monitored = monitoredFixtureStore(fixture, { deniedCid: fixture.manifestation.cid });
+    const monitored = monitoredFixtureStore(fixture, {
+      deniedCid: fixture.manifestation.cid,
+    });
     expect(monitored.store.has(fixture.tapestry.cid)).toBe(true);
     expect(verifyReceiptBundle(fixture.bundle, monitored.store).ok).toBe(true);
-    const result = readFixtureManifest(fixture, monitored.store, fixtureReadRequest(fixture), fixtureOwnerSnapshot(fixture));
+    const result = readFixtureManifest(
+      fixture,
+      monitored.store,
+      fixtureReadRequest(fixture),
+      fixtureOwnerSnapshot(fixture)
+    );
     assertUnavailable(result);
-    expect(monitored.retrieve).toHaveBeenCalledExactlyOnceWith(fixture.requested, [allowedScope]);
-    expect(monitored.get).toHaveBeenCalledWith(fixture.manifestation.cid, [allowedScope]);
-    console.log('TEXT_CORE_DOMAIN_STORE_REFUSAL ' + JSON.stringify({ rootPresent: true, membership: true, outward: result, actualStoreAttempt: true }));
+    expect(monitored.retrieve).toHaveBeenCalledExactlyOnceWith(
+      fixture.requested,
+      [allowedScope]
+    );
+    expect(monitored.get).toHaveBeenCalledWith(fixture.manifestation.cid, [
+      allowedScope,
+    ]);
+    console.log(
+      'TEXT_CORE_DOMAIN_STORE_REFUSAL ' +
+        JSON.stringify({
+          rootPresent: true,
+          membership: true,
+          outward: result,
+          actualStoreAttempt: true,
+        })
+    );
   });
 
-  it.each(['root', 'canonical member'] as const)('refuses missing %s before consumer retrieval with the identical outward disposition', (missing) => {
-    const fixture = composeFixture();
-    const monitored = monitoredFixtureStore(fixture, { missingCid: missing === 'root' ? fixture.tapestry.cid : fixture.refined.canonicalArtifact.cid });
-    const result = readFixtureManifest(fixture, monitored.store, fixtureReadRequest(fixture), fixtureOwnerSnapshot(fixture));
-    assertUnavailable(result);
-    noConsumerReads(monitored);
-    console.log('TEXT_CORE_DOMAIN_MISSING ' + JSON.stringify({ case: missing, outward: result, actualStoreAttempt: false }));
-  });
+  it.each(['root', 'canonical member'] as const)(
+    'refuses missing %s before consumer retrieval with the identical outward disposition',
+    (missing) => {
+      const fixture = composeFixture();
+      const monitored = monitoredFixtureStore(fixture, {
+        missingCid:
+          missing === 'root'
+            ? fixture.tapestry.cid
+            : fixture.refined.canonicalArtifact.cid,
+      });
+      const result = readFixtureManifest(
+        fixture,
+        monitored.store,
+        fixtureReadRequest(fixture),
+        fixtureOwnerSnapshot(fixture)
+      );
+      assertUnavailable(result);
+      noConsumerReads(monitored);
+      console.log(
+        'TEXT_CORE_DOMAIN_MISSING ' +
+          JSON.stringify({
+            case: missing,
+            outward: result,
+            actualStoreAttempt: false,
+          })
+      );
+    }
+  );
 
   it('rejects integrity-altered and separately hashed incomplete manifests without reinterpreting their existing receipt', () => {
     const fixture = composeFixture();
     const altered = structuredClone(fixture.tapestry);
     altered.payload.dynamicTail.pop();
     const monitored = monitoredFixtureStore(fixture);
-    assertUnavailable(readFixtureManifest({ ...fixture, tapestry: altered }, monitored.store, fixtureReadRequest(fixture), fixtureOwnerSnapshot(fixture)));
-    const incomplete = compileReceiptBundleTapestry(fixture.bundle.receiptCid, fixture.bundle.subjectCids, fixture.bundle.evidenceCids.slice(1), fixture.bundle.policyCids, allowedScope);
+    assertUnavailable(
+      readFixtureManifest(
+        { ...fixture, tapestry: altered },
+        monitored.store,
+        fixtureReadRequest(fixture),
+        fixtureOwnerSnapshot(fixture)
+      )
+    );
+    const incomplete = compileReceiptBundleTapestry(
+      fixture.bundle.receiptCid,
+      fixture.bundle.subjectCids,
+      fixture.bundle.evidenceCids.slice(1),
+      fixture.bundle.policyCids,
+      allowedScope
+    );
     expect(verifyTileIntegrity(incomplete).ok).toBe(true);
     expect(incomplete.cid).not.toBe(fixture.tapestry.cid);
     monitored.store.put(incomplete, [allowedScope]);
     const owner = fixtureOwnerSnapshot(fixture);
-    const request = { ...fixtureReadRequest(fixture), manifestCid: incomplete.cid };
-    assertUnavailable(readFixtureManifest({ ...fixture, tapestry: incomplete }, monitored.store, request, {
-      ...owner, manifestCid: incomplete.cid,
-      memberDecisions: owner.memberDecisions.map((d) => d.memberCid === fixture.tapestry.cid ? { ...d, memberCid: incomplete.cid } : d),
-    }));
+    const request = {
+      ...fixtureReadRequest(fixture),
+      manifestCid: incomplete.cid,
+    };
+    assertUnavailable(
+      readFixtureManifest(
+        { ...fixture, tapestry: incomplete },
+        monitored.store,
+        request,
+        {
+          ...owner,
+          manifestCid: incomplete.cid,
+          memberDecisions: owner.memberDecisions.map((d) =>
+            d.memberCid === fixture.tapestry.cid
+              ? { ...d, memberCid: incomplete.cid }
+              : d
+          ),
+        }
+      )
+    );
     noConsumerReads(monitored);
   });
 
@@ -349,8 +598,11 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     const fixture = composeFixture();
     const owner = fixtureOwnerSnapshot(fixture);
     const input: CompoundCacheKeyInput = {
-      dataClassification: 'internal', rightsDomain: owner.rightsDomainRef, semanticIntent: owner.semanticIntent,
-      policyVersion: owner.policyVersion, sourceBundleHash: owner.sourceBundleHash,
+      dataClassification: 'internal',
+      rightsDomain: owner.rightsDomainRef,
+      semanticIntent: owner.semanticIntent,
+      policyVersion: owner.policyVersion,
+      sourceBundleHash: owner.sourceBundleHash,
     };
     const base = buildCompoundCacheKey(input).lookupKey;
     const variants = [
@@ -360,11 +612,34 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
       { ...input, policyVersion: 'fixture-policy-v2' },
       { ...input, sourceBundleHash: sha256('different source bundle') },
     ];
-    expect(new Set([base, ...variants.map((variant) => buildCompoundCacheKey(variant).lookupKey)]).size).toBe(6);
+    expect(
+      new Set([
+        base,
+        ...variants.map((variant) => buildCompoundCacheKey(variant).lookupKey),
+      ]).size
+    ).toBe(6);
     expect(buildCompoundCacheKey(input).lookupKey).toBe(base);
     const monitored = monitoredFixtureStore(fixture);
-    assertUnavailable(readFixtureManifest(fixture, monitored.store, { ...fixtureReadRequest(fixture), purposeRef: 'urn:fixture:purpose:another' }, owner));
+    assertUnavailable(
+      readFixtureManifest(
+        fixture,
+        monitored.store,
+        {
+          ...fixtureReadRequest(fixture),
+          purposeRef: 'urn:fixture:purpose:another',
+        },
+        owner
+      )
+    );
     noConsumerReads(monitored);
-    console.log('TEXT_CORE_DOMAIN_CACHE_KEYS ' + JSON.stringify({ distinctLookupKeys: 6, replayExact: true, changedPurposeDeniedBeforeRead: true, cacheOperated: false }));
+    console.log(
+      'TEXT_CORE_DOMAIN_CACHE_KEYS ' +
+        JSON.stringify({
+          distinctLookupKeys: 6,
+          replayExact: true,
+          changedPurposeDeniedBeforeRead: true,
+          cacheOperated: false,
+        })
+    );
   });
 });

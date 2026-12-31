@@ -1,8 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
-import { buildReceiptBundle, createPromotionTransition, createPromotionTransitionRefusal, verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
+import {
+  buildReceiptBundle,
+  createPromotionTransition,
+  createPromotionTransitionRefusal,
+  verifyReceiptBundle,
+} from '@entif-ai/rosetta-receipts';
 import { RightsError } from '@entif-ai/rosetta-store';
-import { allowedScope, deniedScope, rawText, sha256, composeFixture, fixtureStore } from './text-core-first-composed.fixture.js';
+import {
+  allowedScope,
+  deniedScope,
+  rawText,
+  sha256,
+  composeFixture,
+  fixtureStore,
+} from './text-core-first-composed.fixture.js';
 
 describe('TC-006 first composed one-scope Text-Core proof', () => {
   it('preserves exact source bytes and promotes, packages and retrieves the same receipted extract', () => {
