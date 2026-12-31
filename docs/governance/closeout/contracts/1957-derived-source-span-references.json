@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1957-derived-source-span-references.json",
+  "issues": [
+    {
+      "number": 1957,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1957",
+      "sourceIssueBodySha256": "ea7d7827cd3fbb3c332c3c999cc90daafd2ff8eb65f320504f7dc86127a0256e",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1957#issuecomment-8258025652",
+        "https://github.com/Entif-AI/Rosetta/commit/d3f349e4130b409586949ebccee34d7b8e5f47fd"
+      ],
+      "parent": 1068,
+      "synopsis": "The existing derived-artifact lightweight validator now rejects empty, blank and non-string record, manifestation and text hash reference values at the offending span, without coercion or new reference grammar. Exact 21 red/green malformed cases, four unchanged controls, 234/234 tests, independent review and existing governance. The broader source-span contract remains open."
+    },
+    {
+      "number": 1068,
+      "disposition": "pending_human",
+      "reason": "Broader raw source custody, artifact/spans resolution, source identity, chunk/encoding and consumer acceptance remain with the existing parent; this child repairs only structural value validation in the existing derived-artifact lightweight validator."
+    }
+  ]
+}
