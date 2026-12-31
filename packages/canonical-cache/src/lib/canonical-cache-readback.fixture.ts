@@ -68,3 +68,9 @@ export function persistedReadView(cache: CanonicalCorpusCache, f: CacheParityDes
     missing: readFor(cache, 'fixture-missing'),
   };
 }
+
+export interface CachePolicyFixtureMeta { sourceBundleHash: string; entitlementFingerprint: string; policyVersion: string; sourceVersion: string; }
+export function policyOutcomeView(cache: CanonicalCorpusCache, key: string, meta: CachePolicyFixtureMeta) {
+  const current = { now: '2026-12-31T01:30:00Z', policyVersion: meta.policyVersion, sourceBundleHash: meta.sourceBundleHash, entitlementFingerprint: meta.entitlementFingerprint };
+  return [current,{...current,entitlementFingerprint:'other'},{...current,policyVersion:'other'},{...current,sourceBundleHash:'other'},{...current,now:'2026-12-31T03:00:00Z'},{...current,supersededSourceVersions:[meta.sourceVersion]}].map(context=>cache.evaluatePolicyCacheEntry(key,context));
+}
