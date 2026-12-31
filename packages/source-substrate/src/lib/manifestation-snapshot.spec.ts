@@ -64,7 +64,9 @@ describe('source manifestation snapshot custody', () => {
 
       expect(previous).toEqual(exact);
       expect(verifyTileIntegrity(previous).ok).toBe(true);
-      const next = createSourceManifestationTile(input, [input.sourceRecordCid]);
+      const next = createSourceManifestationTile(input, [
+        input.sourceRecordCid,
+      ]);
       expect(next.cid).not.toBe(previous.cid);
       expect(verifyTileIntegrity(next).ok).toBe(true);
     }
