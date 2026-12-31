@@ -73,16 +73,19 @@ describe('derived artifact source span reference validation', () => {
     }
   );
 
-  it.each(referenceFields)('preserves missing-field diagnostic for %s', (field) => {
-    const incomplete: Partial<typeof validSpan> = { ...validSpan };
-    delete incomplete[field];
-    expect(
-      validatePayload('source.derived_artifact', derived([incomplete]))
-    ).toEqual({
-      ok: false,
-      errors: [
-        `source.derived_artifact sourceSpans 0 missing required field: ${field}`,
-      ],
-    });
-  });
+  it.each(referenceFields)(
+    'preserves missing-field diagnostic for %s',
+    (field) => {
+      const incomplete: Partial<typeof validSpan> = { ...validSpan };
+      delete incomplete[field];
+      expect(
+        validatePayload('source.derived_artifact', derived([incomplete]))
+      ).toEqual({
+        ok: false,
+        errors: [
+          `source.derived_artifact sourceSpans 0 missing required field: ${field}`,
+        ],
+      });
+    }
+  );
 });

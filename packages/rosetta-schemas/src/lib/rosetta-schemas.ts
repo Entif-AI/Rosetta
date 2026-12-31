@@ -1309,6 +1309,12 @@ function validateSourceSpanRefs(kind: string, sourceSpans: unknown, errors: stri
       }
     }
 
+    for (const field of ['sourceRecordCid', 'sourceManifestationCid', 'textHash']) {
+      if (field in span && !requiredString(span[field] as string | undefined)) {
+        errors.push(`${kind} sourceSpans ${index} ${field} must be a non-empty string.`);
+      }
+    }
+
     for (const field of ['startOffset', 'endOffset']) {
       if (field in span && !isSourceSpanOffset(span[field])) {
         errors.push(`${kind} sourceSpans ${index} ${field} must be a nonnegative safe integer.`);
