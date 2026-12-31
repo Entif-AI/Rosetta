@@ -105,7 +105,13 @@ function composeFixture() {
     subject: extract,
     priorStateTile: prior,
     kind: 'promote' as const,
-    evidenceRefs: [...sourceTiles.filter((item) => item.cid !== extract.cid), run, step, check, lifecycleReceipt],
+    evidenceRefs: [
+      ...sourceTiles.filter((item) => item.cid !== extract.cid),
+      run,
+      step,
+      check,
+      lifecycleReceipt,
+    ],
     policies: [policy],
   };
   const promotion = createPromotionTransition(promotionInput);
@@ -175,10 +181,20 @@ function fixtureStore(
 describe('TC-006 first composed one-scope Text-Core proof', () => {
   it('preserves exact source bytes and promotes, packages and retrieves the same receipted extract', () => {
     const fixture = composeFixture();
-    const { record, manifestation, refined, extract, promotion, bundle, tapestry } = fixture;
+    const {
+      record,
+      manifestation,
+      refined,
+      extract,
+      promotion,
+      bundle,
+      tapestry,
+    } = fixture;
     const store = fixtureStore(fixture);
     expect(fixture.sourceTiles).toEqual(fixture.originalSource);
-    expect(fixture.tiles.every((tile) => verifyTileIntegrity(tile).ok)).toBe(true);
+    expect(fixture.tiles.every((tile) => verifyTileIntegrity(tile).ok)).toBe(
+      true
+    );
     const span = extract.payload.sourceSpans[0];
     const bytes = new TextEncoder().encode(rawText);
     expect(span).toEqual({
@@ -188,15 +204,23 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       sourceManifestationCid: manifestation.cid,
       textHash: sha256(bytes),
     });
-    expect(new TextDecoder().decode(bytes.slice(span.startOffset, span.endOffset))).toBe(rawText);
+    expect(
+      new TextDecoder().decode(bytes.slice(span.startOffset, span.endOffset))
+    ).toBe(rawText);
     expect(manifestation.payload.byteHashes.sha256).toBe(span.textHash);
     expect(refined.canonicalArtifact.payload.byteHash).toBe(span.textHash);
-    expect(refined.canonicalArtifact.payload.rightsScopes).toEqual([allowedScope]);
+    expect(refined.canonicalArtifact.payload.rightsScopes).toEqual([
+      allowedScope,
+    ]);
     expect(refined.observation.payload.sourceSpans).toEqual([span]);
     expect(extract.payload.sourceObservationCid).toBe(refined.observation.cid);
     expect(extract.parents).toContain(refined.observation.cid);
     expect(refined.observation.parents).toEqual(
-      expect.arrayContaining([record.cid, manifestation.cid, refined.canonicalArtifact.cid])
+      expect.arrayContaining([
+        record.cid,
+        manifestation.cid,
+        refined.canonicalArtifact.cid,
+      ])
     );
     expect(refined.canonicalArtifact.payload.provenanceRefs).toEqual({
       fetchReceiptCid: refined.fetchReceipt.cid,
@@ -207,8 +231,13 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       { cid: manifestation.cid, span: 'bytes:0-' + bytes.length },
       { cid: refined.canonicalArtifact.cid },
     ]);
-    expect(verifyReceiptBundle(refined.transformReceiptBundle, store).ok).toBe(true);
-    expect(verifyReceiptBundle(buildReceiptBundle(fixture.lifecycleReceipt), store).ok).toBe(true);
+    expect(verifyReceiptBundle(refined.transformReceiptBundle, store).ok).toBe(
+      true
+    );
+    expect(
+      verifyReceiptBundle(buildReceiptBundle(fixture.lifecycleReceipt), store)
+        .ok
+    ).toBe(true);
     expect(promotion.nextState).toBe('promoted');
     expect(promotion.nextStateTile.payload).toMatchObject({
       subjectCid: extract.cid,
@@ -219,8 +248,13 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       cid: extract.cid,
       role: 'rrp:promotion.subject',
     });
-    expect(bundle.closureCids).toEqual(expect.arrayContaining(fixture.sourceTiles.map((tile) => tile.cid)));
-    expect(verifyReceiptBundle(bundle, store)).toEqual({ ok: true, errors: [] });
+    expect(bundle.closureCids).toEqual(
+      expect.arrayContaining(fixture.sourceTiles.map((tile) => tile.cid))
+    );
+    expect(verifyReceiptBundle(bundle, store)).toEqual({
+      ok: true,
+      errors: [],
+    });
     expect(tapestry.payload).toMatchObject({
       receiptCid: bundle.receiptCid,
       subjectCids: bundle.subjectCids,
@@ -229,26 +263,41 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       tapestries: [bundle.receiptCid],
       requiredScope: allowedScope,
     });
-    expect(new Set(fixture.requested.slice(1))).toEqual(new Set(bundle.closureCids));
+    expect(new Set(fixture.requested.slice(1))).toEqual(
+      new Set(bundle.closureCids)
+    );
     const returned = store.resolveMany(fixture.requested, [allowedScope]);
     expect(returned.map((tile) => tile.cid)).toEqual(fixture.requested);
     expect(returned.find((tile) => tile.cid === extract.cid)).toEqual(extract);
-    expect(returned.find((tile) => tile.cid === manifestation.cid)).toEqual(manifestation);
+    expect(returned.find((tile) => tile.cid === manifestation.cid)).toEqual(
+      manifestation
+    );
     const replay = composeFixture();
     expect(replay.tiles).toEqual(fixture.tiles);
     expect(replay.requested).toEqual(fixture.requested);
     expect(replay.tapestry).toEqual(tapestry);
-    console.log('TEXT_CORE_PROOF_ALLOWED ' + JSON.stringify({
-      rawByteLength: bytes.length, rawHash: sha256(bytes),
-      recordCid: record.cid, manifestationCid: manifestation.cid,
-      canonicalCid: refined.canonicalArtifact.cid, observationCid: refined.observation.cid,
-      extractCid: extract.cid, lifecycleReceiptCid: fixture.lifecycleReceipt.cid,
-      promotionReceiptCid: promotion.receipt.cid, promotionStateCid: promotion.nextStateTile.cid,
-      tapestryCid: tapestry.cid, closureMembers: bundle.closureCids.length,
-      requestedCount: fixture.requested.length, returnedCount: returned.length,
-      scope: allowedScope, completeFixtureSha256: sha256(JSON.stringify(fixture.tiles)),
-      repeatExact: true
-    }));
+    console.log(
+      'TEXT_CORE_PROOF_ALLOWED ' +
+        JSON.stringify({
+          rawByteLength: bytes.length,
+          rawHash: sha256(bytes),
+          recordCid: record.cid,
+          manifestationCid: manifestation.cid,
+          canonicalCid: refined.canonicalArtifact.cid,
+          observationCid: refined.observation.cid,
+          extractCid: extract.cid,
+          lifecycleReceiptCid: fixture.lifecycleReceipt.cid,
+          promotionReceiptCid: promotion.receipt.cid,
+          promotionStateCid: promotion.nextStateTile.cid,
+          tapestryCid: tapestry.cid,
+          closureMembers: bundle.closureCids.length,
+          requestedCount: fixture.requested.length,
+          returnedCount: returned.length,
+          scope: allowedScope,
+          completeFixtureSha256: sha256(JSON.stringify(fixture.tiles)),
+          repeatExact: true,
+        })
+    );
   });
 
   it('retains existing hard promotion refusal evidence without a promoted state when policy backing is missing', () => {
@@ -270,51 +319,85 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
     expect(verifyTileIntegrity(refusal).ok).toBe(true);
     const store = fixtureStore(fixture);
     store.put(refusal, [allowedScope]);
-    expect(verifyReceiptBundle(buildReceiptBundle(refusal), store).ok).toBe(true);
-    console.log('TEXT_CORE_PROOF_PROMOTION_REFUSAL ' + JSON.stringify({
-      block: blocked.block, verdict: refusal.payload.claims[0].verdict,
-      refusalReceiptCid: refusal.cid, promotedStateEmitted: false
-    }));
+    expect(verifyReceiptBundle(buildReceiptBundle(refusal), store).ok).toBe(
+      true
+    );
+    console.log(
+      'TEXT_CORE_PROOF_PROMOTION_REFUSAL ' +
+        JSON.stringify({
+          block: blocked.block,
+          verdict: refusal.payload.claims[0].verdict,
+          refusalReceiptCid: refusal.cid,
+          promotedStateEmitted: false,
+        })
+    );
   });
 
   it('does not return content to a consumer without the explicit fixture scope', () => {
     const fixture = composeFixture();
     const store = fixtureStore(fixture);
     expect(verifyReceiptBundle(fixture.bundle, store).ok).toBe(true);
-    expect(() => store.get(fixture.tapestry.cid, [deniedScope])).toThrow(RightsError);
+    expect(() => store.get(fixture.tapestry.cid, [deniedScope])).toThrow(
+      RightsError
+    );
     let returned: TileEnvelope[] | undefined;
     expect(() => {
       returned = store.resolveMany(fixture.requested, [deniedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
-    console.log('TEXT_CORE_PROOF_DENIED_SCOPE ' + JSON.stringify({ membership: true, resultReturned: false }));
+    console.log(
+      'TEXT_CORE_PROOF_DENIED_SCOPE ' +
+        JSON.stringify({ membership: true, resultReturned: false })
+    );
   });
 
   it('distinguishes present receipt membership from the right to retrieve every referenced member', () => {
     const fixture = composeFixture();
-    const store = fixtureStore(fixture, { deniedCid: fixture.manifestation.cid });
-    expect(store.get(fixture.tapestry.cid, [allowedScope]).cid).toBe(fixture.tapestry.cid);
+    const store = fixtureStore(fixture, {
+      deniedCid: fixture.manifestation.cid,
+    });
+    expect(store.get(fixture.tapestry.cid, [allowedScope]).cid).toBe(
+      fixture.tapestry.cid
+    );
     expect(verifyReceiptBundle(fixture.bundle, store).ok).toBe(true);
     let returned: TileEnvelope[] | undefined;
     expect(() => {
       returned = store.resolveMany(fixture.requested, [allowedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
-    console.log('TEXT_CORE_PROOF_MIXED_MEMBER ' + JSON.stringify({ rootReadable: true, membership: true, resultReturned: false }));
+    console.log(
+      'TEXT_CORE_PROOF_MIXED_MEMBER ' +
+        JSON.stringify({
+          rootReadable: true,
+          membership: true,
+          resultReturned: false,
+        })
+    );
   });
 
   it('reports missing receipt membership and refuses the incomplete referenced result', () => {
     const fixture = composeFixture();
-    const store = fixtureStore(fixture, { missingCid: fixture.refined.canonicalArtifact.cid });
+    const store = fixtureStore(fixture, {
+      missingCid: fixture.refined.canonicalArtifact.cid,
+    });
     expect(verifyReceiptBundle(fixture.bundle, store)).toEqual({
       ok: false,
-      errors: ['Missing closure member: ' + fixture.refined.canonicalArtifact.cid],
+      errors: [
+        'Missing closure member: ' + fixture.refined.canonicalArtifact.cid,
+      ],
     });
     let returned: TileEnvelope[] | undefined;
     expect(() => {
       returned = store.resolveMany(fixture.requested, [allowedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
-    console.log('TEXT_CORE_PROOF_MISSING_MEMBER ' + JSON.stringify({ membership: false, resultReturned: false, missingCid: fixture.refined.canonicalArtifact.cid }));
+    console.log(
+      'TEXT_CORE_PROOF_MISSING_MEMBER ' +
+        JSON.stringify({
+          membership: false,
+          resultReturned: false,
+          missingCid: fixture.refined.canonicalArtifact.cid,
+        })
+    );
   });
 });
