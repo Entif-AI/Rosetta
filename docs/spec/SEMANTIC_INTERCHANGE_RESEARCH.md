@@ -119,3 +119,34 @@ Current [ROCK-3001 Core Spine](../RFCs/Rosetta%20v3.0.0%20Core%20Spine%20Specifi
 Since the historical baseline, the native [trace normalization Profile](../../packages/rosetta-schemas/docs/trace-normalization-v1.md) and [parser](../../packages/rosetta-schemas/src/lib/trace-normalization.ts) have tightened snapshot source-record scope, cumulative record count and byte advancement (#1920); the unchanged witnesses pass them on the current base. [Native Form-token UTF-8 source coordinates](FORM_TOKEN_UTF8_SOURCE_COORDINATES.md) (#1936/#1937) are a separate Layer 1 repair. They do not change the native Observation `SourceSpanRef` contract or settle the imported-source/projection coordinate decision owned by #1068/#1221.
 
 **Research disposition remains PARTIAL.** The current result confirms compatibility of the original synthetic source recovery and trace transport evidence with the revised implementation. It supports review of this research deliverable without assuming #1776/#1777 package and contract admission, #1778 candidate-result proposal ([draft #1913](https://github.com/Entif-AI/Rosetta/pull/1913)), #1221 projection provenance ([draft #1905](https://github.com/Entif-AI/Rosetta/pull/1905)) or a governed mapping-semantic Profile. Independent implementation conformance and cross-project synthesis remain separate. No new semantic law or production dependency is proposed by this requalification.
+
+
+## 2026-12-31 owner-integrated baseline replay
+
+The owner integrated the existing cold bootstrap CI correction #1943 via
+[#1944](https://github.com/Entif-AI/Rosetta/pull/1944), signed merge
+`61791994125a39a96c0c8f79bc58e612f2612f1a`, retaining the full existing report
+and raising the bounded cold test timeout to 15 seconds. This removed the
+unrelated repository test timeout that affected the prior Ready #1912 candidate.
+The signed owner baseline `9835929e29cfa26ad09e1f88f0101a1dc8108d42` (tree
+`987fed7edaf568e7110dc91283cb5d83b0ada976`) now includes the previously reviewed
+source-span, source relation, derived-offset, cache and receipt corrections.
+
+Normal feature-side reconciliation `c162dcad575be036d197967495d96e7b4176b981` (tree
+`73caaaaacbf9d14868e3394b5cf1301744028b29`) retains every prior research file
+byte-identically. The same bounded offline Node 24.14.1/pnpm 10.34.10 launcher
+replayed both original witnesses: 22 source entries, 67 source tiles, 17
+candidate views and 12 source checks; 85 graph nodes, 121 edges, 39 dictionary
+entries and 14 graph checks. Both full results equal the original qualified
+current-base outputs, including all identities and negative readbacks.
+Repository-native catalog, Core descent (72), Core suite registry (9),
+authority/semantic gates and both five-case unit suites passed.
+
+[Exact owner-main replay receipt](SEMANTIC_INTERCHANGE_OWNER_MAIN_REPLAY_RECEIPT.json)
+records the two original result digests, original file digests, signed baseline
+and feature merge. The research result remains PARTIAL: the bounded Rosetta
+representational fit/gap report is complete; mapping-owner contracts #1778 and
+#1221 and Codito's independent cross-project synthesis remain their owners'
+work. No normative adoption, new vendor checker execution, independent
+implementation-conformance claim, or production dependency is implied. Actual
+fresh hosted repository and trusted merge gates remain separate.
