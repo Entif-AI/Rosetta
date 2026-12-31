@@ -46,7 +46,7 @@ describe('first four-row bootstrap conformance report', () => {
     expect(g.receiptBundleVerification.ok).toBe(true);
     expect(g.closureArtifact.exists).toBe(true);
     expect(a.ownership.independentReleasePolicy).toEqual([43, 790, 680]);
-  });
+  }, 15_000); // Includes cold owner-source loading under concurrent governance verification (#1943).
   it('keeps an actual missing required closure member blocked despite the emitted pass receipt claim', async () => {
     const r = await runBootstrapConformanceReport({
       scenario: 'missing-policy',
