@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1963-text-core-first-composed-proof.json",
+  "issues": [
+    {
+      "number": 1963,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1963",
+      "sourceIssueBodySha256": "8e3ba8bce29b04939b8eb1eda7f18759e830758a40b4de72a27df9e8db4804b7",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1963#issuecomment-8261414057",
+        "https://github.com/Entif-AI/Rosetta/commit/ffcb46aed16e46725ca1551964e20c2b13c97289"
+      ],
+      "parent": 11,
+      "synopsis": "First composed existing Text-Core one-scope source to refinement, lifecycle, promotion, Tapestry and actual scoped retrieval fixture; exact original UTF-8 span, explicit receipt bindings, 18 direct members and 19 total returned references, exact replay, four negative scenarios, 251/251 tests and independent review. Broader #11 domain/rights and durable closure acceptance remain open."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "Broader accepted task/tenant/sensitivity/purpose domain, scope inheritance, composed closure and rights-before-return, explicit unavailable-member handling and separately owned durable parity remain open; this child is only the completed existing-authority synthetic one-scope fixture."
+    }
+  ]
+}
