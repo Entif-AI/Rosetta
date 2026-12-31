@@ -150,7 +150,8 @@ function readFixtureManifest(
       receipt.kind !== 'rosetta.receipt' ||
       !verifyTileIntegrity(manifest).ok ||
       !verifyTileIntegrity(receipt).ok ||
-      !receipt.payload.policyRefs.includes(owner.policyRef) ||
+      receipt.payload.policyRefs.length !== 1 ||
+      receipt.payload.policyRefs[0] !== owner.policyRef ||
       manifest.payload.requiredScope !== request.scope
     ) {
       return unavailableQueryResponse();
@@ -300,10 +301,24 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     const fixture = composeFixture();
     const request = fixtureReadRequest(fixture);
     const owner = fixtureOwnerSnapshot(fixture);
-    const reordered = { ...request, domain: { ...request.domain, abacLabels: [{key:'dataset',value:'synthetic'},{key:'project',value:'text-core'}] } };
+    const reordered = {
+      ...request,
+      domain: {
+        ...request.domain,
+        abacLabels: [
+          { key: 'dataset', value: 'synthetic' },
+          { key: 'project', value: 'text-core' },
+        ],
+      },
+    };
     const monitored = monitoredFixtureStore(fixture);
     const first = readFixtureManifest(fixture, monitored.store, request, owner);
-    const second = readFixtureManifest(fixture, monitored.store, reordered, owner);
+    const second = readFixtureManifest(
+      fixture,
+      monitored.store,
+      reordered,
+      owner
+    );
     expect(first.status).toBe('available');
     expect(second).toEqual(first);
     expect(monitored.retrieve).toHaveBeenCalledTimes(2);
@@ -327,7 +342,13 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     ],
     [
       'missing required ABAC label',
-      (r) => ({ ...r, domain: { ...r.domain, abacLabels: [{ key: 'project', value: 'text-core' }] } }),
+      (r) => ({
+        ...r,
+        domain: {
+          ...r.domain,
+          abacLabels: [{ key: 'project', value: 'text-core' }],
+        },
+      }),
     ],
     [
       'ABAC',
@@ -345,7 +366,11 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     ],
     [
       'omitted required vendor route',
-      (r) => { const domain = { ...r.domain }; delete domain.vendorRoute; return { ...r, domain }; },
+      (r) => {
+        const domain = { ...r.domain };
+        delete domain.vendorRoute;
+        return { ...r, domain };
+      },
     ],
     ['consumer', (r) => ({ ...r, consumerRef: 'urn:fixture:consumer:beta' })],
     ['task', (r) => ({ ...r, taskRef: 'urn:fixture:task:other' })],
