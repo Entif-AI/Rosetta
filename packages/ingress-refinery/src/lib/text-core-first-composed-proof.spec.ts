@@ -238,6 +238,17 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
     expect(replay.tiles).toEqual(fixture.tiles);
     expect(replay.requested).toEqual(fixture.requested);
     expect(replay.tapestry).toEqual(tapestry);
+    console.log('TEXT_CORE_PROOF_ALLOWED ' + JSON.stringify({
+      rawByteLength: bytes.length, rawHash: sha256(bytes),
+      recordCid: record.cid, manifestationCid: manifestation.cid,
+      canonicalCid: refined.canonicalArtifact.cid, observationCid: refined.observation.cid,
+      extractCid: extract.cid, lifecycleReceiptCid: fixture.lifecycleReceipt.cid,
+      promotionReceiptCid: promotion.receipt.cid, promotionStateCid: promotion.nextStateTile.cid,
+      tapestryCid: tapestry.cid, closureMembers: bundle.closureCids.length,
+      requestedCount: fixture.requested.length, returnedCount: returned.length,
+      scope: allowedScope, completeFixtureSha256: sha256(JSON.stringify(fixture.tiles)),
+      repeatExact: true
+    }));
   });
 
   it('retains existing hard promotion refusal evidence without a promoted state when policy backing is missing', () => {
@@ -260,6 +271,10 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
     const store = fixtureStore(fixture);
     store.put(refusal, [allowedScope]);
     expect(verifyReceiptBundle(buildReceiptBundle(refusal), store).ok).toBe(true);
+    console.log('TEXT_CORE_PROOF_PROMOTION_REFUSAL ' + JSON.stringify({
+      block: blocked.block, verdict: refusal.payload.claims[0].verdict,
+      refusalReceiptCid: refusal.cid, promotedStateEmitted: false
+    }));
   });
 
   it('does not return content to a consumer without the explicit fixture scope', () => {
@@ -272,6 +287,7 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       returned = store.resolveMany(fixture.requested, [deniedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
+    console.log('TEXT_CORE_PROOF_DENIED_SCOPE ' + JSON.stringify({ membership: true, resultReturned: false }));
   });
 
   it('distinguishes present receipt membership from the right to retrieve every referenced member', () => {
@@ -284,6 +300,7 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       returned = store.resolveMany(fixture.requested, [allowedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
+    console.log('TEXT_CORE_PROOF_MIXED_MEMBER ' + JSON.stringify({ rootReadable: true, membership: true, resultReturned: false }));
   });
 
   it('reports missing receipt membership and refuses the incomplete referenced result', () => {
@@ -298,5 +315,6 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       returned = store.resolveMany(fixture.requested, [allowedScope]);
     }).toThrow(RightsError);
     expect(returned).toBeUndefined();
+    console.log('TEXT_CORE_PROOF_MISSING_MEMBER ' + JSON.stringify({ membership: false, resultReturned: false, missingCid: fixture.refined.canonicalArtifact.cid }));
   });
 });
