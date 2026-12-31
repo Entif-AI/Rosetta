@@ -113,7 +113,7 @@ describe('ingress-refinery', () => {
     ['ascii', 'Alpha beta. Gamma delta.', 24],
     ['bmp', 'café 漢字.\r\n  α', 19],
     ['astral-combining', 'A🙂B. cafe\u0301\r\n\tß', 19]
-  ])('binds whole supplied %s text spans and receipt evidence to raw UTF-8 bytes', (id, rawText, byteLength) => {
+  ] as const)('binds whole supplied %s text spans and receipt evidence to raw UTF-8 bytes', (id, rawText, byteLength) => {
     const rawBytes = new TextEncoder().encode(rawText);
     const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
     const rawHash = hash(rawBytes);

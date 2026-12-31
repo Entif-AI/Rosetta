@@ -958,7 +958,7 @@ export function refineTextToObservationArtifacts(
 ): SourceObservationArtifacts {
   const refined = refineTextArtifact(record, manifestation, rawText, policyRefs);
   const sourceSpan: SourceSpanRef = {
-    endOffset: rawText.length,
+    endOffset: Buffer.byteLength(rawText, 'utf8'),
     sourceManifestationCid: manifestation.cid,
     sourceRecordCid: record.cid,
     startOffset: 0,
