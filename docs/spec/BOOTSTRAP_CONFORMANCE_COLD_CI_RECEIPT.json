@@ -332,5 +332,240 @@
   },
   "interpretation": "Initial schema-conformance row includes cold Jiti import of ingress/source owner graph and its first real work; in instrumented run 1693.216ms vs 1.816ms warm, roughly 92% of first report wall time. Cold exact report ~1957ms each, warm next report ~43-45ms. Concurrent baseline existing test fails at 6347ms despite exact report/negative output digests. Startup/contention rather than evidence of semantic assertion failure. No report caching or source semantics changed.",
   "correction": "Only first cold replay test gets explicit 15000ms budget, matching existing repository cold catalog test precedent; 2.36x worst measured 6347ms and 2.75x hosted observations; finite test-local, no global or negative timeout change. Both complete report calls and every assertion retained. Verify actual candidate cold and concurrent tests plus hosted admission.",
-  "candidateTestSha256": "b78a4a06245de0dfa48b74299e850652d6d868a464cb4030d9d76402bf3e728e"
+  "candidateTestSha256": "b78a4a06245de0dfa48b74299e850652d6d868a464cb4030d9d76402bf3e728e",
+  "guardedCandidateVerification": {
+    "as_of": "2026-12-31T01:29:57.799600+00:00",
+    "candidateHead": "5531f569933290047022144cca7fa52e964ea6c3",
+    "candidateTree": "0d85f5c98896332e72f92a17db442d8e58ee820e",
+    "runId": "98505052f7ed489685830db557eacea1",
+    "consoleSha256": "b0e0e1170fe3721ba5d5fa17f49f8af4ff87ea718777e8a3315ea34ca65765b0",
+    "guestExit": 0,
+    "guestSeconds": 25.838,
+    "guestMemoryBytes": 3221225472,
+    "processes": {
+      "exact-a": {
+        "exit": 0,
+        "wallMs": 2192
+      },
+      "instrumented": {
+        "exit": 0,
+        "wallMs": 2095
+      },
+      "exact-b": {
+        "exit": 0,
+        "wallMs": 2138
+      },
+      "isolated-report": {
+        "exit": 0,
+        "wallMs": 2459
+      },
+      "concurrent-governance": {
+        "exit": 0,
+        "wallMs": 6831
+      },
+      "concurrent-report": {
+        "exit": 0,
+        "wallMs": 7746
+      },
+      "concurrent-catalog": {
+        "exit": 0,
+        "wallMs": 11294
+      }
+    },
+    "isolatedReportTests": "5/5; first actual cold test 1991ms",
+    "concurrentReportTests": "5/5; first actual test 6460ms vs baseline failure6347ms with old 5000ms limit",
+    "concurrentCatalog": "5/5",
+    "concurrentGovernance": "14/14",
+    "probes": [
+      {
+        "mode": "exact",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 102.447833,
+        "coldReportMs": 2004.372084,
+        "warmReportMs": 42.45458400000007,
+        "totalPairMs": 2046.8266680000002,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      },
+      {
+        "mode": "instrumented",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 96.279875,
+        "coldReportMs": 1911.079959,
+        "warmReportMs": 48.212749999999915,
+        "totalPairMs": 1959.2927089999998,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      },
+      {
+        "mode": "exact",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 99.851875,
+        "coldReportMs": 1951.7237510000002,
+        "warmReportMs": 46.286499999999705,
+        "totalPairMs": 1998.010251,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      }
+    ],
+    "exactPositiveAndNegativeReportDigestsUnchanged": true,
+    "governance": [
+      "catalog/Pack Map",
+      "Core descent72",
+      "registry9",
+      "authority closure",
+      "semantic governance"
+    ],
+    "independentReview": "Approved only 15s test-local deadline, two actual calls and every assertion unchanged."
+  }
 }

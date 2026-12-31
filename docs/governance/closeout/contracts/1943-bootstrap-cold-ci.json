@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1943-bootstrap-cold-ci.json",
+  "issues": [
+    {
+      "number": 1943,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1943",
+      "sourceIssueBodySha256": "45b14d3eb81bb61b2664de91da19d9ecb886de9f83990d56e835a30d0f6fa57c",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1943#issuecomment-8240632157",
+        "https://github.com/Entif-AI/Rosetta/commit/5531f569933290047022144cca7fa52e964ea6c3",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/52877384823/attempts/1",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/52877384823/attempts/2"
+      ]
+    }
+  ]
+}
