@@ -239,7 +239,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/ingress-refinery`
   Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts.
 - `packages/canonical-cache`
-  In-memory clustering and lifecycle event retention.
+  In-memory clustering and lifecycle event retention. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) for the existing four-layer and JSON-replay conformance checks.
 - `packages/projection-adapters`
   Read-only OB1, Prism, and Mission Control projection contracts.
 
