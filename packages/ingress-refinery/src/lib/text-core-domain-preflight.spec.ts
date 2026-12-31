@@ -69,7 +69,10 @@ function fixtureReadRequest(fixture: Fixture): FixtureReadRequest {
     domain: {
       tenantId: 'fixture-alpha',
       classification: 'internal',
-      abacLabels: [{ key: 'project', value: 'text-core' }],
+      abacLabels: [
+        { key: 'project', value: 'text-core' },
+        { key: 'dataset', value: 'synthetic' },
+      ],
       vendorRoute: 'fixture-offline',
     },
     policyVersion: 'fixture-policy-v1',
@@ -133,7 +136,12 @@ function readFixtureManifest(
       request.semanticIntent !== owner.semanticIntent ||
       !validateDomainRef(request.domain).ok ||
       !validateDomainRef(owner.domain).ok ||
-      !compareDomainRefs(owner.domain, request.domain).ok
+      !compareDomainRefs(owner.domain, request.domain).ok ||
+      // This one immutable fixture has an exact owner-declared resource
+      // domain, not an arbitrary authorization ceiling. Reuse requires the
+      // matching classification, required labels, tenant and route; reverse
+      // comparison prevents dropping a restriction. #711 itself is unchanged.
+      !compareDomainRefs(request.domain, owner.domain).ok
     ) {
       return unavailableQueryResponse();
     }
@@ -288,6 +296,19 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     );
   });
 
+  it('accepts the same canonical #711 resource domain with reordered ABAC labels', () => {
+    const fixture = composeFixture();
+    const request = fixtureReadRequest(fixture);
+    const owner = fixtureOwnerSnapshot(fixture);
+    const reordered = { ...request, domain: { ...request.domain, abacLabels: [{key:'dataset',value:'synthetic'},{key:'project',value:'text-core'}] } };
+    const monitored = monitoredFixtureStore(fixture);
+    const first = readFixtureManifest(fixture, monitored.store, request, owner);
+    const second = readFixtureManifest(fixture, monitored.store, reordered, owner);
+    expect(first.status).toBe('available');
+    expect(second).toEqual(first);
+    expect(monitored.retrieve).toHaveBeenCalledTimes(2);
+  });
+
   const requestChanges: [
     string,
     (request: FixtureReadRequest) => FixtureReadRequest
@@ -299,6 +320,14 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     [
       'classification',
       (r) => ({ ...r, domain: { ...r.domain, classification: 'restricted' } }),
+    ],
+    [
+      'lowered required classification',
+      (r) => ({ ...r, domain: { ...r.domain, classification: 'public' } }),
+    ],
+    [
+      'missing required ABAC label',
+      (r) => ({ ...r, domain: { ...r.domain, abacLabels: [{ key: 'project', value: 'text-core' }] } }),
     ],
     [
       'ABAC',
@@ -313,6 +342,10 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
     [
       'vendor route',
       (r) => ({ ...r, domain: { ...r.domain, vendorRoute: 'fixture-other' } }),
+    ],
+    [
+      'omitted required vendor route',
+      (r) => { const domain = { ...r.domain }; delete domain.vendorRoute; return { ...r, domain }; },
     ],
     ['consumer', (r) => ({ ...r, consumerRef: 'urn:fixture:consumer:beta' })],
     ['task', (r) => ({ ...r, taskRef: 'urn:fixture:task:other' })],
