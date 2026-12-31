@@ -108,7 +108,8 @@ export function parseCompiledContext(input: unknown): CompiledContext {
 }
 export function createCompiledContext(input: unknown): CompiledContext {
   if (!input || typeof input !== 'object' || Array.isArray(input) || 'recordId' in input) throw new Error('Provide compiled context metadata without recordId.');
-  return parseCompiledContext({ ...input, recordId: 'sha256:' + traceHash(canonicalTraceJson(input)) });
+  const value = parseCompiledContext({ ...input, recordId: 'sha256:' + traceHash(canonicalTraceJson(input)) });
+  return structuredClone(value);
 }
 
 /** Current source policy/rights decisions come from their owners, never the cached package. */

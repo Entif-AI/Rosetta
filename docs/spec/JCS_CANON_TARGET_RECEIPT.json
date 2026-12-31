@@ -1,0 +1,34 @@
+{
+  "configuration_overlay": "Exact checked-in root Vitest config imported; numeric loopback host and one threaded worker for NIC-disabled guest. Original test discovery preserved. Nx wrapper not invoked locally.",
+  "console_sha256": "e3ddd682e8b794caf162ff98ae2e02e9a95b750e6a1641edac9e1cb208063ada",
+  "declared_command": "vitest run packages/rosetta-canon/src",
+  "executed_command": "vitest run packages/rosetta-canon/src --config guarded-root.config.mts --reporter verbose",
+  "exit": 0,
+  "new_tests_passed": 29,
+  "observed_summary": [
+    "Test Files  2 passed (2)",
+    "Tests  53 passed (53)"
+  ],
+  "parent_commit": "cebee557479a2204bef1bcfb6e6267a8d2d64865",
+  "run_id": "9e956bbc5e6242e690ad2150819db388",
+  "runtime": {
+    "Node": "24.14.1",
+    "Vite": "7.3.2",
+    "Vitest": "4.1.4",
+    "guest_memory_bytes": 2147483648,
+    "lock_resolved_dependency_manifest_sha256": "48deab5456debef03a61196749f52b5348c1a17a22d158b84842ae668acc7728"
+  },
+  "source_sha256": {
+    "guarded-root.config.mts": "82e1f26b5ad026b4dbb0776fbf6f4c6111336ed43e83596e80c8c2893bd61def",
+    "package.json": "89c47db7851f89caec72da4f215ebc21cf1e294aeef3b45d2583562d846ab035",
+    "packages/rosetta-canon/project.json": "f14c6b5f263c7c96aa80e9d321a21ddfb862ba440b39b3129e45f60f78c51f84",
+    "packages/rosetta-canon/src/lib/jcs-rfc8785.spec.ts": "a2f48c1e737e4a88f2ead2ab65d3ed5624dfc34eb615c05389239984219d4774",
+    "packages/rosetta-canon/src/lib/rosetta-canon.spec.ts": "b99a80207300d81e5b8470177ea610fcc190fd0c34fc1637009ab1688acad02b",
+    "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+    "vitest.config.ts": "30aa3c9836dce397d6640b4e6d46cd39aca873a3d3fea00512a92d76fe79a09b"
+  },
+  "target": "rosetta-canon:test",
+  "test_files": 2,
+  "tests_passed": 53,
+  "version": 1
+}

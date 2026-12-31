@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "requiredFields": [
+    "Purpose Summary",
+    "Rosetta Relevance",
+    "Governing References"
+  ],
+  "optionalFields": ["Implementation Notes"],
+  "maxHeaderSearchLines": 35,
+  "maxVisitedEntries": 2000,
+  "rules": [
+    {
+      "id": "core-identity-pilot",
+      "globs": ["packages/rosetta-core/src/lib/rosetta-core.ts"],
+      "promoteOptionalFields": []
+    }
+  ],
+  "exemptions": []
+}

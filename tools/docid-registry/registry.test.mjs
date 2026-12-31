@@ -46,6 +46,19 @@ test('rejects duplicate identities, unresolved internal edges and cycles', () =>
   assert.match(validateRegistry(registry).join(';'), /cycle/i);
 });
 
+test('rejects repeated dependency occurrences in the source suite table before projection', () => {
+  const duplicate = source.replace('3001, 3002 |', '3001, 3001, 3002 |');
+  assert.notEqual(duplicate, source);
+  assert.throws(() => buildRegistry(duplicate, ledger), /duplicate dependency.*ROCK-3006/i);
+
+  const repeatedAdjacency = duplicate.replace(
+    '"ROCK-3006":["ROCK-3001","ROCK-3002"]',
+    '"ROCK-3006":["ROCK-3001","ROCK-3001","ROCK-3002"]'
+  );
+  assert.notEqual(repeatedAdjacency, duplicate);
+  assert.throws(() => buildRegistry(repeatedAdjacency, ledger), /duplicate dependency.*ROCK-3006/i);
+});
+
 test('rejects malformed metadata and absent source ledger identity', () => {
   assert.throws(() => buildRegistry(source, { documents: [] }), /ledger/i);
   assert.throws(() => buildRegistry('no suite table', ledger), /table/i);

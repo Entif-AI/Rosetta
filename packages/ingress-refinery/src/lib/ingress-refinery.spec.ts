@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { createPolicy, type TileEnvelope } from '@entif-ai/rosetta-core';
+import { createPolicy, verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import { verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
 import { InMemoryTileStore } from '@entif-ai/rosetta-store';
 
@@ -285,6 +285,40 @@ describe('ingress-refinery', () => {
     expect(result.receiptBundle.closureCids).toEqual(repeated.receiptBundle.closureCids);
   });
 
+  it('preserves the actual bootstrap receipt-derived tapestry when the caller mutates bundle lists', () => {
+    const snapshot = buildBootstrapGateSnapshot();
+    const repeated = buildBootstrapGateSnapshot();
+    const { receiptBundle, tapestry } = snapshot;
+    expect(snapshot.receiptBundleVerification.ok).toBe(true);
+    expect(tapestry).toBeDefined();
+    if (!tapestry) throw new Error('Expected the positive fixture tapestry');
+
+    const subjects = [...receiptBundle.subjectCids];
+    const evidence = [...receiptBundle.evidenceCids];
+    const policies = [...receiptBundle.policyCids];
+    const canonical = tapestry.canonical;
+    const cid = tapestry.cid;
+    expect(tapestry.payload.receiptCid).toBe(receiptBundle.receiptCid);
+    expect(tapestry.payload.tapestries).toEqual([receiptBundle.receiptCid]);
+    expect(tapestry.payload.subjectCids).toEqual(subjects);
+    expect(tapestry.payload.stablePrefix).toEqual(subjects);
+    expect(tapestry.payload.dynamicTail).toEqual([...evidence, ...policies]);
+    expect(tapestry.payload.totalTokens).toBe(subjects.length * 8 + evidence.length * 6 + policies.length * 4);
+    expect(repeated.tapestry?.canonical).toBe(canonical);
+    expect(repeated.tapestry?.cid).toBe(cid);
+
+    receiptBundle.subjectCids.splice(0, 1);
+    receiptBundle.evidenceCids.reverse();
+    receiptBundle.policyCids.length = 0;
+
+    expect(tapestry.payload.subjectCids).toEqual(subjects);
+    expect(tapestry.payload.stablePrefix).toEqual(subjects);
+    expect(tapestry.payload.dynamicTail).toEqual([...evidence, ...policies]);
+    expect(tapestry.canonical).toBe(canonical);
+    expect(tapestry.cid).toBe(cid);
+    expect(verifyTileIntegrity(tapestry).ok).toBe(true);
+  });
+
   it('denies Bootstrap Green when the builtin.echo guard denies execution', () => {
     const result = buildBootstrapGateSnapshot({
       guardRules: [
@@ -315,6 +349,56 @@ describe('ingress-refinery', () => {
     expect(result.receiptBundle.closureCids).toContain(missingPolicy.cid);
     expect(result.receiptBundleVerification.ok).toBe(false);
     expect(result.receiptBundleVerification.errors).toContain(`Missing closure member: ${missingPolicy.cid}`);
+    expect(result.steps.find((step) => step.id === 'verify-chain')?.status).toBe('block');
+  });
+
+  it.each(['rosetta.receipt', 'rosetta.tapestry'] as const)(
+    'blocks Bootstrap Green when the local store loses the required %s artifact',
+    (missingKind) => {
+      const positive = buildBootstrapGateSnapshot();
+      expect(positive.status).toBe('pass');
+      const originalPut = InMemoryTileStore.prototype.put;
+      const dropped = vi.spyOn(InMemoryTileStore.prototype, 'put').mockImplementation(function <P>(
+        this: InMemoryTileStore,
+        tile: TileEnvelope<P>,
+        rights?: string[]
+      ) {
+        if (tile.kind !== missingKind) originalPut.call(this, tile, rights);
+      });
+      try {
+        const result = buildBootstrapGateSnapshot();
+        expect(result.receipt?.cid).toBe(positive.receipt?.cid);
+        expect(result.receipt?.payload.claims[0]?.verdict).toBe('pass');
+        expect(result.steps.find((step) => step.id === 'emit-receipt')?.status).toBe('pass');
+        expect(result.steps.find((step) => step.id === 'compile-closure')?.status).toBe('pass');
+        expect(result.status).toBe('block');
+        expect(result.verdict).toBe('block');
+        expect(result.steps.find((step) => step.id === 'verify-chain')?.status).toBe('block');
+        if (missingKind === 'rosetta.receipt') {
+          expect(result.receiptBundleVerification.ok).toBe(false);
+          expect(result.receiptBundleVerification.errors).toContain(`Missing closure member: ${positive.receipt?.cid}`);
+          expect(result.closureArtifact.exists).toBe(true);
+        } else {
+          expect(result.receiptBundleVerification.ok).toBe(true);
+          expect(result.closureArtifact.exists).toBe(false);
+          expect(result.errors).toContain(`Missing closure artifact: ${positive.closureArtifact.cid}`);
+        }
+      } finally {
+        dropped.mockRestore();
+      }
+      expect(buildBootstrapGateSnapshot()).toEqual(positive);
+    }
+  );
+
+  it('fails Bootstrap Green before receipt emission when the echo cannot execute', () => {
+    const result = buildBootstrapGateSnapshot({ maxEchoBytes: 0 });
+    expect(result.status).toBe('fail');
+    expect(result.verdict).toBe('fail');
+    expect(result.receipt).toBeUndefined();
+    expect(result.receiptBundle.receiptCid).toBe('');
+    expect(result.receiptBundleVerification.ok).toBe(false);
+    expect(result.closureArtifact.exists).toBe(false);
+    expect(result.steps.find((step) => step.id === 'emit-receipt')?.status).toBe('block');
     expect(result.steps.find((step) => step.id === 'verify-chain')?.status).toBe('block');
   });
 

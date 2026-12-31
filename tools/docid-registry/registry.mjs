@@ -23,7 +23,10 @@ export function buildRegistry(source, ledger) {
     const columns = line.split('|').map((cell) => cell.trim());
     if (columns.length !== 8 || !idPattern.test(columns[1])) throw new Error('Unexpected core suite table row.');
     const [, docId, title, , dependencies, type] = columns;
-    const dependsOn = [...new Set([...dependencies.matchAll(/\b(30\d{2})\b/gu)].map((match) => `ROCK-${match[1]}`))];
+    const dependsOn = [...dependencies.matchAll(/\b(30\d{2})\b/gu)].map((match) => `ROCK-${match[1]}`);
+    if (new Set(dependsOn).size !== dependsOn.length) {
+      throw new Error(`Duplicate dependency occurrence in suite table: ${docId}.`);
+    }
     rows.push({
       docId,
       title: title.replace(/^\*|\*$/gu, ''),

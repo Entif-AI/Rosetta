@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   approvalMarker,
+  bindOpenPull,
   inspectCloseout,
   publishAdmission,
   readContract,
@@ -35,6 +36,7 @@ const contract = (issues = [accepted(), pending]) => ({
 const pull = {
   number: 1808,
   merged: true,
+  merged_at: '2026-10-10T10:00:00Z',
   merged_by: { type: 'User', login: 'Entif-AI' },
   merge_commit_sha: sha,
   head: { sha: 'a'.repeat(40) },
@@ -62,6 +64,8 @@ function mockApi() {
       [
         {
           body: approvalMarker(pull, contract()),
+          created_at: '2026-10-10T09:00:00Z',
+          updated_at: '2026-10-10T09:00:00Z',
           user: { login: 'Entif-AI', type: 'User' },
         },
       ],
@@ -197,6 +201,21 @@ test('information-only references do not authorize closure', () => {
       commitMessages: ['Fixes Entif-AI/Rosetta#1801'],
     }).errors.join(' '),
     /Commit messages must use non-closing/
+  );
+});
+
+test('a rename out of a normative path retains semantic-gate obligations', () => {
+  const files = [
+    {
+      filename: 'docs/archive/manifest.json',
+      previous_filename: 'packs/x/pack.json',
+      status: 'renamed',
+    },
+  ];
+  assert.equal(requiresSemanticGate(files), true);
+  assert.match(
+    inspectCloseout({ body: body(contract()), files }).errors.join(' '),
+    /semanticGate/
   );
 });
 
@@ -439,7 +458,16 @@ test('does not close an accepted parent while a declared child or native subissu
 
 test('admission publishes candidate-head status and fails closed on body drift', async () => {
   const statuses = [];
-  const source = { ...pull, state: 'open' };
+  const source = {
+    ...pull,
+    id: 55,
+    state: 'open',
+    changed_files: 0,
+    commits: 1,
+    head: { ...pull.head, repo: { id: 1 }, ref: 'feature' },
+    base: { ...pull.base, repo: { id: 1 }, sha: 'c'.repeat(40) },
+  };
+  const binding = bindOpenPull(source);
   const api = {
     pulls: {
       get: async () => ({ data: { ...source } }),
@@ -454,12 +482,18 @@ test('admission publishes candidate-head status and fails closed on body drift',
     paginate: async (fn) =>
       fn === api.pulls.listFiles
         ? []
-        : [{ commit: { message: 'Normal implementation' } }],
+        : [
+            {
+              sha: 'a'.repeat(40),
+              commit: { message: 'Normal implementation' },
+            },
+          ],
   };
   const good = await publishAdmission({
     owner: 'Entif-AI',
     repo: 'Rosetta',
-    pullNumber: 1808,
+    binding,
+    verifyCurrent: async () => {},
     api,
     runUrl: evidence,
   });
@@ -477,7 +511,8 @@ test('admission publishes candidate-head status and fails closed on body drift',
   const drift = await publishAdmission({
     owner: 'Entif-AI',
     repo: 'Rosetta',
-    pullNumber: 1808,
+    binding,
+    verifyCurrent: async () => {},
     api,
     runUrl: evidence,
   });

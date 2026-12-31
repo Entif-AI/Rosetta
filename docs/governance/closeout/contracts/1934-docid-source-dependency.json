@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1934-docid-source-dependency.json",
+  "issues": [
+    {
+      "number": 1934,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1934",
+      "sourceIssueBodySha256": "2b8ab1b51c8e6248ad66fd767b7e50176a6d2aacb48e4e8724bea40240d3cc81",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1934#issuecomment-8227985080",
+        "https://github.com/Entif-AI/Rosetta/commit/7024d2c69bae71c354708304dbc6833b7ce45796"
+      ],
+      "parent": 676,
+      "synopsis": "The current core-suite DocID generator rejects repeated source-table dependency occurrences before projection, including deduplicated and repeated adjacency fixtures. Actual authoritative source and generated registry bytes are preserved; no normative identity, extension, Pack or publication decision was made."
+    },
+    {
+      "number": 676,
+      "disposition": "pending_human",
+      "reason": "The broader DocID registry contract retains independent extension-range authority, companion availability and publication decisions beyond this existing source-projection defect."
+    }
+  ]
+}

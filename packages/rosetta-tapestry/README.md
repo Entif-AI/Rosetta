@@ -9,6 +9,8 @@ Compiles a receipt bundle into a tapestry tile that packages subject, evidence, 
 - produces tapestry tiles from receipt, subject, evidence, and policy CIDs
 - records stable prefix, dynamic tail, required scope, and a simple token estimate
 
+The compiler captures independent subject, stable-prefix and dynamic-tail list snapshots when constructing the existing content-addressed Tile. See [snapshot integrity and verification](../../docs/spec/TAPESTRY_SUBJECT_SNAPSHOT.md).
+
 ## Fixture Status
 
 - executable

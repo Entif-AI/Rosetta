@@ -140,6 +140,29 @@ describe("rosetta-pipeline", () => {
     expect((episteme.matrix?.payload as { subjectCid: string }).subjectCid).toBe(observation.cid);
   });
 
+  it.each([
+    { text: "A🙂B", expected: [["A", 0, 1], ["🙂", 1, 4], ["B", 5, 1]] },
+    { text: "A é B", expected: [["A", 0, 1], ["é", 2, 2], ["B", 5, 1]] },
+    { text: "🙂\u00a02026-04-24 _B!", expected: [["🙂", 0, 4], ["B", 18, 1], ["!", 19, 1]] },
+    { text: "A bank!", expected: [["A", 0, 1], ["bank", 2, 4], ["!", 6, 1]] },
+  ])("resolves form token byte ranges into exact observation substrings: $text", ({ text, expected }) => {
+    const observation = createObservation("user", text);
+    const forms = runFormLayer(new PipelineContext(observation)).forms;
+    const tokens = forms.filter((form) => form.kind === "rosetta.form.token");
+    const bytes = Buffer.from(text, "utf8");
+    const ranges = tokens.map((token) => {
+      const { surface, offset, length, observationCid } = token.payload as { surface: string; offset: number; length: number; observationCid: string };
+      expect(observationCid).toBe(observation.cid);
+      expect(token.parents).toContain(observation.cid);
+      return [surface, offset, length];
+    });
+    expect(ranges).toEqual(expected);
+    for (const token of tokens) {
+      const { surface, offset, length } = token.payload as { surface: string; offset: number; length: number };
+      expect(bytes.subarray(offset, offset + length).toString("utf8")).toBe(surface);
+    }
+  });
+
   it("rejects layers when their required prior context is missing", () => {
     const observation = createObservation("user", "Hello");
     const ctx = new PipelineContext(observation);
