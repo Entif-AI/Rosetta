@@ -40,8 +40,11 @@ authorities to their own domains.
 6. Do not merge or close on behalf of the maintainer without that operation's
    authority. A PR's explicit `closureAuthority` disposition reviewed during
    human integration is a scope-specific **proposal**, not a permission grant.
-   To automate issue closure, the actual human merger must additionally post
-   an authenticated, exact-head and exact-contract approval comment on the PR.
+   For version 1, to automate issue closure the actual human merger must
+   additionally post an authenticated, exact-head and exact-contract approval
+   comment on the PR. For an eligible version 2 immutable technical contract,
+   the independently verified, recorded human integration is the acceptance
+   event; see [immutable technical closeout](IMMUTABLE_TECHNICAL_CLOSEOUT.md).
    Bot/unknown merges are held for separate authorized reconciliation.
 
 ## PR issue disposition contract
@@ -145,7 +148,7 @@ truth.
 
 ### Explicit merger approval for accepted issue closure
 
-Before merging a PR with any `accepted` issues, the _intended merger_ must
+Before merging a PR with a version 1 contract and any `accepted` issues, the _intended merger_ must
 post an authenticated PR comment containing exactly the marker printed by:
 
 ````sh
@@ -166,8 +169,10 @@ Review the issue disposition list, relevant acceptance evidence, unresolved
 parent/Pack requirements and the exact commit before posting this comment.
 The marker alone is **not** authorization to merge. The post-merge worker
 independently checks its author against GitHub's recorded merger identity and requires the exact marker (including last edit) to predate the merge.
-Without this comment, no `accepted` issue is automatically closed. A status
-check passing does not substitute for this authorization.
+Under version 1, without this comment no `accepted` issue is automatically closed. A status
+check passing does not substitute for this authorization. The distinct eligible version 2
+mode uses its independently verified immutable manifest and recorded human integration,
+not a v1 marker; its existing source, parent and trusted admission gates still apply.
 
 - [`tools/github/contract-closeout.mjs`](../../../tools/github/contract-closeout.mjs)
   validates the finite issue-to-disposition crosswalk and implements an
