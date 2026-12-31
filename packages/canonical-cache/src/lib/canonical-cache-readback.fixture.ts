@@ -1,6 +1,9 @@
 import { createHash } from 'node:crypto';
 import type { CanonicalCorpusCache } from './canonical-cache.js';
-import type { CurrentOwnerCacheRead, ScopedCacheReadRequest } from './scoped-cache-read.js';
+import type {
+  CurrentOwnerCacheRead,
+  ScopedCacheReadRequest,
+} from './scoped-cache-read.js';
 
 export const digest = (value: string | Uint8Array) =>
   createHash('sha256').update(value).digest('hex');
@@ -50,14 +53,15 @@ export function readFor(
   const { request, current } = ownerRead(cid, scope);
   return cache.readScopedArtifact(request, current);
 }
-export function persistedReadView(cache: CanonicalCorpusCache, f: CacheParityDescriptor) {
+export function persistedReadView(
+  cache: CanonicalCorpusCache,
+  f: CacheParityDescriptor
+) {
   return {
     canonical: cache.getCanonicalArtifactCids(),
     evidence: cache.getRawEvidenceCids(f.baseCid),
     family: cache.getRevisionChain(f.familyKey),
-    content: cache.getCanonicalCidForContentFingerprint(
-      f.contentFingerprint
-    ),
+    content: cache.getCanonicalCidForContentFingerprint(f.contentFingerprint),
     correction: cache.getLifecycleEvents(f.revisedCid),
     audit: cache.getPolicyCacheAudit(),
     base: readFor(cache, f.baseCid),
@@ -69,8 +73,29 @@ export function persistedReadView(cache: CanonicalCorpusCache, f: CacheParityDes
   };
 }
 
-export interface CachePolicyFixtureMeta { sourceBundleHash: string; entitlementFingerprint: string; policyVersion: string; sourceVersion: string; }
-export function policyOutcomeView(cache: CanonicalCorpusCache, key: string, meta: CachePolicyFixtureMeta) {
-  const current = { now: '2026-12-31T01:30:00Z', policyVersion: meta.policyVersion, sourceBundleHash: meta.sourceBundleHash, entitlementFingerprint: meta.entitlementFingerprint };
-  return [current,{...current,entitlementFingerprint:'other'},{...current,policyVersion:'other'},{...current,sourceBundleHash:'other'},{...current,now:'2026-12-31T03:00:00Z'},{...current,supersededSourceVersions:[meta.sourceVersion]}].map(context=>cache.evaluatePolicyCacheEntry(key,context));
+export interface CachePolicyFixtureMeta {
+  sourceBundleHash: string;
+  entitlementFingerprint: string;
+  policyVersion: string;
+  sourceVersion: string;
+}
+export function policyOutcomeView(
+  cache: CanonicalCorpusCache,
+  key: string,
+  meta: CachePolicyFixtureMeta
+) {
+  const current = {
+    now: '2026-12-31T01:30:00Z',
+    policyVersion: meta.policyVersion,
+    sourceBundleHash: meta.sourceBundleHash,
+    entitlementFingerprint: meta.entitlementFingerprint,
+  };
+  return [
+    current,
+    { ...current, entitlementFingerprint: 'other' },
+    { ...current, policyVersion: 'other' },
+    { ...current, sourceBundleHash: 'other' },
+    { ...current, now: '2026-12-31T03:00:00Z' },
+    { ...current, supersededSourceVersions: [meta.sourceVersion] },
+  ].map((context) => cache.evaluatePolicyCacheEntry(key, context));
 }

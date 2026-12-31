@@ -3,10 +3,23 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { CanonicalCorpusCache, JsonFileCanonicalCacheBackend } from './canonical-cache.js';
+import {
+  CanonicalCorpusCache,
+  JsonFileCanonicalCacheBackend,
+} from './canonical-cache.js';
 import { SqliteCanonicalCacheBackend } from './sqlite-canonical-cache-backend.js';
-import { betaScope, digest, ownerRead, readFor } from './canonical-cache-readback.fixture.js';
-import { fixture, populate, readView, captureBackend } from './canonical-cache-source.fixture.js';
+import {
+  betaScope,
+  digest,
+  ownerRead,
+  readFor,
+} from './canonical-cache-readback.fixture.js';
+import {
+  fixture,
+  populate,
+  readView,
+  captureBackend,
+} from './canonical-cache-source.fixture.js';
 
 const builtin = createRequire(import.meta.url);
 interface FixtureSqlConnection {

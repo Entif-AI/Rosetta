@@ -1,10 +1,28 @@
 import { createHash } from 'node:crypto';
-import { acquireGitHubTextThroughRefinery, refineTextArtifact, type CanonicalArtifact } from '@entif-ai/ingress-refinery';
+import {
+  acquireGitHubTextThroughRefinery,
+  refineTextArtifact,
+  type CanonicalArtifact,
+} from '@entif-ai/ingress-refinery';
 import type { TileEnvelope } from '@entif-ai/rosetta-core';
 import { buildCompoundCacheKey } from '@entif-ai/rosetta-schemas';
-import { createCorrectionEventTile, createSourceManifestationTile, createSourceRecordTile, type SourceRecord } from '@entif-ai/source-substrate';
-import type { CanonicalCorpusCache, CanonicalCacheBackend, PersistedCanonicalCacheState } from './canonical-cache.js';
-import { alphaScope, digest, persistedReadView, type CacheParityDescriptor } from './canonical-cache-readback.fixture.js';
+import {
+  createCorrectionEventTile,
+  createSourceManifestationTile,
+  createSourceRecordTile,
+  type SourceRecord,
+} from '@entif-ai/source-substrate';
+import type {
+  CanonicalCorpusCache,
+  CanonicalCacheBackend,
+  PersistedCanonicalCacheState,
+} from './canonical-cache.js';
+import {
+  alphaScope,
+  digest,
+  persistedReadView,
+  type CacheParityDescriptor,
+} from './canonical-cache-readback.fixture.js';
 
 interface ExistingTextCoreSource {
   record: TileEnvelope<SourceRecord>;
@@ -13,14 +31,16 @@ interface ExistingTextCoreSource {
 }
 export function fixture(existing?: ExistingTextCoreSource) {
   const raw = existing?.rawText ?? 'Alpha β. Source text.';
-  const record = existing?.record ?? createSourceRecordTile({
-    sourceSystemId: 'fixture.local',
-    recordLocalId: 'cache-parity',
-    stableLocators: ['local://cache-parity'],
-    recordType: 'text',
-    publicationStatus: 'fixture',
-    metadataBlob: { title: 'Cache parity fixture' },
-  });
+  const record =
+    existing?.record ??
+    createSourceRecordTile({
+      sourceSystemId: 'fixture.local',
+      recordLocalId: 'cache-parity',
+      stableLocators: ['local://cache-parity'],
+      recordType: 'text',
+      publicationStatus: 'fixture',
+      metadataBlob: { title: 'Cache parity fixture' },
+    });
   const refine = (id: string, source: string) =>
     refineTextArtifact(
       record,
@@ -121,7 +141,14 @@ export function populate(cache: CanonicalCorpusCache, f: Fixture) {
   return { proposals, key, meta };
 }
 export function describeFixture(f: Fixture): CacheParityDescriptor {
-  return { baseCid: f.base.cid, formattedCid: f.formatted.cid, revisedCid: f.revised.cid, listingCid: f.listing.canonicalArtifact.cid, familyKey: f.base.payload.dedupe.recordFamilyKey, contentFingerprint: f.base.payload.contentFingerprint };
+  return {
+    baseCid: f.base.cid,
+    formattedCid: f.formatted.cid,
+    revisedCid: f.revised.cid,
+    listingCid: f.listing.canonicalArtifact.cid,
+    familyKey: f.base.payload.dedupe.recordFamilyKey,
+    contentFingerprint: f.base.payload.contentFingerprint,
+  };
 }
 export function readView(cache: CanonicalCorpusCache, f: Fixture) {
   return persistedReadView(cache, describeFixture(f));
@@ -141,4 +168,3 @@ export function captureBackend(): CanonicalCacheBackend & {
     },
   };
 }
-
