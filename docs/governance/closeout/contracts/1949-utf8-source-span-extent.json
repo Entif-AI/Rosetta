@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1949-utf8-source-span-extent.json",
+  "issues": [
+    {
+      "number": 1949,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1949",
+      "sourceIssueBodySha256": "ac3bb8d3f3992477abad9c6bd10f4917828b316e90659d5f89d41793bb6b24a3",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1949#issuecomment-8246425138",
+        "https://github.com/Entif-AI/Rosetta/commit/71341379a7e87569fc8117840f063b397bee041c"
+      ],
+      "parent": 1068,
+      "synopsis": "The existing pure whole-document UTF-8 text producer now measures the same raw bytes its digest commits, shared by Observation, both derived source-span references and transform receipt. Exact guarded 83-test proof and independent ASCII/full source/receipt identity comparison preserve upstream artifacts and correct deterministic non-ASCII downstream identities; no new global unit or source contract."
+    },
+    {
+      "number": 1068,
+      "disposition": "pending_human",
+      "reason": "Broader source capture, encoding, chunk/span and consumer source-owner acceptance remain with the existing canonical parent; this child repairs one demonstrably incorrect existing supplied-text producer."
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Turns source-aware inputs into canonical artifacts plus linked provenance receip
 ## Working Today
 
 - creates parse-only ingress jobs
-- normalizes supplied text
+- normalizes supplied text; the [whole-document UTF-8 span contract](../../docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) binds existing observation, derived-artifact and transform-receipt spans to the supplied raw text bytes
 - generates fetch, normalization, and evaluation receipts
 - builds canonical artifacts with PID, rights, and dedupe metadata
 - threads bounded listing-snapshot package lineage through episodes, receipts, and canonical-artifact provenance

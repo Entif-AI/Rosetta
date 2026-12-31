@@ -237,7 +237,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/source-registry`
   Bootstrap registry/profile fixtures for Tier 0 and Tier 1 sources.
 - `packages/ingress-refinery`
-  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts.
+  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts. See [whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) for the exact supplied-text byte extent shared across observation, derived artifacts and transform-receipt evidence (#1949).
 - `packages/canonical-cache`
   In-memory clustering and lifecycle event retention. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) for the existing four-layer and JSON-replay conformance checks.
 - `packages/projection-adapters`
