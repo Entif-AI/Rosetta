@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { sha256Hex } from '@entif-ai/rosetta-cid';
 import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
 import { refineTextArtifact } from '@entif-ai/ingress-refinery';
 import {
@@ -35,7 +35,7 @@ function artifacts() {
       manifestationId: 'cache-proposal',
       manifestationKind: 'local-snapshot',
       mediaType: 'text/plain',
-      byteHashes: { sha256: sha256Hex(raw) },
+      byteHashes: { sha256: createHash('sha256').update(raw, 'utf8').digest('hex') },
       accessRequirements: ['public'],
       structureProfile: 'plain-text',
     },
