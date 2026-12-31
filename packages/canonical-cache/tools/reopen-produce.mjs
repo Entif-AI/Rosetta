@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { loadCache, loadProducerFixtures, loadReadback, loadTextCoreFixture } from './reopen-fixtures.mjs';
+import { loadCache, loadReadback, root, source } from './reopen-fixtures.mjs';
 
 const directory = process.argv[2];
 assert.ok(process.argv.length === 3 && path.isAbsolute(directory));
 assert.deepEqual(readdirSync(directory), []);
 const { CanonicalCorpusCache, JsonFileCanonicalCacheBackend, SqliteCanonicalCacheBackend } = await loadCache();
-const { fixture, populate, captureBackend, describeFixture, readView } = await loadProducerFixtures();
+const { fixture, populate, captureBackend, describeFixture, readView } = await source.import(path.join(root,'packages/canonical-cache/src/lib/canonical-cache-source.fixture.ts'));
 const { digest, policyOutcomeView } = await loadReadback();
-const { composeFixture, rawText } = await loadTextCoreFixture();
+const { composeFixture, rawText } = await source.import(path.join(root,'packages/ingress-refinery/src/lib/text-core-first-composed.fixture.ts'));
 const original = composeFixture();
 const canonical = original.refined.canonicalArtifact;
 assert.equal(new TextEncoder().encode(rawText).length, 22);
