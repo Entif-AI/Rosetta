@@ -9,7 +9,7 @@ catalog presence alone grants neither core status nor runtime authority.
 
 ## Purpose
 
-Provides lightweight payload validation and conformance bundle emission for current tile kinds. The [derived-artifact source span offset validator](../../docs/spec/DERIVED_ARTIFACT_SPAN_OFFSET_VALIDATION.md) rejects malformed numeric offsets before reporting structural conformance.
+Provides lightweight payload validation and conformance bundle emission for current tile kinds.
 
 ## Semantic authority
 
@@ -172,7 +172,6 @@ The completed #1179 ambiguity register is generated at
 Source receipt/matrix/package nouns are qualified domain records or compositions,
 not automatically structurally substitutable for Core artifacts. See the register
 for bounded remediation decisions and the Genesis audit for exposure constraints.
-
 # Agent-native authority
 
 The public [Authority Envelope Profile](docs/authority-envelope-v1.md) is a bounded projection using Core `TileEnvelope`; structural validity and integrity never grant authority. Guard consumes current authority state at execution boundaries.
