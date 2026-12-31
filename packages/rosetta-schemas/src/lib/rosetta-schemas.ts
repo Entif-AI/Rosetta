@@ -1287,6 +1287,10 @@ function validateCanonicalArtifactPayload(payload: object, errors: string[]): vo
   }
 }
 
+function isSourceSpanOffset(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
 function validateSourceSpanRefs(kind: string, sourceSpans: unknown, errors: string[]): void {
   if (!Array.isArray(sourceSpans) || sourceSpans.length === 0) {
     errors.push(`${kind} sourceSpans must include at least one span.`);
@@ -1303,6 +1307,16 @@ function validateSourceSpanRefs(kind: string, sourceSpans: unknown, errors: stri
       if (!(field in span)) {
         errors.push(`${kind} sourceSpans ${index} missing required field: ${field}`);
       }
+    }
+
+    for (const field of ['startOffset', 'endOffset']) {
+      if (field in span && !isSourceSpanOffset(span[field])) {
+        errors.push(`${kind} sourceSpans ${index} ${field} must be a nonnegative safe integer.`);
+      }
+    }
+
+    if (isSourceSpanOffset(span.startOffset) && isSourceSpanOffset(span.endOffset) && span.endOffset < span.startOffset) {
+      errors.push(`${kind} sourceSpans ${index} endOffset must be greater than or equal to startOffset.`);
     }
   });
 }

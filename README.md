@@ -221,7 +221,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-core`
   Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934. See also [candidate nonReplayable Conjecture justification](docs/spec/NONREPLAYABLE_CONJECTURE_CONTRACT.md) and scoped audit-fallback witness for #563.
 - `packages/rosetta-schemas` (see [candidate activation evaluation Profile and public fixtures](packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md) for #1500); see [compiled-context metadata snapshot custody](docs/spec/COMPILED_CONTEXT_METADATA_SNAPSHOT.md) for #1938.
-  Lightweight payload validation and conformance bundle emission. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
+  Lightweight payload validation and conformance bundle emission. See [derived-artifact source span offset validation](docs/spec/DERIVED_ARTIFACT_SPAN_OFFSET_VALIDATION.md) for the existing derived artifact malformed-offset refusal. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`
   Receipt creation, signing, bundle construction, and verification.
 - `packages/rosetta-guard`

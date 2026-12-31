@@ -9,7 +9,7 @@ catalog presence alone grants neither core status nor runtime authority.
 
 ## Purpose
 
-Provides lightweight payload validation and conformance bundle emission for current tile kinds.
+Provides lightweight payload validation and conformance bundle emission for current tile kinds. The [derived-artifact source span offset validator](../../docs/spec/DERIVED_ARTIFACT_SPAN_OFFSET_VALIDATION.md) rejects malformed numeric offsets before reporting structural conformance.
 
 ## Semantic authority
 
