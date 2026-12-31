@@ -19,6 +19,9 @@
       "path": "../rosetta-core/tsconfig.lib.json"
     },
     {
+      "path": "../rosetta-schemas/tsconfig.lib.json"
+    },
+    {
       "path": "../ingress-refinery/tsconfig.lib.json"
     }
   ]

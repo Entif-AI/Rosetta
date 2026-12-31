@@ -18,6 +18,7 @@
   "dependencies": {
     "@entif-ai/ingress-refinery": "workspace:*",
     "@entif-ai/rosetta-core": "workspace:*",
+    "@entif-ai/rosetta-schemas": "workspace:*",
     "@entif-ai/source-substrate": "workspace:*",
     "tslib": "^2.3.0"
   }
