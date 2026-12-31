@@ -18,6 +18,7 @@ import {
 } from './canonical-cache.js';
 
 const raw = 'One canonical source fixture.';
+const rawHash = createHash('sha256').update(raw, 'utf8').digest('hex');
 const absentCid = 'cidv1-sha256-' + '0'.repeat(64);
 
 function artifacts() {
@@ -35,7 +36,7 @@ function artifacts() {
       manifestationId: 'cache-proposal',
       manifestationKind: 'local-snapshot',
       mediaType: 'text/plain',
-      byteHashes: { sha256: createHash('sha256').update(raw, 'utf8').digest('hex') },
+      byteHashes: { sha256: rawHash },
       accessRequirements: ['public'],
       structureProfile: 'plain-text',
     },
