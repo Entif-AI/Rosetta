@@ -2,12 +2,12 @@
 
 The [existing API inspection contract](../../apps/rosetta-api/README.md) accepts one deterministic `scenario` for `GET /inspect/bootstrap-gate`. The [CLI parser](../../apps/rosetta-cli/src/lib/rosetta-cli.ts) already rejects repeated `--scenario` values. Both consume the [same owner fixture report helper](../../packages/ingress-refinery/src/lib/bootstrap-gate-inspection.ts); this repair makes the HTTP query selection honor that existing singular contract. [#1200](https://github.com/Entif-AI/Rosetta/issues/1200) owns the broader API/CLI inspection surface and remains independently pending source-owner acceptance.
 
-| Parsed query input | HTTP response |
-| --- | --- |
-| No `scenario` | 200; the existing `pass` fixture report |
-| One `scenario=pass`, `block`, `deny`, or `fail` | 200; the exact existing selected fixture report |
-| One explicitly empty or unknown value | Existing 400 error and accepted scenario list |
-| More than one `scenario` occurrence | 400, error `inspect accepts only one scenario value.`, existing accepted scenario list, no fixture report |
+| Parsed query input                              | HTTP response                                                                                             |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| No `scenario`                                   | 200; the existing `pass` fixture report                                                                   |
+| One `scenario=pass`, `block`, `deny`, or `fail` | 200; the exact existing selected fixture report                                                           |
+| One explicitly empty or unknown value           | Existing 400 error and accepted scenario list                                                             |
+| More than one `scenario` occurrence             | 400, error `inspect accepts only one scenario value.`, existing accepted scenario list, no fixture report |
 
 Occurrence count uses the URL parser's decoded parameter names, so identical values, contradictory values, valid/invalid in either order, and `scenario=pass&%73cenario=fail` are all repeated selections. Refuse the request before choosing or constructing a report. Parameter order does not resolve conflicting selection. This is request-level validation of a read-only synthetic fixture, not a new gate or receipt verdict. Other paths, unrelated query parameters, `/demo` and `/schemas` keep their existing behavior. The [Core Spine](../RFCs/Rosetta%20v3.0.0%20Core%20Spine%20Specification.md) validation/provenance/Receipt semantics, [bootstrap receipt law](BOOTSTRAP_RECEIPT_LAW.md), and [RRP Pack](../../packs/rrp/pack.json) remain unchanged. No live execution or operational authority is added.
 
