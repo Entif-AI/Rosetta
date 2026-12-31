@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-31",
+  "issue": 1943,
+  "signedBaseline": "ff3a1fa136636353f5016690c4847bc8811808f2",
+  "signedBaselineTree": "db734e534247fd734f8316258de524ed7cce1497",
+  "baselineReportSha256": "5df79f5a6ad98ecae9007f6ef49a1d79df1facaa69cd0c84f0846e9e97679240",
+  "baselineTestSha256": "a5ba51f2542b3148044383f7a444859f1a08e3bfe594d3807f8cdc8efdfc3f2c",
+  "lockfileSha256": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07",
+  "baselineSourceArchiveSha256": "cbcb708527b5fbaa5716c91d65e8f43cd1defc923128eb05c7b0fdb4ccbe682c",
+  "trackedFiles": 1462,
+  "toolchain": {
+    "node": "24.14.1",
+    "pnpm": "10.34.10",
+    "vitest": "4.1.4",
+    "jiti": "2.4.2",
+    "guest": "Linux arm64, no NIC, readonly host input, one vCPU, 3 GiB, 120 second supervisory deadline"
+  },
+  "hostedObservations": [
+    {
+      "url": "https://github.com/Entif-AI/Rosetta/actions/runs/52877384823/attempts/1",
+      "testMs": 5451,
+      "limitMs": 5000,
+      "outcome": "timeout",
+      "otherTestsPassed": 4
+    },
+    {
+      "url": "https://github.com/Entif-AI/Rosetta/actions/runs/52877384823/attempts/2",
+      "testMs": 5446,
+      "limitMs": 5000,
+      "outcome": "timeout",
+      "otherTestsPassed": 4
+    }
+  ],
+  "guardedBaselineMeasurement": {
+    "runId": "5773e84b5f41402e85a4f7db3a69bef1",
+    "consoleSha256": "da9a3add21d8d4e42d2194ccb5c50b0c463e566ac44ba1f037cd29647313fac8",
+    "guestExit": 0,
+    "elapsedSeconds": 20.271,
+    "method": "Serial subprocesses use separate initially empty TMPDIR Jiti caches; two exact uninstrumented owner imports plus a scratch-only copy with row timers, two reports each and three actual negatives. Three representative concurrent test groups: entire unchanged baseline report tests, catalog tests, load-schemas/genesis/descent tests; distinct tmpdirs, one worker per process; no timeout override. No local Nx graph hydration or claim of identical hosted scheduler. Timers capture source loading plus report work, not pure compilation.",
+    "processes": {
+      "exact-a": {
+        "exit": 0,
+        "wallMs": 2155
+      },
+      "instrumented": {
+        "exit": 0,
+        "wallMs": 2024
+      },
+      "exact-b": {
+        "exit": 0,
+        "wallMs": 2143
+      },
+      "concurrent-governance": {
+        "exit": 0,
+        "wallMs": 6733
+      },
+      "concurrent-report": {
+        "exit": 1,
+        "wallMs": 7739
+      },
+      "concurrent-catalog": {
+        "exit": 0,
+        "wallMs": 11050
+      }
+    },
+    "probes": [
+      {
+        "mode": "exact",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 109.572167,
+        "coldReportMs": 1957.3276259999998,
+        "warmReportMs": 42.85350000000017,
+        "totalPairMs": 2000.181126,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      },
+      {
+        "mode": "instrumented",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 101.529125,
+        "coldReportMs": 1835.6793750000002,
+        "warmReportMs": 44.60679200000004,
+        "totalPairMs": 1880.2861670000002,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      },
+      {
+        "mode": "exact",
+        "node": "v24.14.1",
+        "arch": "arm64",
+        "importMs": 97.63250000000001,
+        "coldReportMs": 1957.990084,
+        "warmReportMs": 45.27354199999991,
+        "totalPairMs": 2003.263626,
+        "firstHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "secondHash": "20db5a3ae24ba7e07810a1dfce883ecc6ddc071f92f4d80365e59a5ad6e72563",
+        "negative": {
+          "missing-policy": {
+            "hash": "ad3dfa38fd337faf656c66c2e709780a6d0f75e519b39da00b46cfc256f6a196",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "block",
+              "verdict": "block",
+              "receipt": "cidv1-sha256-677c65851b1833d2fefb5cbd7ab88c3befad5174901d9d63fac7c396200c46d6",
+              "closure": true
+            }
+          },
+          "deny": {
+            "hash": "d22816e953d1d29cdbceded74eaf7506e97f5cfbe89e63ab6e3b53bff8f750ec",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "blocked"
+            ],
+            "guard": {
+              "process": "deny",
+              "verdict": "deny",
+              "receipt": null,
+              "closure": false
+            }
+          },
+          "fail": {
+            "hash": "7e0ad976ed01c77336bad166d3893d23c45d632882e0f722271032c9b3ff30e3",
+            "rows": [
+              "pass",
+              "pass",
+              "pass",
+              "fail"
+            ],
+            "guard": {
+              "process": "fail",
+              "verdict": "fail",
+              "receipt": null,
+              "closure": false
+            }
+          }
+        },
+        "cacheInitiallyAbsent": true,
+        "cacheAfter": 61
+      }
+    ],
+    "instrumentedRows": [
+      {
+        "id": "workspace-root",
+        "ms": 43.764084
+      },
+      {
+        "id": "pack-root-integrity",
+        "ms": 88.15075000000002
+      },
+      {
+        "id": "schema-conformance",
+        "ms": 1693.216084
+      },
+      {
+        "id": "guarded-bootstrap-proof",
+        "ms": 9.813583000000108
+      },
+      {
+        "id": "workspace-root",
+        "ms": 0.11745900000005349
+      },
+      {
+        "id": "pack-root-integrity",
+        "ms": 41.578209000000015
+      },
+      {
+        "id": "schema-conformance",
+        "ms": 1.8162499999998545
+      },
+      {
+        "id": "guarded-bootstrap-proof",
+        "ms": 0.3742500000000746
+      },
+      {
+        "id": "workspace-root",
+        "ms": 0.09216600000013386
+      },
+      {
+        "id": "pack-root-integrity",
+        "ms": 4.537000000000035
+      },
+      {
+        "id": "schema-conformance",
+        "ms": 0.690958000000137
+      },
+      {
+        "id": "guarded-bootstrap-proof",
+        "ms": 0.4461669999998321
+      },
+      {
+        "id": "workspace-root",
+        "ms": 0.09258300000010422
+      },
+      {
+        "id": "pack-root-integrity",
+        "ms": 4.4347499999998945
+      },
+      {
+        "id": "schema-conformance",
+        "ms": 0.45233299999995324
+      },
+      {
+        "id": "guarded-bootstrap-proof",
+        "ms": 0.1306250000000091
+      },
+      {
+        "id": "workspace-root",
+        "ms": 0.07004099999994651
+      },
+      {
+        "id": "pack-root-integrity",
+        "ms": 4.255249999999933
+      },
+      {
+        "id": "schema-conformance",
+        "ms": 0.725458000000117
+      },
+      {
+        "id": "guarded-bootstrap-proof",
+        "ms": 0.11695799999984047
+      }
+    ],
+    "concurrentReportTestMs": 6347,
+    "concurrentReportResult": "one 5000ms timeout, other four tests pass; catalog 5/5 and governance 14/14 pass"
+  },
+  "interpretation": "Initial schema-conformance row includes cold Jiti import of ingress/source owner graph and its first real work; in instrumented run 1693.216ms vs 1.816ms warm, roughly 92% of first report wall time. Cold exact report ~1957ms each, warm next report ~43-45ms. Concurrent baseline existing test fails at 6347ms despite exact report/negative output digests. Startup/contention rather than evidence of semantic assertion failure. No report caching or source semantics changed.",
+  "correction": "Only first cold replay test gets explicit 15000ms budget, matching existing repository cold catalog test precedent; 2.36x worst measured 6347ms and 2.75x hosted observations; finite test-local, no global or negative timeout change. Both complete report calls and every assertion retained. Verify actual candidate cold and concurrent tests plus hosted admission.",
+  "candidateTestSha256": "b78a4a06245de0dfa48b74299e850652d6d868a464cb4030d9d76402bf3e728e"
+}
