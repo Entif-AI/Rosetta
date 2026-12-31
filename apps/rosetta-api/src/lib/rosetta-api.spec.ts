@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { buildBootstrapGateInspectionReport } from '@entif-ai/ingress-refinery';
 
 import { routeRosettaApi } from './rosetta-api.js';
 
@@ -48,6 +49,7 @@ describe('rosetta-api', () => {
       );
 
       expect(result.statusCode).toBe(200);
+      expect(result.body).toEqual(buildBootstrapGateInspectionReport(scenario));
       expect(result.body).toMatchObject({
         bootstrapGate: {
           status: scenario,
@@ -63,6 +65,7 @@ describe('rosetta-api', () => {
     const result = routeRosettaApi('/inspect/bootstrap-gate');
 
     expect(result.statusCode).toBe(200);
+    expect(result.body).toEqual(buildBootstrapGateInspectionReport('pass'));
     expect(result.body).toMatchObject({
       bootstrapGate: {
         closureArtifact: { exists: true },
@@ -87,6 +90,34 @@ describe('rosetta-api', () => {
     expect(result.body).toMatchObject({
       acceptedScenarios: ['pass', 'block', 'deny', 'fail'],
       error: 'unsupported bootstrap gate scenario: unknown',
+    });
+  });
+
+  it.each([
+    'scenario=pass&scenario=deny',
+    'scenario=block&scenario=block',
+    'scenario=pass&scenario=unknown',
+    'scenario=unknown&scenario=pass',
+    'scenario=pass&%73cenario=fail',
+  ])('rejects repeated scenario values without selecting a report: %s', (query) => {
+    const result = routeRosettaApi(`/inspect/bootstrap-gate?${query}`);
+
+    expect(result).toEqual({
+      statusCode: 400,
+      body: {
+        acceptedScenarios: ['pass', 'block', 'deny', 'fail'],
+        error: 'inspect accepts only one scenario value.',
+      },
+    });
+  });
+
+  it('rejects an explicitly empty single scenario instead of selecting the default', () => {
+    expect(routeRosettaApi('/inspect/bootstrap-gate?scenario=')).toEqual({
+      statusCode: 400,
+      body: {
+        acceptedScenarios: ['pass', 'block', 'deny', 'fail'],
+        error: 'unsupported bootstrap gate scenario: ',
+      },
     });
   });
 
