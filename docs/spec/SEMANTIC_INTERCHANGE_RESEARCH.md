@@ -120,7 +120,6 @@ Since the historical baseline, the native [trace normalization Profile](../../pa
 
 **Research disposition remains PARTIAL.** The current result confirms compatibility of the original synthetic source recovery and trace transport evidence with the revised implementation. It supports review of this research deliverable without assuming #1776/#1777 package and contract admission, #1778 candidate-result proposal ([draft #1913](https://github.com/Entif-AI/Rosetta/pull/1913)), #1221 projection provenance ([draft #1905](https://github.com/Entif-AI/Rosetta/pull/1905)) or a governed mapping-semantic Profile. Independent implementation conformance and cross-project synthesis remain separate. No new semantic law or production dependency is proposed by this requalification.
 
-
 ## 2026-12-31 owner-integrated baseline replay
 
 The owner integrated the existing cold bootstrap CI correction #1943 via
