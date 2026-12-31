@@ -39,13 +39,13 @@ API:
 
 ## Actual result on signed owner baseline 115a26db
 
-| Case | Result |
-| --- | --- |
-| Permitted explicit scope | 19 requested/returned references (Tapestry plus 18 direct promotion-receipt members), including exact source, manifestation, derived extract and promotion receipts. Deterministic replay. |
-| Missing promotion policy | Existing hard block; typed refusal receipt verdict `deny`; no promoted-state output. |
-| Denied consumer scope | Direct receipt membership is present; actual store read refuses, returns no result array. |
-| Present inaccessible source member | Tapestry root is readable, direct receipt membership verifies; actual member read refuses, returns no result array. |
-| Missing canonical member | Direct receipt membership fails on exact CID; actual read refuses, returns no result array. |
+| Case                               | Result                                                                                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Permitted explicit scope           | 19 requested/returned references (Tapestry plus 18 direct promotion-receipt members), including exact source, manifestation, derived extract and promotion receipts. Deterministic replay. |
+| Missing promotion policy           | Existing hard block; typed refusal receipt verdict `deny`; no promoted-state output.                                                                                                       |
+| Denied consumer scope              | Direct receipt membership is present; actual store read refuses, returns no result array.                                                                                                  |
+| Present inaccessible source member | Tapestry root is readable, direct receipt membership verifies; actual member read refuses, returns no result array.                                                                        |
+| Missing canonical member           | Direct receipt membership fails on exact CID; actual read refuses, returns no result array.                                                                                                |
 
 The raw fixture byte SHA-256 is
 `c7bf1495cdd56e4a1086d030c363d7de6d571e9601e7f732374505833b0d562e`.
