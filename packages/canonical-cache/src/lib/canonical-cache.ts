@@ -137,7 +137,8 @@ export class CanonicalCorpusCache {
     const next = [...(index.get(key) ?? [])];
     if (!next.includes(artifactCid)) {
       next.push(artifactCid);
-      index.set(key, next);
+      // The returned proposal list is caller-owned; keep a separate index snapshot.
+      index.set(key, [...next]);
     }
     return next;
   }

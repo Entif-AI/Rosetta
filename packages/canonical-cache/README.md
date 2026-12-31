@@ -13,6 +13,7 @@ Provides the first canonical corpus cache behavior for clustering and lifecycle 
 - persists and reloads bootstrap cache state through a narrow backend interface
 - ships a deterministic JSON-file backend for local/dev durability and fixture replay
 - marks only byte and manifestation matches as merge-eligible
+- returns [detached four-layer dedupe proposal membership lists](../../docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md), so editing the returned proposal cannot rewrite index membership or the subsequent JSON-file replay
 - retains correction events without deleting prior state
 
 ## Fixture Status
