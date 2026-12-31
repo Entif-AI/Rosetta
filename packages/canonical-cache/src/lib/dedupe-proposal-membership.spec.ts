@@ -87,7 +87,10 @@ describe('dedupe proposal membership custody', () => {
     expectMembers(cache.ingest(second), [first.cid, second.cid]);
     expectMembers(cache.ingest(second), [first.cid, second.cid]);
     expect(cache.getCanonicalArtifactCids()).toEqual([first.cid]);
-    expect(cache.getRawEvidenceCids(first.cid)).toEqual([first.cid, second.cid]);
+    expect(cache.getRawEvidenceCids(first.cid)).toEqual([
+      first.cid,
+      second.cid,
+    ]);
   });
 
   it('does not let edits to returned proposal lists rewrite in-memory indexes', () => {
@@ -102,7 +105,10 @@ describe('dedupe proposal membership custody', () => {
     corruptCallerOnly(secondProposals);
 
     expectMembers(cache.ingest(second), [first.cid, second.cid]);
-    expect(cache.getRawEvidenceCids(first.cid)).toEqual([first.cid, second.cid]);
+    expect(cache.getRawEvidenceCids(first.cid)).toEqual([
+      first.cid,
+      second.cid,
+    ]);
   });
 
   it('does not turn a singleton into a merge-eligible match through caller edits', () => {
@@ -120,7 +126,9 @@ describe('dedupe proposal membership custody', () => {
     const [first, second] = artifacts();
     const tmp = mkdtempSync(join(tmpdir(), 'rosetta-cache-membership-'));
     try {
-      const backend = new JsonFileCanonicalCacheBackend(join(tmp, 'cache.json'));
+      const backend = new JsonFileCanonicalCacheBackend(
+        join(tmp, 'cache.json')
+      );
       const cache = CanonicalCorpusCache.load({ backend });
       const proposals = cache.ingest(first);
       expectMembers(proposals, [first.cid]);
@@ -129,7 +137,9 @@ describe('dedupe proposal membership custody', () => {
       cache.save();
       const stored = backend.load();
       const dedupe = first.payload.dedupe;
-      expect(stored?.byteIndex).toEqual([[dedupe.byteIdentityKey, [first.cid]]]);
+      expect(stored?.byteIndex).toEqual([
+        [dedupe.byteIdentityKey, [first.cid]],
+      ]);
       expect(stored?.manifestationIndex).toEqual([
         [dedupe.manifestationKey, [first.cid]],
       ]);
