@@ -264,9 +264,17 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       },
     ]);
     const expectedSubjects = [extract.cid, promotion.nextStateTile.cid];
-    const expectedEvidence = [fixture.prior, ...fixture.promotionInput.evidenceRefs];
-    const expectedPolicies = fixture.promotionInput.policies.map((tile) => tile.cid);
-    expect(promotion.nextStateTile.parents).toEqual([extract.cid, fixture.prior.cid]);
+    const expectedEvidence = [
+      fixture.prior,
+      ...fixture.promotionInput.evidenceRefs,
+    ];
+    const expectedPolicies = fixture.promotionInput.policies.map(
+      (tile) => tile.cid
+    );
+    expect(promotion.nextStateTile.parents).toEqual([
+      extract.cid,
+      fixture.prior.cid,
+    ]);
     expect(promotion.receipt.payload.subjects).toEqual([
       { cid: extract.cid, role: 'rrp:promotion.subject' },
       { cid: promotion.nextStateTile.cid, role: 'rrp:promotion.next_state' },
@@ -275,30 +283,55 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
       {
         claimType: 'rrp:promotion.transition.promote',
         evidence: expectedEvidence.map((tile) => ({ cid: tile.cid })),
-        statement: "Promotion transition 'promote' applied from 'active' to 'promoted'.",
+        statement:
+          "Promotion transition 'promote' applied from 'active' to 'promoted'.",
         verdict: 'pass',
       },
     ]);
     expect(promotion.receipt.payload.policyRefs).toEqual(expectedPolicies);
-    const expectedEvidenceCids = [...new Set(expectedEvidence.map((tile) => tile.cid))];
+    const expectedEvidenceCids = [
+      ...new Set(expectedEvidence.map((tile) => tile.cid)),
+    ];
     expect(bundle.receiptCid).toBe(promotion.receipt.cid);
     expect(bundle.subjectCids).toEqual(expectedSubjects);
     expect(bundle.evidenceCids).toEqual(expectedEvidenceCids);
     expect(bundle.policyCids).toEqual(expectedPolicies);
-    expect(bundle.closureCids).toEqual([...new Set([
-      promotion.receipt.cid,
-      ...expectedSubjects,
-      ...expectedEvidenceCids,
-      ...expectedPolicies,
-    ])]);
+    expect(bundle.closureCids).toEqual([
+      ...new Set([
+        promotion.receipt.cid,
+        ...expectedSubjects,
+        ...expectedEvidenceCids,
+        ...expectedPolicies,
+      ]),
+    ]);
     for (const { receipt, inputs } of [
-      { receipt: fixture.lifecycleReceipt, inputs: [fixture.run, fixture.step, extract, fixture.check, fixture.policy] },
-      { receipt: promotion.receipt, inputs: [extract, promotion.nextStateTile, ...expectedEvidence, ...fixture.promotionInput.policies] },
+      {
+        receipt: fixture.lifecycleReceipt,
+        inputs: [
+          fixture.run,
+          fixture.step,
+          extract,
+          fixture.check,
+          fixture.policy,
+        ],
+      },
+      {
+        receipt: promotion.receipt,
+        inputs: [
+          extract,
+          promotion.nextStateTile,
+          ...expectedEvidence,
+          ...fixture.promotionInput.policies,
+        ],
+      },
     ]) {
-      expect(new Set(receipt.payload.digests.map((digest) => digest.cidRef))).toEqual(new Set(inputs.map((tile) => tile.cid)));
+      expect(
+        new Set(receipt.payload.digests.map((digest) => digest.cidRef))
+      ).toEqual(new Set(inputs.map((tile) => tile.cid)));
       for (const digest of receipt.payload.digests) {
         const input = inputs.find((tile) => tile.cid === digest.cidRef);
-        if (!input) throw new Error('Receipt digest does not bind a supplied Tile.');
+        if (!input)
+          throw new Error('Receipt digest does not bind a supplied Tile.');
         expect(digest.alg).toBe('sha256');
         expect(digest.digest).toBe(sha256(input.canonical));
       }
