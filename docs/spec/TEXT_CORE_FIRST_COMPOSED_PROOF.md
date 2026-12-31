@@ -41,7 +41,7 @@ API:
 
 | Case | Result |
 | --- | --- |
-| Permitted explicit scope | 18 direct promotion-receipt members; Tapestry plus 19 requested/returned references, including exact source, manifestation, derived extract and promotion receipts. Deterministic replay. |
+| Permitted explicit scope | 19 requested/returned references (Tapestry plus 18 direct promotion-receipt members), including exact source, manifestation, derived extract and promotion receipts. Deterministic replay. |
 | Missing promotion policy | Existing hard block; typed refusal receipt verdict `deny`; no promoted-state output. |
 | Denied consumer scope | Direct receipt membership is present; actual store read refuses, returns no result array. |
 | Present inaccessible source member | Tapestry root is readable, direct receipt membership verifies; actual member read refuses, returns no result array. |
