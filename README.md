@@ -253,7 +253,7 @@ Package READMEs and source entrypoints describe current scope; see the [complete
 - `apps/rosetta-cli`
   Runs the aggregate demo, guarded-bootstrap inspection, verification, and tamper-negative proof.
 - `apps/rosetta-api`
-  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces.
+  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces. See [single-scenario fixture inspection](docs/spec/BOOTSTRAP_INSPECTION_SINGLE_SCENARIO.md) for deterministic request selection and refusal behavior.
 - `apps/rosetta-operator`
   Placeholder operator-shell surface, not the constitutional center.
 - `apps/entif-site`
