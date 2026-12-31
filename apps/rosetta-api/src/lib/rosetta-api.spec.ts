@@ -99,17 +99,20 @@ describe('rosetta-api', () => {
     'scenario=pass&scenario=unknown',
     'scenario=unknown&scenario=pass',
     'scenario=pass&%73cenario=fail',
-  ])('rejects repeated scenario values without selecting a report: %s', (query) => {
-    const result = routeRosettaApi(`/inspect/bootstrap-gate?${query}`);
+  ])(
+    'rejects repeated scenario values without selecting a report: %s',
+    (query) => {
+      const result = routeRosettaApi(`/inspect/bootstrap-gate?${query}`);
 
-    expect(result).toEqual({
-      statusCode: 400,
-      body: {
-        acceptedScenarios: ['pass', 'block', 'deny', 'fail'],
-        error: 'inspect accepts only one scenario value.',
-      },
-    });
-  });
+      expect(result).toEqual({
+        statusCode: 400,
+        body: {
+          acceptedScenarios: ['pass', 'block', 'deny', 'fail'],
+          error: 'inspect accepts only one scenario value.',
+        },
+      });
+    }
+  );
 
   it('rejects an explicitly empty single scenario instead of selecting the default', () => {
     expect(routeRosettaApi('/inspect/bootstrap-gate?scenario=')).toEqual({
