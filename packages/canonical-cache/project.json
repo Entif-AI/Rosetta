@@ -18,14 +18,10 @@
         "^production",
         "{workspaceRoot}/vitest.config.ts",
         {
-          "externalDependencies": [
-            "vitest"
-          ]
+          "externalDependencies": ["vitest"]
         }
       ],
-      "outputs": [
-        "{projectRoot}/coverage"
-      ]
+      "outputs": ["{projectRoot}/coverage"]
     }
   }
 }
