@@ -50,11 +50,12 @@ describe('derived artifact source span offset validation', () => {
       { ...validSpan, ...patch },
     ]));
     expect(result.ok).toBe(false);
-    expect(result.errors).toEqual([\`source.derived_artifact sourceSpans 1 \${reason}.\`]);
+    expect(result.errors).toEqual(['source.derived_artifact sourceSpans 1 ' + reason + '.']);
   });
 
   it('retains exact missing-field diagnostics without a duplicate range error', () => {
-    const { startOffset: _omitted, ...missingStart } = validSpan;
+    const missingStart: Partial<typeof validSpan> = { ...validSpan };
+    delete missingStart.startOffset;
     const result = validatePayload('source.derived_artifact', derived([missingStart]));
     expect(result).toEqual({
       ok: false,
