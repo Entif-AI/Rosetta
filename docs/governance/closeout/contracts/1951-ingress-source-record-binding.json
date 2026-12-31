@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1951-ingress-source-record-binding.json",
+  "issues": [
+    {
+      "number": 1951,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1951",
+      "sourceIssueBodySha256": "22c57690abc5ed6d7241c7932be543d897f76fea03a8e13a95dd5ddf013f76c6",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1951#issuecomment-8248855616",
+        "https://github.com/Entif-AI/Rosetta/commit/37bae50ba0cd59ed53f25d206e5a563e07991093"
+      ],
+      "parent": 1068,
+      "synopsis": "The existing supplied-text ingress episode and canonical refinement now refuse a manifestation whose immutable sourceRecordCid differs from the supplied record CID; the observation/span/transform path inherits that check. Exact bounded red/green 149-test and independent whole-result digest comparison prove three cross-pair refusals while preserving valid matched outputs. Existing identity, raw-hash and broader source-owner scope are unchanged."
+    },
+    {
+      "number": 1068,
+      "disposition": "pending_human",
+      "reason": "Broader Source Substrate integration, raw-source identity and encoding, chunk/span resolution, and consumer acceptance remain with the existing canonical parent; this child repairs one concrete existing source-record relation defect."
+    }
+  ]
+}
