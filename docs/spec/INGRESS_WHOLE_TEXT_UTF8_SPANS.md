@@ -23,3 +23,7 @@ pnpm exec nx test ingress-refinery
 ```
 
 The regression independently encodes and slices the original supplied text, checks the exact source record and manifestation identity, verifies receipt/derived references and existing tile integrity, compares upstream normalization and receipt artifacts, and replays equal inputs. No provider, live source, private artifact, new source schema, rights or operational authority is required. [Issue 1949](https://github.com/Entif-AI/Rosetta/issues/1949).
+
+## Verified corrected behavior
+
+Exact implementation `71341379a7e87569fc8117840f063b397bee041c` passed all 83 bounded offline ingress, receipt, promotion, Core and Tapestry tests. The independent exact three-input probe confirmed the entire ASCII result was unchanged, both non-ASCII byte slices now recover 19 bytes with the original raw source digest, and source record/manifestation, canonical artifact, prior upstream receipts and raw/normalized hashes remain identical. Only content identities downstream of the corrected span differ. Pinned formatting, catalog, Core descent, DocID registry, authority and genesis verification passed. [Source-linked exact evidence](https://github.com/Entif-AI/Rosetta/issues/1949#issuecomment-8246425138).
