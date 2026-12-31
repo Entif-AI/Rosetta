@@ -6,7 +6,8 @@ Implements Rosetta Receipt Pack mechanics for receipt creation, signing, bundlin
 
 ## Working Today
 
-- creates receipts as Rosetta tiles
+- creates receipts as Rosetta tiles with detached typed JSON staging payloads;
+  see [receipt payload snapshot custody](../../docs/spec/RECEIPT_PAYLOAD_SNAPSHOT.md)
 - derives digests from tile canonical bodies
 - generates Ed25519 keypairs
 - signs receipt CIDs

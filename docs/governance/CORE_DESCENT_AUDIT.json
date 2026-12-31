@@ -28,7 +28,7 @@
       "coreDescent": "derived-projection",
       "authority": {
         "path": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
-        "sha256": "283e25e0c05fe3abfdf3579dec9c519e68918bf3c83c8735876282a5d82b14cd"
+        "sha256": "07b956198d35b4d267912d3b54132b112da6f8b361a08c12f78d7e1aa69635b7"
       },
       "findings": [],
       "review": "Classification reviewed against owning contract.",

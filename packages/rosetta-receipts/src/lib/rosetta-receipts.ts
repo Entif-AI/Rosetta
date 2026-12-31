@@ -115,7 +115,7 @@ function normalizeKeyObject(key: KeyObject | string, kind: 'private' | 'public')
 }
 
 export function createReceipt(payload: ReceiptPayload): TileEnvelope<ReceiptPayload> {
-  return buildTile('rosetta.receipt', payload, { pack: 'rrp' });
+  return buildTile('rosetta.receipt', structuredClone(payload), { pack: 'rrp' });
 }
 
 /** A reason-qualified lifecycle outcome, not an additional receipt verdict. */

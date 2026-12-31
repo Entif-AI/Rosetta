@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildTile } from '@entif-ai/rosetta-core';
+import { buildTile, verifyTileIntegrity } from '@entif-ai/rosetta-core';
 import { InMemoryTileStore } from '@entif-ai/rosetta-store';
 
 import {
@@ -20,7 +20,8 @@ import {
   verifyReceiptBundle,
   verifySignedReceipt,
   type PromotionState,
-  type PromotionTransitionKind
+  type PromotionTransitionKind,
+  type ReceiptPayload
 } from './rosetta-receipts.js';
 
 describe('minimum receipt lifecycle contract', () => {
@@ -92,6 +93,87 @@ describe('minimum receipt lifecycle contract', () => {
 });
 
 describe('rosetta-receipts', () => {
+  it('keeps the original receipt and bundle when producer staging is reused', () => {
+    const payload: ReceiptPayload = {
+      receiptType: 'rrp:synthetic-custody',
+      subjects: [{ cid: 'fixture.subject', role: 'fixture' }],
+      claims: [{
+        claimType: 'fixture.check',
+        confidence: 0.5,
+        evidence: [{ cid: 'fixture.evidence', span: 'fixture.span' }],
+        statement: 'first fixture version',
+        verdict: 'unknown'
+      }],
+      digests: [{ alg: 'sha256', cidRef: 'fixture.subject', digest: '0'.repeat(64), of: 'fixture' }],
+      policyRefs: ['fixture.policy']
+    };
+    const original = structuredClone(payload);
+    const receipt = createReceipt(payload);
+    const priorCanonical = receipt.canonical;
+    const priorBundle = buildReceiptBundle(receipt);
+    expect(receipt.cid).toBe('cidv1-sha256-c530f54d3eac455d7de8079b41c1c8040b7b05dba80392a8a2e1a6b9dd8c902b');
+    expect(createReceipt(original).canonical).toBe(priorCanonical);
+    expect(verifyTileIntegrity(receipt).ok).toBe(true);
+
+    payload.subjects[0].cid = 'fixture.subject-2';
+    payload.claims[0].statement = 'second fixture version';
+    payload.claims[0].evidence[0].span = 'fixture.span-2';
+    payload.digests[0].digest = '1'.repeat(64);
+    payload.policyRefs.push('fixture.policy-2');
+
+    expect(receipt.payload).toEqual(original);
+    expect(receipt.canonical).toBe(priorCanonical);
+    expect(buildReceiptBundle(receipt)).toEqual(priorBundle);
+    expect(verifyTileIntegrity(receipt).ok).toBe(true);
+    const successor = createReceipt(payload);
+    expect(successor.cid).toBe('cidv1-sha256-3e355d6d91c9d4ec8178d812819c1d998aab6f06ccdef2910552b08e9ca09bd5');
+    expect(successor.cid).not.toBe(receipt.cid);
+    expect(successor.payload).toEqual(payload);
+    expect(verifyTileIntegrity(successor).ok).toBe(true);
+    expect(createReceipt(original).cid).toBe(receipt.cid);
+  });
+
+  it('preserves receipt field order, optional values and duplicates without hiding returned-content tampering', () => {
+    const payload: ReceiptPayload = {
+      receiptType: 'fixture.receipt',
+      subjects: [{ cid: 'subject.z' }, { cid: 'subject.z' }, { cid: 'subject.a', role: 'role' }],
+      claims: [{
+        claimType: 'fixture.check',
+        evidence: [{ cid: 'evidence.z' }, { cid: 'evidence.z' }, { cid: 'evidence.a', span: 'span' }],
+        statement: 'fixture',
+        verdict: 'partial'
+      }],
+      digests: [{ alg: 'sha256', digest: '2'.repeat(64), of: 'fixture' }],
+      policyRefs: ['policy.z', 'policy.z', 'policy.a']
+    };
+    const original = structuredClone(payload);
+    const receipt = createReceipt(payload);
+    const { cid, canonical } = buildTile('rosetta.receipt', original, { pack: 'rrp' });
+    expect(receipt.cid).toBe(cid);
+    expect(receipt.canonical).toBe(canonical);
+    expect(receipt.payload).toEqual(original);
+
+    payload.receiptType = 'fixture.successor';
+    payload.subjects[0].role = 'new-role';
+    payload.subjects.reverse();
+    payload.claims[0].claimType = 'fixture.revised';
+    payload.claims[0].confidence = 0.75;
+    payload.claims[0].verdict = 'unknown';
+    payload.claims[0].evidence[0].cid = 'evidence.changed';
+    payload.claims[0].evidence.reverse();
+    payload.digests[0].cidRef = 'subject.changed';
+    payload.digests[0].of = 'revised';
+    payload.policyRefs.reverse();
+    expect(receipt.payload).toEqual(original);
+    expect(receipt.canonical).toBe(canonical);
+    expect(verifyTileIntegrity(receipt).ok).toBe(true);
+    expect(createReceipt(payload).cid).not.toBe(cid);
+    expect(createReceipt(original).cid).toBe(cid);
+
+    receipt.payload.claims[0].statement = 'intentionally altered returned receipt';
+    expect(verifyTileIntegrity(receipt).ok).toBe(false);
+  });
+
   it('signs and verifies an RRP receipt', () => {
     const run = buildTile('rosetta.run', { runId: 'run.demo', summary: 'demo', tags: ['bootstrap'] });
     const receipt = createReceipt({

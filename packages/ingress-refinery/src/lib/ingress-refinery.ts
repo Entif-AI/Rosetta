@@ -635,6 +635,15 @@ function classifySourceFamily(record: TileEnvelope<SourceRecord>, manifestation:
   };
 }
 
+function assertSourceRecordBinding(
+  record: TileEnvelope<SourceRecord>,
+  manifestation: TileEnvelope<SourceManifestation>
+): void {
+  if (manifestation.payload.sourceRecordCid !== record.cid) {
+    throw new Error('Source manifestation record CID does not match supplied source record CID.');
+  }
+}
+
 export function createParseOnlySourceEpisode(
   record: TileEnvelope<SourceRecord>,
   manifestation: TileEnvelope<SourceManifestation>,
@@ -644,6 +653,7 @@ export function createParseOnlySourceEpisode(
     throw new Error('Source episode creation is parse-only; side-effect ingest modes are not allowed.');
   }
 
+  assertSourceRecordBinding(record, manifestation);
   const classification = classifySourceFamily(record, manifestation);
   const locator = request.locator ?? manifestation.payload.fetchableUrl ?? record.payload.stableLocators[0] ?? 'local://unresolved';
   const parents = [record.cid, manifestation.cid, ...(request.sourcePackageCid ? [request.sourcePackageCid] : [])];
@@ -683,6 +693,7 @@ export function refineTextArtifact(
   normalizationReceipt: TileEnvelope<NormalizationReceiptPayload>;
   trustMatrix: TileEnvelope<TrustMatrix>;
 } {
+  assertSourceRecordBinding(record, manifestation);
   const fingerprints = buildTextFingerprints(rawText);
   const normalizedText = fingerprints.normalizedText;
   const byteHash = sha256Hex(rawText);
@@ -958,7 +969,7 @@ export function refineTextToObservationArtifacts(
 ): SourceObservationArtifacts {
   const refined = refineTextArtifact(record, manifestation, rawText, policyRefs);
   const sourceSpan: SourceSpanRef = {
-    endOffset: rawText.length,
+    endOffset: Buffer.byteLength(rawText, 'utf8'),
     sourceManifestationCid: manifestation.cid,
     sourceRecordCid: record.cid,
     startOffset: 0,

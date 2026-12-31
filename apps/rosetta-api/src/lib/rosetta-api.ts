@@ -78,7 +78,17 @@ export function routeRosettaApi(url?: string): RosettaApiRouteResult {
   }
 
   if (requestUrl.pathname === '/inspect/bootstrap-gate') {
-    const scenario = requestUrl.searchParams.get('scenario') ?? 'pass';
+    const scenarioValues = requestUrl.searchParams.getAll('scenario');
+    if (scenarioValues.length > 1) {
+      return {
+        body: {
+          acceptedScenarios: BOOTSTRAP_GATE_INSPECTION_SCENARIOS,
+          error: 'inspect accepts only one scenario value.',
+        },
+        statusCode: 400,
+      };
+    }
+    const scenario = scenarioValues[0] ?? 'pass';
     if (!isBootstrapGateInspectionScenario(scenario)) {
       return {
         body: {

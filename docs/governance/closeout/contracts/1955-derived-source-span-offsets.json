@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1955-derived-source-span-offsets.json",
+  "issues": [
+    {
+      "number": 1955,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1955",
+      "sourceIssueBodySha256": "8eff235657b83f4c478a38a1bfde1832f489beb510f08a31eb54ad4b3535bd42",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1955#issuecomment-8251477340",
+        "https://github.com/Entif-AI/Rosetta/commit/4f764e9a6eb4760931726253359075538ba3c948"
+      ],
+      "parent": 1068,
+      "synopsis": "Existing derived-artifact lightweight validation now rejects malformed nonnegative-safe-integer offset values and reversed intervals at the actual offending source span. Exact 204/204 bounded tests, eleven negative red/green cases and unchanged ordinary and missing-field controls. Existing typed source span, valid equal endpoints, Core/Pack law and broader source owner preserved."
+    },
+    {
+      "number": 1068,
+      "disposition": "pending_human",
+      "reason": "Broader raw-source capture, source authority and encoding, chunk/span resolution and consumer acceptance remain with the existing canonical parent; this child repairs only malformed-offset structural validation of existing derived artifacts."
+    }
+  ]
+}

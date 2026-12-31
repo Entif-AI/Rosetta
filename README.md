@@ -77,6 +77,7 @@ This bootstrap is intentionally headless and receipts-first:
 - RRP receipts can be created, signed, bundled, and verified.
 - Source systems, records, manifestations, packages, corrections, and trust matrices are modeled as first-class artifacts.
 - The refinery turns fixture-backed source artifacts plus raw text into a canonical artifact and linked provenance receipts.
+- [Supplied-text source-record binding](docs/spec/INGRESS_SOURCE_RECORD_BINDING.md): refuse mismatched immutable record and manifestation CIDs before emitting ingress lineage.
 - The canonical cache clusters artifacts across byte, manifestation, record-family, and conceptual lanes without auto-merging the broader matches.
 - OB1, Prism, and Mission Control are projected as read-only sidecar, shadow, and operator-shell views.
 
@@ -181,6 +182,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 ## Repository Guide
 
 - [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
+- [Receipt payload snapshot custody](docs/spec/RECEIPT_PAYLOAD_SNAPSHOT.md): preserves an existing receipt's canonical identity and evidence when a producer reuses typed JSON staging inputs (#1947).
 - [Receipt-bundle Tapestry snapshot integrity](docs/spec/TAPESTRY_SUBJECT_SNAPSHOT.md): unchanged content identity when caller-owned lists mutate, with focused synthetic fixture replay (#1932).
 - [DocID registry source-dependency validation](docs/spec/DOCID_SOURCE_DEPENDENCY_OCCURRENCES.md): reject duplicate source occurrences before registry projection and verify unchanged Core-suite registry (#1934).
 - [Architecture and implementation status](docs/ARCHITECTURE.md)
@@ -225,7 +227,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-core`
   Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934. See also [candidate nonReplayable Conjecture justification](docs/spec/NONREPLAYABLE_CONJECTURE_CONTRACT.md) and scoped audit-fallback witness for #563.
 - `packages/rosetta-schemas` (see [candidate activation evaluation Profile and public fixtures](packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md) for #1500); see [compiled-context metadata snapshot custody](docs/spec/COMPILED_CONTEXT_METADATA_SNAPSHOT.md) for #1938.
-  Lightweight payload validation and conformance bundle emission. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
+  Lightweight payload validation and conformance bundle emission. See [derived-artifact source span offset validation](docs/spec/DERIVED_ARTIFACT_SPAN_OFFSET_VALIDATION.md) for the existing derived artifact malformed-offset refusal. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`
   Receipt creation, signing, bundle construction, and verification.
 - `packages/rosetta-guard`
@@ -239,14 +241,14 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/source-registry`
   Bootstrap registry/profile fixtures for Tier 0 and Tier 1 sources.
 - `packages/ingress-refinery`
-  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts.
+  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts. See [whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) for the exact supplied-text byte extent shared across observation, derived artifacts and transform-receipt evidence (#1949).
 - `packages/canonical-cache`
-  In-memory clustering and lifecycle event retention.
+  In-memory clustering and lifecycle event retention. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) for the existing four-layer and JSON-replay conformance checks.
 - `packages/projection-adapters`
   Read-only OB1, Prism, and Mission Control projection contracts.
 
 - `packages/rosetta-pipeline`
-  Local observation-to-semantic-stage pipeline and typed run context. See [native form-token UTF-8 source coordinates](docs/spec/FORM_TOKEN_UTF8_SOURCE_COORDINATES.md) for the existing byte contract and focused verification (#1936). See the [candidate optional Layer 4 profile and trigger contract](docs/spec/OPTIONAL_LAYER4_PROFILE_CONTRACT.md) for actual reference-runner characterization and bounded fixture posture (#932).
+  Local observation-to-semantic-stage pipeline and typed run context. [VocabPack external release-anchor witness](docs/spec/VOCABPACK_RELEASE_ANCHOR_WITNESS.md) records candidate interoperability evidence for #685. See [native form-token UTF-8 source coordinates](docs/spec/FORM_TOKEN_UTF8_SOURCE_COORDINATES.md) for the existing byte contract and focused verification (#1936). See the [candidate optional Layer 4 profile and trigger contract](docs/spec/OPTIONAL_LAYER4_PROFILE_CONTRACT.md) for actual reference-runner characterization and bounded fixture posture (#932).
 - `packages/nx-governance`
   Source-owned repository mechanics and evidence gates, separate from runtime semantic authority.
 
@@ -257,7 +259,7 @@ Package READMEs and source entrypoints describe current scope; see the [complete
 - `apps/rosetta-cli`
   Runs the aggregate demo, guarded-bootstrap inspection, verification, and tamper-negative proof.
 - `apps/rosetta-api`
-  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces.
+  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces. See [single-scenario fixture inspection](docs/spec/BOOTSTRAP_INSPECTION_SINGLE_SCENARIO.md) for deterministic request selection and refusal behavior.
 - `apps/rosetta-operator`
   Placeholder operator-shell surface, not the constitutional center.
 - `apps/entif-site`
