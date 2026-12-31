@@ -986,7 +986,7 @@ export function refineTextToObservationArtifacts(
         derivationKind: 'summary',
         payloadText: firstSentence(refined.canonicalArtifact.payload.normalizedText),
         sourceObservationCid: observation.cid,
-        sourceSpans: [sourceSpan]
+        sourceSpans: [{ ...sourceSpan }]
       },
       { pack: 'ingress-refinery', parents: [observation.cid] }
     ),
@@ -997,7 +997,7 @@ export function refineTextToObservationArtifacts(
         derivationKind: 'extract',
         payloadText: refined.canonicalArtifact.payload.normalizedText,
         sourceObservationCid: observation.cid,
-        sourceSpans: [sourceSpan]
+        sourceSpans: [{ ...sourceSpan }]
       },
       { pack: 'ingress-refinery', parents: [observation.cid] }
     )
