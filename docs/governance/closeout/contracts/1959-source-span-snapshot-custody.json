@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1959-source-span-snapshot-custody.json",
+  "issues": [
+    {
+      "number": 1959,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1959",
+      "sourceIssueBodySha256": "5500b754333a23fc511ea60c2941fc2ef1eb180803b5fcc6faf5e9ff1c235c7e",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1959#issuecomment-8259500045",
+        "https://github.com/Entif-AI/Rosetta/commit/b144dea6218681f3c4869efd52171a51cbe8e791"
+      ],
+      "parent": 1068,
+      "synopsis": "Existing SourceSpanRef capture now detaches typed caller list and records and independently owns source-span copies for the Observation, summary and extract. Five actual red/green aliasing cases; only deliberately changed Tile fails existing integrity; normal full source/Core/receipt hashes and replay unchanged, 241/241 tests and independent review. Broader source ingestion acceptance remains open."
+    },
+    {
+      "number": 1068,
+      "disposition": "pending_human",
+      "reason": "Broader raw source custody, artifact/spans resolution, source identity, chunk/encoding and consumer acceptance remain with the existing canonical parent; this child repairs only existing typed source-span snapshot custody."
+    }
+  ]
+}
