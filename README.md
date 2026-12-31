@@ -77,6 +77,7 @@ This bootstrap is intentionally headless and receipts-first:
 - RRP receipts can be created, signed, bundled, and verified.
 - Source systems, records, manifestations, packages, corrections, and trust matrices are modeled as first-class artifacts.
 - The refinery turns fixture-backed source artifacts plus raw text into a canonical artifact and linked provenance receipts.
+- [Supplied-text source-record binding](docs/spec/INGRESS_SOURCE_RECORD_BINDING.md): refuse mismatched immutable record and manifestation CIDs before emitting ingress lineage.
 - The canonical cache clusters artifacts across byte, manifestation, record-family, and conceptual lanes without auto-merging the broader matches.
 - OB1, Prism, and Mission Control are projected as read-only sidecar, shadow, and operator-shell views.
 
