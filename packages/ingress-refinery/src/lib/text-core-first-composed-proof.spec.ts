@@ -271,10 +271,9 @@ describe('TC-006 first composed one-scope Text-Core proof', () => {
     const expectedPolicies = fixture.promotionInput.policies.map(
       (tile) => tile.cid
     );
-    expect(promotion.nextStateTile.parents).toEqual([
-      extract.cid,
-      fixture.prior.cid,
-    ]);
+    expect(promotion.nextStateTile.parents).toEqual(
+      [extract.cid, fixture.prior.cid].sort()
+    );
     expect(promotion.receipt.payload.subjects).toEqual([
       { cid: extract.cid, role: 'rrp:promotion.subject' },
       { cid: promotion.nextStateTile.cid, role: 'rrp:promotion.next_state' },
