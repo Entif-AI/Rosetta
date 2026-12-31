@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1961-source-manifestation-snapshot.json",
+  "issues": [
+    {
+      "number": 1961,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1961",
+      "sourceIssueBodySha256": "821e2f22e56cecbc26409abae52306882855c6d9b635306816c95c5cbadc6c1b",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1961#issuecomment-8261030258",
+        "https://github.com/Entif-AI/Rosetta/commit/b55ac67277d7040503f7a2e20fb96e1ff6e0e137"
+      ],
+      "parent": 506,
+      "synopsis": "Existing typed source manifestation producer captures its own payload, byte-hash map and access-requirement list; four red/green staging and sibling mutation cases, prior exact normal source/manifestation/CID and ingress digests unchanged, 239/239 tests and independent review. Broader substrate constitutional hardening remains open."
+    },
+    {
+      "number": 506,
+      "disposition": "pending_human",
+      "reason": "Broader Source Substrate alignment, remaining live identity, trust and lifecycle and first-wave owner acceptance stay with existing canonical parent; this child implements only existing typed manifestation snapshot custody."
+    }
+  ]
+}

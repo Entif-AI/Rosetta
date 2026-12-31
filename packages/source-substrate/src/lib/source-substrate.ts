@@ -175,7 +175,12 @@ export function createSourceManifestationTile(
   manifestation: SourceManifestation,
   parents: string[] = []
 ): TileEnvelope<SourceManifestation> {
-  return buildTile('source.manifestation', manifestation, { pack: 'source-substrate', parents });
+  const snapshot: SourceManifestation = {
+    ...manifestation,
+    byteHashes: { ...manifestation.byteHashes },
+    accessRequirements: [...manifestation.accessRequirements]
+  };
+  return buildTile('source.manifestation', snapshot, { pack: 'source-substrate', parents });
 }
 
 export function createSourcePackageTile(sourcePackage: SourcePackage, parents: string[] = []): TileEnvelope<SourcePackage> {
