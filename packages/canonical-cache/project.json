@@ -10,7 +10,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run packages/canonical-cache/src/lib/canonical-cache.spec.ts"
+        "command": "vitest run packages/canonical-cache/src/lib/*.spec.ts"
       },
       "cache": true,
       "inputs": [
