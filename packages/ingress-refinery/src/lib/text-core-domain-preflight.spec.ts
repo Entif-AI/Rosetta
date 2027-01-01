@@ -1,17 +1,17 @@
 import { describe, expect, it, vi } from 'vitest';
-import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
-import {
-  buildReceiptBundle,
-  verifyReceiptBundle,
-} from '@entif-ai/rosetta-receipts';
+import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import { verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
 import {
   buildCompoundCacheKey,
-  normalizeDomainRef,
   unavailableQueryResponse,
   type CompoundCacheKeyInput,
 } from '@entif-ai/rosetta-schemas';
 import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
-import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
+import {
+  compileReceiptBundleTapestry,
+  readOwnerScopedReceiptBundleTapestry,
+  type ScopedTapestryReadResult,
+} from '@entif-ai/rosetta-tapestry';
 import {
   allowedScope,
   deniedScope,
@@ -26,96 +26,28 @@ import {
   fixtureReadRequest,
 } from './text-core-domain-inputs.fixture.js';
 import {
-  hasAllMemberDecisions,
-  matchesOwnerRequest,
   type FixtureMemberDecision,
   type FixtureOwnerSnapshot,
   type FixtureReadRequest,
 } from './text-core-domain-admission.fixture.js';
 
-type FixtureReadResult =
-  | { status: 'available'; tiles: TileEnvelope[]; cacheLookupKey: string }
-  | ReturnType<typeof unavailableQueryResponse>;
+type FixtureReadResult = ScopedTapestryReadResult;
 
-/** Synthetic trusted-side composition of existing owner inputs and public
- *  primitives. The consumer sees only the returned fixture result, not the
- *  owner-side manifest, receipt, store, decisions, or internal errors.
- */
 function readFixtureManifest(
   fixture: Pick<Fixture, 'tapestry' | 'promotion'>,
   store: InMemoryTileStore,
   request: FixtureReadRequest,
   owner: FixtureOwnerSnapshot
 ): FixtureReadResult {
-  try {
-    const manifest = fixture.tapestry;
-    const receipt = fixture.promotion.receipt;
-    if (
-      manifest.cid !== owner.manifestCid ||
-      receipt.cid !== owner.receiptCid ||
-      !matchesOwnerRequest(request, owner)
-    ) {
-      return unavailableQueryResponse();
-    }
-    if (
-      manifest.kind !== 'rosetta.tapestry' ||
-      receipt.kind !== 'rosetta.receipt' ||
-      !verifyTileIntegrity(manifest).ok ||
-      !verifyTileIntegrity(receipt).ok ||
-      receipt.payload.policyRefs.length !== 1 ||
-      receipt.payload.policyRefs[0] !== owner.policyRef ||
-      manifest.payload.requiredScope !== request.scope
-    ) {
-      return unavailableQueryResponse();
-    }
-    const bundle = buildReceiptBundle(receipt);
-    // Check each existing manifest role against the receipt, not merely a
-    // self-consistent subset. A different CID never repairs the old manifest.
-    const payload = manifest.payload;
-    const same = (a: string[], b: string[]) =>
-      a.length === b.length && a.every((cid, index) => cid === b[index]);
-    if (
-      payload.receiptCid !== bundle.receiptCid ||
-      !same(payload.tapestries, [bundle.receiptCid]) ||
-      !same(payload.subjectCids, bundle.subjectCids) ||
-      !same(payload.stablePrefix, bundle.subjectCids) ||
-      !same(payload.dynamicTail, [...bundle.evidenceCids, ...bundle.policyCids])
-    ) {
-      return unavailableQueryResponse();
-    }
-    const required = [manifest.cid, ...bundle.closureCids];
-    if (
-      !hasAllMemberDecisions(required, request, owner) ||
-      !store.has(manifest.cid) ||
-      !verifyReceiptBundle(bundle, store).ok
-    ) {
-      return unavailableQueryResponse();
-    }
-    // Authorization input and membership are distinct. The existing store
-    // still enforces its own rights at the actual retrieval boundary.
-    const tiles = store.resolveMany(required, [request.scope]);
-    if (
-      tiles.length !== required.length ||
-      !tiles.every(
-        (tile, index) =>
-          tile.cid === required[index] && verifyTileIntegrity(tile).ok
-      )
-    ) {
-      return unavailableQueryResponse();
-    }
-    const cacheLookupKey = buildCompoundCacheKey({
-      dataClassification: normalizeDomainRef(request.domain).classification,
-      rightsDomain: request.rightsDomainRef,
-      semanticIntent: request.semanticIntent,
-      policyVersion: request.policyVersion,
-      sourceBundleHash: request.sourceBundleHash,
-    }).lookupKey;
-    return { status: 'available', tiles, cacheLookupKey };
-  } catch {
-    // Existing internal store errors can contain a protected CID. No error,
-    // count, partial result or metadata is included in the outward response.
-    return unavailableQueryResponse();
-  }
+  return readOwnerScopedReceiptBundleTapestry(
+    request,
+    () => ({
+      snapshot: owner,
+      manifest: fixture.tapestry,
+      receipt: fixture.promotion.receipt,
+    }),
+    store
+  );
 }
 
 function assertUnavailable(result: FixtureReadResult): void {

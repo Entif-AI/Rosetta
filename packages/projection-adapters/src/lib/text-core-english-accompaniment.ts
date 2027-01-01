@@ -6,18 +6,17 @@ import {
   type SourceSpanRef,
   type TileEnvelope,
 } from '@entif-ai/rosetta-core';
-import {
-  buildReceiptBundle,
-  digestTile,
-  type ReceiptPayload,
-} from '@entif-ai/rosetta-receipts';
+import { digestTile, type ReceiptPayload } from '@entif-ai/rosetta-receipts';
 import {
   isPromotionStatePayload,
   unavailableQueryResponse,
   validatePayload,
   type PromotionStateObservationPayload,
 } from '@entif-ai/rosetta-schemas';
-import type { ReceiptBundleTapestryPayload } from '@entif-ai/rosetta-tapestry';
+import {
+  validateReceiptBundleTapestry,
+  type ReceiptBundleTapestryPayload,
+} from '@entif-ai/rosetta-tapestry';
 import type {
   CanonicalArtifact,
   DerivedTextArtifact,
@@ -151,16 +150,8 @@ function checkPromotion(
     manifest.receiptCid,
     'rosetta.receipt'
   );
-  const bundle = buildReceiptBundle(receipt);
-  requireEvidence(
-    tapestry.pack === 'rosetta.tapestry' &&
-      input.scope.trim() &&
-      manifest.requiredScope === input.scope &&
-      same(manifest.tapestries, [receipt.cid]) &&
-      same(manifest.subjectCids, bundle.subjectCids) &&
-      same(manifest.stablePrefix, bundle.subjectCids) &&
-      same(manifest.dynamicTail, [...bundle.evidenceCids, ...bundle.policyCids])
-  );
+  const bundle = validateReceiptBundleTapestry(tapestry, receipt, input.scope);
+  requireEvidence(bundle);
   const exact = new Set([tapestry.cid, ...bundle.closureCids]);
   requireEvidence(
     exact.size === members.size && [...exact].every((cid) => members.has(cid))

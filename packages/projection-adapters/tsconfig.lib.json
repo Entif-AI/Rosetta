@@ -39,6 +39,9 @@
     },
     {
       "path": "../rosetta-canon/tsconfig.lib.json"
+    },
+    {
+      "path": "../rosetta-store/tsconfig.lib.json"
     }
   ]
 }

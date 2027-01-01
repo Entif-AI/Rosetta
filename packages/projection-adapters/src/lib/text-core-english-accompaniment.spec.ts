@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   buildTile,
   createAction,
@@ -18,7 +18,13 @@ import {
   digestTile,
   type ReceiptPayload,
 } from '@entif-ai/rosetta-receipts';
-import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
+import {
+  compileReceiptBundleTapestry,
+  readOwnerScopedReceiptBundleTapestry,
+  type CurrentTapestryOwnerSnapshot,
+  type ScopedTapestryReadRequest,
+} from '@entif-ai/rosetta-tapestry';
+import { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import {
   createSourceManifestationTile,
   createSourceRecordTile,
@@ -27,6 +33,7 @@ import {
 import {
   createParseOnlySourceEpisode,
   refineTextToObservationArtifacts,
+  refineSuppliedTextFamily,
 } from '@entif-ai/ingress-refinery';
 import {
   projectTextCoreEnglishAccompaniment,
@@ -61,7 +68,7 @@ const policy = createPolicy(
   ['fixture.text-core']
 );
 
-function sourceFixture(family: Family) {
+function sourceFixture(family: Family, indexed = false) {
   const parts = exampleText[family];
   const rawText = parts.join('');
   const locator = `local://fictional-accompaniment/${family}`;
@@ -106,6 +113,51 @@ function sourceFixture(family: Family) {
     ],
     rightsScope: [scope],
   };
+  if (indexed) {
+    let offset = 0;
+    const units = parts.map((part) => {
+      const bytes = Buffer.from(part, 'utf8');
+      const startOffset = offset;
+      offset += bytes.length;
+      return {
+        kind:
+          family === 'chat-transcript'
+            ? ('turn' as const)
+            : ('section' as const),
+        nativeHeader: part.split(/\r?\n/u)[0],
+        startOffset,
+        endOffset: offset,
+        textHash: sha256(bytes),
+      };
+    });
+    const actual = refineSuppliedTextFamily({
+      family,
+      record,
+      manifestation,
+      rawText,
+      episode: episodeRequest,
+      units,
+      intakeAt: '2000-01-02T01:00:00.000Z',
+      evaluatedAt: '2000-01-02T01:00:01.000Z',
+    });
+    const refined = { ...actual, ...actual.units[1] };
+    expect(refined.observation.payload.sourceSpans?.[0].startOffset).toBe(
+      units[1].startOffset
+    );
+    expect(units[1].startOffset).toBeGreaterThan(0);
+    const expectedExcerpt =
+      family === 'chat-transcript'
+        ? 'Turn 002 — assistant A fictional draft 🚀.'
+        : '## Methods Fictional measurement 🧪.';
+    return {
+      record,
+      manifestation,
+      episode: actual.episode,
+      refined,
+      rawText,
+      expectedExcerpt,
+    };
+  }
   // This actual signed-base producer already supplies the source span and episode.
   // The independent stack qualification also substitutes the real #12 two-unit producer.
   const episode = createParseOnlySourceEpisode(
@@ -128,9 +180,10 @@ function sourceFixture(family: Family) {
 function fixture(
   family: Family,
   outcome: Outcome = 'pass',
-  corruption?: Corruption
+  corruption?: Corruption,
+  indexed = false
 ) {
-  const source = sourceFixture(family);
+  const source = sourceFixture(family, indexed);
   const { record, manifestation, refined, rawText } = source;
   const original = refined.derivedArtifacts.find(
     (item) => item.payload.derivationKind === 'extract'
@@ -712,4 +765,212 @@ describe('TC-009 source-linked English accompaniment', () => {
     );
     expect(value.input).toEqual(original);
   });
+});
+
+describe('TC-006C actual #12 indexed source through owner-scoped read and #1160 English consumer', () => {
+  it.each(families)(
+    'reads exact authorized %s members then projects the actual second native unit',
+    (family) => {
+      const value = fixture(family, 'pass', undefined, true);
+      const request: ScopedTapestryReadRequest = {
+        manifestCid: value.tapestry.cid,
+        consumerRef: 'urn:fixture:consumer:reader',
+        taskRef: 'urn:fixture:task:english',
+        purposeRef: 'urn:fixture:purpose:inspect',
+        scope,
+        rightsDomainRef: 'urn:fixture:domain:english',
+        domain: {
+          tenantId: 'fictional-tenant',
+          classification: 'internal',
+          abacLabels: [{ key: 'project', value: 'english' }],
+          vendorRoute: 'offline',
+        },
+        policyVersion: 'fictional-policy-v1',
+        sourceBundleHash: sha256(
+          JSON.stringify(value.input.admittedMembers.map((tile) => tile.cid))
+        ),
+        semanticIntent: 'read-english',
+      };
+      const snapshot: CurrentTapestryOwnerSnapshot = {
+        ...request,
+        receiptCid: value.receipt.cid,
+        policyRef: policy.cid,
+        memberDecisions: value.input.admittedMembers.map((tile, index) => ({
+          memberCid: tile.cid,
+          decisionRef: 'urn:fixture:decision:' + index,
+          allowed: true,
+          consumerRef: request.consumerRef,
+          taskRef: request.taskRef,
+          purposeRef: request.purposeRef,
+          scope,
+          rightsDomainRef: request.rightsDomainRef,
+          policyRef: policy.cid,
+        })),
+      };
+      const owner = () => ({
+        snapshot,
+        manifest: value.tapestry,
+        receipt: value.receipt,
+      });
+      const store = new InMemoryTileStore();
+      for (const tile of value.input.admittedMembers) store.put(tile, [scope]);
+      const read = vi.spyOn(store, 'resolveMany');
+      const current = vi.fn(owner);
+      const first = readOwnerScopedReceiptBundleTapestry(
+        request,
+        current,
+        store
+      );
+      if (first.status !== 'available')
+        throw new Error('Expected current owner-admitted complete Tapestry.');
+      expect(current).toHaveBeenCalledExactlyOnceWith(request);
+      expect(read).toHaveBeenCalledExactlyOnceWith(
+        value.input.admittedMembers.map((tile) => tile.cid),
+        [scope]
+      );
+      expect(first.tiles).toEqual(value.input.admittedMembers);
+      expect(first.tiles).toHaveLength(20);
+      expect(first.tiles[0]).not.toBe(value.tapestry);
+      const view = projectTextCoreEnglishAccompaniment({
+        ...value.input,
+        admittedMembers: first.tiles,
+      });
+      if (view.status !== 'available')
+        throw new Error('Expected actual second source unit projection.');
+      expect(view.sections[0].text).toContain(
+        JSON.stringify(value.source.expectedExcerpt)
+      );
+      expect(view.sections[0].citation.sourceSpan.startOffset).toBeGreaterThan(
+        0
+      );
+      expect(first.cacheLookupKey).toBeTruthy();
+      // Owner denial, changed scope, stale task/snapshot, and unavailable owner
+      // never expose the Tapestry or trigger a consumer content read.
+      read.mockClear();
+      const denied = structuredClone(snapshot);
+      denied.memberDecisions[1].allowed = false;
+      const deniedOwner = () => ({ ...owner(), snapshot: denied });
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, deniedOwner, store)
+      ).toEqual(unavailable);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(
+          { ...request, taskRef: 'urn:wrong-task' },
+          owner,
+          store
+        )
+      ).toEqual(unavailable);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(
+          { ...request, scope: 'other-scope' },
+          owner,
+          store
+        )
+      ).toEqual(unavailable);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, () => undefined, store)
+      ).toEqual(unavailable);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(
+          request,
+          () => {
+            throw Error('private owner failure');
+          },
+          store
+        )
+      ).toEqual(unavailable);
+      expect(read).not.toHaveBeenCalled();
+      // The real store can deny even an independently supplied affirmative owner claim.
+      const deniedStore = new InMemoryTileStore();
+      for (const tile of value.input.admittedMembers)
+        deniedStore.put(tile, [
+          tile.cid === value.input.subjectCid ? 'other-scope' : scope,
+        ]);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, owner, deniedStore)
+      ).toEqual(unavailable);
+      // A validly hashed different compiler result is still not the exact representation.
+      for (const payload of [
+        {
+          ...value.tapestry.payload,
+          totalTokens: value.tapestry.payload.totalTokens + 1,
+        },
+        { ...value.tapestry.payload, tenant: 'different-tenant' },
+        {
+          ...value.tapestry.payload,
+          stablePrefix: [...value.tapestry.payload.stablePrefix]
+            .reverse()
+            .slice(1),
+        },
+      ]) {
+        const changed = buildTile('rosetta.tapestry', payload, {
+          pack: value.tapestry.pack,
+        });
+        const replacement = { ...request, manifestCid: changed.cid };
+        const forgedSnapshot = {
+          ...snapshot,
+          manifestCid: changed.cid,
+          memberDecisions: snapshot.memberDecisions.map((decision) =>
+            decision.memberCid === value.tapestry.cid
+              ? { ...decision, memberCid: changed.cid }
+              : decision
+          ),
+        };
+        expect(
+          readOwnerScopedReceiptBundleTapestry(
+            replacement,
+            () => ({ ...owner(), snapshot: forgedSnapshot, manifest: changed }),
+            store
+          )
+        ).toEqual(unavailable);
+        expect(
+          projectTextCoreEnglishAccompaniment({
+            ...value.input,
+            tapestryCid: changed.cid,
+            admittedMembers: [changed, ...value.input.admittedMembers.slice(1)],
+          })
+        ).toEqual(unavailable);
+      }
+      expect(read).not.toHaveBeenCalled();
+      // An owner callback receives a detached request; modifying it cannot
+      // substitute another request for this actual authorized read.
+      const changingOwner = (copy: ScopedTapestryReadRequest) => {
+        copy.taskRef = 'urn:wrong-task';
+        return { ...owner(), snapshot: { ...snapshot, taskRef: copy.taskRef } };
+      };
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, changingOwner, store)
+      ).toEqual(unavailable);
+      expect(read).not.toHaveBeenCalled();
+      expect(request.taskRef).toBe('urn:fixture:task:english');
+      const mismatched = structuredClone(first.tiles);
+      mismatched.reverse();
+      read.mockReturnValueOnce(mismatched);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, owner, store)
+      ).toEqual(unavailable);
+      const corrupted = structuredClone(first.tiles);
+      corrupted[0].canonical = 'wrong canonical representation';
+      read.mockReturnValueOnce(corrupted);
+      expect(
+        readOwnerScopedReceiptBundleTapestry(request, owner, store)
+      ).toEqual(unavailable);
+      // A consumer cannot rewrite the independently stored canonical object.
+      first.tiles[0].canonical = 'caller mutation';
+      expect(store.get(value.tapestry.cid, [scope])).toEqual(value.tapestry);
+
+      console.log(
+        'TEXT_CORE_TAPESTRY_CONSUMER',
+        JSON.stringify({
+          family,
+          members: first.tiles.length,
+          exactStablePrefix: value.tapestry.payload.stablePrefix.length,
+          exactDynamicTail: value.tapestry.payload.dynamicTail.length,
+          estimate: value.tapestry.payload.totalTokens,
+          sourceSpan: view.sections[0].citation.sourceSpan,
+          ownerAndStoreRefusals: true,
+        })
+      );
+    }
+  );
 });
