@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import process from 'node:process';
+import console from 'node:console';
+import { TextEncoder } from 'node:util';
 import { loadCache, loadReadback, root, source } from './reopen-fixtures.mjs';
 
 const directory = process.argv[2];
