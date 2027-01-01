@@ -28,13 +28,28 @@ import { compileReceiptBundleTapestry } from './rosetta-tapestry.js';
 const nonblank = (value: unknown): value is string =>
   typeof value === 'string' && value.trim().length > 0;
 
+// These roles exist only in this implementation's TypeScript boundary.
+declare const verifiedManifestCidRole: unique symbol;
+declare const scopedCacheFingerprintRole: unique symbol;
+type VerifiedTapestryManifestCid = TileEnvelope['cid'] & {
+  readonly [verifiedManifestCidRole]: true;
+};
+type ScopedTapestryCacheFingerprint = CanonicalJsonVector['sha256'] & {
+  readonly [scopedCacheFingerprintRole]: true;
+};
+
+interface VerifiedReceiptBundleTapestry {
+  readonly bundle: ReceiptBundle;
+  readonly manifestCid: VerifiedTapestryManifestCid;
+}
+
 /** Exact existing receipt-bundle compiler representation, not a generic
  * Tapestry/receipt signature or authorization validator. */
-export function validateReceiptBundleTapestry(
+function verifyReceiptBundleTapestry(
   manifest: TileEnvelope,
   receipt: TileEnvelope<ReceiptPayload>,
   scope: string
-): ReceiptBundle | undefined {
+): VerifiedReceiptBundleTapestry | undefined {
   try {
     if (
       !nonblank(scope) ||
@@ -76,11 +91,20 @@ export function validateReceiptBundleTapestry(
     );
     return manifest.cid === expected.cid &&
       manifest.canonical === expected.canonical
-      ? bundle
+      ? { bundle, manifestCid: manifest.cid as VerifiedTapestryManifestCid }
       : undefined;
   } catch {
     return undefined;
   }
+}
+
+/** Preserve the existing public exact compiler validation result. */
+export function validateReceiptBundleTapestry(
+  manifest: TileEnvelope,
+  receipt: TileEnvelope<ReceiptPayload>,
+  scope: string
+): ReceiptBundle | undefined {
+  return verifyReceiptBundleTapestry(manifest, receipt, scope)?.bundle;
 }
 
 /** Trusted read-side implementation inputs; these are not protocol Tiles,
@@ -252,7 +276,7 @@ export interface ScopedTapestryCacheIdentity {
   readonly taskRef: ScopedTapestryReadRequest['taskRef'];
   readonly purposeRef: ScopedTapestryReadRequest['purposeRef'];
   readonly scope: ScopedTapestryReadRequest['scope'];
-  readonly manifestCid: TileEnvelope['cid'];
+  readonly manifestCid: VerifiedTapestryManifestCid;
   readonly policyRef: CurrentTapestryOwnerSnapshot['policyRef'];
   readonly compoundCacheKey: Readonly<CompoundCacheKey>;
 }
@@ -261,14 +285,14 @@ export interface ScopedTapestryCacheLookup {
   readonly identity: ScopedTapestryCacheIdentity;
   readonly canonicalization: CanonicalJsonVector['canonicalization'];
   /** SHA-256 of JCS identity material; local lookup only, not a Tile CID or RID. */
-  readonly lookupFingerprint: CanonicalJsonVector['sha256'];
+  readonly lookupFingerprint: ScopedTapestryCacheFingerprint;
 }
 
 /** Canonicalize the entire typed local identity before any consumer store
  * access. The unchanged #449 key is a component, not a scoped reuse grant. */
 function buildScopedTapestryCacheLookup(
   owner: CurrentTapestryOwnerSnapshot,
-  manifest: TileEnvelope
+  manifestCid: VerifiedTapestryManifestCid
 ): ScopedTapestryCacheLookup | undefined {
   const domain = exactResourceDomain(owner.domain);
   if (!domain) return undefined;
@@ -278,7 +302,7 @@ function buildScopedTapestryCacheLookup(
     taskRef: owner.taskRef,
     purposeRef: owner.purposeRef,
     scope: owner.scope,
-    manifestCid: manifest.cid,
+    manifestCid,
     policyRef: owner.policyRef,
     compoundCacheKey: {
       ...buildCompoundCacheKey({
@@ -294,7 +318,7 @@ function buildScopedTapestryCacheLookup(
   return {
     identity,
     canonicalization: vector.canonicalization,
-    lookupFingerprint: vector.sha256,
+    lookupFingerprint: vector.sha256 as ScopedTapestryCacheFingerprint,
   };
 }
 
@@ -333,19 +357,20 @@ export function readOwnerScopedReceiptBundleTapestry(
       receipt.payload.policyRefs[0] !== owner.policyRef
     )
       return unavailableQueryResponse();
-    const bundle = validateReceiptBundleTapestry(
+    const verified = verifyReceiptBundleTapestry(
       manifest,
       receipt,
       request.scope
     );
-    if (!bundle) return unavailableQueryResponse();
-    const required = [manifest.cid, ...bundle.closureCids];
+    if (!verified) return unavailableQueryResponse();
+    const { bundle, manifestCid } = verified;
+    const required = [manifestCid, ...bundle.closureCids];
     if (!hasAllMemberDecisions(required, request, owner))
       return unavailableQueryResponse();
-    const cacheLookup = buildScopedTapestryCacheLookup(owner, manifest);
+    const cacheLookup = buildScopedTapestryCacheLookup(owner, manifestCid);
     if (
       !cacheLookup ||
-      !store.has(manifest.cid) ||
+      !store.has(manifestCid) ||
       !verifyReceiptBundle(bundle, store).ok
     )
       return unavailableQueryResponse();

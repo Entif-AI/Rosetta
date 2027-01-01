@@ -101,6 +101,8 @@ The [Pack-ID locale differential witness](docs/spec/PACK_ID_DIFFERENTIAL_CONFORM
 
 The [source-scoped closure witness](docs/spec/SOURCE_SCOPED_CLOSURE_WITNESS.md) compares missing, explicit-negative, rule-derived and scoped-closure answers against actual bounded-query absence evidence in a clean-room fixture.
 
+The [owner identity role conformance check](docs/spec/OWNER_IDENTITY_ROLE_CONFORMANCE.md) runs the existing typed and executable Tapestry/ABAC checks so verified manifest CIDs, local lookup fingerprints, structured equality, and raw byte hashes cannot be casually interchanged.
+
 ## Semantic interchange research
 
 Inspect the source-qualified [research witness and fit/gap report](docs/spec/SEMANTIC_INTERCHANGE_RESEARCH.md) for comparisons among natural languages, formal proofs, program representations, and algebraic interfaces. The companion JSON includes exact source byte digests, scoped mapping contrasts and attempted judgments; the report also links actual Lean checker receipts and repeatable source-recovery and native trace-to-graph witnesses.

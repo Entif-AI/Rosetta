@@ -1,15 +1,40 @@
-import { describe, expect, it } from 'vitest';
-import { buildTile, verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import { describe, expect, expectTypeOf, it } from 'vitest';
+import type { CanonicalJsonVector } from '@entif-ai/rosetta-canon';
+import {
+  buildTile,
+  verifyTileIntegrity,
+  type TileEnvelope,
+} from '@entif-ai/rosetta-core';
 import {
   buildReceiptBundle,
   createReceipt,
   type ReceiptPayload,
 } from '@entif-ai/rosetta-receipts';
-import { validateReceiptBundleTapestry } from './owner-scoped-tapestry.js';
+import {
+  validateReceiptBundleTapestry,
+  type ScopedTapestryCacheIdentity,
+  type ScopedTapestryCacheLookup,
+} from './owner-scoped-tapestry.js';
 
 import { compileReceiptBundleTapestry } from './rosetta-tapestry.js';
 
 describe('rosetta-tapestry', () => {
+  it('checks distinct verified and local identity roles at compile time', () => {
+    type ManifestCid = ScopedTapestryCacheIdentity['manifestCid'];
+    type LookupFingerprint = ScopedTapestryCacheLookup['lookupFingerprint'];
+    expectTypeOf<ManifestCid>().toExtend<string>();
+    expectTypeOf<LookupFingerprint>().toExtend<string>();
+    expectTypeOf<TileEnvelope['cid']>().not.toExtend<ManifestCid>();
+    expectTypeOf<CanonicalJsonVector['cid']>().not.toExtend<ManifestCid>();
+    expectTypeOf<
+      CanonicalJsonVector['sha256']
+    >().not.toExtend<LookupFingerprint>();
+    expectTypeOf<string>().not.toExtend<ManifestCid>();
+    expectTypeOf<string>().not.toExtend<LookupFingerprint>();
+    expectTypeOf<ManifestCid>().not.toExtend<LookupFingerprint>();
+    expectTypeOf<LookupFingerprint>().not.toExtend<ManifestCid>();
+  });
+
   it('compiles receipt-bundle closure into a tapestry tile', () => {
     const tapestry = compileReceiptBundleTapestry(
       'receipt-1',
