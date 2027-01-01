@@ -1,4 +1,4 @@
-packages/ingress-refinery/src/lib/text-core-domain-admission.fixture.ts[2K[1Gimport {
+import {
   compareDomainRefs,
   validateDomainRef,
   type DomainRefInput,

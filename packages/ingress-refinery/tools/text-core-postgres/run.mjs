@@ -1,4 +1,4 @@
-packages/ingress-refinery/tools/text-core-postgres/run.mjs[2K[1Gimport assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import path from 'node:path';
 import os from 'node:os';
 import process from 'node:process';

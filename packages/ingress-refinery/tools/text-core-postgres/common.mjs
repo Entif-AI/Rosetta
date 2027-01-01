@@ -1,4 +1,4 @@
-packages/ingress-refinery/tools/text-core-postgres/common.mjs[2K[1Gimport assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath, URL } from 'node:url';
 import { spawnSync } from 'node:child_process';

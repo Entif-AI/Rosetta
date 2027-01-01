@@ -1,4 +1,4 @@
-packages/rosetta-store/README.md[2K[1G# rosetta-store
+# rosetta-store
 
 ## Purpose
 

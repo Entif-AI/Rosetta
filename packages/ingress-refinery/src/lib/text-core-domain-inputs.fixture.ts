@@ -1,4 +1,4 @@
-packages/ingress-refinery/src/lib/text-core-domain-inputs.fixture.ts[2K[1Gimport {
+import {
   allowedScope,
   sha256,
   type Fixture,

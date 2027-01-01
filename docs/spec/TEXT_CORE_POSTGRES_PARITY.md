@@ -1,4 +1,4 @@
-docs/spec/TEXT_CORE_POSTGRES_PARITY.md[2K[1G# Text-Core TC-007 PostgreSQL/pgvector local baseline (#1159)
+# Text-Core TC-007 PostgreSQL/pgvector local baseline (#1159)
 
 ## Authority and scope
 
