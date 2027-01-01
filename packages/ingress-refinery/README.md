@@ -14,6 +14,7 @@ Turns source-aware inputs into canonical artifacts plus linked provenance receip
 - [rejects mismatched source-record and manifestation CIDs](../../docs/spec/INGRESS_SOURCE_RECORD_BINDING.md) before issuing an episode or canonical refinement; source observations inherit the same refusal
 - provides a narrow GitHub text acquisition API for pinned markdown/plain-text blobs using injected fixture/local/live payloads
 - provides a **separate, offline-only** parse-only native GitHub issue JSON admission proof under #1810
+- [refines supplied chat turns and paper sections](../../docs/spec/TEXT_CORE_SOURCE_FAMILIES.md) through exact native UTF-8 unit ranges and the existing parse-only receipt path (#12)
 - emits a bootstrap demo snapshot stitching the whole flow together
 
 ## Fixture Status

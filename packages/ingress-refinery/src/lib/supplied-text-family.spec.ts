@@ -217,7 +217,7 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
       expect(output.job.payload.mode).toBe('parse-only');
       expect(output.fetchReceipt.payload).toMatchObject({
         method: 'supplied-text',
-      fetchedAt: input.intakeAt,
+        fetchedAt: input.intakeAt,
         snapshotHash: fixture.exactHash,
         requestedLocator: input.episode.locator,
         resolvedLocator: input.episode.locator,
@@ -229,6 +229,8 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
       expect(output.evaluationReceipt.parents).toContain(
         output.trustMatrix.cid
       );
+      expect(output.evaluationReceipt.payload.evaluatedAt).toBe(input.evaluatedAt);
+      expect(output.evaluationReceipt.payload.policyRefs).toEqual(output.job.payload.policyRefs);
       expect(output.canonicalArtifact.payload).toMatchObject({
         sourceRecordCid: input.record.cid,
         sourceManifestationCid: input.manifestation.cid,
@@ -425,6 +427,7 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
   );
 
   const negativeCases: [string, (input: SuppliedTextFamilyInput) => void][] = [
+    ['valid-CID manifestation with wrong declared whole hash', (input) => { input.manifestation = createSourceManifestationTile({ ...input.manifestation.payload, byteHashes: { sha256: '0'.repeat(64) } }, [input.record.cid]); }],
     ['blank raw evidence identifier', (input) => { input.episode.rawEvidenceRefs[0].evidenceId = ' '; }],
     ['unbound but matching raw and episode locator', (input) => { input.episode.locator = 'local://unbound'; input.episode.rawEvidenceRefs[0].locator = input.episode.locator; }],
     ['missing intake instant', (input) => { input.intakeAt = ''; }],

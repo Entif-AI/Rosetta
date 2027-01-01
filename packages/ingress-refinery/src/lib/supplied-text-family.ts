@@ -5,6 +5,7 @@ import {
   type SourceSpanRef,
   type TileEnvelope,
 } from '@entif-ai/rosetta-core';
+import { validatePayload } from '@entif-ai/rosetta-schemas';
 import type {
   SourceManifestation,
   SourceRecord,
@@ -58,7 +59,7 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
   const manifestation = structuredClone(input.manifestation);
   const episodeRequest = structuredClone(input.episode);
   const { intakeAt, evaluatedAt } = input;
-  if (!isCanonicalUtcInstant(intakeAt) || !isCanonicalUtcInstant(evaluatedAt) || evaluatedAt < intakeAt) {
+  if (!isCanonicalUtcInstant(intakeAt) || !isCanonicalUtcInstant(evaluatedAt) || Date.parse(evaluatedAt) < Date.parse(intakeAt)) {
     throw new Error('Missing or inconsistent supplied intake/evaluation timestamps.');
   }
   const bytes = Buffer.from(rawText, 'utf8');
@@ -74,6 +75,8 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
     manifestation.kind !== 'source.manifestation' ||
     !verifyTileIntegrity(record).ok ||
     !verifyTileIntegrity(manifestation).ok ||
+    !validatePayload(record.kind, record.payload).ok ||
+    !validatePayload(manifestation.kind, manifestation.payload).ok ||
     manifestation.payload.sourceRecordCid !== record.cid
   ) {
     throw new Error('Invalid supplied source identity.');

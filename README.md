@@ -254,6 +254,8 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 
 Package READMEs and source entrypoints describe current scope; see the [complete architecture/status inventory](docs/ARCHITECTURE.md).
 
+For the two-family Text-Core supplied chat-turn and paper-section proof, see [TC-008 source-family intake](docs/spec/TEXT_CORE_SOURCE_FAMILIES.md) and run `pnpm exec nx test ingress-refinery`.
+
 ## Current Apps
 
 - `apps/rosetta-cli`
