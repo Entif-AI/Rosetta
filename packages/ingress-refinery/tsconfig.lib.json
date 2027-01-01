@@ -10,7 +10,11 @@
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/lib/text-core-first-composed.fixture.ts"
+  ],
   "references": [
     {
       "path": "../rosetta-store/tsconfig.lib.json"
