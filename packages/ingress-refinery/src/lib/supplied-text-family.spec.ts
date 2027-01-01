@@ -149,6 +149,8 @@ function inputFor(family: TextCoreFamily): SuppliedTextFamilyInput {
       rightsScope: [scope],
     },
     units: structuredClone(fixture.units),
+    intakeAt: '2000-01-02T01:00:00.000Z',
+    evaluatedAt: '2000-01-02T01:00:01.000Z',
   };
 }
 
@@ -215,6 +217,7 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
       expect(output.job.payload.mode).toBe('parse-only');
       expect(output.fetchReceipt.payload).toMatchObject({
         method: 'supplied-text',
+      fetchedAt: input.intakeAt,
         snapshotHash: fixture.exactHash,
         requestedLocator: input.episode.locator,
         resolvedLocator: input.episode.locator,
@@ -422,6 +425,11 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
   );
 
   const negativeCases: [string, (input: SuppliedTextFamilyInput) => void][] = [
+    ['blank raw evidence identifier', (input) => { input.episode.rawEvidenceRefs[0].evidenceId = ' '; }],
+    ['unbound but matching raw and episode locator', (input) => { input.episode.locator = 'local://unbound'; input.episode.rawEvidenceRefs[0].locator = input.episode.locator; }],
+    ['missing intake instant', (input) => { input.intakeAt = ''; }],
+    ['invalid evaluation instant', (input) => { input.evaluatedAt = 'not-a-date'; }],
+    ['chronologically inconsistent evaluation', (input) => { input.evaluatedAt = '2000-01-01T00:00:00.000Z'; }],
     [
       'missing exact raw evidence',
       (input) => {

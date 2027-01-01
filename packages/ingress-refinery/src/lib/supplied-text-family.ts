@@ -35,11 +35,17 @@ export interface SuppliedTextFamilyInput {
   rawText: string;
   episode: SourceEpisodeRequest;
   units: readonly SuppliedTextUnit[];
-  policyRefs?: string[];
+  intakeAt: string;
+  evaluatedAt: string;
 }
 
 const MAX_SOURCE_BYTES = 1_000_000;
 const MAX_SOURCE_UNITS = 1024;
+
+function isCanonicalUtcInstant(value: string): boolean {
+  const date = new Date(value);
+  return Number.isFinite(date.getTime()) && date.toISOString() === value;
+}
 
 /**
  * First-wave parse-only supplied chat/paper text. The source adapter supplies a
@@ -51,7 +57,10 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
   const record = structuredClone(input.record);
   const manifestation = structuredClone(input.manifestation);
   const episodeRequest = structuredClone(input.episode);
-  const policyRefs = input.policyRefs && [...input.policyRefs];
+  const { intakeAt, evaluatedAt } = input;
+  if (!isCanonicalUtcInstant(intakeAt) || !isCanonicalUtcInstant(evaluatedAt) || evaluatedAt < intakeAt) {
+    throw new Error('Missing or inconsistent supplied intake/evaluation timestamps.');
+  }
   const bytes = Buffer.from(rawText, 'utf8');
   if (
     bytes.length === 0 ||
@@ -75,10 +84,12 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
     manifestation.payload.byteHashes.sha256 !== hash ||
     episodeRequest.rawEvidenceRefs.length !== 1 ||
     !rawEvidence ||
+    !rawEvidence.evidenceId.trim() ||
     !['generated-fixture', 'inline-text', 'local-file'].includes(
       rawEvidence.evidenceKind
     ) ||
-    !episodeRequest.locator ||
+    !episodeRequest.locator?.trim() ||
+    !(record.payload.stableLocators.includes(episodeRequest.locator) || manifestation.payload.fetchableUrl === episodeRequest.locator) ||
     rawEvidence.locator !== episodeRequest.locator ||
     rawEvidence.sha256 !== hash
   ) {
@@ -161,9 +172,11 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
     record,
     manifestation,
     rawText,
-    policyRefs,
+    undefined,
     {
       fetchMethod: 'supplied-text',
+      fetchedAt: intakeAt,
+      evaluatedAt,
       requestedLocator: episode.payload.locator,
       resolvedLocator: episode.payload.locator,
     }
