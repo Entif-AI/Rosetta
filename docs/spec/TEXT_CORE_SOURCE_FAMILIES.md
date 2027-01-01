@@ -38,6 +38,8 @@ The old `refineTextToObservationArtifacts` uses the same shared constructor with
 
 For both, the fixture observes two units, exact original bytes and full original digest, distinct source and derived Tiles, import/evaluation/transform receipt closure, and deterministic replay. Negative cases cover missing or mismatched byte evidence, index/locator, unsupported family/kind, incomplete coverage, false headers, invalid UTF-8, unknown package, scope disagreement and missing policy. The tests emit `TEXT_CORE_FAMILY_SOURCE` and `TEXT_CORE_FAMILY_PROMOTION_ADJACENT` receipts/observations for inspection. The previous single-family Text-Core 22-byte/19-reference proof stays independent.
 
+The [exact source evidence](https://github.com/Entif-AI/Rosetta/issues/12#issuecomment-8275895014) at candidate `41015f43` on signed base `97b30b24` records 382/382 guarded tests across 22 suites (30 new), exact production and ingress-spec TypeScript checks, and independent review. The original 11 structured composed-proof and scoped-domain outputs are unchanged. ROCK-3002 and ROCK-3005 remain the Core suite's declared model/profile authorities; this bounded fixture does not assert full profile conformance.
+
 ## Owner boundaries and rollout
 
 - #10 retains promotion-state and structured-extract authority. The test's local existing transition is not a live authorization or a new promotion rule.
