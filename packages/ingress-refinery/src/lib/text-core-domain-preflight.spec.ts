@@ -6,12 +6,9 @@ import {
 } from '@entif-ai/rosetta-receipts';
 import {
   buildCompoundCacheKey,
-  compareDomainRefs,
   normalizeDomainRef,
   unavailableQueryResponse,
-  validateDomainRef,
   type CompoundCacheKeyInput,
-  type DomainRefInput,
 } from '@entif-ai/rosetta-schemas';
 import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
@@ -24,86 +21,17 @@ import {
   type Fixture,
 } from './text-core-first-composed.fixture.js';
 
-// The trusted side of this synthetic fixture receives its decisions independently
-// from its owner. These structures are local test inputs, not a public Profile,
-// a decision producer, credential, or operational authority resolver.
-interface FixtureReadRequest {
-  manifestCid: string;
-  consumerRef: string;
-  taskRef: string;
-  purposeRef: string;
-  scope: string;
-  rightsDomainRef: string;
-  domain: DomainRefInput;
-  policyVersion: string;
-  sourceBundleHash: string;
-  semanticIntent: string;
-}
-
-interface FixtureMemberDecision {
-  memberCid: string;
-  decisionRef: string;
-  allowed: boolean;
-  consumerRef: string;
-  taskRef: string;
-  purposeRef: string;
-  scope: string;
-  rightsDomainRef: string;
-  policyRef: string;
-}
-
-interface FixtureOwnerSnapshot extends FixtureReadRequest {
-  receiptCid: string;
-  policyRef: string;
-  memberDecisions: FixtureMemberDecision[];
-}
-
-function fixtureReadRequest(fixture: Fixture): FixtureReadRequest {
-  return {
-    manifestCid: fixture.tapestry.cid,
-    consumerRef: 'urn:fixture:consumer:alpha',
-    taskRef: 'urn:fixture:task:text-core',
-    purposeRef: 'urn:fixture:purpose:inspect-source',
-    scope: allowedScope,
-    rightsDomainRef: 'urn:fixture:domain:alpha-inspect-source',
-    domain: {
-      tenantId: 'fixture-alpha',
-      classification: 'internal',
-      abacLabels: [
-        { key: 'project', value: 'text-core' },
-        { key: 'dataset', value: 'synthetic' },
-      ],
-      vendorRoute: 'fixture-offline',
-    },
-    policyVersion: 'fixture-policy-v1',
-    // A fixture oracle over the exact source member references only; this
-    // is not a new source-bundle canonicalization or a rights grant.
-    sourceBundleHash: sha256(
-      JSON.stringify(fixture.sourceTiles.map((tile) => tile.cid))
-    ),
-    semanticIntent: 'inspect-source',
-  };
-}
-
-function fixtureOwnerSnapshot(fixture: Fixture): FixtureOwnerSnapshot {
-  const owner = fixtureReadRequest(fixture);
-  return {
-    ...owner,
-    receiptCid: fixture.promotion.receipt.cid,
-    policyRef: fixture.policy.cid,
-    memberDecisions: fixture.requested.map((memberCid, index) => ({
-      memberCid,
-      decisionRef: 'urn:fixture:owner-decision:' + index,
-      allowed: true,
-      consumerRef: owner.consumerRef,
-      taskRef: owner.taskRef,
-      purposeRef: owner.purposeRef,
-      scope: owner.scope,
-      rightsDomainRef: owner.rightsDomainRef,
-      policyRef: fixture.policy.cid,
-    })),
-  };
-}
+import {
+  fixtureOwnerSnapshot,
+  fixtureReadRequest,
+} from './text-core-domain-inputs.fixture.js';
+import {
+  hasAllMemberDecisions,
+  matchesOwnerRequest,
+  type FixtureMemberDecision,
+  type FixtureOwnerSnapshot,
+  type FixtureReadRequest,
+} from './text-core-domain-admission.fixture.js';
 
 type FixtureReadResult =
   | { status: 'available'; tiles: TileEnvelope[]; cacheLookupKey: string }
@@ -123,25 +51,9 @@ function readFixtureManifest(
     const manifest = fixture.tapestry;
     const receipt = fixture.promotion.receipt;
     if (
-      request.manifestCid !== owner.manifestCid ||
       manifest.cid !== owner.manifestCid ||
       receipt.cid !== owner.receiptCid ||
-      request.consumerRef !== owner.consumerRef ||
-      request.taskRef !== owner.taskRef ||
-      request.purposeRef !== owner.purposeRef ||
-      request.scope !== owner.scope ||
-      request.rightsDomainRef !== owner.rightsDomainRef ||
-      request.policyVersion !== owner.policyVersion ||
-      request.sourceBundleHash !== owner.sourceBundleHash ||
-      request.semanticIntent !== owner.semanticIntent ||
-      !validateDomainRef(request.domain).ok ||
-      !validateDomainRef(owner.domain).ok ||
-      !compareDomainRefs(owner.domain, request.domain).ok ||
-      // This one immutable fixture has an exact owner-declared resource
-      // domain, not an arbitrary authorization ceiling. Reuse requires the
-      // matching classification, required labels, tenant and route; reverse
-      // comparison prevents dropping a restriction. #711 itself is unchanged.
-      !compareDomainRefs(request.domain, owner.domain).ok
+      !matchesOwnerRequest(request, owner)
     ) {
       return unavailableQueryResponse();
     }
@@ -172,25 +84,8 @@ function readFixtureManifest(
       return unavailableQueryResponse();
     }
     const required = [manifest.cid, ...bundle.closureCids];
-    const decisions = new Map(
-      owner.memberDecisions.map((decision) => [decision.memberCid, decision])
-    );
     if (
-      decisions.size !== owner.memberDecisions.length ||
-      decisions.size !== required.length ||
-      !required.every((cid) => {
-        const decision = decisions.get(cid);
-        return (
-          decision?.allowed === true &&
-          decision.decisionRef.trim().length > 0 &&
-          decision.consumerRef === request.consumerRef &&
-          decision.taskRef === request.taskRef &&
-          decision.purposeRef === request.purposeRef &&
-          decision.scope === request.scope &&
-          decision.rightsDomainRef === owner.rightsDomainRef &&
-          decision.policyRef === owner.policyRef
-        );
-      }) ||
+      !hasAllMemberDecisions(required, request, owner) ||
       !store.has(manifest.cid) ||
       !verifyReceiptBundle(bundle, store).ok
     ) {
