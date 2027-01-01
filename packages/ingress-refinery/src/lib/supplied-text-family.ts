@@ -1,8 +1,20 @@
 import { normalizePlainText } from '@entif-ai/rosetta-canon';
 import { sha256Hex } from '@entif-ai/rosetta-cid';
-import { verifyTileIntegrity, type SourceSpanRef, type TileEnvelope } from '@entif-ai/rosetta-core';
-import type { SourceManifestation, SourceRecord } from '@entif-ai/source-substrate';
-import { createIngressJob, createParseOnlySourceEpisode, refineTextArtifact, type SourceEpisodeRequest } from './ingress-refinery.js';
+import {
+  verifyTileIntegrity,
+  type SourceSpanRef,
+  type TileEnvelope,
+} from '@entif-ai/rosetta-core';
+import type {
+  SourceManifestation,
+  SourceRecord,
+} from '@entif-ai/source-substrate';
+import {
+  createIngressJob,
+  createParseOnlySourceEpisode,
+  refineTextArtifact,
+  type SourceEpisodeRequest,
+} from './ingress-refinery.js';
 import { buildObservationSpanArtifacts } from './source-observation-artifacts.js';
 
 export type TextCoreFamily = 'chat-transcript' | 'arxiv-paper';
@@ -41,25 +53,53 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
   const episodeRequest = structuredClone(input.episode);
   const policyRefs = input.policyRefs && [...input.policyRefs];
   const bytes = Buffer.from(rawText, 'utf8');
-  if (bytes.length === 0 || bytes.length > MAX_SOURCE_BYTES || bytes.toString('utf8') !== rawText) {
+  if (
+    bytes.length === 0 ||
+    bytes.length > MAX_SOURCE_BYTES ||
+    bytes.toString('utf8') !== rawText
+  ) {
     throw new Error('Invalid or over-bound supplied UTF-8 text.');
   }
-  if (record.kind !== 'source.record' || manifestation.kind !== 'source.manifestation' || !verifyTileIntegrity(record).ok || !verifyTileIntegrity(manifestation).ok || manifestation.payload.sourceRecordCid !== record.cid) {
+  if (
+    record.kind !== 'source.record' ||
+    manifestation.kind !== 'source.manifestation' ||
+    !verifyTileIntegrity(record).ok ||
+    !verifyTileIntegrity(manifestation).ok ||
+    manifestation.payload.sourceRecordCid !== record.cid
+  ) {
     throw new Error('Invalid supplied source identity.');
   }
   const hash = sha256Hex(bytes);
   const [rawEvidence] = episodeRequest.rawEvidenceRefs;
-  if (manifestation.payload.byteHashes.sha256 !== hash || episodeRequest.rawEvidenceRefs.length !== 1 ||
-    !rawEvidence || !['generated-fixture', 'inline-text', 'local-file'].includes(rawEvidence.evidenceKind) ||
-    !episodeRequest.locator || rawEvidence.locator !== episodeRequest.locator || rawEvidence.sha256 !== hash) {
+  if (
+    manifestation.payload.byteHashes.sha256 !== hash ||
+    episodeRequest.rawEvidenceRefs.length !== 1 ||
+    !rawEvidence ||
+    !['generated-fixture', 'inline-text', 'local-file'].includes(
+      rawEvidence.evidenceKind
+    ) ||
+    !episodeRequest.locator ||
+    rawEvidence.locator !== episodeRequest.locator ||
+    rawEvidence.sha256 !== hash
+  ) {
     throw new Error('Missing or mismatched supplied source byte evidence.');
   }
-  if (episodeRequest.sourcePackageCid !== undefined || episodeRequest.rightsScope.length === 0 ||
+  if (
+    episodeRequest.sourcePackageCid !== undefined ||
+    episodeRequest.rightsScope.length === 0 ||
     episodeRequest.rightsScope.some((scope) => !scope.trim()) ||
-    JSON.stringify(episodeRequest.rightsScope) !== JSON.stringify(manifestation.payload.accessRequirements)) {
-    throw new Error('Supplied source scope or package is outside the bounded input contract.');
+    JSON.stringify(episodeRequest.rightsScope) !==
+      JSON.stringify(manifestation.payload.accessRequirements)
+  ) {
+    throw new Error(
+      'Supplied source scope or package is outside the bounded input contract.'
+    );
   }
-  if (input.units.length === 0 || input.units.length > MAX_SOURCE_UNITS || (family !== 'chat-transcript' && family !== 'arxiv-paper')) {
+  if (
+    input.units.length === 0 ||
+    input.units.length > MAX_SOURCE_UNITS ||
+    (family !== 'chat-transcript' && family !== 'arxiv-paper')
+  ) {
     throw new Error('Missing or unsupported source-family units.');
   }
   const kind = family === 'chat-transcript' ? 'turn' : 'section';
@@ -67,28 +107,67 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
   const headers = new Set<string>();
   const units = input.units.map((unit) => {
     const { startOffset, endOffset, nativeHeader, textHash } = unit;
-    if (unit.kind !== kind || !Number.isSafeInteger(startOffset) || !Number.isSafeInteger(endOffset) || startOffset !== nextOffset || endOffset <= startOffset || endOffset > bytes.length || !nativeHeader.trim() || /[\r\n]/u.test(nativeHeader) || headers.has(nativeHeader)) {
-      throw new Error('Invalid, duplicate or noncontiguous source-family unit.');
+    if (
+      unit.kind !== kind ||
+      !Number.isSafeInteger(startOffset) ||
+      !Number.isSafeInteger(endOffset) ||
+      startOffset !== nextOffset ||
+      endOffset <= startOffset ||
+      endOffset > bytes.length ||
+      !nativeHeader.trim() ||
+      /[\r\n]/u.test(nativeHeader) ||
+      headers.has(nativeHeader)
+    ) {
+      throw new Error(
+        'Invalid, duplicate or noncontiguous source-family unit.'
+      );
     }
     const selected = bytes.subarray(startOffset, endOffset);
     const signal = selected.toString('utf8');
     const headerEnd = signal.indexOf('\n');
     const header = signal.slice(0, headerEnd).replace(/\r$/u, '');
-    if (!Buffer.from(signal, 'utf8').equals(selected) || sha256Hex(selected) !== textHash ||
-      headerEnd < 0 || header !== nativeHeader || !signal.slice(headerEnd + 1).trim()) {
-      throw new Error('Source-family unit does not resolve to the declared raw header and bytes.');
+    if (
+      !Buffer.from(signal, 'utf8').equals(selected) ||
+      sha256Hex(selected) !== textHash ||
+      headerEnd < 0 ||
+      header !== nativeHeader ||
+      !signal.slice(headerEnd + 1).trim()
+    ) {
+      throw new Error(
+        'Source-family unit does not resolve to the declared raw header and bytes.'
+      );
     }
     nextOffset = endOffset;
     headers.add(nativeHeader);
-    const span: SourceSpanRef = { startOffset, endOffset, sourceRecordCid: record.cid, sourceManifestationCid: manifestation.cid, textHash };
+    const span: SourceSpanRef = {
+      startOffset,
+      endOffset,
+      sourceRecordCid: record.cid,
+      sourceManifestationCid: manifestation.cid,
+      textHash,
+    };
     return { nativeHeader, kind, signal, span };
   });
-  if (nextOffset !== bytes.length) throw new Error('Source-family unit coverage is incomplete.');
-  const episode = createParseOnlySourceEpisode(record, manifestation, episodeRequest);
-  if (episode.payload.family !== family) throw new Error('Supplied source-family classification does not match.');
-  const refined = refineTextArtifact(record, manifestation, rawText, policyRefs, {
-    fetchMethod: 'supplied-text', requestedLocator: episode.payload.locator, resolvedLocator: episode.payload.locator
-  });
+  if (nextOffset !== bytes.length)
+    throw new Error('Source-family unit coverage is incomplete.');
+  const episode = createParseOnlySourceEpisode(
+    record,
+    manifestation,
+    episodeRequest
+  );
+  if (episode.payload.family !== family)
+    throw new Error('Supplied source-family classification does not match.');
+  const refined = refineTextArtifact(
+    record,
+    manifestation,
+    rawText,
+    policyRefs,
+    {
+      fetchMethod: 'supplied-text',
+      requestedLocator: episode.payload.locator,
+      resolvedLocator: episode.payload.locator,
+    }
+  );
   const job = createIngressJob(record.cid, manifestation.cid);
   return {
     ...refined,
@@ -97,7 +176,13 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
     units: units.map(({ nativeHeader, kind, signal, span }) => ({
       nativeHeader,
       kind,
-      ...buildObservationSpanArtifacts(refined.canonicalArtifact, span, signal, normalizePlainText(signal), episode.cid)
-    }))
+      ...buildObservationSpanArtifacts(
+        refined.canonicalArtifact,
+        span,
+        signal,
+        normalizePlainText(signal),
+        episode.cid
+      ),
+    })),
   };
 }
