@@ -213,6 +213,50 @@ describe('PRD-003A first durable SQLite cache parity', () => {
     }
   });
 
+  it('refuses delimiter-colliding structured owner labels in memory and persisted reads', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'cache-sqlite-domain-pairs-'));
+    try {
+      const f = fixture();
+      const db = new SqliteCanonicalCacheBackend(join(dir, 'state.sqlite'));
+      const cache = CanonicalCorpusCache.load({ backend: db });
+      populate(cache, f);
+      cache.save();
+      const { request, current } = ownerRead(f.base.cid);
+      const one = {
+        ...request.domain,
+        abacLabels: [{ key: 'a=b', value: 'c' }],
+      };
+      const other = {
+        ...request.domain,
+        abacLabels: [{ key: 'a', value: 'b=c' }],
+      };
+      const exactRequest = { ...request, domain: one };
+      const exactOwner = { ...current, domain: one };
+      expect(cache.readScopedArtifact(exactRequest, exactOwner)).toEqual(
+        f.base
+      );
+      expect(db.readScopedArtifact(exactRequest, exactOwner)).toEqual(f.base);
+      const mismatched = { ...request, domain: other };
+      const parse = vi.spyOn(JSON, 'parse');
+      const memory = cache.readScopedArtifact(mismatched, exactOwner);
+      const persisted = db.readScopedArtifact(mismatched, exactOwner);
+      const parseCalls = parse.mock.calls.length;
+      parse.mockRestore();
+      console.log(
+        'CACHE_DOMAIN_PAIR_WITNESS ' +
+          JSON.stringify({
+            memoryReturned: memory !== undefined,
+            sqliteReturned: persisted !== undefined,
+            parseCalls,
+          })
+      );
+      expect([memory, persisted]).toEqual([undefined, undefined]);
+      expect(parseCalls).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('rolls back an invalid duplicate snapshot without losing the previous persisted state', () => {
     const dir = mkdtempSync(join(tmpdir(), 'cache-sqlite-rollback-'));
     try {
