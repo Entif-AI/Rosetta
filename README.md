@@ -182,6 +182,7 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 ## Repository Guide
 
 - [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
+- [Canonical receipt-family companion](docs/spec/RECEIPT_FAMILY_CONTRACT.md): inspect the existing lifecycle crosswalk, six-outcome replay and public consumer handoff (#158).
 - [Receipt payload snapshot custody](docs/spec/RECEIPT_PAYLOAD_SNAPSHOT.md): preserves an existing receipt's canonical identity and evidence when a producer reuses typed JSON staging inputs (#1947).
 - [Receipt-bundle Tapestry snapshot integrity](docs/spec/TAPESTRY_SUBJECT_SNAPSHOT.md): unchanged content identity when caller-owned lists mutate, with focused synthetic fixture replay (#1932).
 - [DocID registry source-dependency validation](docs/spec/DOCID_SOURCE_DEPENDENCY_OCCURRENCES.md): reject duplicate source occurrences before registry projection and verify unchanged Core-suite registry (#1934).
