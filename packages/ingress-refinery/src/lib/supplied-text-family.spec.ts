@@ -419,34 +419,72 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
       // Consume the existing #11 Tapestry and direct scoped store APIs. No new
       // availability/rights law or durable backend is introduced here.
       const bundle = buildReceiptBundle(promoted.receipt);
-      const tapestry = compileReceiptBundleTapestry(bundle.receiptCid, bundle.subjectCids, bundle.evidenceCids, bundle.policyCids, scope);
+      const tapestry = compileReceiptBundleTapestry(
+        bundle.receiptCid,
+        bundle.subjectCids,
+        bundle.evidenceCids,
+        bundle.policyCids,
+        scope
+      );
       store.put(tapestry, [scope]);
-      const requested = [tapestry.cid, ...tapestry.payload.tapestries, ...tapestry.payload.stablePrefix, ...tapestry.payload.dynamicTail];
+      const requested = [
+        tapestry.cid,
+        ...tapestry.payload.tapestries,
+        ...tapestry.payload.stablePrefix,
+        ...tapestry.payload.dynamicTail,
+      ];
       expect(new Set(requested.slice(1))).toEqual(new Set(bundle.closureCids));
       expect(tapestry.payload.requiredScope).toBe(scope);
       assertValid([tapestry]);
       const returned = store.resolveMany(requested, [scope]);
       expect(returned.map((tile) => tile.cid)).toEqual(requested);
-      expect(returned).toEqual(requested.map((cid) => [...closure, tapestry].find((tile) => tile.cid === cid)));
-      expect(returned.find((tile) => tile.cid === input.manifestation.cid)).toEqual(input.manifestation);
-      expect(returned.find((tile) => tile.cid === output.units[1].observation.cid)).toEqual(output.units[1].observation);
+      expect(returned).toEqual(
+        requested.map((cid) =>
+          [...closure, tapestry].find((tile) => tile.cid === cid)
+        )
+      );
+      expect(
+        returned.find((tile) => tile.cid === input.manifestation.cid)
+      ).toEqual(input.manifestation);
+      expect(
+        returned.find((tile) => tile.cid === output.units[1].observation.cid)
+      ).toEqual(output.units[1].observation);
       const deniedMember = output.units[1].observation.cid;
       const deniedScope = 'tenant:synthetic-other';
       const deniedStore = new InMemoryTileStore();
       const missingStore = new InMemoryTileStore();
       for (const tile of [...closure, tapestry]) {
-        deniedStore.put(tile, [tile.cid === deniedMember ? deniedScope : scope]);
+        deniedStore.put(tile, [
+          tile.cid === deniedMember ? deniedScope : scope,
+        ]);
         if (tile.cid !== deniedMember) missingStore.put(tile, [scope]);
       }
       expect(deniedStore.get(tapestry.cid, [scope])).toEqual(tapestry);
       expect(verifyReceiptBundle(bundle, deniedStore).ok).toBe(true);
       expect(verifyReceiptBundle(bundle, missingStore).ok).toBe(false);
-      for (const [source, rights] of [[store, [deniedScope]], [deniedStore, [scope]], [missingStore, [scope]]] as const) {
+      for (const [source, rights] of [
+        [store, [deniedScope]],
+        [deniedStore, [scope]],
+        [missingStore, [scope]],
+      ] as const) {
         let refusedResult: TileEnvelope[] | undefined;
-        expect(() => { refusedResult = source.resolveMany(requested, [...rights]); }).toThrow();
+        expect(() => {
+          refusedResult = source.resolveMany(requested, [...rights]);
+        }).toThrow();
         expect(refusedResult).toBeUndefined();
       }
-      console.log('TEXT_CORE_FAMILY_COMPOSED', JSON.stringify({ family, tapestry: tapestry.cid, referencesRequested: requested.length, referencesReturned: returned.length, missingMemberRefuses: true, presentDeniedMemberRefuses: true, wrongScopeRefuses: true }));
+      console.log(
+        'TEXT_CORE_FAMILY_COMPOSED',
+        JSON.stringify({
+          family,
+          tapestry: tapestry.cid,
+          referencesRequested: requested.length,
+          referencesReturned: returned.length,
+          missingMemberRefuses: true,
+          presentDeniedMemberRefuses: true,
+          wrongScopeRefuses: true,
+        })
+      );
       expect(output).toEqual(original);
       console.log(
         'TEXT_CORE_FAMILY_PROMOTION_ADJACENT',
