@@ -115,7 +115,14 @@ function verifyExactDigests(
     const [cid, role] = expected[index];
     const key = JSON.stringify([cid, role]);
     const member = members.get(cid);
-    requireEvidence(member && !seen.has(key) && digest.cidRef === cid && digest.of === role && digest.alg === 'sha256' && digest.digest === digestTile(member, role).digest);
+    requireEvidence(
+      member &&
+        !seen.has(key) &&
+        digest.cidRef === cid &&
+        digest.of === role &&
+        digest.alg === 'sha256' &&
+        digest.digest === digestTile(member, role).digest
+    );
     seen.add(key);
   }
 }
@@ -160,7 +167,8 @@ function checkPromotion(
   );
   const claim = receipt.payload.claims[0];
   requireEvidence(
-    receipt.pack === 'rrp' && receipt.payload.receiptType === 'rrp:promotion.transition.v1' &&
+    receipt.pack === 'rrp' &&
+      receipt.payload.receiptType === 'rrp:promotion.transition.v1' &&
       receipt.payload.claims.length === 1
   );
   const subject = receipt.payload.subjects[0];
@@ -174,7 +182,9 @@ function checkPromotion(
     'rosetta.observation'
   );
   requireEvidence(
-    current.pack === 'rrp' && current.payload.source === 'rrp.promotion' && isPromotionStatePayload(current.payload) &&
+    current.pack === 'rrp' &&
+      current.payload.source === 'rrp.promotion' &&
+      isPromotionStatePayload(current.payload) &&
       current.payload.subjectCid === input.subjectCid
   );
   const priorCandidates = bundle.evidenceCids
@@ -188,21 +198,62 @@ function checkPromotion(
     );
   requireEvidence(priorCandidates.length === 1);
   const prior = priorCandidates[0];
-  requireEvidence(prior.pack === 'rrp' && prior.payload.source === 'rrp.promotion' && prior.payload.state === 'active' && prior.parents.includes(input.subjectCid) && (prior.payload.previousStateCid === null || prior.parents.includes(prior.payload.previousStateCid)));
+  requireEvidence(
+    prior.pack === 'rrp' &&
+      prior.payload.source === 'rrp.promotion' &&
+      prior.payload.state === 'active' &&
+      prior.parents.includes(input.subjectCid) &&
+      (prior.payload.previousStateCid === null ||
+        prior.parents.includes(prior.payload.previousStateCid))
+  );
   // The verified Text-Core producer supplies ordinary evidence only (no independent evaluationVectors).
-  requireEvidence(claim.evidence[0]?.cid === prior.cid && claim.evidence.every((ref) => ref.span === undefined));
-  const evidenceRoles = claim.evidence.slice(1).map((ref) => [ref.cid, 'rrp:promotion.evidence'] as const);
-  const policyRoles = receipt.payload.policyRefs.map((cid) => [cid, 'rrp:promotion.policy'] as const);
-  const pass = claim.claimType === 'rrp:promotion.transition.promote' && claim.verdict === 'pass';
-  const denied = claim.claimType === 'rrp:promotion.transition.promote.denied' && claim.verdict === 'deny';
+  requireEvidence(
+    claim.evidence[0]?.cid === prior.cid &&
+      claim.evidence.every((ref) => ref.span === undefined)
+  );
+  const evidenceRoles = claim.evidence
+    .slice(1)
+    .map((ref) => [ref.cid, 'rrp:promotion.evidence'] as const);
+  const policyRoles = receipt.payload.policyRefs.map(
+    (cid) => [cid, 'rrp:promotion.policy'] as const
+  );
+  const pass =
+    claim.claimType === 'rrp:promotion.transition.promote' &&
+    claim.verdict === 'pass';
+  const denied =
+    claim.claimType === 'rrp:promotion.transition.promote.denied' &&
+    claim.verdict === 'deny';
   if (pass) {
-    requireEvidence(receipt.payload.subjects.length === 2 && receipt.payload.subjects[1].role === 'rrp:promotion.next_state' && receipt.payload.subjects[1].cid === current.cid && current.payload.state === 'promoted' && current.payload.transitionKind === 'promote' && current.payload.previousStateCid === prior.cid && same(current.parents, [input.subjectCid, prior.cid].sort()) && bundle.policyCids.length > 0);
-    verifyExactDigests(members, receipt, [[input.subjectCid, 'rrp:promotion.subject'], [current.cid, 'rrp:promotion.next_state'], [prior.cid, 'rrp:promotion.previous_state'], ...policyRoles, ...evidenceRoles]);
+    requireEvidence(
+      receipt.payload.subjects.length === 2 &&
+        receipt.payload.subjects[1].role === 'rrp:promotion.next_state' &&
+        receipt.payload.subjects[1].cid === current.cid &&
+        current.payload.state === 'promoted' &&
+        current.payload.transitionKind === 'promote' &&
+        current.payload.previousStateCid === prior.cid &&
+        same(current.parents, [input.subjectCid, prior.cid].sort()) &&
+        bundle.policyCids.length > 0
+    );
+    verifyExactDigests(members, receipt, [
+      [input.subjectCid, 'rrp:promotion.subject'],
+      [current.cid, 'rrp:promotion.next_state'],
+      [prior.cid, 'rrp:promotion.previous_state'],
+      ...policyRoles,
+      ...evidenceRoles,
+    ]);
   } else {
     // Actual soft unknown has no source-complete evidence in the current constructor path.
-    requireEvidence(denied && receipt.payload.subjects.length === 1 && current.cid === prior.cid);
+    requireEvidence(
+      denied &&
+        receipt.payload.subjects.length === 1 &&
+        current.cid === prior.cid
+    );
     // The existing refusal constructor does not digest the predecessor separately.
-    verifyExactDigests(members, receipt, [[input.subjectCid, 'rrp:promotion.subject'], ...evidenceRoles, ...policyRoles]);
+    verifyExactDigests(members, receipt, [
+      [input.subjectCid, 'rrp:promotion.subject'],
+      ...evidenceRoles,
+      ...policyRoles,
+    ]);
   }
   return { receipt, tapestry, bundle, current, pass };
 }
@@ -217,7 +268,8 @@ function checkSource(
     'source.derived_artifact'
   );
   requireEvidence(
-    extract.pack === 'ingress-refinery' && extract.payload.derivationKind === 'extract' &&
+    extract.pack === 'ingress-refinery' &&
+      extract.payload.derivationKind === 'extract' &&
       extract.payload.sourceSpans.length === 1
   );
   const span = extract.payload.sourceSpans[0];
@@ -248,7 +300,10 @@ function checkSource(
   );
   const raw = Buffer.from(input.rawText, 'utf8');
   requireEvidence(
-    record.pack === 'source-substrate' && manifestation.pack === 'source-substrate' && episode.pack === 'source-substrate' && raw.length > 0 &&
+    record.pack === 'source-substrate' &&
+      manifestation.pack === 'source-substrate' &&
+      episode.pack === 'source-substrate' &&
+      raw.length > 0 &&
       raw.length <= 1_000_000 &&
       raw.toString('utf8') === input.rawText &&
       manifestation.payload.sourceRecordCid === record.cid &&
@@ -292,7 +347,8 @@ function checkSource(
   );
   const claim = transform.payload.claims[0];
   requireEvidence(
-    transform.pack === 'rrp' && transform.payload.receiptType === 'rrp:transform.source-observation' &&
+    transform.pack === 'rrp' &&
+      transform.payload.receiptType === 'rrp:transform.source-observation' &&
       transform.payload.claims.length === 1 &&
       claim.claimType === 'rrp:claim.transformed' &&
       claim.verdict === 'pass' &&
@@ -310,7 +366,8 @@ function checkSource(
     'source.canonical_artifact'
   );
   requireEvidence(
-    canonical.pack === 'ingress-refinery' && canonical.payload.sourceRecordCid === record.cid &&
+    canonical.pack === 'ingress-refinery' &&
+      canonical.payload.sourceRecordCid === record.cid &&
       canonical.payload.sourceManifestationCid === manifestation.cid &&
       canonical.payload.byteHash === sha256(raw) &&
       canonical.payload.normalizedText === normalizePlainText(input.rawText)
@@ -335,8 +392,20 @@ function checkSource(
         episodeEvidence[0].cid === episode.cid &&
         observation.parents.includes(episode.cid))
   );
-  requireEvidence(claim.evidence.length === 2 + episodeEvidence.length && claim.evidence[0].cid === manifestation.cid && claim.evidence[0].span === `bytes:${span.startOffset}-${span.endOffset}` && claim.evidence[1].cid === canonical.cid && claim.evidence[1].span === undefined && (episodeEvidence.length === 0 || (claim.evidence[2].cid === episode.cid && claim.evidence[2].span === undefined)));
-  verifyExactDigests(members, transform, [[observation.cid, 'observation.canonical']]);
+  requireEvidence(
+    claim.evidence.length === 2 + episodeEvidence.length &&
+      claim.evidence[0].cid === manifestation.cid &&
+      claim.evidence[0].span ===
+        `bytes:${span.startOffset}-${span.endOffset}` &&
+      claim.evidence[1].cid === canonical.cid &&
+      claim.evidence[1].span === undefined &&
+      (episodeEvidence.length === 0 ||
+        (claim.evidence[2].cid === episode.cid &&
+          claim.evidence[2].span === undefined))
+  );
+  verifyExactDigests(members, transform, [
+    [observation.cid, 'observation.canonical'],
+  ]);
   return {
     extract,
     observation,

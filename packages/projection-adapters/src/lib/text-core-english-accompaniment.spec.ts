@@ -600,29 +600,85 @@ describe('TC-009 source-linked English accompaniment', () => {
   });
   it('rejects a new integrity-valid receipt that relabels a correct digest as the wrong role', () => {
     const value = fixture('chat-transcript');
-    const altered = replacePromotionReceipt(value, receipt => ({ ...receipt, digests: receipt.digests.map((digest, index) => index === 0 ? { ...digest, of: 'rrp:promotion.evidence' } : digest) }));
+    const altered = replacePromotionReceipt(value, (receipt) => ({
+      ...receipt,
+      digests: receipt.digests.map((digest, index) =>
+        index === 0 ? { ...digest, of: 'rrp:promotion.evidence' } : digest
+      ),
+    }));
     expect(projectTextCoreEnglishAccompaniment(altered)).toEqual(unavailable);
   });
   it('rejects a duplicate correct digest even in a new integrity-valid receipt', () => {
     const value = fixture('chat-transcript');
-    const altered = replacePromotionReceipt(value, receipt => ({ ...receipt, digests: [...receipt.digests, receipt.digests[0]] }));
+    const altered = replacePromotionReceipt(value, (receipt) => ({
+      ...receipt,
+      digests: [...receipt.digests, receipt.digests[0]],
+    }));
     expect(projectTextCoreEnglishAccompaniment(altered)).toEqual(unavailable);
   });
   it('rejects a source-complete denial receipt arbitrarily relabeled as soft unknown', () => {
     const value = fixture('chat-transcript', 'deny');
-    const altered = replacePromotionReceipt(value, receipt => ({ ...receipt, claims: receipt.claims.map(claim => ({ ...claim, claimType: 'rrp:promotion.transition.promote.blocked', verdict: 'unknown' })) }));
+    const altered = replacePromotionReceipt(value, (receipt) => ({
+      ...receipt,
+      claims: receipt.claims.map((claim) => ({
+        ...claim,
+        claimType: 'rrp:promotion.transition.promote.blocked',
+        verdict: 'unknown',
+      })),
+    }));
     expect(projectTextCoreEnglishAccompaniment(altered)).toEqual(unavailable);
   });
-  it.each(['foreign-pack', 'missing-subject-parent'] as const)('rejects an integrity-valid but misbound %s refusal predecessor', (mode) => {
-    const value = fixture('chat-transcript', 'deny');
-    const prior = buildTile('rosetta.observation', value.prior.payload, { pack: mode === 'foreign-pack' ? 'fictional.other' : value.prior.pack, parents: mode === 'missing-subject-parent' ? [] : value.prior.parents });
-    const receipt = createReceipt({ ...value.receipt.payload, claims: value.receipt.payload.claims.map(claim => ({ ...claim, evidence: claim.evidence.map(ref => ref.cid === value.prior.cid ? { cid: prior.cid } : ref) })) });
-    const bundle = buildReceiptBundle(receipt);
-    const tapestry = compileReceiptBundleTapestry(bundle.receiptCid, bundle.subjectCids, bundle.evidenceCids, bundle.policyCids, scope);
-    const all: TileEnvelope[] = [...value.all.filter(item => item.cid !== value.prior.cid && item.cid !== value.receipt.cid), prior, receipt];
-    const members = [tapestry, ...bundle.closureCids.map(cid => { const member = all.find(item => item.cid === cid); if (!member) throw new Error('Missing adversarial evidence'); return member; })];
-    expect(projectTextCoreEnglishAccompaniment({ ...value.input, tapestryCid: tapestry.cid, currentPromotionStateCid: prior.cid, admittedMembers: members })).toEqual(unavailable);
-  });
+  it.each(['foreign-pack', 'missing-subject-parent'] as const)(
+    'rejects an integrity-valid but misbound %s refusal predecessor',
+    (mode) => {
+      const value = fixture('chat-transcript', 'deny');
+      const prior = buildTile('rosetta.observation', value.prior.payload, {
+        pack: mode === 'foreign-pack' ? 'fictional.other' : value.prior.pack,
+        parents: mode === 'missing-subject-parent' ? [] : value.prior.parents,
+      });
+      const receipt = createReceipt({
+        ...value.receipt.payload,
+        claims: value.receipt.payload.claims.map((claim) => ({
+          ...claim,
+          evidence: claim.evidence.map((ref) =>
+            ref.cid === value.prior.cid ? { cid: prior.cid } : ref
+          ),
+        })),
+      });
+      const bundle = buildReceiptBundle(receipt);
+      const tapestry = compileReceiptBundleTapestry(
+        bundle.receiptCid,
+        bundle.subjectCids,
+        bundle.evidenceCids,
+        bundle.policyCids,
+        scope
+      );
+      const all: TileEnvelope[] = [
+        ...value.all.filter(
+          (item) =>
+            item.cid !== value.prior.cid && item.cid !== value.receipt.cid
+        ),
+        prior,
+        receipt,
+      ];
+      const members = [
+        tapestry,
+        ...bundle.closureCids.map((cid) => {
+          const member = all.find((item) => item.cid === cid);
+          if (!member) throw new Error('Missing adversarial evidence');
+          return member;
+        }),
+      ];
+      expect(
+        projectTextCoreEnglishAccompaniment({
+          ...value.input,
+          tapestryCid: tapestry.cid,
+          currentPromotionStateCid: prior.cid,
+          admittedMembers: members,
+        })
+      ).toEqual(unavailable);
+    }
+  );
   it('returns independent citation snapshots rather than exposing mutable source or other sections', () => {
     const value = fixture('chat-transcript');
     const original = structuredClone(value.input);
