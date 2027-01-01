@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1160-english-accompaniment.json",
+  "issues": [
+    {
+      "number": 1160,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1160",
+      "sourceIssueBodySha256": "c069638a73ad0faadb122f432b6f95b654aaf4a21f0e8185b86aeb664afa2b94",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1160#issuecomment-8277132545",
+        "https://github.com/Entif-AI/Rosetta/commit/8251acd25f4c0a41e218d3efc940e8bca2db238a"
+      ]
+    }
+  ]
+}
