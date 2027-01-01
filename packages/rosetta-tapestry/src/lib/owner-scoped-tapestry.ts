@@ -1,3 +1,8 @@
+import {
+  buildCanonicalJsonVector,
+  canonicalizeJson,
+  type CanonicalJsonVector,
+} from '@entif-ai/rosetta-canon';
 import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import {
   buildReceiptBundle,
@@ -12,6 +17,9 @@ import {
   unavailableQueryResponse,
   validateDomainRef,
   validatePayload,
+  type CompoundCacheKey,
+  type DomainLabel,
+  type DomainRef,
   type DomainRefInput,
 } from '@entif-ai/rosetta-schemas';
 import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
@@ -129,13 +137,62 @@ const scopeFields = [
   'semanticIntent',
 ] as const;
 
+/** Compose the existing normalization with exact structured local equality.
+ * An ambiguous normalization of different label pairs must not authorize
+ * this exact direct result. The generic #711 comparator remains unchanged. */
+function exactResourceDomain(input: DomainRefInput): DomainRef | undefined {
+  const normalized = normalizeDomainRef(input);
+  const supplied = Array.isArray(input.abacLabels)
+    ? input.abacLabels
+    : Object.entries(input.abacLabels ?? {}).map(([key, value]) => ({
+        key,
+        value,
+      }));
+  const pairIdentity = ({ key, value }: DomainLabel) =>
+    canonicalizeJson([key, value]);
+  const individual = new Set(
+    supplied.map((label) =>
+      pairIdentity(
+        normalizeDomainRef({ ...input, abacLabels: [label] }).abacLabels[0]
+      )
+    )
+  );
+  if (individual.size !== normalized.abacLabels.length) return undefined;
+  return {
+    ...normalized,
+    abacLabels: [...normalized.abacLabels].sort((left, right) => {
+      const a = pairIdentity(left);
+      const b = pairIdentity(right);
+      return a < b ? -1 : a > b ? 1 : 0;
+    }),
+  };
+}
+
+/** Explicit serialization of the existing normalized #711 component. */
+function domainMaterial(domain: DomainRef) {
+  return {
+    tenantId: domain.tenantId,
+    classification: domain.classification,
+    abacLabels: domain.abacLabels.map(({ key, value }) => ({ key, value })),
+    ...(domain.vendorRoute === undefined
+      ? {}
+      : { vendorRoute: domain.vendorRoute }),
+  };
+}
+
 /** Existing #1965 owner request equality. #711 itself is unchanged. */
 export function matchesOwnerRequest(
   request: ScopedTapestryReadRequest,
   owner: CurrentTapestryOwnerSnapshot
 ): boolean {
   try {
+    const requestedDomain = exactResourceDomain(request.domain);
+    const ownedDomain = exactResourceDomain(owner.domain);
     return (
+      requestedDomain !== undefined &&
+      ownedDomain !== undefined &&
+      canonicalizeJson(domainMaterial(requestedDomain)) ===
+        canonicalizeJson(domainMaterial(ownedDomain)) &&
       scopeFields.every(
         (key) => nonblank(request[key]) && request[key] === owner[key]
       ) &&
@@ -184,8 +241,69 @@ export function hasAllMemberDecisions(
   }
 }
 
+/** Named implementation-local identity material composed from existing
+ * #711 and #449 types and already established owner/Tile references.
+ * This is neither a protocol payload nor a new Rosetta ID kind. */
+export interface ScopedTapestryCacheIdentity {
+  readonly domain: Readonly<Omit<DomainRef, 'abacLabels'>> & {
+    readonly abacLabels: readonly Readonly<DomainLabel>[];
+  };
+  readonly consumerRef: ScopedTapestryReadRequest['consumerRef'];
+  readonly taskRef: ScopedTapestryReadRequest['taskRef'];
+  readonly purposeRef: ScopedTapestryReadRequest['purposeRef'];
+  readonly scope: ScopedTapestryReadRequest['scope'];
+  readonly manifestCid: TileEnvelope['cid'];
+  readonly policyRef: CurrentTapestryOwnerSnapshot['policyRef'];
+  readonly compoundCacheKey: Readonly<CompoundCacheKey>;
+}
+
+export interface ScopedTapestryCacheLookup {
+  readonly identity: ScopedTapestryCacheIdentity;
+  readonly canonicalization: CanonicalJsonVector['canonicalization'];
+  /** SHA-256 of JCS identity material; local lookup only, not a Tile CID or RID. */
+  readonly lookupFingerprint: CanonicalJsonVector['sha256'];
+}
+
+/** Canonicalize the entire typed local identity before any consumer store
+ * access. The unchanged #449 key is a component, not a scoped reuse grant. */
+function buildScopedTapestryCacheLookup(
+  owner: CurrentTapestryOwnerSnapshot,
+  manifest: TileEnvelope
+): ScopedTapestryCacheLookup | undefined {
+  const domain = exactResourceDomain(owner.domain);
+  if (!domain) return undefined;
+  const identity = {
+    domain: domainMaterial(domain),
+    consumerRef: owner.consumerRef,
+    taskRef: owner.taskRef,
+    purposeRef: owner.purposeRef,
+    scope: owner.scope,
+    manifestCid: manifest.cid,
+    policyRef: owner.policyRef,
+    compoundCacheKey: {
+      ...buildCompoundCacheKey({
+        dataClassification: domain.classification,
+        rightsDomain: owner.rightsDomainRef,
+        semanticIntent: owner.semanticIntent,
+        policyVersion: owner.policyVersion,
+        sourceBundleHash: owner.sourceBundleHash,
+      }),
+    },
+  } satisfies ScopedTapestryCacheIdentity;
+  const vector = buildCanonicalJsonVector(identity);
+  return {
+    identity,
+    canonicalization: vector.canonicalization,
+    lookupFingerprint: vector.sha256,
+  };
+}
+
 export type ScopedTapestryReadResult =
-  | { status: 'available'; tiles: TileEnvelope[]; cacheLookupKey: string }
+  | {
+      status: 'available';
+      tiles: TileEnvelope[];
+      cacheLookup: ScopedTapestryCacheLookup;
+    }
   | ReturnType<typeof unavailableQueryResponse>;
 
 /** Exact one-policy Text-Core receipt closure through the existing scoped
@@ -222,8 +340,11 @@ export function readOwnerScopedReceiptBundleTapestry(
     );
     if (!bundle) return unavailableQueryResponse();
     const required = [manifest.cid, ...bundle.closureCids];
+    if (!hasAllMemberDecisions(required, request, owner))
+      return unavailableQueryResponse();
+    const cacheLookup = buildScopedTapestryCacheLookup(owner, manifest);
     if (
-      !hasAllMemberDecisions(required, request, owner) ||
+      !cacheLookup ||
       !store.has(manifest.cid) ||
       !verifyReceiptBundle(bundle, store).ok
     )
@@ -239,17 +360,10 @@ export function readOwnerScopedReceiptBundleTapestry(
       )
     )
       return unavailableQueryResponse();
-    const cacheLookupKey = buildCompoundCacheKey({
-      dataClassification: normalizeDomainRef(request.domain).classification,
-      rightsDomain: request.rightsDomainRef,
-      semanticIntent: request.semanticIntent,
-      policyVersion: request.policyVersion,
-      sourceBundleHash: request.sourceBundleHash,
-    }).lookupKey;
     return {
       status: 'available',
       tiles: structuredClone(tiles),
-      cacheLookupKey,
+      cacheLookup,
     };
   } catch {
     return unavailableQueryResponse();

@@ -533,6 +533,9 @@ importers:
 
   packages/rosetta-tapestry:
     dependencies:
+      '@entif-ai/rosetta-canon':
+        specifier: workspace:*
+        version: link:../rosetta-canon
       '@entif-ai/rosetta-core':
         specifier: workspace:*
         version: link:../rosetta-core

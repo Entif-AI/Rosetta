@@ -1,6 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { buildCanonicalJsonVector } from '@entif-ai/rosetta-canon';
 import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
-import { verifyReceiptBundle } from '@entif-ai/rosetta-receipts';
+import {
+  buildReceiptBundle,
+  verifyReceiptBundle,
+} from '@entif-ai/rosetta-receipts';
 import {
   buildCompoundCacheKey,
   unavailableQueryResponse,
@@ -10,6 +14,8 @@ import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import {
   compileReceiptBundleTapestry,
   readOwnerScopedReceiptBundleTapestry,
+  type ScopedTapestryCacheIdentity,
+  type ScopedTapestryCacheLookup,
   type ScopedTapestryReadResult,
 } from '@entif-ai/rosetta-tapestry';
 import {
@@ -109,7 +115,42 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
       policyVersion: owner.policyVersion,
       sourceBundleHash: owner.sourceBundleHash,
     });
-    expect(result.cacheLookupKey).toBe(expectedKey.lookupKey);
+    expectTypeOf(result.cacheLookup).toEqualTypeOf<ScopedTapestryCacheLookup>();
+    expectTypeOf(
+      result.cacheLookup.identity
+    ).toEqualTypeOf<ScopedTapestryCacheIdentity>();
+    const expectedIdentity = {
+      domain: {
+        tenantId: 'fixture-alpha',
+        classification: 'internal' as const,
+        abacLabels: [
+          { key: 'dataset', value: 'synthetic' },
+          { key: 'project', value: 'text-core' },
+        ],
+        vendorRoute: 'fixture-offline',
+      },
+      consumerRef: owner.consumerRef,
+      taskRef: owner.taskRef,
+      purposeRef: owner.purposeRef,
+      scope: owner.scope,
+      manifestCid: fixture.tapestry.cid,
+      policyRef: fixture.policy.cid,
+      compoundCacheKey: { ...expectedKey },
+    };
+    expect(result.cacheLookup.identity).toEqual(expectedIdentity);
+    expect(result.cacheLookup.canonicalization).toBe('RFC8785_JCS');
+    expect(result.cacheLookup.lookupFingerprint).toBe(
+      buildCanonicalJsonVector(expectedIdentity).sha256
+    );
+    // Independent exact canonical fixture: ASCII JCS ordering + SHA-256,
+    // including the actual manifest/policy Tile CIDs and #449 compound key.
+    expect(result.cacheLookup.lookupFingerprint).toBe(
+      '3deb5fd4b702cbfbee7fa99d563aea7a009f979ea020ded06946e3302c5a4db6'
+    );
+    expect(result.cacheLookup.lookupFingerprint).toMatch(/^[0-9a-f]{64}$/u);
+    expect(result.cacheLookup.identity.compoundCacheKey.lookupKey).toBe(
+      expectedKey.lookupKey
+    );
     const same = readFixtureManifest(fixture, monitored.store, consumer, owner);
     expect(same).toEqual(result);
     console.log(
@@ -475,6 +516,202 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
           ),
         }
       )
+    );
+    noConsumerReads(monitored);
+  });
+
+  it('partitions independently admitted exact reads even when the five-dimensional cache component is identical', () => {
+    const fixture = composeFixture();
+    const baseline = fixtureReadRequest(fixture);
+    const originalOwner = fixtureOwnerSnapshot(fixture);
+    const store = fixtureStore(fixture);
+    const read = (request: FixtureReadRequest) => {
+      // A distinct, independently admitted synthetic current-owner snapshot
+      // for each request, not a mismatched consumer using the old decision.
+      const owner: FixtureOwnerSnapshot = {
+        ...originalOwner,
+        ...request,
+        memberDecisions: originalOwner.memberDecisions.map((decision) => ({
+          ...decision,
+          consumerRef: request.consumerRef,
+          taskRef: request.taskRef,
+          purposeRef: request.purposeRef,
+          scope: request.scope,
+          rightsDomainRef: request.rightsDomainRef,
+        })),
+      };
+      const result = readFixtureManifest(fixture, store, request, owner);
+      if (result.status !== 'available')
+        throw new Error('Expected independently owner-admitted exact read.');
+      expect(result.tiles.map((tile) => tile.cid)).toEqual(fixture.requested);
+      return result;
+    };
+    const first = read(baseline);
+    const contrasting = [
+      { ...baseline, domain: { ...baseline.domain, tenantId: 'fixture-beta' } },
+      { ...baseline, purposeRef: 'urn:fixture:purpose:other-admitted' },
+      {
+        ...baseline,
+        domain: {
+          ...baseline.domain,
+          abacLabels: [{ key: 'dataset', value: 'other-fixture' }],
+        },
+      },
+      {
+        ...baseline,
+        domain: { ...baseline.domain, vendorRoute: 'fixture-other-route' },
+      },
+      {
+        ...baseline,
+        domain: { ...baseline.domain, classification: 'restricted' },
+      },
+      { ...baseline, consumerRef: 'urn:fixture:consumer:beta' },
+      { ...baseline, taskRef: 'urn:fixture:task:other-admitted' },
+    ].map(read);
+    expect(
+      new Set(
+        [first, ...contrasting].map((r) => r.cacheLookup.lookupFingerprint)
+      ).size
+    ).toBe(8);
+    // Only the changed classification perturbs the existing #449 component;
+    // all six other admitted changes formerly collided with the baseline.
+    expect(
+      contrasting.filter(
+        (r) =>
+          r.cacheLookup.identity.compoundCacheKey.lookupKey ===
+          first.cacheLookup.identity.compoundCacheKey.lookupKey
+      )
+    ).toHaveLength(6);
+    expect(
+      contrasting[4].cacheLookup.identity.compoundCacheKey.lookupKey
+    ).not.toBe(first.cacheLookup.identity.compoundCacheKey.lookupKey);
+    const cache = new Map([[first.cacheLookup.lookupFingerprint, first.tiles]]);
+    for (const variant of contrasting)
+      expect(cache.has(variant.cacheLookup.lookupFingerprint)).toBe(false);
+    const reordered = read({
+      ...baseline,
+      domain: {
+        ...baseline.domain,
+        abacLabels: [
+          { key: 'dataset', value: 'synthetic' },
+          { key: 'project', value: 'text-core' },
+        ],
+      },
+    });
+    expect(reordered.cacheLookup.lookupFingerprint).toBe(
+      first.cacheLookup.lookupFingerprint
+    );
+    expect(cache.get(reordered.cacheLookup.lookupFingerprint)).toEqual(
+      first.tiles
+    );
+    expect(read(baseline)).toEqual(first);
+  });
+
+  it('separates the same receipt under an independently admitted distinct scope and immutable manifest', () => {
+    const fixture = composeFixture();
+    const request = fixtureReadRequest(fixture);
+    const owner = fixtureOwnerSnapshot(fixture);
+    const store = fixtureStore(fixture);
+    const original = readFixtureManifest(fixture, store, request, owner);
+    const scope = 'urn:fixture:scope:independently-admitted';
+    const bundle = buildReceiptBundle(fixture.promotion.receipt);
+    const tapestry = compileReceiptBundleTapestry(
+      bundle.receiptCid,
+      bundle.subjectCids,
+      bundle.evidenceCids,
+      bundle.policyCids,
+      scope
+    );
+    // The trusted synthetic fixture explicitly admits that second scope and
+    // stores each exact member under both scopes. No implicit bridge.
+    for (const tile of fixture.tiles) store.put(tile, [allowedScope, scope]);
+    store.put(tapestry, [scope]);
+    const alternate = { ...request, manifestCid: tapestry.cid, scope };
+    const second = readFixtureManifest(
+      { tapestry, promotion: fixture.promotion },
+      store,
+      alternate,
+      {
+        ...owner,
+        ...alternate,
+        memberDecisions: owner.memberDecisions.map((decision) => ({
+          ...decision,
+          memberCid:
+            decision.memberCid === fixture.tapestry.cid
+              ? tapestry.cid
+              : decision.memberCid,
+          scope,
+        })),
+      }
+    );
+    if (original.status !== 'available' || second.status !== 'available')
+      throw new Error(
+        'Expected both independently admitted exact scope reads.'
+      );
+    expect(second.tiles.map((tile) => tile.cid)).toEqual([
+      tapestry.cid,
+      ...bundle.closureCids,
+    ]);
+    expect(second.cacheLookup.identity.compoundCacheKey.lookupKey).toBe(
+      original.cacheLookup.identity.compoundCacheKey.lookupKey
+    );
+    expect(second.cacheLookup.lookupFingerprint).not.toBe(
+      original.cacheLookup.lookupFingerprint
+    );
+  });
+
+  it('refuses structurally different or normalization-ambiguous label pairs at the exact scoped boundary', () => {
+    const fixture = composeFixture();
+    const request = fixtureReadRequest(fixture);
+    const owner = fixtureOwnerSnapshot(fixture);
+    const monitored = monitoredFixtureStore(fixture);
+    const one = { ...request.domain, abacLabels: [{ key: 'a=b', value: 'c' }] };
+    const other = {
+      ...request.domain,
+      abacLabels: [{ key: 'a', value: 'b=c' }],
+    };
+    const ambiguous = {
+      ...request.domain,
+      abacLabels: [
+        { key: 'a=b', value: 'c' },
+        { key: 'a', value: 'b=c' },
+      ],
+    };
+    assertUnavailable(
+      readFixtureManifest(
+        fixture,
+        monitored.store,
+        { ...request, domain: one },
+        { ...owner, domain: other }
+      )
+    );
+    assertUnavailable(
+      readFixtureManifest(
+        fixture,
+        monitored.store,
+        { ...request, domain: ambiguous },
+        { ...owner, domain: ambiguous }
+      )
+    );
+    noConsumerReads(monitored);
+  });
+
+  it('refuses malformed Unicode in independently matched lookup coordinates before store reads', () => {
+    const fixture = composeFixture();
+    const request = fixtureReadRequest(fixture);
+    const owner = fixtureOwnerSnapshot(fixture);
+    const monitored = monitoredFixtureStore(fixture);
+    const consumerRef = '\ud800';
+    const malformed = { ...request, consumerRef };
+    assertUnavailable(
+      readFixtureManifest(fixture, monitored.store, malformed, {
+        ...owner,
+        ...malformed,
+        memberDecisions: owner.memberDecisions.map((d) => ({
+          ...d,
+          consumerRef,
+        })),
+      })
     );
     noConsumerReads(monitored);
   });
