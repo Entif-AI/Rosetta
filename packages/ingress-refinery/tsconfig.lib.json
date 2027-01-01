@@ -13,7 +13,9 @@
   "exclude": [
     "src/**/*.spec.ts",
     "src/**/*.test.ts",
-    "src/lib/text-core-first-composed.fixture.ts"
+    "src/lib/text-core-first-composed.fixture.ts",
+    "src/lib/text-core-domain-admission.fixture.ts",
+    "src/lib/text-core-domain-inputs.fixture.ts"
   ],
   "references": [
     {
