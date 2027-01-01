@@ -112,9 +112,18 @@ fresh process proof over merge-tree `9149e2db` of independently reviewed
 reader 113, state SHA256 `d860ee6c591c28f4efc414fe0c94656e8518ec8b2138d48c8bb8c130fb2aa6ed`,
 read view `96939dcf599ace5efa260b4d27d2d7448ee553cce76d00ac12e8ea6787704df1`,
 SQLite file `760270ef7d2458fe10822c93f509cf650fb5b90506d0187fbb2758b01be63cad`.
-Actual final admission requires replay on owner-integrated #1966 source.
-No raw 22-byte source recovery is inferred from canonical/normative JSONB
-or serialized envelopes; source raw persistence has its own owner evidence.
+The actual owner-integrated baseline `6a990e0388a2396faf75f0a85cad19eda5db9326`
+(#1966 signed merge, #1965 technical closeout) now reproduces exactly those
+state, read-view and SQLite file digests. A new producer process (211) exited
+before the fresh consumer (218) read both persisted representations. The
+original TC-006 fixture and canonical artifact identity and all eleven
+#1964/#1966 measured evidence records remain identical. Actual guarded
+352/352 tests across 21 suites, the two persisted-only processes, four-layer
+cache parity, current scope refusal and transactional rollback succeeded.
+Pinned TypeScript 5.9.3 production project-reference compilation and the
+canonical-cache spec typecheck both succeeded on that exact source tree.
+There is no raw 22-byte source recovery claim from canonical or serialized
+envelopes; source raw persistence has its own owner evidence.
 
 #1159 must separately qualify actual PostgreSQL with pgvector subordinate
 recall and prove an actual clean server restart and fresh persisted-only
