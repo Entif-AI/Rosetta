@@ -844,6 +844,8 @@ describe('TC-006C actual #12 indexed source through owner-scoped read and #1160 
         0
       );
       expect(first.cacheLookupKey).toBeTruthy();
+      expect(first.compoundCacheLookupKey).toBeTruthy();
+      expect(first.cacheLookupKey).not.toBe(first.compoundCacheLookupKey);
       // Owner denial, changed scope, stale task/snapshot, and unavailable owner
       // never expose the Tapestry or trigger a consumer content read.
       read.mockClear();

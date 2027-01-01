@@ -257,7 +257,7 @@ Package READMEs and source entrypoints describe current scope; see the [complete
 
 For the two-family Text-Core supplied chat-turn and paper-section proof, see [TC-008 source-family intake](docs/spec/TEXT_CORE_SOURCE_FAMILIES.md) and run `pnpm exec nx test ingress-refinery`.
 
-For the existing exact scoped Tapestry consumer, see [TC-006C owner-scoped read](docs/spec/TEXT_CORE_OWNER_SCOPED_TAPESTRY.md); the trusted application supplies current owner decisions, and `pnpm exec nx test rosetta-tapestry`, `ingress-refinery` and `projection-adapters` exercise the bounded consumer.
+For the existing exact scoped Tapestry consumer, see [TC-006C owner-scoped read](docs/spec/TEXT_CORE_OWNER_SCOPED_TAPESTRY.md); the trusted application supplies current owner decisions. The exact local cache lookup identity partitions independently admitted contexts and preserves the separate #449 compound key. `pnpm exec nx test rosetta-tapestry`, `ingress-refinery` and `projection-adapters` exercise the bounded consumer.
 
 ## Current Apps
 
