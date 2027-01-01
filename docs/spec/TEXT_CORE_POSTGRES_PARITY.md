@@ -1,4 +1,4 @@
-# Text-Core TC-007 PostgreSQL/pgvector local baseline (#1159)
+docs/spec/TEXT_CORE_POSTGRES_PARITY.md[2K[1G# Text-Core TC-007 PostgreSQL/pgvector local baseline (#1159)
 
 ## Authority and scope
 
@@ -8,13 +8,13 @@ TC-007 implements the first local database fixture beneath #11's immutable Tapes
 
 The existing in-memory direct CID store remains unchanged. Apply [text-core-v1.sql](../../packages/rosetta-store/sql/text-core-v1.sql) in an owner-controlled dedicated schema after creating the vector extension in public.
 
-| Record | Meaning |
-| --- | --- |
-| tile | Exact CID and original serialized envelope bytes plus SHA-256; JSONB equivalent for relational inspection. The Core verifier validates actual CID/semantic integrity; the byte hash is not a replacement CID. |
-| tile_scope | Owner-materialized existing resource scope, tenant, classification, purpose, task, consumer, rights domain, policy and source bundle refs/domain. Metadata is queried before payload; it is not a grant or decision issuer. |
-| source_bytes | Separately held original bytea under the exact manifestation CID and justified source byte hash; JSONB reserialization does not recover these bytes. |
-| cache_snapshot | Separate trusted owner-side #1194 typed snapshot, including revision/dedupe/correction/source-package refs. No fixture reader grant/policy: a Tapestry root cannot authorize other cache members. |
-| recall_projection | Subordinate vector lookup, keyed to canonical Tile. Removing it cannot remove canonical truth or change required membership. |
+| Record            | Meaning                                                                                                                                                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| tile              | Exact CID and original serialized envelope bytes plus SHA-256; JSONB equivalent for relational inspection. The Core verifier validates actual CID/semantic integrity; the byte hash is not a replacement CID.               |
+| tile_scope        | Owner-materialized existing resource scope, tenant, classification, purpose, task, consumer, rights domain, policy and source bundle refs/domain. Metadata is queried before payload; it is not a grant or decision issuer. |
+| source_bytes      | Separately held original bytea under the exact manifestation CID and justified source byte hash; JSONB reserialization does not recover these bytes.                                                                        |
+| cache_snapshot    | Separate trusted owner-side #1194 typed snapshot, including revision/dedupe/correction/source-package refs. No fixture reader grant/policy: a Tapestry root cannot authorize other cache members.                           |
+| recall_projection | Subordinate vector lookup, keyed to canonical Tile. Removing it cannot remove canonical truth or change required membership.                                                                                                |
 
 The migration enables default-deny RLS without roles or policies. The runnable fictional fixture explicitly creates its non-superuser SELECT role and fixed scope policies in its disposable DB, and verifies actual role/RLS. These synthetic policies do not authenticate a live consumer or determine production scope. Trusted fixture preflight compares the independent owner snapshot with the current request using the existing #11/#711 equality and requires a complete exact decision for every required CID. The SQL reader starts a read-only repeatable-read transaction, checks authorized stored member metadata and existence of the exact manifestation byte row, then issues the payload query only after complete admission. A hidden or missing member fails the whole read with the metadata-free unavailable response. Fresh reader validates stored bytes/hash, JSONB equivalent, exact CIDs, manifest roles and receipt closure using existing verification APIs; it does not reconstruct missing payloads or re-run ingestion. Vector recall is restricted to the required set and RLS. A separate trusted read-only owner query compares the existing cache snapshot and all six invalidation outcomes; it is not consumer-facing Tapestry data. The SQL role and fixed test case do not establish generic operational authorization or adversarial database metadata protection.
 

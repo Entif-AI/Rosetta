@@ -1,4 +1,4 @@
-import {
+packages/ingress-refinery/src/lib/text-core-domain-inputs.fixture.ts[2K[1Gimport {
   allowedScope,
   sha256,
   type Fixture,
@@ -54,4 +54,3 @@ export function fixtureOwnerSnapshot(fixture: Fixture): FixtureOwnerSnapshot {
     })),
   };
 }
-

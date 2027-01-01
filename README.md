@@ -1,4 +1,4 @@
-# Rosetta
+README.md[2K[1G# Rosetta
 
 **Rosetta is Entif AI's open semantic and provenance constitution for meaning that has to survive change.**
 

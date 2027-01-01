@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+packages/ingress-refinery/src/lib/text-core-domain-preflight.spec.ts[2K[1Gimport { describe, expect, it, vi } from 'vitest';
 import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import {
   buildReceiptBundle,
