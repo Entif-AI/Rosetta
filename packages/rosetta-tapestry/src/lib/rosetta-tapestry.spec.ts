@@ -1,11 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import { buildTile, verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import {
+  buildReceiptBundle,
+  createReceipt,
+  type ReceiptPayload,
+} from '@entif-ai/rosetta-receipts';
+import { validateReceiptBundleTapestry } from './owner-scoped-tapestry.js';
 
 import { compileReceiptBundleTapestry } from './rosetta-tapestry.js';
 
 describe('rosetta-tapestry', () => {
   it('compiles receipt-bundle closure into a tapestry tile', () => {
-    const tapestry = compileReceiptBundleTapestry('receipt-1', ['subject-1'], ['evidence-1'], ['policy-1']);
+    const tapestry = compileReceiptBundleTapestry(
+      'receipt-1',
+      ['subject-1'],
+      ['evidence-1'],
+      ['policy-1']
+    );
 
     expect(tapestry.kind).toBe('rosetta.tapestry');
     expect(tapestry.payload.totalTokens).toBeGreaterThan(0);
@@ -15,9 +26,19 @@ describe('rosetta-tapestry', () => {
     const subjects = ['subject-b', 'subject-a'];
     const evidence = ['evidence-b', 'evidence-a'];
     const policies = ['policy-a', 'policy-b'];
-    const tapestry = compileReceiptBundleTapestry('receipt-1', subjects, evidence, policies, 'fixture-scope');
+    const tapestry = compileReceiptBundleTapestry(
+      'receipt-1',
+      subjects,
+      evidence,
+      policies,
+      'fixture-scope'
+    );
     const identical = compileReceiptBundleTapestry(
-      'receipt-1', [...subjects], [...evidence], [...policies], 'fixture-scope'
+      'receipt-1',
+      [...subjects],
+      [...evidence],
+      [...policies],
+      'fixture-scope'
     );
 
     expect(tapestry.payload).toEqual({
@@ -28,7 +49,7 @@ describe('rosetta-tapestry', () => {
       subjectCids: ['subject-b', 'subject-a'],
       tapestries: ['receipt-1'],
       tenant: 'bootstrap',
-      totalTokens: 36
+      totalTokens: 36,
     });
     expect(tapestry.canonical).toBe(identical.canonical);
     expect(tapestry.cid).toBe(identical.cid);
@@ -41,7 +62,81 @@ describe('rosetta-tapestry', () => {
     expect(verifyTileIntegrity(tapestry).ok).toBe(true);
     expect(tapestry.payload).toEqual(identical.payload);
     expect(
-      compileReceiptBundleTapestry('receipt-1', subjects, evidence, policies, 'fixture-scope').cid
+      compileReceiptBundleTapestry(
+        'receipt-1',
+        subjects,
+        evidence,
+        policies,
+        'fixture-scope'
+      ).cid
     ).not.toBe(tapestry.cid);
+  });
+});
+
+describe('exact receipt compiler representation', () => {
+  it('refuses validly hashed malformed receipt collections without inferring direct closure', () => {
+    const receipt = createReceipt({
+      receiptType: 'fixture.receipt',
+      subjects: [{ cid: 'subject-1' }],
+      claims: [
+        {
+          claimType: 'fixture',
+          statement: 'bounded',
+          verdict: 'pass',
+          evidence: [{ cid: 'evidence-1' }],
+        },
+      ],
+      policyRefs: ['policy-1'],
+      digests: [],
+    });
+    const bundle = buildReceiptBundle(receipt);
+    const manifest = compileReceiptBundleTapestry(
+      receipt.cid,
+      bundle.subjectCids,
+      bundle.evidenceCids,
+      bundle.policyCids,
+      'scope'
+    );
+    expect(validateReceiptBundleTapestry(manifest, receipt, 'scope')).toEqual(
+      bundle
+    );
+    for (const patch of [
+      { digests: {} },
+      { policyRefs: 'policy-1' },
+      { claims: {} },
+      { subjects: {} },
+      { claims: [{ ...receipt.payload.claims[0], evidence: {} }] },
+      { receiptType: '' },
+    ]) {
+      const malformed = buildTile(
+        'rosetta.receipt',
+        {
+          ...receipt.payload,
+          ...patch,
+        } as unknown as ReceiptPayload,
+        { pack: receipt.pack }
+      );
+      expect(verifyTileIntegrity(malformed).ok).toBe(true);
+      // The compiler can still create a separately valid Tile from supplied
+      // references, but the read-side receipt structural check must refuse it.
+      let malformedBundle = bundle;
+      try {
+        malformedBundle = buildReceiptBundle(malformed);
+      } catch {
+        // Some invalid shape cannot be traversed at all. Still supply a valid
+        // separately hashed manifest of the original reference lists.
+      }
+      const malformedManifest = compileReceiptBundleTapestry(
+        malformed.cid,
+        malformedBundle.subjectCids,
+        malformedBundle.evidenceCids,
+        malformedBundle.policyCids,
+        'scope'
+      );
+      expect(verifyTileIntegrity(malformedManifest).ok).toBe(true);
+      expect(
+        validateReceiptBundleTapestry(malformedManifest, malformed, 'scope')
+      ).toBeUndefined();
+    }
   });
 });

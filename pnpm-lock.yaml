@@ -413,6 +413,9 @@ importers:
       '@entif-ai/rosetta-schemas':
         specifier: workspace:*
         version: link:../rosetta-schemas
+      '@entif-ai/rosetta-store':
+        specifier: workspace:*
+        version: link:../rosetta-store
       '@entif-ai/rosetta-tapestry':
         specifier: workspace:*
         version: link:../rosetta-tapestry
@@ -533,6 +536,15 @@ importers:
       '@entif-ai/rosetta-core':
         specifier: workspace:*
         version: link:../rosetta-core
+      '@entif-ai/rosetta-receipts':
+        specifier: workspace:*
+        version: link:../rosetta-receipts
+      '@entif-ai/rosetta-schemas':
+        specifier: workspace:*
+        version: link:../rosetta-schemas
+      '@entif-ai/rosetta-store':
+        specifier: workspace:*
+        version: link:../rosetta-store
       tslib:
         specifier: ^2.3.0
         version: 2.8.1
