@@ -7,7 +7,7 @@ CREATE TABLE tile (
   envelope_bytes bytea NOT NULL,
   envelope_sha256 text NOT NULL,
   CHECK (jsonb_typeof(envelope) = 'object' AND envelope ? 'cid'),
-  CHECK (envelope->>'cid' = cid),
+  CHECK (jsonb_typeof(envelope->'cid') = 'string' AND envelope->>'cid' = cid),
   CHECK (convert_from(envelope_bytes, 'UTF8')::jsonb = envelope),
   CHECK (encode(sha256(envelope_bytes), 'hex') = envelope_sha256)
 );

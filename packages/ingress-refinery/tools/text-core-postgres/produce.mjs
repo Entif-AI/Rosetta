@@ -48,8 +48,8 @@ const packet={
 const extension=psql(ctx,"CREATE EXTENSION vector WITH SCHEMA public; CREATE ROLE fixture_reader NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT; SELECT extversion,current_setting('server_version'),(current_setting('listen_addresses')='') FROM pg_extension WHERE extname='vector';");
 assert(extension.startsWith('1.0.0|17.12') && extension.endsWith('|t'));
 const migration=readFileSync(path.join(root,'packages/rosetta-store/sql/text-core-v1.sql'),'utf8');
-const seed=sql('seed.sql').replace('\i :migration',migration);
-assert(!seed.includes('\i :migration') && seed.includes('CREATE TABLE tile'));
+const seed=sql('seed.sql').replace('\\i :migration',migration);
+assert(!seed.includes('\\i :migration') && seed.includes('CREATE TABLE tile'));
 const packetCsv='"'+JSON.stringify(packet).replaceAll('"','""')+'"';
 const seedPrefix='BEGIN;\nCREATE TEMP TABLE fixture_packet(value jsonb) ON COMMIT DROP;\nCOPY fixture_packet(value) FROM STDIN WITH (FORMAT csv);\n'+packetCsv+'\n\\.\n';
 const seedResults=scenarios.map(name=>JSON.parse(psql(ctx,seedPrefix+seed+'\nCOMMIT;\n',{schema:name,scenario:name})));
