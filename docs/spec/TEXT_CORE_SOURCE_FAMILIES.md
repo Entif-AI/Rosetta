@@ -40,6 +40,8 @@ For both, the fixture observes two units, exact original bytes and full original
 
 The [exact source evidence](https://github.com/Entif-AI/Rosetta/issues/12#issuecomment-8275895014) at candidate `41015f43` on signed base `97b30b24` records 382/382 guarded tests across 22 suites (30 new), exact production and ingress-spec TypeScript checks, and independent review. The original 11 structured composed-proof and scoped-domain outputs are unchanged. ROCK-3002 and ROCK-3005 remain the Core suite's declared model/profile authorities; this bounded fixture does not assert full profile conformance.
 
+The [composed fixture supplement](https://github.com/Entif-AI/Rosetta/issues/12#issuecomment-8275928215) at `a3017aaa` observes **26/26 exact Tapestry references returned for each family**. Wrong scope, absent member and present denied member refused without result arrays in both. All four earlier source/promotion records and eleven previous composed/domain records are unchanged; exact guarded 382/382, TypeScript production/spec, and independent review pass. This direct store proof consumes the existing APIs, not the separate production domain/disclosure or PostgreSQL restart contract.
+
 ## Owner boundaries and rollout
 
 - #10 retains promotion-state and structured-extract authority. The test's local existing transition is not a live authorization or a new promotion rule.
