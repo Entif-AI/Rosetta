@@ -31,10 +31,10 @@ The old `refineTextToObservationArtifacts` uses the same shared constructor with
 
 ## Acceptance evidence
 
-| Family | Raw bytes | Native unit ranges |
-| --- | ---: | --- |
-| Fictional chat transcript with CRLF, β and 🚀 | 85 | turns `[0,39)`, `[39,85)` |
-| Fictional supplied paper text with β and 🧪 | 57 | sections `[0,25)`, `[25,57)` |
+| Family                                        | Raw bytes | Native unit ranges           |
+| --------------------------------------------- | --------: | ---------------------------- |
+| Fictional chat transcript with CRLF, β and 🚀 |        85 | turns `[0,39)`, `[39,85)`    |
+| Fictional supplied paper text with β and 🧪   |        57 | sections `[0,25)`, `[25,57)` |
 
 For both, the fixture observes two units, exact original bytes and full original digest, distinct source and derived Tiles, import/evaluation/transform receipt closure, and deterministic replay. Negative cases cover missing or mismatched byte evidence, index/locator, unsupported family/kind, incomplete coverage, false headers, invalid UTF-8, unknown package, scope disagreement and missing policy. The tests emit `TEXT_CORE_FAMILY_SOURCE` and `TEXT_CORE_FAMILY_PROMOTION_ADJACENT` receipts/observations for inspection. The previous single-family Text-Core 22-byte/19-reference proof stays independent.
 

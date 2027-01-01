@@ -59,8 +59,14 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
   const manifestation = structuredClone(input.manifestation);
   const episodeRequest = structuredClone(input.episode);
   const { intakeAt, evaluatedAt } = input;
-  if (!isCanonicalUtcInstant(intakeAt) || !isCanonicalUtcInstant(evaluatedAt) || Date.parse(evaluatedAt) < Date.parse(intakeAt)) {
-    throw new Error('Missing or inconsistent supplied intake/evaluation timestamps.');
+  if (
+    !isCanonicalUtcInstant(intakeAt) ||
+    !isCanonicalUtcInstant(evaluatedAt) ||
+    Date.parse(evaluatedAt) < Date.parse(intakeAt)
+  ) {
+    throw new Error(
+      'Missing or inconsistent supplied intake/evaluation timestamps.'
+    );
   }
   const bytes = Buffer.from(rawText, 'utf8');
   if (
@@ -92,7 +98,10 @@ export function refineSuppliedTextFamily(input: SuppliedTextFamilyInput) {
       rawEvidence.evidenceKind
     ) ||
     !episodeRequest.locator?.trim() ||
-    !(record.payload.stableLocators.includes(episodeRequest.locator) || manifestation.payload.fetchableUrl === episodeRequest.locator) ||
+    !(
+      record.payload.stableLocators.includes(episodeRequest.locator) ||
+      manifestation.payload.fetchableUrl === episodeRequest.locator
+    ) ||
     rawEvidence.locator !== episodeRequest.locator ||
     rawEvidence.sha256 !== hash
   ) {
