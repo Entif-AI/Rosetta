@@ -413,6 +413,9 @@ importers:
       '@entif-ai/rosetta-schemas':
         specifier: workspace:*
         version: link:../rosetta-schemas
+      '@entif-ai/rosetta-tapestry':
+        specifier: workspace:*
+        version: link:../rosetta-tapestry
       '@entif-ai/source-substrate':
         specifier: workspace:*
         version: link:../source-substrate
