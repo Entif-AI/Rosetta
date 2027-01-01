@@ -1,4 +1,5 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, expectTypeOf, it, vi } from 'vitest';
+import { buildCanonicalJsonVector } from '@entif-ai/rosetta-canon';
 import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
 import {
   buildReceiptBundle,
@@ -13,6 +14,8 @@ import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import {
   compileReceiptBundleTapestry,
   readOwnerScopedReceiptBundleTapestry,
+  type ScopedTapestryCacheIdentity,
+  type ScopedTapestryCacheLookup,
   type ScopedTapestryReadResult,
 } from '@entif-ai/rosetta-tapestry';
 import {
@@ -112,8 +115,42 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
       policyVersion: owner.policyVersion,
       sourceBundleHash: owner.sourceBundleHash,
     });
-    expect(result.compoundCacheLookupKey).toBe(expectedKey.lookupKey);
-    expect(result.cacheLookupKey).not.toBe(expectedKey.lookupKey);
+    expectTypeOf(result.cacheLookup).toEqualTypeOf<ScopedTapestryCacheLookup>();
+    expectTypeOf(
+      result.cacheLookup.identity
+    ).toEqualTypeOf<ScopedTapestryCacheIdentity>();
+    const expectedIdentity = {
+      domain: {
+        tenantId: 'fixture-alpha',
+        classification: 'internal' as const,
+        abacLabels: [
+          { key: 'dataset', value: 'synthetic' },
+          { key: 'project', value: 'text-core' },
+        ],
+        vendorRoute: 'fixture-offline',
+      },
+      consumerRef: owner.consumerRef,
+      taskRef: owner.taskRef,
+      purposeRef: owner.purposeRef,
+      scope: owner.scope,
+      manifestCid: fixture.tapestry.cid,
+      policyRef: fixture.policy.cid,
+      compoundCacheKey: { ...expectedKey },
+    };
+    expect(result.cacheLookup.identity).toEqual(expectedIdentity);
+    expect(result.cacheLookup.canonicalization).toBe('RFC8785_JCS');
+    expect(result.cacheLookup.lookupFingerprint).toBe(
+      buildCanonicalJsonVector(expectedIdentity).sha256
+    );
+    // Independent exact canonical fixture: ASCII JCS ordering + SHA-256,
+    // including the actual manifest/policy Tile CIDs and #449 compound key.
+    expect(result.cacheLookup.lookupFingerprint).toBe(
+      '3deb5fd4b702cbfbee7fa99d563aea7a009f979ea020ded06946e3302c5a4db6'
+    );
+    expect(result.cacheLookup.lookupFingerprint).toMatch(/^[0-9a-f]{64}$/u);
+    expect(result.cacheLookup.identity.compoundCacheKey.lookupKey).toBe(
+      expectedKey.lookupKey
+    );
     const same = readFixtureManifest(fixture, monitored.store, consumer, owner);
     expect(same).toEqual(result);
     console.log(
@@ -532,21 +569,25 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
       { ...baseline, taskRef: 'urn:fixture:task:other-admitted' },
     ].map(read);
     expect(
-      new Set([first, ...contrasting].map((r) => r.cacheLookupKey)).size
+      new Set(
+        [first, ...contrasting].map((r) => r.cacheLookup.lookupFingerprint)
+      ).size
     ).toBe(8);
     // Only the changed classification perturbs the existing #449 component;
     // all six other admitted changes formerly collided with the baseline.
     expect(
       contrasting.filter(
-        (r) => r.compoundCacheLookupKey === first.compoundCacheLookupKey
+        (r) =>
+          r.cacheLookup.identity.compoundCacheKey.lookupKey ===
+          first.cacheLookup.identity.compoundCacheKey.lookupKey
       )
     ).toHaveLength(6);
-    expect(contrasting[4].compoundCacheLookupKey).not.toBe(
-      first.compoundCacheLookupKey
-    );
-    const cache = new Map([[first.cacheLookupKey, first.tiles]]);
+    expect(
+      contrasting[4].cacheLookup.identity.compoundCacheKey.lookupKey
+    ).not.toBe(first.cacheLookup.identity.compoundCacheKey.lookupKey);
+    const cache = new Map([[first.cacheLookup.lookupFingerprint, first.tiles]]);
     for (const variant of contrasting)
-      expect(cache.has(variant.cacheLookupKey)).toBe(false);
+      expect(cache.has(variant.cacheLookup.lookupFingerprint)).toBe(false);
     const reordered = read({
       ...baseline,
       domain: {
@@ -557,8 +598,12 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
         ],
       },
     });
-    expect(reordered.cacheLookupKey).toBe(first.cacheLookupKey);
-    expect(cache.get(reordered.cacheLookupKey)).toEqual(first.tiles);
+    expect(reordered.cacheLookup.lookupFingerprint).toBe(
+      first.cacheLookup.lookupFingerprint
+    );
+    expect(cache.get(reordered.cacheLookup.lookupFingerprint)).toEqual(
+      first.tiles
+    );
     expect(read(baseline)).toEqual(first);
   });
 
@@ -607,8 +652,12 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
       tapestry.cid,
       ...bundle.closureCids,
     ]);
-    expect(second.compoundCacheLookupKey).toBe(original.compoundCacheLookupKey);
-    expect(second.cacheLookupKey).not.toBe(original.cacheLookupKey);
+    expect(second.cacheLookup.identity.compoundCacheKey.lookupKey).toBe(
+      original.cacheLookup.identity.compoundCacheKey.lookupKey
+    );
+    expect(second.cacheLookup.lookupFingerprint).not.toBe(
+      original.cacheLookup.lookupFingerprint
+    );
   });
 
   it('refuses structurally different or normalization-ambiguous label pairs at the exact scoped boundary', () => {
@@ -643,6 +692,26 @@ describe('TC-006B complete immutable Tapestry preflight', () => {
         { ...request, domain: ambiguous },
         { ...owner, domain: ambiguous }
       )
+    );
+    noConsumerReads(monitored);
+  });
+
+  it('refuses malformed Unicode in independently matched lookup coordinates before store reads', () => {
+    const fixture = composeFixture();
+    const request = fixtureReadRequest(fixture);
+    const owner = fixtureOwnerSnapshot(fixture);
+    const monitored = monitoredFixtureStore(fixture);
+    const consumerRef = '\ud800';
+    const malformed = { ...request, consumerRef };
+    assertUnavailable(
+      readFixtureManifest(fixture, monitored.store, malformed, {
+        ...owner,
+        ...malformed,
+        memberDecisions: owner.memberDecisions.map((d) => ({
+          ...d,
+          consumerRef,
+        })),
+      })
     );
     noConsumerReads(monitored);
   });

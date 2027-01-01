@@ -843,9 +843,15 @@ describe('TC-006C actual #12 indexed source through owner-scoped read and #1160 
       expect(view.sections[0].citation.sourceSpan.startOffset).toBeGreaterThan(
         0
       );
-      expect(first.cacheLookupKey).toBeTruthy();
-      expect(first.compoundCacheLookupKey).toBeTruthy();
-      expect(first.cacheLookupKey).not.toBe(first.compoundCacheLookupKey);
+      expect(first.cacheLookup.canonicalization).toBe('RFC8785_JCS');
+      expect(first.cacheLookup.identity.manifestCid).toBe(request.manifestCid);
+      expect(first.cacheLookup.lookupFingerprint).toMatch(/^[0-9a-f]{64}$/u);
+      expect(
+        first.cacheLookup.identity.compoundCacheKey.lookupKey
+      ).toBeTruthy();
+      expect(first.cacheLookup.lookupFingerprint).not.toBe(
+        first.cacheLookup.identity.compoundCacheKey.lookupKey
+      );
       // Owner denial, changed scope, stale task/snapshot, and unavailable owner
       // never expose the Tapestry or trigger a consumer content read.
       read.mockClear();

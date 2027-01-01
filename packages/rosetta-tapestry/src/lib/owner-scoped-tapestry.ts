@@ -1,3 +1,8 @@
+import {
+  buildCanonicalJsonVector,
+  canonicalizeJson,
+  type CanonicalJsonVector,
+} from '@entif-ai/rosetta-canon';
 import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
 import {
   buildReceiptBundle,
@@ -12,6 +17,9 @@ import {
   unavailableQueryResponse,
   validateDomainRef,
   validatePayload,
+  type CompoundCacheKey,
+  type DomainLabel,
+  type DomainRef,
   type DomainRefInput,
 } from '@entif-ai/rosetta-schemas';
 import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
@@ -132,7 +140,7 @@ const scopeFields = [
 /** Compose the existing normalization with exact structured local equality.
  * An ambiguous normalization of different label pairs must not authorize
  * this exact direct result. The generic #711 comparator remains unchanged. */
-function exactResourceDomain(input: DomainRefInput) {
+function exactResourceDomain(input: DomainRefInput): DomainRef | undefined {
   const normalized = normalizeDomainRef(input);
   const supplied = Array.isArray(input.abacLabels)
     ? input.abacLabels
@@ -140,9 +148,11 @@ function exactResourceDomain(input: DomainRefInput) {
         key,
         value,
       }));
+  const pairIdentity = ({ key, value }: DomainLabel) =>
+    canonicalizeJson([key, value]);
   const individual = new Set(
     supplied.map((label) =>
-      JSON.stringify(
+      pairIdentity(
         normalizeDomainRef({ ...input, abacLabels: [label] }).abacLabels[0]
       )
     )
@@ -151,10 +161,22 @@ function exactResourceDomain(input: DomainRefInput) {
   return {
     ...normalized,
     abacLabels: [...normalized.abacLabels].sort((left, right) => {
-      const a = JSON.stringify([left.key, left.value]);
-      const b = JSON.stringify([right.key, right.value]);
+      const a = pairIdentity(left);
+      const b = pairIdentity(right);
       return a < b ? -1 : a > b ? 1 : 0;
     }),
+  };
+}
+
+/** Explicit serialization of the existing normalized #711 component. */
+function domainMaterial(domain: DomainRef) {
+  return {
+    tenantId: domain.tenantId,
+    classification: domain.classification,
+    abacLabels: domain.abacLabels.map(({ key, value }) => ({ key, value })),
+    ...(domain.vendorRoute === undefined
+      ? {}
+      : { vendorRoute: domain.vendorRoute }),
   };
 }
 
@@ -169,7 +191,8 @@ export function matchesOwnerRequest(
     return (
       requestedDomain !== undefined &&
       ownedDomain !== undefined &&
-      JSON.stringify(requestedDomain) === JSON.stringify(ownedDomain) &&
+      canonicalizeJson(domainMaterial(requestedDomain)) ===
+        canonicalizeJson(domainMaterial(ownedDomain)) &&
       scopeFields.every(
         (key) => nonblank(request[key]) && request[key] === owner[key]
       ) &&
@@ -218,14 +241,68 @@ export function hasAllMemberDecisions(
   }
 }
 
+/** Named implementation-local identity material composed from existing
+ * #711 and #449 types and already established owner/Tile references.
+ * This is neither a protocol payload nor a new Rosetta ID kind. */
+export interface ScopedTapestryCacheIdentity {
+  readonly domain: Readonly<Omit<DomainRef, 'abacLabels'>> & {
+    readonly abacLabels: readonly Readonly<DomainLabel>[];
+  };
+  readonly consumerRef: ScopedTapestryReadRequest['consumerRef'];
+  readonly taskRef: ScopedTapestryReadRequest['taskRef'];
+  readonly purposeRef: ScopedTapestryReadRequest['purposeRef'];
+  readonly scope: ScopedTapestryReadRequest['scope'];
+  readonly manifestCid: TileEnvelope['cid'];
+  readonly policyRef: CurrentTapestryOwnerSnapshot['policyRef'];
+  readonly compoundCacheKey: Readonly<CompoundCacheKey>;
+}
+
+export interface ScopedTapestryCacheLookup {
+  readonly identity: ScopedTapestryCacheIdentity;
+  readonly canonicalization: CanonicalJsonVector['canonicalization'];
+  /** SHA-256 of JCS identity material; local lookup only, not a Tile CID or RID. */
+  readonly lookupFingerprint: CanonicalJsonVector['sha256'];
+}
+
+/** Canonicalize the entire typed local identity before any consumer store
+ * access. The unchanged #449 key is a component, not a scoped reuse grant. */
+function buildScopedTapestryCacheLookup(
+  owner: CurrentTapestryOwnerSnapshot,
+  manifest: TileEnvelope
+): ScopedTapestryCacheLookup | undefined {
+  const domain = exactResourceDomain(owner.domain);
+  if (!domain) return undefined;
+  const identity = {
+    domain: domainMaterial(domain),
+    consumerRef: owner.consumerRef,
+    taskRef: owner.taskRef,
+    purposeRef: owner.purposeRef,
+    scope: owner.scope,
+    manifestCid: manifest.cid,
+    policyRef: owner.policyRef,
+    compoundCacheKey: {
+      ...buildCompoundCacheKey({
+        dataClassification: domain.classification,
+        rightsDomain: owner.rightsDomainRef,
+        semanticIntent: owner.semanticIntent,
+        policyVersion: owner.policyVersion,
+        sourceBundleHash: owner.sourceBundleHash,
+      }),
+    },
+  } satisfies ScopedTapestryCacheIdentity;
+  const vector = buildCanonicalJsonVector(identity);
+  return {
+    identity,
+    canonicalization: vector.canonicalization,
+    lookupFingerprint: vector.sha256,
+  };
+}
+
 export type ScopedTapestryReadResult =
   | {
       status: 'available';
       tiles: TileEnvelope[];
-      /** Exact local scoped result identity, not a reusable authority or protocol ID. */
-      cacheLookupKey: string;
-      /** Unmodified #449 component; never a complete scoped lookup by itself. */
-      compoundCacheLookupKey: string;
+      cacheLookup: ScopedTapestryCacheLookup;
     }
   | ReturnType<typeof unavailableQueryResponse>;
 
@@ -263,8 +340,11 @@ export function readOwnerScopedReceiptBundleTapestry(
     );
     if (!bundle) return unavailableQueryResponse();
     const required = [manifest.cid, ...bundle.closureCids];
+    if (!hasAllMemberDecisions(required, request, owner))
+      return unavailableQueryResponse();
+    const cacheLookup = buildScopedTapestryCacheLookup(owner, manifest);
     if (
-      !hasAllMemberDecisions(required, request, owner) ||
+      !cacheLookup ||
       !store.has(manifest.cid) ||
       !verifyReceiptBundle(bundle, store).ok
     )
@@ -280,35 +360,10 @@ export function readOwnerScopedReceiptBundleTapestry(
       )
     )
       return unavailableQueryResponse();
-    const domain = exactResourceDomain(owner.domain);
-    if (!domain) return unavailableQueryResponse();
-    const compoundCacheLookupKey = buildCompoundCacheKey({
-      dataClassification: domain.classification,
-      rightsDomain: owner.rightsDomainRef,
-      semanticIntent: owner.semanticIntent,
-      policyVersion: owner.policyVersion,
-      sourceBundleHash: owner.sourceBundleHash,
-    }).lookupKey;
-    // The five-dimensional #449 value remains an unchanged component.
-    // Exact local result lookup additionally partitions admitted contexts:
-    // matching opaque rights-domain refs alone cannot alias distinct owners,
-    // purposes, scopes, or immutable manifests. This is not a Pack/Profile
-    // identity or authorization to reuse an earlier result.
-    const cacheLookupKey = JSON.stringify({
-      domain,
-      consumerRef: owner.consumerRef,
-      taskRef: owner.taskRef,
-      purposeRef: owner.purposeRef,
-      scope: owner.scope,
-      manifestCid: manifest.cid,
-      policyRef: owner.policyRef,
-      compoundCacheLookupKey,
-    });
     return {
       status: 'available',
       tiles: structuredClone(tiles),
-      cacheLookupKey,
-      compoundCacheLookupKey,
+      cacheLookup,
     };
   } catch {
     return unavailableQueryResponse();

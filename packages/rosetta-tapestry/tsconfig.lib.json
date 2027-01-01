@@ -20,6 +20,9 @@
   ],
   "references": [
     {
+      "path": "../rosetta-canon/tsconfig.lib.json"
+    },
+    {
       "path": "../rosetta-core/tsconfig.lib.json"
     },
     {
