@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1194-canonical-cache-sqlite-parity.json",
+  "issues": [
+    {
+      "number": 1194,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1194",
+      "sourceIssueBodySha256": "bc2638d3e0056e105928102995977ea99a518763f99c3cbc8f4a0fbd90449572",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1194#issuecomment-8269537575",
+        "https://github.com/Entif-AI/Rosetta/commit/c924991cdaf875a3193224c22a2ed3e5d7062656"
+      ],
+      "parent": 793,
+      "synopsis": "Existing explicitly permitted local SQLite durable cache adapter and owner-scoped exact CID query; memory/JSON/SQLite exact full state, dedupe/revision/correction/listing and source refs, query denials and transaction rollback, signed original Text-Core fixture fresh producer/read-only consumer with exact reopened files/view and six invalidation outcomes. 352/352 guarded tests, production/spec typecheck and independent review. No #1159 PostgreSQL or live authority claim."
+    },
+    {
+      "number": 793,
+      "disposition": "pending_human",
+      "reason": "The accepted first local backend parity and scoped query child does not adopt the broader PostgreSQL, rights/domain, rich retrieval, migration or production acceptance; #1159 actual PostgreSQL/pgvector and full persisted Tapestry restart remain separate."
+    }
+  ]
+}
