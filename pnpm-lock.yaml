@@ -326,6 +326,9 @@ importers:
       '@entif-ai/rosetta-core':
         specifier: workspace:*
         version: link:../rosetta-core
+      '@entif-ai/rosetta-schemas':
+        specifier: workspace:*
+        version: link:../rosetta-schemas
       '@entif-ai/source-substrate':
         specifier: workspace:*
         version: link:../source-substrate

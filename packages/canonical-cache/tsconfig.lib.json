@@ -10,13 +10,21 @@
     "types": ["node"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts"],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/**/*.test.ts",
+    "src/lib/canonical-cache-readback.fixture.ts",
+    "src/lib/canonical-cache-source.fixture.ts"
+  ],
   "references": [
     {
       "path": "../source-substrate/tsconfig.lib.json"
     },
     {
       "path": "../rosetta-core/tsconfig.lib.json"
+    },
+    {
+      "path": "../rosetta-schemas/tsconfig.lib.json"
     },
     {
       "path": "../ingress-refinery/tsconfig.lib.json"
