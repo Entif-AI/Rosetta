@@ -166,7 +166,7 @@ function assertValid(tiles: TileEnvelope[]) {
 function sourceTiles(
   input: SuppliedTextFamilyInput,
   output: ReturnType<typeof refineSuppliedTextFamily>
-) {
+): TileEnvelope[] {
   return [
     input.record,
     input.manifestation,
@@ -399,7 +399,7 @@ describe('Text-Core supplied chat/paper source-family proof', () => {
       expect(denied).not.toHaveProperty('nextStateTile');
       const store = new InMemoryTileStore();
       const receipts = [lifecycle, promoted.receipt, refusal];
-      const closure = [
+      const closure: TileEnvelope[] = [
         ...tiles,
         run,
         step,
