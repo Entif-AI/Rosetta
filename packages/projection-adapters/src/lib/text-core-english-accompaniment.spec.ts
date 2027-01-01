@@ -15,6 +15,7 @@ import {
   createPromotionTransition,
   createPromotionTransitionRefusal,
   createReceipt,
+  digestTile,
   type ReceiptPayload,
 } from '@entif-ai/rosetta-receipts';
 import { compileReceiptBundleTapestry } from '@entif-ai/rosetta-tapestry';
@@ -51,6 +52,7 @@ type Corruption =
   | 'extract-detail'
   | 'episode-hash'
   | 'transform-span'
+  | 'transform-policy'
   | undefined;
 const policy = createPolicy(
   'Synthetic source-only fixture policy',
@@ -174,6 +176,8 @@ function fixture(
             ),
           })),
         })
+      : corruption === 'transform-policy'
+      ? createReceipt({ ...refined.transformReceipt.payload, policyRefs: [policy.cid] })
       : refined.transformReceipt;
   const sourceTiles: TileEnvelope[] = [
     record,
@@ -568,7 +572,7 @@ describe('TC-009 source-linked English accompaniment', () => {
     change(input, value);
     expect(projectTextCoreEnglishAccompaniment(input)).toEqual(unavailable);
   });
-  it.each(['extract-detail', 'episode-hash', 'transform-span'] as const)(
+  it.each(['extract-detail', 'episode-hash', 'transform-span', 'transform-policy'] as const)(
     'rejects integrity-valid but misbound %s even in actual promotion output',
     (corruption) => {
       const value = fixture('chat-transcript', 'pass', corruption);
@@ -606,6 +610,11 @@ describe('TC-009 source-linked English accompaniment', () => {
         index === 0 ? { ...digest, of: 'rrp:promotion.evidence' } : digest
       ),
     }));
+    expect(projectTextCoreEnglishAccompaniment(altered)).toEqual(unavailable);
+  });
+  it('rejects an impossible source-complete denial carrying verified policy backing', () => {
+    const value = fixture('chat-transcript', 'deny');
+    const altered = replacePromotionReceipt(value, receipt => ({ ...receipt, policyRefs: [policy.cid], digests: [...receipt.digests, digestTile(policy, 'rrp:promotion.policy')] }));
     expect(projectTextCoreEnglishAccompaniment(altered)).toEqual(unavailable);
   });
   it('rejects a duplicate correct digest even in a new integrity-valid receipt', () => {

@@ -245,6 +245,7 @@ function checkPromotion(
     // Actual soft unknown has no source-complete evidence in the current constructor path.
     requireEvidence(
       denied &&
+        bundle.policyCids.length === 0 &&
         receipt.payload.subjects.length === 1 &&
         current.cid === prior.cid
     );
@@ -348,6 +349,7 @@ function checkSource(
   const claim = transform.payload.claims[0];
   requireEvidence(
     transform.pack === 'rrp' &&
+      transform.payload.policyRefs.length === 0 &&
       transform.payload.receiptType === 'rrp:transform.source-observation' &&
       transform.payload.claims.length === 1 &&
       claim.claimType === 'rrp:claim.transformed' &&
@@ -474,7 +476,7 @@ export function projectTextCoreEnglishAccompaniment(
     const sections = [
       section(
         'observation-summary',
-        `Normalized source excerpt: ${JSON.stringify(excerpt)}.`,
+        `Source excerpt (normalized for reading): ${JSON.stringify(excerpt)}`,
         false,
         sourceRefs
       ),
