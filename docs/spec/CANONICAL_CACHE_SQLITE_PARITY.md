@@ -11,6 +11,13 @@ remain authoritative. Existing #994 write admission, #1295 safe hold and
 #1296 identity-sensitive gates remain independent; this feature does not
 activate a live database, source or provider.
 
+The source listing/package contract #1141 and acquisition owner #799
+(including the existing #1121 fixture), promotion #10, receipt family #158,
+source trust #803, registry/correction propagation #809 and imported-resource
+lifecycle #1065 retain their own authority. This adapter preserves their
+references and retained outcomes without re-owning acquisition, promotion,
+trust, registry or import decisions.
+
 ## Optional local adapter and operation
 
 The default `CanonicalCacheBackend.load()/save()` and JSON-file path remain
