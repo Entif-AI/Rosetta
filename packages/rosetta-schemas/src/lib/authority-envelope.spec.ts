@@ -68,6 +68,20 @@ describe('Authority Envelope Profile #1746', () => {
     if (field === 'sources') value.authoritySources[0].ref = 'urn:authority:other';
     expect(validateAuthorityDelegation(value, parent()).ok).toBe(false);
   });
+  it('does not attenuate authority through a delimiter-colliding structured label', () => {
+    const root = parent();
+    const proposed = child();
+    const one = [{ key: 'a=b', value: 'c' }];
+    const other = [{ key: 'a', value: 'b=c' }];
+    root.scope.target.domainRef.abacLabels = one;
+    root.delegation.ceiling.target.domainRef.abacLabels = one;
+    proposed.scope.target.domainRef.abacLabels = other;
+    proposed.delegation.ceiling.target.domainRef.abacLabels = other;
+    expect(validateAuthorityDelegation(proposed, root).ok).toBe(false);
+    proposed.scope.target.domainRef.abacLabels = one;
+    proposed.delegation.ceiling.target.domainRef.abacLabels = one;
+    expect(validateAuthorityDelegation(proposed, root).ok).toBe(true);
+  });
   it('rejects further delegation when the parent does not permit it', () => {
     const value = parent(); value.delegation.furtherDelegation = false;
     expect(validateAuthorityDelegation(child(), value).ok).toBe(false);

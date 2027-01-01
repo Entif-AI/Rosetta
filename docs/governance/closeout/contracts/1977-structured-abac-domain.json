@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1977-structured-abac-domain.json",
+  "issues": [
+    {
+      "number": 1977,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1977",
+      "sourceIssueBodySha256": "df7a0f9ed0e9bb370f56f83277f7b1a7b9ccda72e4ee2ac75d9dc02eacf7ebcc",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1977#issuecomment-8290383653",
+        "https://github.com/Entif-AI/Rosetta/commit/cd5a5d9da55639dbcc37dacba6999f7a91e0b9ce"
+      ]
+    },
+    {
+      "number": 711,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1194,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 11,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1490,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 630,
+      "disposition": "reference_only"
+    }
+  ]
+}

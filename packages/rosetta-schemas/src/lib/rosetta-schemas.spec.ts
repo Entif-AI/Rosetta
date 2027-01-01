@@ -525,6 +525,50 @@ describe('rosetta-schemas', () => {
     expect(compareDomainRefs(authorization, request)).toEqual({ ok: true, reasons: [] });
   });
 
+  it('matches structured ABAC pairs without delimiter aliasing and refuses lossy legacy sets', () => {
+    const base = { tenantId: 'entif-ai', classification: 'internal' };
+    const one = { ...base, abacLabels: [{ key: 'a=b', value: 'c' }] };
+    const other = { ...base, abacLabels: [{ key: 'a', value: 'b=c' }] };
+    const same = { ...base, abacLabels: [{ key: ' A=B ', value: ' C ' }] };
+    expect(normalizeDomainRef(one)).not.toEqual(normalizeDomainRef(other));
+    expect(compareDomainRefs(one, other).ok).toBe(false);
+    expect(compareDomainRefs(other, one).ok).toBe(false);
+    expect(compareDomainRefs(one, same)).toEqual({ ok: true, reasons: [] });
+    expect(compareDomainRefs(one, other, { bridgePolicyRef: 'policy.fixture.explicit' })).toEqual({ ok: true, reasons: ['CROSS_DOMAIN_BRIDGE_AUTHORIZED'] });
+    const ambiguous = { ...base, abacLabels: [...one.abacLabels, ...other.abacLabels] };
+    const malformed = { ...base, abacLabels: [{ key: 'a', value: '\ud800' }] };
+    for (const invalid of [ambiguous, malformed]) {
+      expect(validateDomainRef(invalid).ok).toBe(false);
+      expect(() => normalizeDomainRef(invalid)).toThrow();
+      expect(compareDomainRefs(invalid, invalid, { bridgePolicyRef: 'policy.fixture.explicit' })).toEqual({ ok: false, reasons: ['CROSS_DOMAIN_REUSE_DENIED'] });
+    }
+    expect(validateDomainRef({ ...base, abacLabels: null } as unknown as Parameters<typeof validateDomainRef>[0]).ok).toBe(false);
+    expect(validateDomainRef({ ...base, abacLabels: 'not-a-collection' } as unknown as Parameters<typeof validateDomainRef>[0]).ok).toBe(false);
+    expect(validateDomainRef({ ...base, abacLabels: [{ key: 'a', value: '' }] }).ok).toBe(false);
+    for (const classification of ['constructor', '__proto__']) {
+      const invalid = { ...one, classification };
+      expect(validateDomainRef(invalid).ok).toBe(false);
+      expect(() => normalizeDomainRef(invalid)).toThrow();
+      expect(compareDomainRefs(one, invalid)).toEqual({ ok: false, reasons: ['CROSS_DOMAIN_REUSE_DENIED'] });
+      expect(compareDomainRefs(invalid, invalid, { bridgePolicyRef: 'policy.fixture.explicit' })).toEqual({ ok: false, reasons: ['CROSS_DOMAIN_REUSE_DENIED'] });
+    }
+    const duplicate = { ...base, abacLabels: [...one.abacLabels, ...same.abacLabels] };
+    expect(normalizeDomainRef(duplicate)).toEqual(normalizeDomainRef(one));
+  });
+
+  it('quarantines a control-plane request with a delimiter-colliding structured label', () => {
+    const base = { tenantId: 'entif-ai', classification: 'restricted' };
+    const result = evaluateAgenticMessageExecutionPolicy('ACTION_REQUEST', {
+      actionId: 'action.exec.tool',
+      capabilityRef: 'capability.guard.exec',
+      iamDecisionRef: 'iam.decision.guard.001',
+      justification: 'Need guarded execution.',
+    }, { ...base, abacLabels: [{ key: 'a', value: 'b=c' }] }, {
+      authorizationDomainRef: { ...base, abacLabels: [{ key: 'a=b', value: 'c' }] },
+    });
+    expect(result).toMatchObject({ ok: false, executorDisposition: 'quarantine', domainComparison: { ok: false }, quarantineReasons: ['DOMAIN_REF_MISMATCH'] });
+  });
+
   it('denies cross-domain reuse unless an explicit bridge policy is supplied', () => {
     const authorization = normalizeDomainRef({
       abacLabels: { project: 'rosetta' },

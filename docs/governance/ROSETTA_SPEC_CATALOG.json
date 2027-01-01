@@ -1166,7 +1166,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -1239,7 +1239,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/authority-envelope.spec.ts",
-          "sha256": "9b4aa3a9b432a9c3b1407044bd34d2faed2eba38b95caf91f7b8313953302778",
+          "sha256": "19f4c787541e8beb6c07bc4fa2d00163106262eb011e48c4352e619d91bccbf4",
           "availability": "checked-in"
         }
       ]
@@ -2069,7 +2069,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2134,7 +2134,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2199,7 +2199,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2264,7 +2264,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2329,7 +2329,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2393,7 +2393,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2457,7 +2457,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2522,7 +2522,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2587,7 +2587,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2652,7 +2652,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2717,7 +2717,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2782,7 +2782,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2849,7 +2849,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2918,7 +2918,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3137,7 +3137,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3266,7 +3266,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3516,7 +3516,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         },
         {
@@ -3825,7 +3825,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3895,7 +3895,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3962,7 +3962,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4032,7 +4032,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4167,7 +4167,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4240,7 +4240,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4310,7 +4310,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4377,7 +4377,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4450,7 +4450,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4520,7 +4520,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4590,7 +4590,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4744,7 +4744,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         },
         {
@@ -4822,7 +4822,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4896,7 +4896,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4970,7 +4970,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5044,7 +5044,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5118,7 +5118,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5192,7 +5192,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5266,7 +5266,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5340,7 +5340,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5414,7 +5414,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5488,7 +5488,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5562,7 +5562,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5636,7 +5636,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5710,7 +5710,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5784,7 +5784,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5858,7 +5858,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5932,7 +5932,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
