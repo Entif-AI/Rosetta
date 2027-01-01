@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/12-text-core-source-families.json",
+  "issues": [
+    {
+      "number": 12,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/12",
+      "sourceIssueBodySha256": "9bf06a98247dde284603265e9eac4a2d118093558e77875a8ace8266dd7d0085",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/12#issuecomment-8275895014",
+        "https://github.com/Entif-AI/Rosetta/commit/41015f43b7c590c54a7e705d68e442a67e99f1ac",
+        "https://github.com/Entif-AI/Rosetta/issues/12#issuecomment-8275928215",
+        "https://github.com/Entif-AI/Rosetta/commit/a3017aaa1789ea1c802b55556a1a71c05ecdd707"
+      ]
+    }
+  ]
+}

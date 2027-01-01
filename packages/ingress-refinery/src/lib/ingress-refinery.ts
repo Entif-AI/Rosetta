@@ -7,7 +7,6 @@ import {
   createObservation,
   createPolicy,
   createRun,
-  createSourceObservation,
   createToolCall,
   type ObservationPayload,
   type SourceSpanRef,
@@ -43,6 +42,7 @@ import {
   type TrustMatrix
 } from '@entif-ai/source-substrate';
 import { bootstrapSourceProfiles } from '@entif-ai/source-registry';
+import { buildObservationSpanArtifacts } from './source-observation-artifacts.js';
 
 export interface IngressJob {
   jobId: string;
@@ -956,11 +956,6 @@ export function acquireGitHubTextThroughRefinery(request: GitHubTextAcquisitionR
   };
 }
 
-function firstSentence(value: string): string {
-  const match = value.trim().match(/^.*?[.!?](?:\s|$)/u);
-  return (match?.[0] ?? value).trim();
-}
-
 export function refineTextToObservationArtifacts(
   record: TileEnvelope<SourceRecord>,
   manifestation: TileEnvelope<SourceManifestation>,
@@ -975,55 +970,14 @@ export function refineTextToObservationArtifacts(
     startOffset: 0,
     textHash: refined.canonicalArtifact.payload.byteHash
   };
-  const observation = createSourceObservation('ingress-refinery', refined.canonicalArtifact.payload.normalizedText, [sourceSpan], [
-    refined.canonicalArtifact.cid
-  ]);
-  const derivedArtifacts: Array<TileEnvelope<DerivedTextArtifact>> = [
-    buildTile(
-      'source.derived_artifact',
-      {
-        artifactId: `derived.summary.${observation.cid.slice(-12)}`,
-        derivationKind: 'summary',
-        payloadText: firstSentence(refined.canonicalArtifact.payload.normalizedText),
-        sourceObservationCid: observation.cid,
-        sourceSpans: [{ ...sourceSpan }]
-      },
-      { pack: 'ingress-refinery', parents: [observation.cid] }
-    ),
-    buildTile(
-      'source.derived_artifact',
-      {
-        artifactId: `derived.extract.${observation.cid.slice(-12)}`,
-        derivationKind: 'extract',
-        payloadText: refined.canonicalArtifact.payload.normalizedText,
-        sourceObservationCid: observation.cid,
-        sourceSpans: [{ ...sourceSpan }]
-      },
-      { pack: 'ingress-refinery', parents: [observation.cid] }
-    )
-  ];
-  const transformReceipt = createReceipt({
-    claims: [
-      {
-        claimType: 'rrp:claim.transformed',
-        confidence: 1,
-        evidence: [{ cid: manifestation.cid, span: `bytes:${sourceSpan.startOffset}-${sourceSpan.endOffset}` }, { cid: refined.canonicalArtifact.cid }],
-        statement: 'Source manifestation span transformed into a Rosetta observation tile.',
-        verdict: 'pass'
-      }
-    ],
-    digests: [digestTile(observation, 'observation.canonical')],
-    policyRefs: [],
-    receiptType: 'rrp:transform.source-observation',
-    subjects: [{ cid: observation.cid, role: 'rrp:subject.observation' }]
-  });
-
   return {
     ...refined,
-    derivedArtifacts,
-    observation,
-    transformReceipt,
-    transformReceiptBundle: buildReceiptBundle(transformReceipt)
+    ...buildObservationSpanArtifacts(
+      refined.canonicalArtifact,
+      sourceSpan,
+      refined.canonicalArtifact.payload.normalizedText,
+      refined.canonicalArtifact.payload.normalizedText
+    )
   };
 }
 
