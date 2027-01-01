@@ -104,22 +104,20 @@ function indexMembers(values: readonly TileEnvelope[]): TileIndex {
   }
   return members;
 }
-function verifyDigests(
+function verifyExactDigests(
   members: TileIndex,
   receipt: TileEnvelope<ReceiptPayload>,
-  required: readonly string[]
+  expected: readonly (readonly [cid: string, role: string])[]
 ) {
+  requireEvidence(receipt.payload.digests.length === expected.length);
   const seen = new Set<string>();
-  for (const digest of receipt.payload.digests) {
-    const member = digest.cidRef && members.get(digest.cidRef);
-    requireEvidence(
-      member &&
-        digest.alg === 'sha256' &&
-        digest.digest === digestTile(member, digest.of).digest
-    );
-    seen.add(member.cid);
+  for (const [index, digest] of receipt.payload.digests.entries()) {
+    const [cid, role] = expected[index];
+    const key = JSON.stringify([cid, role]);
+    const member = members.get(cid);
+    requireEvidence(member && !seen.has(key) && digest.cidRef === cid && digest.of === role && digest.alg === 'sha256' && digest.digest === digestTile(member, role).digest);
+    seen.add(key);
   }
-  requireEvidence(required.every((cid) => seen.has(cid)));
 }
 function sameSpan(a: SourceSpanRef, b: SourceSpanRef) {
   return (
@@ -148,7 +146,8 @@ function checkPromotion(
   );
   const bundle = buildReceiptBundle(receipt);
   requireEvidence(
-    input.scope.trim() &&
+    tapestry.pack === 'rosetta.tapestry' &&
+      input.scope.trim() &&
       manifest.requiredScope === input.scope &&
       same(manifest.tapestries, [receipt.cid]) &&
       same(manifest.subjectCids, bundle.subjectCids) &&
@@ -161,7 +160,7 @@ function checkPromotion(
   );
   const claim = receipt.payload.claims[0];
   requireEvidence(
-    receipt.payload.receiptType === 'rrp:promotion.transition.v1' &&
+    receipt.pack === 'rrp' && receipt.payload.receiptType === 'rrp:promotion.transition.v1' &&
       receipt.payload.claims.length === 1
   );
   const subject = receipt.payload.subjects[0];
@@ -175,7 +174,7 @@ function checkPromotion(
     'rosetta.observation'
   );
   requireEvidence(
-    isPromotionStatePayload(current.payload) &&
+    current.pack === 'rrp' && current.payload.source === 'rrp.promotion' && isPromotionStatePayload(current.payload) &&
       current.payload.subjectCid === input.subjectCid
   );
   const priorCandidates = bundle.evidenceCids
@@ -189,48 +188,23 @@ function checkPromotion(
     );
   requireEvidence(priorCandidates.length === 1);
   const prior = priorCandidates[0];
-  requireEvidence(prior.payload.state === 'active');
-  const pass =
-    claim.claimType === 'rrp:promotion.transition.promote' &&
-    claim.verdict === 'pass';
-  const denied =
-    claim.claimType === 'rrp:promotion.transition.promote.denied' &&
-    claim.verdict === 'deny';
-  const blocked =
-    claim.claimType === 'rrp:promotion.transition.promote.blocked' &&
-    claim.verdict === 'unknown';
+  requireEvidence(prior.pack === 'rrp' && prior.payload.source === 'rrp.promotion' && prior.payload.state === 'active' && prior.parents.includes(input.subjectCid) && (prior.payload.previousStateCid === null || prior.parents.includes(prior.payload.previousStateCid)));
+  // The verified Text-Core producer supplies ordinary evidence only (no independent evaluationVectors).
+  requireEvidence(claim.evidence[0]?.cid === prior.cid && claim.evidence.every((ref) => ref.span === undefined));
+  const evidenceRoles = claim.evidence.slice(1).map((ref) => [ref.cid, 'rrp:promotion.evidence'] as const);
+  const policyRoles = receipt.payload.policyRefs.map((cid) => [cid, 'rrp:promotion.policy'] as const);
+  const pass = claim.claimType === 'rrp:promotion.transition.promote' && claim.verdict === 'pass';
+  const denied = claim.claimType === 'rrp:promotion.transition.promote.denied' && claim.verdict === 'deny';
   if (pass) {
-    requireEvidence(
-      receipt.payload.subjects.length === 2 &&
-        receipt.payload.subjects[1].role === 'rrp:promotion.next_state' &&
-        receipt.payload.subjects[1].cid === current.cid &&
-        current.payload.state === 'promoted' &&
-        current.payload.transitionKind === 'promote' &&
-        current.payload.previousStateCid === prior.cid &&
-        same(current.parents, [input.subjectCid, prior.cid].sort()) &&
-        bundle.policyCids.length > 0
-    );
-    verifyDigests(
-      members,
-      receipt,
-      bundle.closureCids.filter((cid) => cid !== receipt.cid)
-    );
+    requireEvidence(receipt.payload.subjects.length === 2 && receipt.payload.subjects[1].role === 'rrp:promotion.next_state' && receipt.payload.subjects[1].cid === current.cid && current.payload.state === 'promoted' && current.payload.transitionKind === 'promote' && current.payload.previousStateCid === prior.cid && same(current.parents, [input.subjectCid, prior.cid].sort()) && bundle.policyCids.length > 0);
+    verifyExactDigests(members, receipt, [[input.subjectCid, 'rrp:promotion.subject'], [current.cid, 'rrp:promotion.next_state'], [prior.cid, 'rrp:promotion.previous_state'], ...policyRoles, ...evidenceRoles]);
   } else {
-    requireEvidence(
-      (denied || blocked) &&
-        receipt.payload.subjects.length === 1 &&
-        current.cid === prior.cid
-    );
-    // The existing refusal receipt doesn't digest the predecessor unless it is also supplied as evidence.
-    verifyDigests(
-      members,
-      receipt,
-      bundle.closureCids.filter(
-        (cid) => cid !== receipt.cid && cid !== prior.cid
-      )
-    );
+    // Actual soft unknown has no source-complete evidence in the current constructor path.
+    requireEvidence(denied && receipt.payload.subjects.length === 1 && current.cid === prior.cid);
+    // The existing refusal constructor does not digest the predecessor separately.
+    verifyExactDigests(members, receipt, [[input.subjectCid, 'rrp:promotion.subject'], ...evidenceRoles, ...policyRoles]);
   }
-  return { receipt, tapestry, bundle, current, pass, denied, blocked };
+  return { receipt, tapestry, bundle, current, pass };
 }
 
 function checkSource(
@@ -243,7 +217,7 @@ function checkSource(
     'source.derived_artifact'
   );
   requireEvidence(
-    extract.payload.derivationKind === 'extract' &&
+    extract.pack === 'ingress-refinery' && extract.payload.derivationKind === 'extract' &&
       extract.payload.sourceSpans.length === 1
   );
   const span = extract.payload.sourceSpans[0];
@@ -274,7 +248,7 @@ function checkSource(
   );
   const raw = Buffer.from(input.rawText, 'utf8');
   requireEvidence(
-    raw.length > 0 &&
+    record.pack === 'source-substrate' && manifestation.pack === 'source-substrate' && episode.pack === 'source-substrate' && raw.length > 0 &&
       raw.length <= 1_000_000 &&
       raw.toString('utf8') === input.rawText &&
       manifestation.payload.sourceRecordCid === record.cid &&
@@ -318,7 +292,7 @@ function checkSource(
   );
   const claim = transform.payload.claims[0];
   requireEvidence(
-    transform.payload.receiptType === 'rrp:transform.source-observation' &&
+    transform.pack === 'rrp' && transform.payload.receiptType === 'rrp:transform.source-observation' &&
       transform.payload.claims.length === 1 &&
       claim.claimType === 'rrp:claim.transformed' &&
       claim.verdict === 'pass' &&
@@ -336,7 +310,7 @@ function checkSource(
     'source.canonical_artifact'
   );
   requireEvidence(
-    canonical.payload.sourceRecordCid === record.cid &&
+    canonical.pack === 'ingress-refinery' && canonical.payload.sourceRecordCid === record.cid &&
       canonical.payload.sourceManifestationCid === manifestation.cid &&
       canonical.payload.byteHash === sha256(raw) &&
       canonical.payload.normalizedText === normalizePlainText(input.rawText)
@@ -361,7 +335,8 @@ function checkSource(
         episodeEvidence[0].cid === episode.cid &&
         observation.parents.includes(episode.cid))
   );
-  verifyDigests(members, transform, [observation.cid]);
+  requireEvidence(claim.evidence.length === 2 + episodeEvidence.length && claim.evidence[0].cid === manifestation.cid && claim.evidence[0].span === `bytes:${span.startOffset}-${span.endOffset}` && claim.evidence[1].cid === canonical.cid && claim.evidence[1].span === undefined && (episodeEvidence.length === 0 || (claim.evidence[2].cid === episode.cid && claim.evidence[2].span === undefined)));
+  verifyExactDigests(members, transform, [[observation.cid, 'observation.canonical']]);
   return {
     extract,
     observation,
@@ -445,7 +420,7 @@ export function projectTextCoreEnglishAccompaniment(
         promotion.pass
           ? 'This working set links the promoted extract to its source and the recorded promotion receipt.'
           : 'This working set links an attempted promotion to its source and refusal receipt; it is not a promoted result.',
-        !promotion.pass && promotion.blocked,
+        false,
         outcomeRefs
       ),
     ];
@@ -453,10 +428,8 @@ export function projectTextCoreEnglishAccompaniment(
       sections.push(
         section(
           'refusal-explanation',
-          promotion.denied
-            ? 'The cited receipt records a denied promotion. It establishes no promoted result for this attempt.'
-            : 'Promotion remains uncertain: the cited receipt records a blocked transition, not approval.',
-          promotion.blocked,
+          'The cited receipt records a denied promotion. It establishes no promoted result for this attempt.',
+          false,
           outcomeRefs
         )
       );
