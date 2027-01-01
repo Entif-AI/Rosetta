@@ -13,11 +13,11 @@ Provides a simple in-memory tile store with rights checks.
 ## Fixture Status
 
 - executable
-- in-memory only
+- the direct CID store remains in memory; the [Text-Core PostgreSQL/pgvector migration and disposable restart fixture](../../docs/spec/TEXT_CORE_POSTGRES_PARITY.md) provides the first separate local durable witness
 
 ## Not Yet
 
-- persistence
+- production durable store adapter (the local TC-007 proof is separate)
 - indexing beyond direct CID lookup
 - audit logging
 
