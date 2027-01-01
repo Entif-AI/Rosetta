@@ -60,10 +60,12 @@ before review.
 
 ## Reproduce locally
 
+The root-level fixture composes ingress, store and canonical-cache without introducing a reverse package dependency.
+
 Use source-qualified PostgreSQL 17.12 and pgvector 1.0.0, with the existing frozen Node/pnpm dependencies. From the repo as a nonroot user, run:
 
 ```bash
-node packages/ingress-refinery/tools/text-core-postgres/run.mjs /absolute/postgresql/bin
+node tools/text-core-postgres/run.mjs /absolute/postgresql/bin
 ```
 
 Specify the directory containing the matching native postgres, initdb, psql, pg_isready and pg_controldata binaries with pgvector installed. The command creates an exclusive OS-temporary rtc- directory, a new disposable cluster, peer authentication, a private per-run Unix socket (TCP disabled), and fictional identities. It never connects to an existing cluster or uses provider credentials. It exits the producer and first postmaster cleanly, restarts the same PGDATA in a distinct new postmaster, then runs a different consumer using only persisted DB content and the reference/digest oracle. No producer payload is in that oracle. Both actual postmasters must stop cleanly; the runner removes only its own temporary directory. Failure aborts the fixture. Use a short OS temporary path if the Unix socket path limit is reached.

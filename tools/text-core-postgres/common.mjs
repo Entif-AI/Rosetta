@@ -11,7 +11,7 @@ export {
   source,
   loadCache,
   loadReadback,
-} from '../../../canonical-cache/tools/reopen-fixtures.mjs';
+} from '../../packages/canonical-cache/tools/reopen-fixtures.mjs';
 
 export const here = fileURLToPath(new URL('.', import.meta.url));
 export const scenarios = [
