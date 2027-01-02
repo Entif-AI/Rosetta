@@ -46,12 +46,3 @@ export type {
   BilqisSkosReferenceCandidate,
   SkosSourceRow,
 } from './lib/reference-candidate-lookup.js';
-
-export { readConditionalReferenceFrame } from './lib/reference-frame-binding.js';
-export type {
-  ConditionalLexicalConcept,
-  ReferenceFrameEntry,
-  ReferenceFrameOwner,
-  ConditionalReferenceFrameInput,
-  ConditionalReferenceFrame,
-} from './lib/reference-frame-binding.js';
