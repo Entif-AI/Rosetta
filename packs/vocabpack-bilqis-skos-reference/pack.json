@@ -1,7 +1,7 @@
 {
   "$schema": "../_schemas/pack-manifest.schema.json",
   "id": "vocabpack-bilqis-skos-reference",
-  "pack_id": "cidv1-sha256-a4ccf76574b63be895c1c685e3114311e881fb83216c2eb4b949e19f2ee04cef",
+  "pack_id": "cidv1-sha256-fc5915836855f15ceb24b688824cdece33fd3309ff7745aa131bea4c9f9a6a90",
   "kind": "vocabpack",
   "category": "VocabPack",
   "namespace": "bilqis-skos-reference",
@@ -30,7 +30,7 @@
       "id": "bilqis-skos-reference.source-evidence",
       "path": "references/source-evidence.json",
       "version": "0.0.1",
-      "hash": "sha256-addaeec987705a748ce498e959194649a805715a981dc49d8f67751ba0acf1fb"
+      "hash": "sha256-9ae2c7d12090d765d0321b91fa12c8306abaa56fd511fa2c89dd6f1fafee2e85"
     }
   ],
   "profiles": [],

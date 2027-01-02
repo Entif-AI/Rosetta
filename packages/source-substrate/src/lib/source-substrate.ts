@@ -1,4 +1,4 @@
-import { buildTile, type TileEnvelope } from '@entif-ai/rosetta-core';
+import { buildTile, type TileBuildOptions, type TileEnvelope } from '@entif-ai/rosetta-core';
 
 export interface SourceSystemProfile {
   sourceSystemId: string;
@@ -167,24 +167,33 @@ export function createSourceSystemProfileTile(profile: SourceSystemProfile): Til
   return buildTile('source.system_profile', profile, { pack: 'source-substrate' });
 }
 
-export function createSourceRecordTile(record: SourceRecord, parents: string[] = []): TileEnvelope<SourceRecord> {
-  return buildTile('source.record', record, { pack: 'source-substrate', parents });
+export function createSourceRecordTile(
+  record: SourceRecord,
+  parents: string[] = [],
+  mintOptions: Pick<TileBuildOptions, 'createdAt'> = {}
+): TileEnvelope<SourceRecord> {
+  return buildTile('source.record', record, { pack: 'source-substrate', parents, createdAt: mintOptions.createdAt });
 }
 
 export function createSourceManifestationTile(
   manifestation: SourceManifestation,
-  parents: string[] = []
+  parents: string[] = [],
+  mintOptions: Pick<TileBuildOptions, 'createdAt'> = {}
 ): TileEnvelope<SourceManifestation> {
   const snapshot: SourceManifestation = {
     ...manifestation,
     byteHashes: { ...manifestation.byteHashes },
     accessRequirements: [...manifestation.accessRequirements]
   };
-  return buildTile('source.manifestation', snapshot, { pack: 'source-substrate', parents });
+  return buildTile('source.manifestation', snapshot, { pack: 'source-substrate', parents, createdAt: mintOptions.createdAt });
 }
 
-export function createSourcePackageTile(sourcePackage: SourcePackage, parents: string[] = []): TileEnvelope<SourcePackage> {
-  return buildTile('source.package', sourcePackage, { pack: 'source-substrate', parents });
+export function createSourcePackageTile(
+  sourcePackage: SourcePackage,
+  parents: string[] = [],
+  mintOptions: Pick<TileBuildOptions, 'createdAt'> = {}
+): TileEnvelope<SourcePackage> {
+  return buildTile('source.package', sourcePackage, { pack: 'source-substrate', parents, createdAt: mintOptions.createdAt });
 }
 
 export function createBoundedListingSnapshotPackageTile(

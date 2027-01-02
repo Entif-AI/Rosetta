@@ -1,7 +1,7 @@
 {
   "$schema": "../_schemas/pack-manifest.schema.json",
   "id": "vocabpack-oewn-reference",
-  "pack_id": "cidv1-sha256-41ed036cd34ad4d2e11e59da70f105bcceac51ff417b6bddfbbbae932fdf8070",
+  "pack_id": "cidv1-sha256-6bd289e36bfa164cf70edc0a58987c898a16c2dbff6989a225ad1c9ab7eb4670",
   "kind": "vocabpack",
   "category": "VocabPack",
   "namespace": "oewn-reference",
@@ -30,7 +30,7 @@
       "id": "oewn-reference.source-evidence",
       "path": "references/source-evidence.json",
       "version": "0.0.1",
-      "hash": "sha256-7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d"
+      "hash": "sha256-3a8193b367974de7365eef2c3b9945a61f73b50540e51133af43491d6d1bb15a"
     }
   ],
   "profiles": [],

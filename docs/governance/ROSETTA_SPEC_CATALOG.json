@@ -923,7 +923,7 @@
     },
     {
       "id": "vocabpack-bilqis-skos-reference",
-      "packId": "cidv1-sha256-a4ccf76574b63be895c1c685e3114311e881fb83216c2eb4b949e19f2ee04cef",
+      "packId": "cidv1-sha256-fc5915836855f15ceb24b688824cdece33fd3309ff7745aa131bea4c9f9a6a90",
       "docId": "PACK-BILQIS-SKOS-REFERENCE",
       "namespace": "bilqis-skos-reference",
       "title": "Bilqis SKOS source reference",
@@ -952,7 +952,7 @@
       "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
       "source": {
         "path": "packs/vocabpack-bilqis-skos-reference/pack.json",
-        "sha256": "a57a71d8ccbfbce4bdaa016af804b9f1e7f813b12f86595c83e5059360627a3e",
+        "sha256": "0c8e6c1d5694c8c7dcfc2e2bd4c2d8df6e6a76875de22c137e80b7a2947e42ac",
         "availability": "checked-in"
       },
       "profiles": [],
@@ -962,10 +962,10 @@
           "id": "bilqis-skos-reference.source-evidence",
           "path": "references/source-evidence.json",
           "version": "0.0.1",
-          "hash": "sha256-addaeec987705a748ce498e959194649a805715a981dc49d8f67751ba0acf1fb",
+          "hash": "sha256-9ae2c7d12090d765d0321b91fa12c8306abaa56fd511fa2c89dd6f1fafee2e85",
           "source": {
             "path": "packs/vocabpack-bilqis-skos-reference/references/source-evidence.json",
-            "sha256": "addaeec987705a748ce498e959194649a805715a981dc49d8f67751ba0acf1fb",
+            "sha256": "9ae2c7d12090d765d0321b91fa12c8306abaa56fd511fa2c89dd6f1fafee2e85",
             "availability": "checked-in"
           }
         }
@@ -993,7 +993,7 @@
     },
     {
       "id": "vocabpack-oewn-reference",
-      "packId": "cidv1-sha256-41ed036cd34ad4d2e11e59da70f105bcceac51ff417b6bddfbbbae932fdf8070",
+      "packId": "cidv1-sha256-6bd289e36bfa164cf70edc0a58987c898a16c2dbff6989a225ad1c9ab7eb4670",
       "docId": "PACK-OEWN-REFERENCE",
       "namespace": "oewn-reference",
       "title": "Open English WordNet source reference",
@@ -1022,7 +1022,7 @@
       "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
       "source": {
         "path": "packs/vocabpack-oewn-reference/pack.json",
-        "sha256": "f50e8cc62ad1c9624181e27cdfab387bc450a09244932e2e6830c2c841793f1f",
+        "sha256": "6ec43d3940e7e651add90957e007dfa329a712031eb8b9d158b81c0e87055d48",
         "availability": "checked-in"
       },
       "profiles": [],
@@ -1032,10 +1032,10 @@
           "id": "oewn-reference.source-evidence",
           "path": "references/source-evidence.json",
           "version": "0.0.1",
-          "hash": "sha256-7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d",
+          "hash": "sha256-3a8193b367974de7365eef2c3b9945a61f73b50540e51133af43491d6d1bb15a",
           "source": {
             "path": "packs/vocabpack-oewn-reference/references/source-evidence.json",
-            "sha256": "7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d",
+            "sha256": "3a8193b367974de7365eef2c3b9945a61f73b50540e51133af43491d6d1bb15a",
             "availability": "checked-in"
           }
         }

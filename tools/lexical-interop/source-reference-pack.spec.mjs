@@ -21,6 +21,7 @@ async function actualReference(slug) {
     members: rec.metadataBlob.members,
     rightsReference: rec.metadataBlob.rightsReference,
     sourceCommit: rec.metadataBlob.sourceCommit,
+    recordedAt: '2027-01-02T10:06:23.791Z',
   };
   return { root, manifest, expected };
 }
@@ -97,7 +98,63 @@ it('uses an immutable owner snapshot across asynchronous Pack and export reads',
   selected.pack_id = 'invalid';
   expected.pin.releaseTag = 'wrong';
   expected.members[0].sha256 = '0'.repeat(64);
+  expected.recordedAt = '2026-04-13T00:00:00.000Z';
   const actual = await pending;
   expect(actual?.pack_id).toBe(a.manifest.pack_id);
   expect(actual?.source).toEqual(a.expected.pin);
+});
+
+it('requires a separately pinned actual recording instant, not an inherited bootstrap date or replay clock', async () => {
+  const a = await actualReference('oewn-reference');
+  expect(
+    await readSourceReferencePack(a.root, a.manifest, {
+      ...a.expected,
+      recordedAt: undefined,
+    })
+  ).toBeUndefined();
+  expect(
+    await readSourceReferencePack(a.root, a.manifest, {
+      ...a.expected,
+      recordedAt: '2026-04-13T00:00:00.000Z',
+    })
+  ).toBeUndefined();
+  expect(
+    await readSourceReferencePack(a.root, a.manifest, {
+      ...a.expected,
+      recordedAt: 'not-an-instant',
+    })
+  ).toBeUndefined();
+  const rows = JSON.parse(
+    await readFile(join(a.root, 'references/source-evidence.json'))
+  );
+  expect(rows.every((t) => t.createdAt === a.expected.recordedAt)).toBe(true);
+});
+it('rejects even a rehashed Pack when its noncanonical envelope recording time changes', async () => {
+  const a = await actualReference('bilqis-skos-reference'),
+    temp = await mkdtemp(join(tmpdir(), 'rosetta-reference-time-'));
+  try {
+    const root = join(temp, 'pack');
+    await cp(a.root, root, { recursive: true });
+    const p = join(root, 'references/source-evidence.json'),
+      rows = JSON.parse(await readFile(p));
+    const canonical = rows[1].canonical,
+      cid = rows[1].cid;
+    rows[1].createdAt = '2026-04-13T00:00:00.000Z';
+    expect(rows[1].canonical).toBe(canonical);
+    expect(rows[1].cid).toBe(cid);
+    const bytes = JSON.stringify(rows) + '\n';
+    await writeFile(p, bytes);
+    const m = {
+        ...a.manifest,
+        exports: [{ ...a.manifest.exports[0], hash: 'sha256-' + sha(bytes) }],
+      },
+      mp = join(root, 'pack.json');
+    await writeFile(mp, JSON.stringify(m));
+    m.pack_id = await computePackId(root);
+    await writeFile(mp, JSON.stringify(m));
+    expect(m.pack_id).not.toBe(a.manifest.pack_id);
+    expect(await readSourceReferencePack(root, m, a.expected)).toBeUndefined();
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });

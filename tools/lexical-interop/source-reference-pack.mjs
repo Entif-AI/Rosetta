@@ -15,6 +15,10 @@ import { validatePackRoot } from '../pack-conformance/validate-packs.mjs';
 
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const hex = (v) => typeof v === 'string' && /^[a-f0-9]{64}$/u.test(v);
+const isRecordedAt = (v) =>
+  typeof v === 'string' &&
+  Number.isFinite(Date.parse(v)) &&
+  new Date(v).toISOString() === v;
 const fail = () => {
   throw new Error('reference Pack or source evidence unavailable');
 };
@@ -29,7 +33,10 @@ export function createSourceReferenceEvidence(expected) {
     members,
     rightsReference,
     sourceCommit,
+    recordedAt,
   } = expected;
+  if (!isRecordedAt(recordedAt)) fail();
+  const mintOptions = { createdAt: recordedAt };
   if (
     !members.length ||
     new Set(members.map((m) => m.name)).size !== members.length ||
@@ -38,15 +45,19 @@ export function createSourceReferenceEvidence(expected) {
     )
   )
     fail();
-  const record = createSourceRecordTile({
-    sourceSystemId: 'github',
-    recordLocalId,
-    stableLocators: [locator],
-    recordType: 'release',
-    publicationStatus: 'published',
-    claimedVersion,
-    metadataBlob: { sourcePin: pin, sourceCommit, rightsReference, members },
-  });
+  const record = createSourceRecordTile(
+    {
+      sourceSystemId: 'github',
+      recordLocalId,
+      stableLocators: [locator],
+      recordType: 'release',
+      publicationStatus: 'published',
+      claimedVersion,
+      metadataBlob: { sourcePin: pin, sourceCommit, rightsReference, members },
+    },
+    [],
+    mintOptions
+  );
   const manifestations = members.map((m) =>
     createSourceManifestationTile(
       {
@@ -59,7 +70,8 @@ export function createSourceReferenceEvidence(expected) {
         structureProfile: 'source-owner-export',
         fetchableUrl: m.url,
       },
-      [record.cid]
+      [record.cid],
+      mintOptions
     )
   );
   const ids = manifestations.map((m) => m.cid).sort();
@@ -72,7 +84,8 @@ export function createSourceReferenceEvidence(expected) {
       profileRefs: [],
       lineageRole: 'record-scoped-package',
     },
-    [record.cid, ...ids]
+    [record.cid, ...ids],
+    mintOptions
   );
   return [record, ...manifestations, pkg];
 }
@@ -89,6 +102,7 @@ function exactSourceClosure(tiles, expected) {
       !t ||
       !byCid.has(t.cid) ||
       seen.has(t.cid) ||
+      t.createdAt !== expected.recordedAt ||
       !verifyTileIntegrity(t).ok ||
       !validatePayload(t.kind, t.payload).ok ||
       t.canonical !== byCid.get(t.cid).canonical
