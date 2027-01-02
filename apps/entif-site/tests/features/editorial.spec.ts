@@ -7,6 +7,43 @@ const routes = readdirSync(`dist${prefix}`, { withFileTypes: true })
   .map((entry) => `${prefix}${entry.name}/`)
   .sort();
 
+test('Dystopia chapter cards expose descriptions and tags', async ({
+  page,
+}) => {
+  await page.goto('/articles/');
+  const cards = page.getByTestId(
+    /^content-card-entif\.essay\.etr-2026-07\.\d{2}$/
+  );
+  await expect(cards).toHaveCount(16);
+
+  await expect(
+    page.getByTestId(
+      /^content-card-entif\.essay\.etr-2026-07\.\d{2}-description$/
+    )
+  ).toHaveCount(16);
+  await expect(
+    page.getByTestId(/^content-card-entif\.essay\.etr-2026-07\.\d{2}-tags$/)
+  ).toHaveCount(16);
+});
+
+test('Citations stays published but is hidden from the Articles index', async ({
+  page,
+}) => {
+  const citationsRoute = `${prefix}17-citations/`;
+
+  await page.goto('/articles/');
+  await expect(
+    page.getByTestId('content-card-entif.essay.etr-2026-07.17')
+  ).toHaveCount(0);
+
+  const response = await page.request.get(citationsRoute);
+  expect(response.status()).toBe(200);
+
+  await page.goto(citationsRoute);
+  await expect(page.getByTestId('editorial-series')).toBeVisible();
+  await expect(page.getByTestId('editorial-heading')).toBeVisible();
+});
+
 test('short article routes retain the editorial series treatment', async ({
   page,
 }) => {
@@ -23,8 +60,8 @@ test('citation disclosure opens, dismisses, and follows its registry destination
   const first = routes[0];
   if (!first) throw new Error('No generated editorial routes');
   await page.goto(first);
-  const trigger = page.getByTestId('citation-trigger').first();
-  const panel = page.getByTestId('citation-panel').first();
+  const trigger = page.getByTestId('editorial-citation-1-1-trigger');
+  const panel = page.getByTestId('editorial-citation-1-1-panel');
   await trigger.focus();
   await expect(panel).toBeVisible();
   await expect(trigger).toHaveAttribute('aria-expanded', 'true');
@@ -33,7 +70,7 @@ test('citation disclosure opens, dismisses, and follows its registry destination
   await expect(trigger).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(panel).toBeVisible();
-  const reference = panel.getByTestId('citation-reference').first();
+  const reference = page.getByTestId('editorial-citation-1-1-reference-S173');
   const destination = await reference.getAttribute('href');
   await reference.click();
   await expect(page).toHaveURL(
@@ -50,10 +87,10 @@ test('touch citation opens and closes without depending on hover', async ({
   });
   const page = await context.newPage();
   await page.goto('http://127.0.0.1:4322' + routes[0]);
-  await page.getByTestId('citation-trigger').first().tap();
-  const panel = page.getByTestId('citation-panel').first();
+  await page.getByTestId('editorial-citation-1-1-trigger').tap();
+  const panel = page.getByTestId('editorial-citation-1-1-panel');
   await expect(panel).toBeVisible();
-  await panel.getByTestId('citation-close').tap();
+  await page.getByTestId('editorial-citation-1-1-close').tap();
   await expect(panel).not.toBeVisible();
   await context.close();
 });

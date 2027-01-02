@@ -1,0 +1,110 @@
+{
+  "researchDisposition": "PARTIAL; current replay verified unchanged observed research results; no new normative or independent implementation conformance",
+  "date": "2026-12-31",
+  "historicalDraftHead": "8d5b672e5ce2b5da39aaed7dc646823802019d4f",
+  "signedMain": "ff3a1fa136636353f5016690c4847bc8811808f2",
+  "signedMainTree": "db734e534247fd734f8316258de524ed7cce1497",
+  "reconciliationHead": "b574d163feb64a3b1e7eff04d0d72e37d7bcd301",
+  "reconciliationTree": "8add22263975ffd0e95ba523711a87d5faec3277",
+  "toolchain": {
+    "node": "24.14.1",
+    "pnpm": "10.34.10",
+    "platform": "Linux arm64",
+    "guest": "2 GiB, one vCPU, no NIC, read-only host inputs",
+    "lockfileSha256": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07"
+  },
+  "sourceArchive": {
+    "sha256": "1b368ade5d69e8fb91821cfb47568a25425d9bbc05a2f0be4c9641c560329a28",
+    "trackedFiles": 1469,
+    "trackedBytes": 58324603
+  },
+  "originalArtifactSha256AtHistoricalDraft": {
+    "SEMANTIC_INTERCHANGE_CHECKER_RECEIPT.json": "ccfd1d822b741036fe4c35019acbd8d6f42d0eaf9991062549644df7ef6becd0",
+    "SEMANTIC_INTERCHANGE_PROJECTION_RECEIPT.json": "6948eeb52362824cb2be1c589c162707cc26b5c49bee48b46b91dd6396cf3624",
+    "SEMANTIC_INTERCHANGE_PROJECTION_WITNESS.mjs": "4e66baece5e9b274bedea280f1709b558444bc5b6f8afa9a65b794a7246d8663",
+    "SEMANTIC_INTERCHANGE_RESEARCH.md": "3e9ee08fbb85cf63611dd38192bd1067c015486a9a8b17fb95d2b98c6b0356a1",
+    "SEMANTIC_INTERCHANGE_WITNESS.mjs": "4cea35f0973647e7a13df6ae684992027505ded0196e5c3d717237c379da4eb2",
+    "SEMANTIC_INTERCHANGE_WITNESSES.json": "60c8bda80b4040b060ef5d8267ee5cb7b2ef82cac72580f6673de0988dba380b",
+    "SEMANTIC_INTERCHANGE_WITNESS_RECEIPT.json": "bff2baee4b28fb35749415953780bb305b77bc1fa5a30173f1ff431c6978301e"
+  },
+  "independentReview": "Independent read-only source and launcher review verified all 24 current authority/code anchors and seven unchanged historical research files; source archive exact commit Git blob identities checked.",
+  "runs": [
+    {
+      "id": "1e55a84109984cc2b3ae183e500976cb",
+      "guestExit": 0,
+      "guestMemoryBytes": 2147483648,
+      "seconds": 5.823,
+      "outputSha256": "c21a3ad6bfb31637c83cde39e9e289eef708cfef197df0d25f0b6206d4ca13e8"
+    },
+    {
+      "id": "56a1ca7498294873bf83efe24a31d8d0",
+      "guestExit": 0,
+      "guestMemoryBytes": 2147483648,
+      "seconds": 5.805,
+      "outputSha256": "49ebd12bc373a05c967f76e791a70940c910aec7e36405830a3c42051406f767"
+    }
+  ],
+  "sourceWitness": {
+    "sourceEntries": 22,
+    "actualSourceTiles": 67,
+    "candidateMappingViews": 17,
+    "checks": [
+      "all source record/manifestation/Observation tiles close over exact bytes",
+      "all candidate mapping views retain exact named endpoint and loss fields",
+      "same scoped proposition is not interchangeable source identity",
+      "identical source bytes from separate occurrences retain distinct native identity",
+      "stale attempted-expression payload fails actual Core integrity",
+      "rehashed observation with mismatched source still fails bounded witness admission",
+      "UTF-8 byte offsets are not silently accepted as JS string indices",
+      "mapping scope/loss and unavailable target cannot disappear",
+      "unexecuted checker cannot become observed verdict",
+      "competing frames and attributed correction survive without overwriting history",
+      "native invalid expression round-trips without performing its type judgment",
+      "actual checker receipt reconstructs separate canonical ToolCall, Observation and witness Evaluation"
+    ],
+    "completeResultSha256SortedUtf8Json": "198cec9a5e5688318f841195471032843cd3f7582c89a120ec3ffa6ab1bd89ca",
+    "equalToHistoricalDeterministicResult": true
+  },
+  "graphWitness": {
+    "normalizedDigest": "aec3f638068dd5d4bb7b40ae973dc926d90789d3be2ae6841efdebe10ba92a86",
+    "closureDigest": "69aad2b86d1978cbaf3b4192367e6a2bcd0b6951536308d3d8a0c02f696d5245",
+    "graphNodes": 85,
+    "graphEdges": 121,
+    "payloadDictionaryEntries": 39,
+    "checks": [
+      "actual trace.normalization.v1 and trace.projection.v1 accepted the physical snapshot",
+      "independent graph readback recovered 22 exact source byte/identity records and all 17 candidate assertions",
+      "native projection deterministic for exact physical input",
+      "valid rehashed trace rejected when a Japanese UTF-8 span uses JS code units",
+      "valid rehashed trace rejected when same-proposition source is substituted",
+      "valid rehashed trace rejected when source evidence carries an unrelated canonical Observation CID",
+      "valid rehashed trace rejected when partial mapping loses its declared loss",
+      "valid rehashed trace rejected when unavailable candidate gets an invented target",
+      "valid rehashed trace rejected when candidate becomes an asserted authority",
+      "valid rehashed trace rejected when correction lineage is replaced",
+      "native parser rejects stale graph closure",
+      "independent reader rejects rehashed graph with severed native source lineage",
+      "independent reader rejects rehashed graph with corrupted dictionary payload",
+      "independent reader rejects structurally valid graph with incomplete source/candidate coverage"
+    ],
+    "completeResultSha256SortedUtf8Json": "56bbd8ca27e8b2fb45df74ea050178ca97f7eaf6e8cd5472b74018f97a8dd28a",
+    "equalToHistoricalDeterministicResult": true
+  },
+  "historicalLeanChecker": {
+    "receiptSha256": "ccfd1d822b741036fe4c35019acbd8d6f42d0eaf9991062549644df7ef6becd0",
+    "executionId": "b3d195bd9dcc4f1ab1d723c7154eff76",
+    "newExecution": false,
+    "caseCount": 5,
+    "observedFourProofsAndOneFailedElaboration": true
+  },
+  "governanceChecks": [
+    "specification catalog and Pack Map",
+    "Core descent 72 entries",
+    "Core suite registry 9 declared identities",
+    "authority closure",
+    "semantic governance",
+    "registry 5/5",
+    "authority closure unit 5/5"
+  ],
+  "scope": "Unchanged research source/candidate/trace transport proof only. This receipt does not claim a governed semantic correspondence contract, native execution for other donor languages, independent implementation conformance, current rights, or canonical authority."
+}

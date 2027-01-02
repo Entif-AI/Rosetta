@@ -1,0 +1,65 @@
+{
+  "formatVersion": 1,
+  "id": "1598-core-pack-locale-witness-v1",
+  "scope": "candidate-only differential evidence; not a new canonicalization Profile",
+  "tile": {
+    "kind": "rosetta.toolcall",
+    "payload": {
+      "toolCallId": "call-1598",
+      "tool": "fixture",
+      "args": {
+        "2": "two",
+        "10": "ten",
+        "ä": "Å",
+        "z": "é",
+        "a": "é"
+      }
+    },
+    "expectedCanonical": "{\"kind\":\"rosetta.toolcall\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"args\":{\"10\":\"ten\",\"2\":\"two\",\"a\":\"é\",\"z\":\"é\",\"ä\":\"Å\"},\"tool\":\"fixture\",\"toolCallId\":\"call-1598\"},\"version\":\"0.1.0\"}"
+  },
+  "pack": {
+    "manifest": {
+      "id": "differential-fixture",
+      "kind": "pack",
+      "category": "SchemaPack",
+      "namespace": "fixture.differential",
+      "doc_id": "FIXTURE-1598",
+      "version": "0.1.0",
+      "title": "Synthetic differential witness",
+      "status": "draft",
+      "compatible_core": {
+        "min": "3.0.0",
+        "max_exclusive": "4.0.0"
+      },
+      "depends_on": [],
+      "entrypoints": {
+        "examples": [
+          "examples/ä.txt",
+          "examples/z.txt"
+        ]
+      }
+    },
+    "files": [
+      {
+        "path": "examples/ä.txt",
+        "utf8": "alpha\n"
+      },
+      {
+        "path": "examples/z.txt",
+        "utf8": "zulu\n"
+      }
+    ]
+  },
+  "requestedLocales": [
+    "en-US",
+    "sv-SE"
+  ],
+  "ownership": [
+    "#1598",
+    "#528",
+    "#934",
+    "#1118",
+    "#240",
+    "ROCK-3111-C"
+  ]
+}

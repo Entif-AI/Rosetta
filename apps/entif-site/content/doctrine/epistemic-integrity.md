@@ -7,10 +7,11 @@
   'description': 'Preserve the differences between observation, inference, hypothesis and evidence, including corrections and contrary findings.',
   'group': 'standards',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D07 - Epistemic Integrity, Provenance and Non-Manipulation Standard - First Draft v0.1.0',
   'sourceDigest': 'efd5c59dcb952211f027a5376c534a748116839130aa50d3dfc4114e2049e5e6',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd07-epistemic-integrity',
   'takeaway': 'Keep every claim attached to what actually supports it.',
@@ -76,7 +77,7 @@
 
 Entif shall preserve the difference between what happened, what someone said happened, what an observer inferred, what an institution decided, and what remains an open hypothesis. These are not interchangeable forms of truth. The purpose of this standard is to make those differences usable in research, product behavior, governance, incident review, and public communication. \[P02, P09, P17, P22, P24-P25; C02, C09, C17, C22, C24-C25.\]
 
-The Ledger is the substantive authority for this first-draft program. Its evidence grades and definitions remain intact. D16 supplies common control semantics, adoption and verification states, proportionality, exceptions and remedies. This document specializes the evidence and interpretation rules; it does not decide the truth of every claim or create an institutionally convenient substitute for uncertainty.
+The Ledger supplies the substantive authority for this standard. Its evidence grades and definitions remain intact. D16 supplies common control semantics, adoption and verification states, proportionality, exceptions and remedies. This document specializes evidence and interpretation rules.
 
 ## 2. Evidence classes are not a ladder of empirical certainty
 
@@ -98,7 +99,7 @@ Exact quotations must match the source in wording and attribution, with omission
 
 ## 4. A material claim record
 
-The proposed minimum record contains a stable claim ID; exact proposition; scope and population; source IDs and spans; evidence type and attribution; observation date and retrieval or version date where relevant; inference steps stated as reasons rather than hidden assumptions; counterevidence; uncertainty and confounders; reviewer and conflicts; current disposition; and links to dependent decisions or artifacts. Use scope-qualified hypothesis IDs across packages. Foundational H09 and another package's H9 are not the same claim merely because their labels resemble each other.
+The minimum record contains a stable claim ID; exact proposition; scope and population; source IDs and spans; evidence type and attribution; observation date and retrieval or version date where relevant; inference steps stated as reasons rather than hidden assumptions; counterevidence; uncertainty and confounders; reviewer and conflicts; current disposition; and links to dependent decisions or artifacts. Use scope-qualified hypothesis IDs across packages. Foundational H09 and another package's H9 are not the same claim merely because their labels resemble each other.
 
 The record should state the permitted use. A behavioral observation may justify a controlled experiment without justifying a public assertion about consciousness. A design document may support historical genealogy without supporting a production-security claim. A government receipt may prove submission without proving approval. Limit the claim to the authority the evidence actually carries. \[P09, P24; GC010, GC035, GC040.\]
 
@@ -146,6 +147,6 @@ Retain evidence proportionate to the claim, risk and applicable obligations. D12
 
 Material changes in a source, interpretation, metric, model, tool, permission, or deployment context require review of dependent claims. Mark invalidated assurance stale rather than leaving a green badge attached to a changed system. #26 records authority and control state; research records preserve the underlying evidence and hypotheses. \[GC031-GC032.\]
 
-Proposed acceptance cases include a founder statement misclassified as empirical proof; a source summary offered as an exact quotation; two copies counted as corroboration; a correction that leaves a public derivative unchanged; a model self-report presented as backend fact; a threshold changed after testing; a review falsely labeled human; and an adverse case omitted from an assurance report. Each must fail the relevant claim, preserve the evidence, identify an owner, and trigger correction. Test one legitimate disagreement as well: the system must not confuse evidence-based contradiction with manipulation.
+Acceptance cases include a founder statement misclassified as empirical proof; a source summary offered as an exact quotation; two copies counted as corroboration; a correction that leaves a public derivative unchanged; a model self-report presented as backend fact; a threshold changed after testing; a review falsely labeled human; and an adverse case omitted from an assurance report. Each must fail the relevant claim, preserve the evidence, identify an owner, and trigger correction. Test one legitimate disagreement as well: the system must not confuse evidence-based contradiction with manipulation.
 
-The applicable control slice is GC001-GC002, GC004, GC009-GC010, GC012, GC016, GC023, GC025, GC027, GC029, GC031-GC032, GC035, GC039-GC041, and GC049. Proposed owners, test fixtures, thresholds and review intervals must be adopted or implemented before conformance is claimed. This first draft establishes the standard's method; it reports no completed organizational audit.
+The applicable control slice is GC001-GC002, GC004, GC009-GC010, GC012, GC016, GC023, GC025, GC027, GC029, GC031-GC032, GC035, GC039-GC041, and GC049. Assign owners, specify test fixtures and thresholds, maintain review intervals and record conformance evidence under D16.

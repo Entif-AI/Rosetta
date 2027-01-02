@@ -1,0 +1,147 @@
+{
+  "posture": "Actual checked-in trace normalization and graph projection plus independently implemented bounded readback. Two separately launched guarded guests returned identical result JSON.",
+  "toolchain": {
+    "node": "v24.14.1",
+    "platform": "linux",
+    "arch": "arm64",
+    "glibc": "2.36",
+    "pnpm": "10.34.10",
+    "source": {
+      "at": "2026-12-30T10:04:04.138834+00:00",
+      "node_layers": [
+        {
+          "digest": "sha256:1dbbb2db815c2527e90ef5a3e4dfb957cfe7b61b6a7fc59722f1f64b1a1b611e",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 28116166
+        },
+        {
+          "digest": "sha256:e1f9ac703c9e1599d00a93d4c8d305fe4cd258e573328c3363cfe127518f97fa",
+          "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+          "size": 49418002
+        }
+      ],
+      "node_manifest": "sha256:fdf1c60c166aaf02dd124c08a1c67b5df800766d3c00661427b84d26138a5432",
+      "pnpm_integrity": "sha512-0/VP2B0ZRYbSINWus5ieYnqjzQrYomFiuuKkpuCkF41emQVtjTP2MDSwYz2pQsf1n4Q7q6Nxapg3qCbJqqAeSg==",
+      "pnpm_version": "10.34.10"
+    },
+    "guest": "no NIC, read-only input, isolated 2 GiB guest"
+  },
+  "sourcePacket": {
+    "at": "2026-12-30T10:16:01.143651+00:00",
+    "base": "9582134c83efe4f1f42fb8db0cd371472fd0437e",
+    "deps": {
+      "ajv": {
+        "integrity": "sha512-B/gBuNg5SiMTrPkC+A2+cW0RszwxYmn6VYxB/inlBStS5nx6xHIt/ehKRhIMhqusl7a8LjQoZnjCs5vhwxOQ1g==",
+        "runtime_regular_files": 146,
+        "source": "https://registry.npmjs.org/ajv/-/ajv-8.17.1.tgz",
+        "version": "8.17.1"
+      },
+      "fast-deep-equal": {
+        "integrity": "sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==",
+        "runtime_regular_files": 5,
+        "source": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+        "version": "3.1.3"
+      },
+      "fast-uri": {
+        "integrity": "sha512-iPeeDKJSWf4IEOasVVrknXpaBV0IApz/gp7S2bb7Z4Lljbl2MGJRqInZiUrQwV16cpzw/D3S5j5Julj/gT52AA==",
+        "runtime_regular_files": 23,
+        "source": "https://registry.npmjs.org/fast-uri/-/fast-uri-3.1.0.tgz",
+        "version": "3.1.0"
+      },
+      "json-schema-traverse": {
+        "integrity": "sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==",
+        "runtime_regular_files": 4,
+        "source": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-1.0.0.tgz",
+        "version": "1.0.0"
+      },
+      "require-from-string": {
+        "integrity": "sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==",
+        "runtime_regular_files": 2,
+        "source": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+        "version": "2.0.2"
+      }
+    },
+    "file_sha256": {
+      "docs/spec/SEMANTIC_INTERCHANGE_PROJECTION_WITNESS.mjs": "4e66baece5e9b274bedea280f1709b558444bc5b6f8afa9a65b794a7246d8663",
+      "docs/spec/SEMANTIC_INTERCHANGE_WITNESSES.json": "60c8bda80b4040b060ef5d8267ee5cb7b2ef82cac72580f6673de0988dba380b",
+      "docs/spec/SEMANTIC_INTERCHANGE_WITNESS_RECEIPT.json": "bff2baee4b28fb35749415953780bb305b77bc1fa5a30173f1ff431c6978301e",
+      "packages/ingress-refinery/src/lib/trace-normalizer.ts": "eb5cf56ee0f8ff42c7630fde88d6d3ff3c007ba576a1305cd138970d27d363c5",
+      "packages/projection-adapters/src/lib/trace-projection.ts": "e3990f6ec846ab40997600b38c40e44fbfccfa69a6e7ff884873b9111197ff67",
+      "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+      "packages/rosetta-cid/src/lib/rosetta-cid.ts": "1b301d7d3f5d0b2d204de993d1a840014cfa1225c88fba5fee76793e3e4fad02",
+      "packages/rosetta-core/src/lib/rosetta-core.ts": "66dcf63635fd29e350faf8b1727218f40229f22fdf063a03d401f073f9e645c4",
+      "packages/rosetta-schemas/src/lib/trace-normalization.ts": "22c03f8e55eefae92aa34c94c4ae3afff412273e8b7f9372c675bc0c1bf05a16",
+      "packages/rosetta-schemas/src/lib/trace-projection.ts": "b5efb6ee6e00c3ee1602bcf892af09ba1d1ac7913c47d348e671387741c3aec8",
+      "packages/source-substrate/src/lib/source-substrate.ts": "b007a888c36fa3c54725b7b3f8aaf441fa3f7eef031f9afe3e45df2884c63f6a"
+    },
+    "lockSha256": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07"
+  },
+  "runs": [
+    {
+      "executionId": "23436b8dc8584d4494e8d13c6e2a4896",
+      "ended": "2026-12-30T10:16:06.019281+00:00",
+      "guestBytes": 2147483648,
+      "exit": 0,
+      "seconds": 3.097,
+      "consoleSha256": "ec2486be903c8db30a96c1ad8a5b1c2156fd126ca4b1aeecd1bd5cf4b4ae2c1b"
+    },
+    {
+      "executionId": "c3bc09f500274fe78667795a23e77112",
+      "ended": "2026-12-30T10:16:10.478670+00:00",
+      "guestBytes": 2147483648,
+      "exit": 0,
+      "seconds": 2.778,
+      "consoleSha256": "97cdc451cd29a9fc0cbc1851220beed067a94c6420212a939b7fb35aa7e8f683"
+    }
+  ],
+  "deterministicResult": {
+    "profile": {
+      "normalization": "trace.normalization.v1",
+      "projection": "trace.projection.v1"
+    },
+    "anchor": {
+      "sourceRecordCid": "cidv1-sha256-fa927e9e94c43a192374a8e8018f972355b6c2362718631c27402635f4325d6b",
+      "sourceArtifactCid": "cidv1-sha256-bf8d0f7223d2d50aa5366f1cda13ada0ed057db659cad297dba92856edd5d495",
+      "sourceDigest": "429ce76cd159cd4898844edfcbd89686a0a8fe8d5be9232ff0ad533befcf6cae"
+    },
+    "normalizedDigest": "aec3f638068dd5d4bb7b40ae973dc926d90789d3be2ae6841efdebe10ba92a86",
+    "closureDigest": "69aad2b86d1978cbaf3b4192367e6a2bcd0b6951536308d3d8a0c02f696d5245",
+    "payloadDictionaryEntries": 39,
+    "graphNodes": 85,
+    "graphEdges": 121,
+    "readback": {
+      "sourceCount": 22,
+      "candidateCount": 17,
+      "exactRecoveredDigest": "c215e8e3e51cdab6d50fb0e023b6150d1b26bf15dd28a461d2d6bd3de5923f48"
+    },
+    "checks": [
+      "actual trace.normalization.v1 and trace.projection.v1 accepted the physical snapshot",
+      "independent graph readback recovered 22 exact source byte/identity records and all 17 candidate assertions",
+      "native projection deterministic for exact physical input",
+      "valid rehashed trace rejected when a Japanese UTF-8 span uses JS code units",
+      "valid rehashed trace rejected when same-proposition source is substituted",
+      "valid rehashed trace rejected when source evidence carries an unrelated canonical Observation CID",
+      "valid rehashed trace rejected when partial mapping loses its declared loss",
+      "valid rehashed trace rejected when unavailable candidate gets an invented target",
+      "valid rehashed trace rejected when candidate becomes an asserted authority",
+      "valid rehashed trace rejected when correction lineage is replaced",
+      "native parser rejects stale graph closure",
+      "independent reader rejects rehashed graph with severed native source lineage",
+      "independent reader rejects rehashed graph with corrupted dictionary payload",
+      "independent reader rejects structurally valid graph with incomplete source/candidate coverage"
+    ],
+    "boundary": "Executed native normalizer and graph projection with independent bounded JSON graph reader against the earlier native source/checker receipt; no live graph database, independent vendor implementation or adopted semantic correspondence Profile."
+  },
+  "optionalGraphEmission": {
+    "executionId": "652981a4cada410496a474a28d8bd724",
+    "ended": "2026-12-30T10:16:26.542099+00:00",
+    "guestBytes": 2147483648,
+    "exit": 0,
+    "seconds": 2.96,
+    "graphNodes": 85,
+    "graphEdges": 121,
+    "closureDigest": "69aad2b86d1978cbaf3b4192367e6a2bcd0b6951536308d3d8a0c02f696d5245",
+    "consoleSha256": "d4eda8541b6e24e46ff914c9b652fefc33d08ca42ad7df1d03b1675bcbefe436",
+    "summaryMatched": true
+  }
+}

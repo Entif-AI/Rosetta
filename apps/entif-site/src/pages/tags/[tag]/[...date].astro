@@ -45,12 +45,16 @@ const { tag, date, entries } = Astro.props;
   heading={`${tag} · ${date}`}
   lede={formatCopy(copy.tagCount, { count: entries.length })}
 >
-  <div class="card-grid">
+  <div
+    class="card-grid"
+    data-test-id={`tag-date-grid-${tag}-${date.replaceAll('/', '-')}`}
+  >
     {
-      entries.map((entry) => (
+      entries.map((entry, index) => (
         <ContentCard
           headingLevel={2}
           card={toContentCard(entry, import.meta.env.BASE_URL)}
+          artworkIndex={index}
         />
       ))
     }

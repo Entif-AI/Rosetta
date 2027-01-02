@@ -1,0 +1,626 @@
+{
+  "title": "Plural semantic interchange, synthetic research vectors",
+  "posture": "Non-normative test-vector design, not a registered Profile or Rosetta tile; no checker executions.",
+  "baseline": "4212f416a5a52608a722bd2c992a312ad320f5ab",
+  "sources": [
+    {
+      "id": "en-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:en-add:r1",
+      "language": "English",
+      "text": "In the natural numbers, one plus two is three.",
+      "sourceDigest": "sha256:40d4f7bac3589cb61674f1f83294a3adf7d29c9f523e748e779878f9233bf3be",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 46
+      }
+    },
+    {
+      "id": "ja-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:ja-add:r1",
+      "language": "Japanese",
+      "text": "自然数では、一足す二は三です。",
+      "sourceDigest": "sha256:e1d31357fb98d2e65928602704ac4a61ae6cfafc05cd4de0b0fb0fbfa67adeba",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 45
+      }
+    },
+    {
+      "id": "lean-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:lean-add:r1",
+      "language": "Lean 4.37.1",
+      "text": "example : (1 : Nat) + 2 = 3 := rfl",
+      "sourceDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 34
+      }
+    },
+    {
+      "id": "antt-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:antt-add:r1",
+      "language": "AnTT 3237c1496bb7566637d2bacf51c67d8c984d4e56",
+      "text": "sum3 : ℕ\nsum3 = 1 + 2",
+      "sourceDigest": "sha256:8abbe42659584cea638c10ea32e5efb631efa7cfac45dfbe4e2053240ea6f540",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 23
+      }
+    },
+    {
+      "id": "cpp-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:cpp-add:r1",
+      "language": "C++ unsigned (32-bit width assumption)",
+      "text": "1u + 2u",
+      "sourceDigest": "sha256:901173cc13c8641da90f086b87f91c612e7f5e42a9cd0998151e694fa96ebacd",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 7
+      }
+    },
+    {
+      "id": "cpp-boundary",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:cpp-boundary:r1",
+      "language": "C++ unsigned (32-bit width assumption)",
+      "text": "4294967295u + 1u",
+      "sourceDigest": "sha256:1880c4c3ba2d46b8a044c72d2ee26c1c1b41c3cde4f84108a832e007b84b9342",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 16
+      }
+    },
+    {
+      "id": "lean-boundary",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:lean-boundary:r1",
+      "language": "Lean 4.37.1",
+      "text": "example : (4294967295 : Nat) + 1 = 4294967296 := rfl",
+      "sourceDigest": "sha256:d225c1a4783df08e6f8cc7e66086388f8560336f81228ac38a0a8ca123050c6c",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 52
+      }
+    },
+    {
+      "id": "x86-boundary",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:x86-boundary:r1",
+      "language": "x86-64 Intel assembly syntax",
+      "text": "mov eax, 0xffffffff\nadd eax, 1",
+      "sourceDigest": "sha256:bc6f79a2244b10da5e12d7a48fc1369e96961421af77d0ecf943b2dfd2d45bdc",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 30
+      }
+    },
+    {
+      "id": "rattle-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:rattle-add:r1",
+      "language": "Rattle strict dialect at 3237c1496bb7566637d2bacf51c67d8c984d4e56; schematic project expression",
+      "text": "1u8 + 2u8",
+      "sourceDigest": "sha256:8abe4f69c3892709daca14858067c75361739dc7e5e3591157cfae8a3ae3e85d",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 9
+      }
+    },
+    {
+      "id": "rattle-boundary",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:rattle-boundary:r1",
+      "language": "Rattle strict dialect at 3237c1496bb7566637d2bacf51c67d8c984d4e56; schematic project expression",
+      "text": "255u8 + 1u8",
+      "sourceDigest": "sha256:036392ee1e34124d81e145d61f347f1b108cd998614ba0a88ab4bee3dc6773ca",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 11
+      }
+    },
+    {
+      "id": "fl-add",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:fl-add:r1",
+      "language": "JavaScript BigInt with explicit synthetic Sum adapter",
+      "text": "const sum = n => ({ n, ['fantasy-land/concat'](b) { return sum(n + b.n); } });\nsum(1n)['fantasy-land/concat'](sum(2n)).n",
+      "sourceDigest": "sha256:fe24be7e12dd5943d24a95ae759214660e6e85bc2bfd5d8702432931c2d007a7",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 120
+      }
+    },
+    {
+      "id": "attempt-original",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:attempt-original:r1",
+      "language": "Untyped inscription under a proposed natural-number arithmetic context",
+      "text": "1 + blue",
+      "sourceDigest": "sha256:636cca17aa6590d44650fa513d7ee0550aa0227fc8a8ec2c34ba12716785bf48",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 8
+      }
+    },
+    {
+      "id": "attempt-lean",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:attempt-lean:r1",
+      "language": "Lean 4.37.1",
+      "text": "inductive Colour where | blue\n#check (1 : Nat) + Colour.blue",
+      "sourceDigest": "sha256:14cc838af13d15cbfaa3a56d4a8cd765f320b641d8d2b4edffb4b2ff12b9b4ef",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 60
+      }
+    },
+    {
+      "id": "painting",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:painting:r1",
+      "language": "SVG namespace, synthetic depiction",
+      "text": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"30\"><text x=\"0\" y=\"20\" fill=\"blue\">1</text></svg>",
+      "sourceDigest": "sha256:d284654f5da85a0e4e4081c17a673bb0bb76d656f5bd83a7b47e0350f46d31b7",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 108
+      }
+    },
+    {
+      "id": "ordinary-division",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:ordinary-division:r1",
+      "language": "English, partial real-division convention",
+      "text": "One divided by zero is undefined in ordinary real arithmetic.",
+      "sourceDigest": "sha256:597437f04ac4dcbc1c2bdf022917f2da353072c02d9ed194053abdda87387013",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 61
+      }
+    },
+    {
+      "id": "ja-division",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:ja-division:r1",
+      "language": "Japanese, partial real-division convention",
+      "text": "実数の通常の除法では、一を零で割ることは定義されません。",
+      "sourceDigest": "sha256:880e7ab6b14a7dcc8c14b90ff140f1cbee5a0646f56b5d23a75e6ac06c5744ea",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 84
+      }
+    },
+    {
+      "id": "lean-division",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:lean-division:r1",
+      "language": "Lean 4.37.1",
+      "text": "example : (1 : Nat) / 0 = 0 := rfl",
+      "sourceDigest": "sha256:0a793f77abe3d765118c56b05b301b8f6ac003596e81b14722901a65cfa60df2",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 34
+      }
+    },
+    {
+      "id": "cpp-division",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:cpp-division:r1",
+      "language": "C++ integer expression",
+      "text": "1 / 0",
+      "sourceDigest": "sha256:95baf036f1aa2733423c14f202dbee17b0d6c29230f6484fd711c678cd64635a",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 5
+      }
+    },
+    {
+      "id": "ambiguous",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:ambiguous:r1",
+      "language": "English",
+      "text": "Make the one blue.",
+      "sourceDigest": "sha256:27c90ffa3f90b7a8d0b326acf5d65c4d9e175750e4269663d0b733926b718be4",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 18
+      }
+    },
+    {
+      "id": "ambiguous",
+      "revision": 2,
+      "xid": "urn:rosetta-research:1911:synthetic:ambiguous:r2",
+      "language": "English",
+      "text": "Correction: paint the numeral glyph blue; do not change the number one.",
+      "sourceDigest": "sha256:6889d450380c6ef9e3ec4c81d1a8b8471d051d370ebc1a8a150547f9375eb0e5",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 71
+      }
+    },
+    {
+      "id": "lean-u8-boundary",
+      "revision": 1,
+      "xid": "urn:rosetta-research:1911:synthetic:lean-u8-boundary:r1",
+      "language": "Lean 4.37.1",
+      "text": "example : (255 : Nat) + 1 = 256 := rfl",
+      "sourceDigest": "sha256:1e59014398e30bb79772a639d4e098dbb7b230483196e5f3c27eaf3052415b52",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 38
+      }
+    },
+    {
+      "id": "ithkuil-root-one",
+      "revision": 1,
+      "xid": "https://ithkuil.net/newithkuil_13_numbers.htm",
+      "language": "New Ithkuil, grammar §13.2 numeral root (not a full surface word)",
+      "text": "-LL-",
+      "sourceAuthority": "https://ithkuil.net/newithkuil_13_numbers.htm",
+      "sourceLocus": "§13.2 numeral roots table, column 1; excerpt retrieved 2026-12-30",
+      "revisionNote": "Fixture transcription r1; website publication revision unavailable",
+      "sourceDigest": "sha256:7afc76b0ff93e0c6e5700ba11c4de5f318356e0012088bbc99b6cbd623ab07dd",
+      "span": {
+        "unit": "utf8-byte",
+        "start": 0,
+        "endExclusive": 4
+      }
+    }
+  ],
+  "mappings": [
+    {
+      "id": "M1",
+      "from": "en-add@1",
+      "to": "lean-add@1",
+      "kind": "exact-equivalence",
+      "scope": "asserted equation only; Nat domain; 1+2=3",
+      "preserves": [
+        "operation",
+        "operands",
+        "result",
+        "domain"
+      ],
+      "loss": [
+        "English wording and Lean proof syntax are not mutual reconstructions"
+      ],
+      "expected": "equal mathematical proposition; checker not run",
+      "fromDigest": "sha256:40d4f7bac3589cb61674f1f83294a3adf7d29c9f523e748e779878f9233bf3be",
+      "toDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331"
+    },
+    {
+      "id": "M2",
+      "from": "ja-add@1",
+      "to": "en-add@1",
+      "kind": "exact-equivalence",
+      "scope": "explicit natural-number equation; authored translation",
+      "preserves": [
+        "operation",
+        "operands",
+        "result",
+        "domain"
+      ],
+      "loss": [
+        "script, politeness and source wording"
+      ],
+      "expected": "same proposition",
+      "fromDigest": "sha256:e1d31357fb98d2e65928602704ac4a61ae6cfafc05cd4de0b0fb0fbfa67adeba",
+      "toDigest": "sha256:40d4f7bac3589cb61674f1f83294a3adf7d29c9f523e748e779878f9233bf3be"
+    },
+    {
+      "id": "M3",
+      "from": "antt-add@1",
+      "to": "lean-add@1",
+      "kind": "directional-refinement",
+      "scope": "AnTT named Nat computation versus Lean equality plus proof term; library binding required",
+      "preserves": [
+        "operands",
+        "arithmetic operation"
+      ],
+      "loss": [
+        "declaration name, AnTT scope, Lean proof witness not present in source"
+      ],
+      "expected": "candidate correspondence, not a checked proof transfer",
+      "fromDigest": "sha256:8abbe42659584cea638c10ea32e5efb631efa7cfac45dfbe4e2053240ea6f540",
+      "toDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331"
+    },
+    {
+      "id": "M4",
+      "from": "cpp-add@1",
+      "to": "lean-add@1",
+      "kind": "directional-refinement",
+      "scope": "32-bit unsigned inputs; addition result below 2^32; compare result only",
+      "preserves": [
+        "operands",
+        "sum under no-wrap condition"
+      ],
+      "loss": [
+        "bounded width, C++ type rules, proof term"
+      ],
+      "expected": "agreement on this input, not total operator equivalence",
+      "fromDigest": "sha256:901173cc13c8641da90f086b87f91c612e7f5e42a9cd0998151e694fa96ebacd",
+      "toDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331"
+    },
+    {
+      "id": "M5",
+      "from": "cpp-boundary@1",
+      "to": "lean-boundary@1",
+      "kind": "lossy-correspondence",
+      "scope": "32-bit unsigned wrap versus Nat addition",
+      "preserves": [
+        "input values",
+        "source lexical plus"
+      ],
+      "loss": [
+        "target unconstrained addition does not preserve bounded result"
+      ],
+      "expected": "C++ 0; Lean Nat 4294967296",
+      "fromDigest": "sha256:1880c4c3ba2d46b8a044c72d2ee26c1c1b41c3cde4f84108a832e007b84b9342",
+      "toDigest": "sha256:d225c1a4783df08e6f8cc7e66086388f8560336f81228ac38a0a8ca123050c6c"
+    },
+    {
+      "id": "M6",
+      "from": "x86-boundary@1",
+      "to": "cpp-boundary@1",
+      "kind": "lossy-correspondence",
+      "scope": "low 32 result bits only after two x86 instructions",
+      "preserves": [
+        "low bits 0"
+      ],
+      "loss": [
+        "CF=1 and other flag/state changes and instruction trace"
+      ],
+      "expected": "EAX=0; preserve complete original instruction source separately",
+      "fromDigest": "sha256:bc6f79a2244b10da5e12d7a48fc1369e96961421af77d0ecf943b2dfd2d45bdc",
+      "toDigest": "sha256:1880c4c3ba2d46b8a044c72d2ee26c1c1b41c3cde4f84108a832e007b84b9342"
+    },
+    {
+      "id": "M7",
+      "from": "rattle-add@1",
+      "to": "lean-add@1",
+      "kind": "directional-refinement",
+      "scope": "Rattle u8 addition requires no-overflow obligation; exact expression is a candidate",
+      "preserves": [
+        "operands",
+        "intended arithmetic"
+      ],
+      "loss": [
+        "Rattle dialect/obligation/checker receipt; Lean proof not transferred"
+      ],
+      "expected": "expected safe arithmetic; not executed",
+      "fromDigest": "sha256:8abe4f69c3892709daca14858067c75361739dc7e5e3591157cfae8a3ae3e85d",
+      "toDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331"
+    },
+    {
+      "id": "M8",
+      "from": "rattle-boundary@1",
+      "to": "lean-u8-boundary@1",
+      "kind": "failed-mapping",
+      "scope": "strict u8 addition 255+1 versus unbounded natural addition",
+      "preserves": [
+        "operands",
+        "arithmetic operation"
+      ],
+      "loss": [
+        "overflow obligation and bounded type cannot be imported as Nat proof of safe execution"
+      ],
+      "expected": "Rattle strict overflow obligation unsatisfiable under these literal bounds; Nat expected 256; neither checker invoked",
+      "fromDigest": "sha256:036392ee1e34124d81e145d61f347f1b108cd998614ba0a88ab4bee3dc6773ca",
+      "toDigest": "sha256:1e59014398e30bb79772a639d4e098dbb7b230483196e5f3c27eaf3052415b52"
+    },
+    {
+      "id": "M9",
+      "from": "fl-add@1",
+      "to": "lean-add@1",
+      "kind": "directional-refinement",
+      "scope": "the authored BigInt Sum operation, not arbitrary Fantasy Land Semigroups",
+      "preserves": [
+        "addition result 3"
+      ],
+      "loss": [
+        "representation/operation dispatch and algebraic law obligations"
+      ],
+      "expected": "explicit implementation candidate, not executed",
+      "fromDigest": "sha256:fe24be7e12dd5943d24a95ae759214660e6e85bc2bfd5d8702432931c2d007a7",
+      "toDigest": "sha256:9f44f154372232e7a3075a8f4b202636d520f28d8961f23b8c3d6083cda9c331"
+    },
+    {
+      "id": "M10",
+      "from": "attempt-original@1",
+      "to": "attempt-lean@1",
+      "kind": "contextual-interpretation",
+      "scope": "color typed distinctly from natural numbers; English token interpreted as Colour.blue",
+      "preserves": [
+        "attempted addition",
+        "two operand roles",
+        "incompatible types in this context"
+      ],
+      "loss": [
+        "free glyph/lexical ambiguity; Lean type environment was added"
+      ],
+      "expected": "anticipated failed elaboration, no observed diagnostic",
+      "fromDigest": "sha256:636cca17aa6590d44650fa513d7ee0550aa0227fc8a8ec2c34ba12716785bf48",
+      "toDigest": "sha256:14cc838af13d15cbfaa3a56d4a8cd765f320b641d8d2b4edffb4b2ff12b9b4ef"
+    },
+    {
+      "id": "M11",
+      "from": "attempt-original@1",
+      "to": "painting@1",
+      "kind": "failed-mapping",
+      "scope": "arithmetic expression versus a depiction with color",
+      "preserves": [
+        "candidate numeral and blue mentions"
+      ],
+      "loss": [
+        "arithmetic roles cannot be silently converted into depiction roles"
+      ],
+      "expected": "no equivalence",
+      "fromDigest": "sha256:636cca17aa6590d44650fa513d7ee0550aa0227fc8a8ec2c34ba12716785bf48",
+      "toDigest": "sha256:d284654f5da85a0e4e4081c17a673bb0bb76d656f5bd83a7b47e0350f46d31b7"
+    },
+    {
+      "id": "M12",
+      "from": "ordinary-division@1",
+      "to": "lean-division@1",
+      "kind": "failed-mapping",
+      "scope": "partial real division versus total Nat.div",
+      "preserves": [
+        "literal numerator and denominator",
+        "division spelling"
+      ],
+      "loss": [
+        "partiality and domain"
+      ],
+      "expected": "undefined versus value 0; both explicit",
+      "fromDigest": "sha256:597437f04ac4dcbc1c2bdf022917f2da353072c02d9ed194053abdda87387013",
+      "toDigest": "sha256:0a793f77abe3d765118c56b05b301b8f6ac003596e81b14722901a65cfa60df2"
+    },
+    {
+      "id": "M13",
+      "from": "ordinary-division@1",
+      "to": "ja-division@1",
+      "kind": "exact-equivalence",
+      "scope": "authored natural-language proposition about ordinary real division",
+      "preserves": [
+        "domain",
+        "undefinedness"
+      ],
+      "loss": [
+        "language-specific wording"
+      ],
+      "expected": "same scoped proposition",
+      "fromDigest": "sha256:597437f04ac4dcbc1c2bdf022917f2da353072c02d9ed194053abdda87387013",
+      "toDigest": "sha256:880e7ab6b14a7dcc8c14b90ff140f1cbee5a0646f56b5d23a75e6ac06c5744ea"
+    },
+    {
+      "id": "M14",
+      "from": "cpp-division@1",
+      "to": "lean-division@1",
+      "kind": "failed-mapping",
+      "scope": "C++ integral expression evaluated with zero divisor versus total Lean Nat.div",
+      "preserves": [
+        "literal arguments"
+      ],
+      "loss": [
+        "C++ undefined behavior is not Lean's numeric value"
+      ],
+      "expected": "never execute C++ undefined behavior",
+      "fromDigest": "sha256:95baf036f1aa2733423c14f202dbee17b0d6c29230f6484fd711c678cd64635a",
+      "toDigest": "sha256:0a793f77abe3d765118c56b05b301b8f6ac003596e81b14722901a65cfa60df2"
+    },
+    {
+      "id": "M15",
+      "from": "ambiguous@1",
+      "to": "painting@1",
+      "kind": "contextual-interpretation",
+      "scope": "one possible referent is glyph; another is a previously mentioned object indexed by one; rev2 clarifies glyph",
+      "preserves": [
+        "candidate depiction sense"
+      ],
+      "loss": [
+        "unresolved alternatives until correction"
+      ],
+      "expected": "do not merge both conjectures or infer numeric color property",
+      "fromDigest": "sha256:27c90ffa3f90b7a8d0b326acf5d65c4d9e175750e4269663d0b733926b718be4",
+      "toDigest": "sha256:d284654f5da85a0e4e4081c17a673bb0bb76d656f5bd83a7b47e0350f46d31b7"
+    },
+    {
+      "id": "M16",
+      "from": "en-add@1",
+      "to": null,
+      "kind": "unavailable-mapping",
+      "scope": "New Ithkuil complete native arithmetic rendering",
+      "preserves": [],
+      "loss": [
+        "no verified target expression, morphological/contextual interpretation or scope"
+      ],
+      "expected": "no invented native text",
+      "fromDigest": "sha256:40d4f7bac3589cb61674f1f83294a3adf7d29c9f523e748e779878f9233bf3be",
+      "toDigest": null
+    },
+    {
+      "id": "M17",
+      "from": "ithkuil-root-one@1",
+      "to": "en-add@1",
+      "kind": "lossy-correspondence",
+      "scope": "numeral-root association with one; not a translation of the expression",
+      "preserves": [
+        "candidate numerical value one"
+      ],
+      "loss": [
+        "Ithkuil morphological sense and full arithmetic syntax; operation and other operands absent"
+      ],
+      "expected": "root-level lexical correspondence only",
+      "fromDigest": "sha256:7afc76b0ff93e0c6e5700ba11c4de5f318356e0012088bbc99b6cbd623ab07dd",
+      "toDigest": "sha256:40d4f7bac3589cb61674f1f83294a3adf7d29c9f523e748e779878f9233bf3be"
+    }
+  ],
+  "attempt": {
+    "source": "attempt-lean@1",
+    "checker": "Lean v4.37.1",
+    "command": "lean Witness.lean (future; exact file bytes from source)",
+    "assumptions": "Core imports; explicit Colour inductive and Nat first operand; no added HAdd instance",
+    "expectedOutcome": "target elaboration fails; do not prescribe exact diagnostic",
+    "observed": {
+      "executed": false,
+      "exit": null,
+      "stdout": null,
+      "stderr": null,
+      "outputDigest": null
+    }
+  },
+  "roundTrip": {
+    "requestedMappings": [
+      "M1",
+      "M5",
+      "M10",
+      "M12",
+      "M15",
+      "M16"
+    ],
+    "retainedSourceHandle": "Every mapping retains the source id and revision. Recover exact UTF-8 bytes using the recorded digest and span.",
+    "sourceRoundTrip": "expected byte-for-byte identity independent of target semantic recoverability",
+    "semanticProjection": "expected target fidelity only under each scope; preserve loss list and unavailable state",
+    "adversarial": [
+      "swap en-add for ja-add: same proposition, different source digest and identity",
+      "modify attempt-original text to '1 + red': stale digest fails",
+      "resolve ambiguous@1 with rev2 bytes under rev1: revision/digest mismatch",
+      "remove M5 loss or scope: boundary negative",
+      "replace M16 null with invented target text: reject unavailable-to-asserted promotion",
+      "treat unexecuted Lean attempt as pass/fail observed tool output: reject",
+      "drop source reference and retranslate target: insufficient source recovery"
+    ]
+  },
+  "corrections": [
+    {
+      "previous": "ambiguous@1",
+      "current": "ambiguous@2",
+      "scope": "synthetic source-authored clarification; both observations retained; earlier conjectures remain historical"
+    }
+  ]
+}

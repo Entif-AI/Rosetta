@@ -33,6 +33,8 @@ The inspection route accepts one deterministic scenario:
 /inspect/bootstrap-gate?scenario=fail
 ```
 
+A missing parameter selects `pass`. More than one `scenario` query parameter (including identical values or URL-decoded duplicate names) returns HTTP 400 with the existing accepted-scenarios list and no report. An explicitly empty or unknown single value still returns HTTP 400. See the [single-scenario inspection contract](../../docs/spec/BOOTSTRAP_INSPECTION_SINGLE_SCENARIO.md) for the request parity and regression examples.
+
 Each response uses the same `buildBootstrapGateSnapshot(...)` report family as the CLI and includes:
 
 - ordered gate steps;

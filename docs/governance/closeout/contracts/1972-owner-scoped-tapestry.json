@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1972-owner-scoped-tapestry.json",
+  "issues": [
+    {
+      "number": 1972,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1972",
+      "sourceIssueBodySha256": "86479052a468dd5f0b7d8199b16bb501550b83ff6911ba332071a31cf80b3739",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1972#issuecomment-8278949393",
+        "https://github.com/Entif-AI/Rosetta/commit/25472a5debdea5a4671729a41259164a54b0686c"
+      ],
+      "parent": 11,
+      "synopsis": "Existing receipt compiler exact manifest and trusted current-owner full-member scoped read extracted from admitted #1965 fixture; actual #12 two indexed source families and #1160 English consumer each resolve 20 exact members. 415/415 tests, production/spec and focused projection TSC; no authority issuance or new policy."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "Broader first-wave Tapestry/rights domain and independently authenticated current source authority remain with the owner; this ordinary bounded consumer does not establish release or live policy adoption."
+    }
+  ]
+}

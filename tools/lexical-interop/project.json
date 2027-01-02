@@ -1,0 +1,40 @@
+{
+  "name": "lexical-interop",
+  "root": "tools/lexical-interop",
+  "projectType": "library",
+  "tags": ["tooling", "validation"],
+  "implicitDependencies": [
+    "rosetta-core",
+    "rosetta-canon",
+    "rosetta-cid",
+    "pack-conformance",
+    "source-substrate",
+    "rosetta-schemas",
+    "rosetta-pipeline"
+  ],
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": ".",
+        "command": "vitest run --config tools/lexical-interop/witness.config.mjs"
+      },
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*",
+        "{workspaceRoot}/packages/rosetta-core/**/*",
+        "{workspaceRoot}/packages/rosetta-canon/**/*",
+        "{workspaceRoot}/packages/rosetta-cid/**/*",
+        "{workspaceRoot}/tools/pack-conformance/**/*",
+        "{workspaceRoot}/packages/source-substrate/**/*",
+        "{workspaceRoot}/packages/rosetta-schemas/**/*",
+        "{workspaceRoot}/packages/rosetta-pipeline/**/*",
+        "{workspaceRoot}/packs/vocabpack-oewn-reference/**/*",
+        "{workspaceRoot}/packs/vocabpack-bilqis-skos-reference/**/*",
+        "{workspaceRoot}/packs/_schemas/**/*",
+        "{workspaceRoot}/pnpm-lock.yaml"
+      ],
+      "outputs": []
+    }
+  }
+}

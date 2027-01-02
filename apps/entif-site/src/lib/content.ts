@@ -31,6 +31,7 @@ export interface ContentCardData {
   readonly href: string;
   readonly title: string;
   readonly description: string;
+  readonly published?: Date | undefined;
   readonly kind: ContentKind;
   readonly tags: readonly string[];
   readonly projects: readonly string[];
@@ -55,6 +56,16 @@ const intersectionCount = (
 
 export const isPublished = (item: ContentSummary): boolean =>
   item.status === 'published';
+
+const publicationDateFormatter = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+export const formatPublicationDate = (date: Date): string =>
+  publicationDateFormatter.format(date);
 
 export const getPublicationDateParts = (date: Date): PublicationDateParts => ({
   year: String(date.getUTCFullYear()),
@@ -101,6 +112,7 @@ export const toContentCard = (
   kind: item.kind,
   tags: item.tags,
   projects: item.projects,
+  published: isPublished(item) ? item.published : undefined,
 });
 
 export const rankRelatedContent = (

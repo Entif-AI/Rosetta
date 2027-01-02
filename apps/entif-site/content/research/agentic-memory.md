@@ -7,7 +7,7 @@
   'kind': 'research',
   'status': 'published',
   'published': '2026-08-28',
-  'updated': '2026-09-18',
+  'updated': '2026-09-08',
   'authors': ['Entif AI'],
   'tags':
     [
@@ -32,7 +32,7 @@
   'sourceRefs':
     [
       'docs/RFCs/20260324 - Entif AI - Specification - Agentic Memory and Graph Design Doctrine.md',
-      'ETR-2026-09 - Forget Me Not - Stage 2 near-final publication draft',
+      'NTF-2026-09 - Forget Me Not (Stage 2 source manuscript; published 13 November 2026)',
       'https://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/',
       'https://www.w3.org/groups/cg/ai-agent-memory-interop/',
       'https://www.w3.org/TR/prov-o/',
@@ -86,7 +86,7 @@ It can become a summary. The summary can become an embedding. The embedding can 
 
 Correcting the original record later does not automatically repair any of that.
 
-This is the central problem behind our current ETR-2026-09 research, **Forget Me Not: Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety**.
+This is the central problem behind our current NTF-2026-09 research, **Forget Me Not: Governed Cognitive Metabolism, Federated Agentic Memory, and Persistent-State Safety**.
 
 The paper's claim is narrower than a universal architecture:
 
@@ -439,7 +439,7 @@ An allegation may be combined with an observation and emerge as "known fact."
 
 Two separately accessible records may reveal protected information only when joined.
 
-This is why [Cognitive Tapestries via Semantic Latticing](/tags/rosetta/2026/08/28/semantic-latticing/) treats context construction as a governed transformation rather than a retrieval dump.
+This is why [Cognitive Tapestries via Semantic Latticing](/tags/rosetta/2026/08/27/semantic-latticing/) treats context construction as a governed transformation rather than a retrieval dump.
 
 The context compiler needs to ask not only:
 
@@ -619,7 +619,7 @@ It does not get to amend the constitution before breakfast.
 
 ## Standards already own a lot of this territory
 
-The ETR-2026-09 standards review killed one of the easiest ways to make this architecture sound novel: rename everything.
+The NTF-2026-09 standards review killed one of the easiest ways to make this architecture sound novel: rename everything.
 
 [PAMSPEC](https://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/) already specifies substantial agent-memory architecture, including a distinction between authoritative persistent state and derived indexes.
 
@@ -665,7 +665,7 @@ Rosetta should not silently absorb:
 - vendor-specific memory internals;
 - every policy concept already owned by an external standard.
 
-ETR-2026-09's current standards result finds **no demonstrated new Rosetta Core gap**.
+NTF-2026-09's current standards result finds **no demonstrated new Rosetta Core gap**.
 
 That is not a disappointment.
 
@@ -681,7 +681,7 @@ Receipts, of all projects, should understand that.
 
 ## Where OMoC enters the memory story
 
-[Ontological Mixture of Concepts](/tags/rosetta/2026/08/28/ontological-mixture-of-concepts/) asks what cognitive machinery should activate for a task.
+[Ontological Mixture of Concepts](/tags/rosetta/2026/08/29/ontological-mixture-of-concepts/) asks what cognitive machinery should activate for a task.
 
 Persistent memory changes the inputs to that decision.
 
@@ -791,9 +791,9 @@ On purpose.
 
 ## Research and development referenced
 
-- Entif AI, [Cognitive Tapestries via Semantic Latticing](/tags/rosetta/2026/08/28/semantic-latticing/).
-- Entif AI, [Ontological Mixture of Concepts](/tags/rosetta/2026/08/28/ontological-mixture-of-concepts/).
-- Entif AI, [_Prepaying Semantics_](/tags/research/2026/09/12/prepaying-semantics/), ETR-2026-05.
+- Entif AI, [Cognitive Tapestries via Semantic Latticing](/tags/rosetta/2026/08/27/semantic-latticing/).
+- Entif AI, [Ontological Mixture of Concepts](/tags/rosetta/2026/08/29/ontological-mixture-of-concepts/).
+- Entif AI, [_Prepaying Semantics_](/tags/research/2026/09/11/prepaying-semantics/), ETR-2026-05.
 - Entif AI, [_Meaning That Survives Change_](/tags/research/2026/09/09/rosetta-pasigraphy-protocol/), ETR-2026-04.
 - Entif AI, [_After the Inflection_](/tags/research/2026/09/07/after-the-inflection/), ETR-2026-03.
 - IETF Internet-Draft, [PAMSPEC: Persistent Agent Memory](https://datatracker.ietf.org/doc/draft-infantado-agent-memory-architecture/).

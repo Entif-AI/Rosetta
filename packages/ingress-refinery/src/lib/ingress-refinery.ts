@@ -7,7 +7,6 @@ import {
   createObservation,
   createPolicy,
   createRun,
-  createSourceObservation,
   createToolCall,
   type ObservationPayload,
   type SourceSpanRef,
@@ -43,6 +42,7 @@ import {
   type TrustMatrix
 } from '@entif-ai/source-substrate';
 import { bootstrapSourceProfiles } from '@entif-ai/source-registry';
+import { buildObservationSpanArtifacts } from './source-observation-artifacts.js';
 
 export interface IngressJob {
   jobId: string;
@@ -635,6 +635,15 @@ function classifySourceFamily(record: TileEnvelope<SourceRecord>, manifestation:
   };
 }
 
+function assertSourceRecordBinding(
+  record: TileEnvelope<SourceRecord>,
+  manifestation: TileEnvelope<SourceManifestation>
+): void {
+  if (manifestation.payload.sourceRecordCid !== record.cid) {
+    throw new Error('Source manifestation record CID does not match supplied source record CID.');
+  }
+}
+
 export function createParseOnlySourceEpisode(
   record: TileEnvelope<SourceRecord>,
   manifestation: TileEnvelope<SourceManifestation>,
@@ -644,6 +653,7 @@ export function createParseOnlySourceEpisode(
     throw new Error('Source episode creation is parse-only; side-effect ingest modes are not allowed.');
   }
 
+  assertSourceRecordBinding(record, manifestation);
   const classification = classifySourceFamily(record, manifestation);
   const locator = request.locator ?? manifestation.payload.fetchableUrl ?? record.payload.stableLocators[0] ?? 'local://unresolved';
   const parents = [record.cid, manifestation.cid, ...(request.sourcePackageCid ? [request.sourcePackageCid] : [])];
@@ -683,6 +693,7 @@ export function refineTextArtifact(
   normalizationReceipt: TileEnvelope<NormalizationReceiptPayload>;
   trustMatrix: TileEnvelope<TrustMatrix>;
 } {
+  assertSourceRecordBinding(record, manifestation);
   const fingerprints = buildTextFingerprints(rawText);
   const normalizedText = fingerprints.normalizedText;
   const byteHash = sha256Hex(rawText);
@@ -945,11 +956,6 @@ export function acquireGitHubTextThroughRefinery(request: GitHubTextAcquisitionR
   };
 }
 
-function firstSentence(value: string): string {
-  const match = value.trim().match(/^.*?[.!?](?:\s|$)/u);
-  return (match?.[0] ?? value).trim();
-}
-
 export function refineTextToObservationArtifacts(
   record: TileEnvelope<SourceRecord>,
   manifestation: TileEnvelope<SourceManifestation>,
@@ -958,61 +964,20 @@ export function refineTextToObservationArtifacts(
 ): SourceObservationArtifacts {
   const refined = refineTextArtifact(record, manifestation, rawText, policyRefs);
   const sourceSpan: SourceSpanRef = {
-    endOffset: rawText.length,
+    endOffset: Buffer.byteLength(rawText, 'utf8'),
     sourceManifestationCid: manifestation.cid,
     sourceRecordCid: record.cid,
     startOffset: 0,
     textHash: refined.canonicalArtifact.payload.byteHash
   };
-  const observation = createSourceObservation('ingress-refinery', refined.canonicalArtifact.payload.normalizedText, [sourceSpan], [
-    refined.canonicalArtifact.cid
-  ]);
-  const derivedArtifacts: Array<TileEnvelope<DerivedTextArtifact>> = [
-    buildTile(
-      'source.derived_artifact',
-      {
-        artifactId: `derived.summary.${observation.cid.slice(-12)}`,
-        derivationKind: 'summary',
-        payloadText: firstSentence(refined.canonicalArtifact.payload.normalizedText),
-        sourceObservationCid: observation.cid,
-        sourceSpans: [sourceSpan]
-      },
-      { pack: 'ingress-refinery', parents: [observation.cid] }
-    ),
-    buildTile(
-      'source.derived_artifact',
-      {
-        artifactId: `derived.extract.${observation.cid.slice(-12)}`,
-        derivationKind: 'extract',
-        payloadText: refined.canonicalArtifact.payload.normalizedText,
-        sourceObservationCid: observation.cid,
-        sourceSpans: [sourceSpan]
-      },
-      { pack: 'ingress-refinery', parents: [observation.cid] }
-    )
-  ];
-  const transformReceipt = createReceipt({
-    claims: [
-      {
-        claimType: 'rrp:claim.transformed',
-        confidence: 1,
-        evidence: [{ cid: manifestation.cid, span: `bytes:${sourceSpan.startOffset}-${sourceSpan.endOffset}` }, { cid: refined.canonicalArtifact.cid }],
-        statement: 'Source manifestation span transformed into a Rosetta observation tile.',
-        verdict: 'pass'
-      }
-    ],
-    digests: [digestTile(observation, 'observation.canonical')],
-    policyRefs: [],
-    receiptType: 'rrp:transform.source-observation',
-    subjects: [{ cid: observation.cid, role: 'rrp:subject.observation' }]
-  });
-
   return {
     ...refined,
-    derivedArtifacts,
-    observation,
-    transformReceipt,
-    transformReceiptBundle: buildReceiptBundle(transformReceipt)
+    ...buildObservationSpanArtifacts(
+      refined.canonicalArtifact,
+      sourceSpan,
+      refined.canonicalArtifact.payload.normalizedText,
+      refined.canonicalArtifact.payload.normalizedText
+    )
   };
 }
 

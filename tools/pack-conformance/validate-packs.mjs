@@ -380,38 +380,42 @@ function dependencyDocIds(manifest) {
   return manifest.depends_on.map((entry) => entry?.doc_id).filter((entry) => typeof entry === 'string');
 }
 
-function findDependencyCycle(startDocId, graph) {
-  const visited = new Set();
+// A deterministic DFS forest gives a repairable witness for each non-self
+// back-edge. Self-loops are diagnosed separately and cannot mask other cycles.
+function findDependencyCycles(graph) {
+  const complete = new Set();
+  const active = new Map();
   const stack = [];
+  const cycles = [];
 
-  function visit(docId) {
-    if (stack.includes(docId)) {
-      return [...stack.slice(stack.indexOf(docId)), docId];
-    }
-
-    if (visited.has(docId)) {
-      return null;
-    }
-
-    visited.add(docId);
-    stack.push(docId);
-
-    for (const dependency of graph.get(docId) ?? []) {
-      const cycle = visit(dependency);
-      if (cycle) {
-        return cycle;
-      }
-    }
-
-    stack.pop();
-    return null;
+  function enter(docId) {
+    const dependencies = [...new Set(graph.get(docId))]
+      .filter(dependency => dependency !== docId && graph.has(dependency))
+      .sort();
+    active.set(docId, stack.length);
+    stack.push({ docId, dependencies, next: 0 });
   }
 
-  return visit(startDocId);
-}
-
-function cycleKey(cycle) {
-  return [...new Set(cycle)].sort().join('|');
+  for (const docId of [...graph.keys()].sort()) {
+    if (complete.has(docId)) continue;
+    enter(docId);
+    while (stack.length) {
+      const frame = stack[stack.length - 1];
+      if (frame.next === frame.dependencies.length) {
+        stack.pop();
+        active.delete(frame.docId);
+        complete.add(frame.docId);
+        continue;
+      }
+      const dependency = frame.dependencies[frame.next++];
+      if (active.has(dependency)) {
+        cycles.push([...stack.slice(active.get(dependency)).map(entry => entry.docId), dependency]);
+      } else if (!complete.has(dependency)) {
+        enter(dependency);
+      }
+    }
+  }
+  return cycles;
 }
 
 export function validatePackGraph(packResults) {
@@ -435,25 +439,14 @@ export function validatePackGraph(packResults) {
     graph.set(docId, dependencyDocIds(result.manifest));
   }
 
-  for (const [docId, dependencies] of graph.entries()) {
-    const root = rootByDocId.get(docId);
-
-    if (dependencies.includes(docId)) {
-      errors.push(validationError('depends-on-self-reference', root, docId));
+  for (const docId of [...graph.keys()].sort()) {
+    if (graph.get(docId).includes(docId)) {
+      errors.push(validationError('depends-on-self-reference', rootByDocId.get(docId), docId));
     }
   }
 
-  const reported = new Set();
-  for (const [docId] of graph.entries()) {
-    const cycle = findDependencyCycle(docId, graph);
-    if (cycle && cycle.length > 2) {
-      const key = cycleKey(cycle);
-      const detail = cycle.join(' -> ');
-      if (!reported.has(key)) {
-        errors.push(validationError('depends-on-cycle', rootByDocId.get(cycle[0]), detail));
-        reported.add(key);
-      }
-    }
+  for (const cycle of findDependencyCycles(graph)) {
+    errors.push(validationError('depends-on-cycle', rootByDocId.get(cycle[0]), cycle.join(' -> ')));
   }
 
   return {

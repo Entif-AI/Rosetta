@@ -69,6 +69,7 @@ const contributor = z.enum([
 const publicProjectSlugs = new Map([
   ['rosetta', 'rosetta'],
   ['bilqis', 'bilqis'],
+  ['akasha', 'akasha'],
   ['codito', 'codito'],
   ['indranet', 'indranet'],
 ]);
@@ -200,7 +201,7 @@ export const showcaseSchema = z
           code: 'custom',
           path: ['architecture', 'systems', i, 'projectSlug'],
           message:
-            'Only the four published project destinations belong to this showcase.',
+            'Only the five published project destinations belong to this showcase.',
         });
     }
     for (const [i, response] of data.responses.entries()) {
@@ -223,6 +224,7 @@ export const pageSchema = z
     eyebrow: z.string().min(2).max(60),
     description: z.string().min(20).max(280),
     status: z.enum(['draft', 'published']),
+    updated: z.coerce.date().optional(),
     sourceRefs: z.array(z.string().min(1)).default([]),
     showcase: showcaseSchema.optional(),
     about: aboutSchema.optional(),

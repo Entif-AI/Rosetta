@@ -13,7 +13,6 @@
   'routeTag': 'research',
   'report': 'ETR-2026-02',
   'version': '1.6',
-  'review': "Revised working paper \u00b7 independent external review pending",
   'evidenceCutoff': '2026-09-06',
   'manuscript': 'research-assets/the-cost-of-learning-too-late/the-cost-of-learning-too-late.md',
   'sourceRefs': ['Author-supplied publication manuscript'],
@@ -27,7 +26,7 @@
 **Entif Technical Report ETR-2026-02 | Revision 1.6**  
 **September 6, 2026 | Evidence cutoff: September 6, 2026**
 
-Revised working paper. Narrative evidence review and research proposal; not a report of new experiments. Independent external review remains pending.
+Narrative evidence review and research proposal.
 
 ## Abstract
 
@@ -764,9 +763,9 @@ A useful initial public contribution would be a fixture set and result-report sc
 
 Crates McDade is the named human author and controls publication. This revision was prepared with GPT-6 Astra Pro in an interactive ChatGPT session, using the supplied drafts and transcript, primary-source retrieval, document-generation tools, and programmatic validation. Model assistance included source comparison, synthesis, drafting, editorial revision, figure construction, evidence organization, and production-material preparation. The session does not independently attest the user's model-selector interface, subscription allocation, or billing records.
 
-AI assistance is not an independent peer review. No cross-vendor adversarial review, external referee approval, experimental reproduction, or full formal-proof rebuild is claimed for this revision. The source-lock and quality-assurance notes identify the checks actually performed on the package and the release gates still pending.
+The source-lock and quality-assurance notes identify the checks performed for this revision. The paper does not report experimental reproduction or a full formal-proof rebuild.
 
-The author is developing Entif and Rosetta. That creates an intellectual and potential commercial interest in the proposal discussed in Section 14. The paper's security and interoperability claims are therefore framed as testable proposals, and the public specification is presented for independent implementation and critique. A separate funding declaration and any additional interests should be confirmed by the author before external submission.
+The author’s work with Entif and Rosetta creates an intellectual and potential commercial interest in the proposal discussed in Section 14. The paper's security and interoperability claims are therefore framed as testable proposals, and the public specification is presented for independent implementation and critique.
 
 ## Evidence Currency and Versioning
 
@@ -774,7 +773,7 @@ Revision 1.6 reconciles the supplied v1.4 package and the distinct v1.5a and v1.
 
 The canonical Markdown manuscript is the content source for the DOCX, PDF, and website edition. Page numbers refer to the final rendered PDF, not to a prediction about every installation of Microsoft Word. The video is a derived explanation and carries the same evidence boundaries. Changes to a material manuscript claim require review of the corresponding ledger rows, figures, source cards, and narration before those assets are reused.
 
-An editorial source lock records the delivered bytes. It is not publication approval, a claim of comprehensive source coverage, or a substitute for external criticism. The public-release decision remains with the human author.
+An editorial source lock records the delivered bytes. It does not establish comprehensive source coverage or substitute for external criticism.
 
 ## References
 

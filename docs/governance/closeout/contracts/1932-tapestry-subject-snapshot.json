@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1932-tapestry-subject-snapshot.json",
+  "issues": [
+    {
+      "number": 1932,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1932",
+      "sourceIssueBodySha256": "973bde65a01689a78bcbd18be42f6b17600f23054cbcdd28eebc4f45b68d9460",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1932#issuecomment-8227648203",
+        "https://github.com/Entif-AI/Rosetta/commit/701093c96d3ca96ff4164eaa2fe35d927f7eabc1"
+      ],
+      "parent": 11,
+      "synopsis": "Existing receipt-bundle Tapestry subject references are independently snapshotted before hashing. Actual synthetic red/green and receipt-derived fixture preserve original membership, canonical bytes and CID after caller mutation; a fresh changed compilation gets its own CID. Broader provenance, rights/cache-domain and interoperability decisions remain with parent #11."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "The parent broader Tapestry contract still has source/rights-authority, provenance and cache-domain semantics requiring separate design/authority decisions and executable proof; this child fixes existing immutable representation only."
+    }
+  ]
+}

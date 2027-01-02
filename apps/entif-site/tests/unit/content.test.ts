@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   countTopics,
+  formatPublicationDate,
   getContentPath,
   getTaxonomyTerms,
   isPublished,
@@ -32,6 +33,13 @@ describe('content utilities', () => {
     expect(getContentPath(makeItem({ kind: 'project' }))).toBe(
       'projects/alpha/'
     );
+  });
+
+  it('formats publication dates using the same UTC day as canonical paths', () => {
+    const published = new Date('2026-12-18T00:00:00Z');
+    const item = makeItem({ published });
+    expect(formatPublicationDate(published)).toBe('December 18, 2026');
+    expect(getContentPath(item)).toBe('tags/rosetta/2026/12/18/alpha/');
   });
 
   it('normalizes root and preview base paths without collapsing separators', () => {

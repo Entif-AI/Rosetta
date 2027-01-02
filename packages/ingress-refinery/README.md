@@ -7,12 +7,14 @@ Turns source-aware inputs into canonical artifacts plus linked provenance receip
 ## Working Today
 
 - creates parse-only ingress jobs
-- normalizes supplied text
+- normalizes supplied text; the [whole-document UTF-8 span contract](../../docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) binds existing observation, derived-artifact and transform-receipt spans to the supplied raw text bytes
 - generates fetch, normalization, and evaluation receipts
 - builds canonical artifacts with PID, rights, and dedupe metadata
 - threads bounded listing-snapshot package lineage through episodes, receipts, and canonical-artifact provenance
+- [rejects mismatched source-record and manifestation CIDs](../../docs/spec/INGRESS_SOURCE_RECORD_BINDING.md) before issuing an episode or canonical refinement; source observations inherit the same refusal
 - provides a narrow GitHub text acquisition API for pinned markdown/plain-text blobs using injected fixture/local/live payloads
 - provides a **separate, offline-only** parse-only native GitHub issue JSON admission proof under #1810
+- [refines supplied chat turns and paper sections](../../docs/spec/TEXT_CORE_SOURCE_FAMILIES.md) through exact native UTF-8 unit ranges and the existing parse-only receipt path (#12)
 - emits a bootstrap demo snapshot stitching the whole flow together
 
 ## Fixture Status

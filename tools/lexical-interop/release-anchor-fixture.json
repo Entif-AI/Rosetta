@@ -1,0 +1,95 @@
+{
+  "sourceEvidence": {
+    "resourceRef": "https://github.com/globalwordnet/english-wordnet",
+    "observationDate": "2026-12-30",
+    "sourcePosture": "publisher release API metadata only; no asset bytes downloaded, no real lexical records in synthetic fixtures",
+    "releaseEvidence": [
+      {
+        "tag": "2025-edition",
+        "releaseUrl": "https://github.com/globalwordnet/english-wordnet/releases/tag/2025-edition",
+        "publishedAt": "2025-12-31T07:29:46Z",
+        "assetName": "english-wordnet-2025-json.zip",
+        "assetUrl": "https://github.com/globalwordnet/english-wordnet/releases/download/2025-edition/english-wordnet-2025-json.zip",
+        "providerReportedSha256": "7d749f6e2c39e6970e4997839dcf6e42fd281f3c2fae0171d2192bae8cfa4b51",
+        "providerReportedBytes": 9986555,
+        "assetBytesDownloaded": false
+      },
+      {
+        "tag": "2026-edition",
+        "releaseUrl": "https://github.com/globalwordnet/english-wordnet/releases/tag/2026-edition",
+        "publishedAt": "2026-12-11T09:39:10Z",
+        "assetName": "english-wordnet-2026-json.zip",
+        "assetUrl": "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip",
+        "providerReportedSha256": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597",
+        "providerReportedBytes": 9392609,
+        "assetBytesDownloaded": false
+      }
+    ]
+  },
+  "syntheticRecords": [
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r1",
+      "kind": "sense",
+      "id": "urn:fixture:sense:bank:one",
+      "lemma": "bank",
+      "pos": "noun",
+      "definition": "Synthetic financial sense, revision one.",
+      "conceptRef": "urn:fixture:synset:one",
+      "status": "active"
+    },
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r1",
+      "kind": "sense",
+      "id": "urn:fixture:sense:bank:two",
+      "lemma": "bank",
+      "pos": "noun",
+      "definition": "Synthetic waterside sense.",
+      "conceptRef": "urn:fixture:synset:two",
+      "status": "active"
+    },
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r2",
+      "kind": "sense",
+      "id": "urn:fixture:sense:bank:one",
+      "lemma": "bank",
+      "pos": "noun",
+      "definition": "Synthetic financial sense, revision two.",
+      "conceptRef": "urn:fixture:synset:one",
+      "status": "active"
+    },
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r2",
+      "kind": "sense",
+      "id": "urn:fixture:sense:bank:two",
+      "lemma": "bank",
+      "pos": "noun",
+      "definition": "Synthetic historical waterside sense.",
+      "conceptRef": "urn:fixture:synset:two",
+      "status": "deprecated",
+      "replacementRef": "urn:fixture:sense:bank:three"
+    },
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r2",
+      "kind": "sense",
+      "id": "urn:fixture:sense:bank:three",
+      "lemma": "bank",
+      "pos": "noun",
+      "definition": "Synthetic successor waterside sense.",
+      "conceptRef": "urn:fixture:synset:three",
+      "status": "active"
+    },
+    {
+      "resourceRef": "urn:fixture:lexicon",
+      "release": "r2",
+      "kind": "synset",
+      "id": "urn:fixture:sense:bank:one",
+      "status": "active",
+      "definition": "Synthetic kind-collision control."
+    }
+  ]
+}

@@ -23,6 +23,9 @@
       "path": "../rosetta-schemas/tsconfig.lib.json"
     },
     {
+      "path": "../rosetta-tapestry/tsconfig.lib.json"
+    },
+    {
       "path": "../source-substrate/tsconfig.lib.json"
     },
     {
@@ -36,6 +39,9 @@
     },
     {
       "path": "../rosetta-canon/tsconfig.lib.json"
+    },
+    {
+      "path": "../rosetta-store/tsconfig.lib.json"
     }
   ]
 }

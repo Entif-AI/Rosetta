@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1975-tapestry-cache-partition.json",
+  "issues": [
+    {
+      "number": 1975,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1975",
+      "sourceIssueBodySha256": "d9cf3d8f16586992418b6b21ff4cc6f12d71061a0d4447aa10db40140fa0ef24",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1975#issuecomment-8289150650",
+        "https://github.com/Entif-AI/Rosetta/commit/51f8ea06f3a5c5f2ae7d412398cbb0885a12e503",
+        "https://github.com/Entif-AI/Rosetta/issues/1975#issuecomment-8289974749",
+        "https://github.com/Entif-AI/Rosetta/commit/a824be64c316b2f18358e7bd71e2d807ddecab6f"
+      ],
+      "parent": 11,
+      "synopsis": "Exact owner-scoped local Tapestry identity composes typed DomainRef and CompoundCacheKey, existing RFC8785 JCS/SHA-256 local fingerprint, exact manifest/policy/purpose/scope/consumer/task; original red 2/8 to 8 distinct, malformed Unicode refused before store, 419/419 and TSC, no new Tile or authority."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "Applicable source-span and privacy prerequisites for source-linked derivatives and broader bounded owner acceptance remain open; no live rights or release acceptance."
+    }
+  ]
+}

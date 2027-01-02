@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1953-cache-dedupe-proposal-membership.json",
+  "issues": [
+    {
+      "number": 1953,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1953",
+      "sourceIssueBodySha256": "1ad5b60b8cf6d5c301e77073ecdcf5c460bdae3f5967c411ff0a28aa17a3dfe1",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1953#issuecomment-8250119350",
+        "https://github.com/Entif-AI/Rosetta/commit/64c6498231fd99e382da4952998acad89e61d907"
+      ],
+      "parent": 1194,
+      "synopsis": "The existing canonical-cache ingest now stores a separate member list from the caller-owned proposal across all four dedupe indexes. Exact 149/149 bounded tests and independent direct file replay preserve correct admitted CIDs, singleton eligibility, normal output digests and existing key/order/backend semantics after caller edits."
+    },
+    {
+      "number": 1194,
+      "disposition": "pending_human",
+      "reason": "Broader durable backend parity, source-owner integration, and independent rights-scoped query acceptance remain with the existing parent; this leaf repairs only current local proposal-list custody."
+    }
+  ]
+}

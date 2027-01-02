@@ -55,8 +55,11 @@ const contents = headings.filter((h) => h.depth === 2);
       aria-label={copy.breadcrumb}
       class="about-breadcrumb"
     >
-      <a href={aboutPath}>{copy.about}</a><span aria-hidden="true">/</span><a
-        href={`${aboutPath}#doctrine`}>{ui.library}</a
+      <a href={aboutPath} data-test-id="doctrine-breadcrumb-about"
+        >{copy.about}</a
+      ><span aria-hidden="true">/</span><a
+        href={`${aboutPath}#doctrine`}
+        data-test-id="doctrine-breadcrumb-library">{ui.library}</a
       ><span aria-hidden="true">/</span><span aria-current="page"
         >{data.id}</span
       >
@@ -64,9 +67,9 @@ const contents = headings.filter((h) => h.depth === 2);
     <div class="about-actions">
       <a class="about-action" href="#doctrine-text"
         >{
-          data.documentState === 'public-overview'
+          data.publicationScope === 'public-overview'
             ? ui.readOverview
-            : ui.readDraft
+            : ui.readDocument
         }<span aria-hidden="true">↓</span></a
       >
       <a class="about-action about-action-quiet" href={`${aboutPath}#doctrine`}
@@ -83,26 +86,24 @@ const contents = headings.filter((h) => h.depth === 2);
       <div>
         <p class="about-eyebrow">{ui.guidingIdea}</p>
         <h2 id="doctrine-takeaway">{data.takeaway}</h2>
-        <p class="doctrine-status-note" data-test-id="doctrine-status">
-          {
-            data.documentState === 'public-overview'
-              ? ui.overviewNote
-              : ui.draftNote
-          }
-        </p>
       </div>
-      <dl class="doctrine-metadata" data-test-id="doctrine-metadata">
+      <dl
+        class="doctrine-metadata"
+        data-test-id="doctrine-metadata"
+        data-document-id={data.id}
+        data-publication-scope={data.publicationScope}
+      >
         <div>
           <dt><AboutIcon name="evidence" />{ui.version}</dt><dd>
-            {data.id} · v{data.version}
+            {data.id}
           </dd>
         </div>
         <div>
-          <dt><AboutIcon name="shield" />{ui.documentState}</dt><dd>
+          <dt><AboutIcon name="shield" />{ui.publicationScope}</dt><dd>
             {
-              data.documentState === 'public-overview'
+              data.publicationScope === 'public-overview'
                 ? ui.overviewState
-                : ui.draftState
+                : ui.fullText
             }
           </dd>
         </div>
@@ -128,12 +129,20 @@ const contents = headings.filter((h) => h.depth === 2);
             {
               contents.map((h) => (
                 <li>
-                  <a href={`#${h.slug}`}>{h.text}</a>
+                  <a
+                    href={`#${h.slug}`}
+                    data-test-id={`doctrine-contents-link-${h.slug}`}
+                  >
+                    {h.text}
+                  </a>
                 </li>
               ))
             }
           </ol>
-          <a class="doctrine-back" href={`${aboutPath}#doctrine`}
+          <a
+            class="doctrine-back"
+            href={`${aboutPath}#doctrine`}
+            data-test-id="doctrine-back"
             >{ui.backToAbout}<span aria-hidden="true">↗</span></a
           >
         </nav>
@@ -162,7 +171,11 @@ const contents = headings.filter((h) => h.depth === 2);
       >
         {
           nav.previous && (
-            <a class="doctrine-neighbor" href={nav.previous.href}>
+            <a
+              class="doctrine-neighbor"
+              href={nav.previous.href}
+              data-test-id="doctrine-neighbor-previous"
+            >
               <strong>{nav.previous.shortTitle}</strong>
               <>
                 <span>
@@ -175,7 +188,11 @@ const contents = headings.filter((h) => h.depth === 2);
         }
         {
           nav.next && (
-            <a class="doctrine-neighbor" href={nav.next.href}>
+            <a
+              class="doctrine-neighbor"
+              href={nav.next.href}
+              data-test-id="doctrine-neighbor-next"
+            >
               <strong>{nav.next.shortTitle}</strong>
               <>
                 <span>
@@ -202,10 +219,10 @@ const contents = headings.filter((h) => h.depth === 2);
           </ul>
         )
       }
-      <p class="doctrine-source-note">
+      <p class="doctrine-source-note" data-test-id="doctrine-source-note">
         {ui.sourceNote}
-        {data.sourceTitle}. {ui.snapshotLabel}
-        <time datetime={data.snapshotDate}>{data.snapshotDate}</time>.
+        {data.id}. {ui.editionLabel}
+        <time datetime={data.editionDate}>{data.editionDate}</time>.
       </p>
     </div>
   </section>

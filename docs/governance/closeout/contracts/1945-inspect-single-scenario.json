@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1945-inspect-single-scenario.json",
+  "issues": [
+    {
+      "number": 1945,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1945",
+      "sourceIssueBodySha256": "2778ed39a8c407cd93b373cc66f076c3c05060c494737c4fe4ff9703696180be",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1945#issuecomment-8241891977",
+        "https://github.com/Entif-AI/Rosetta/commit/5b103bc4c73d0d0f424a782e03ed50c32effc9dd"
+      ],
+      "parent": 1200,
+      "synopsis": "The existing fixture bootstrap inspection API now rejects repeated decoded scenario parameters before report selection, with the same accepted-scenarios list and no report. Exact guarded 14-test proof and independent repeat probe preserve all valid/default report digests and single-invalid responses; the CLI and shared Core/RRP semantics remain unchanged."
+    },
+    {
+      "number": 1200,
+      "disposition": "pending_human",
+      "reason": "Broader source-owner review and acceptance of the previously merged inspection surface remain separate from this technical request-selection repair."
+    }
+  ]
+}

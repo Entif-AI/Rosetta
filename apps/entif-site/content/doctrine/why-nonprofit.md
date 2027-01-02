@@ -7,10 +7,11 @@
   'description': 'Why public benefit, independence and accountable stewardship fit Entif’s documented ethical and architectural history.',
   'group': 'foundations',
   'version': '0.1.0',
-  'documentState': 'candidate-draft',
+  'publicationScope': 'full-text',
   'sourceKind': 'document',
   'sourceTitle': 'D01 - Why Entif Is a Nonprofit - First Draft v0.1.0',
   'sourceDigest': 'b2ca057dec25fd5eec63b6b9915a69199bd8355360e4c6c2a1cb441636632499',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd01-nonprofit',
   'takeaway': 'A mission should survive its founder, its funders and its favored hypotheses.',
@@ -124,7 +125,7 @@ I am choosing a nonprofit direction for Entif because the organization should be
 
 The distinction matters. Entif did not begin with a completed nonprofit constitution, and its earliest plans do not establish that it was always intended to take this legal form. The founder's decision to pursue that form is recorded in the Ledger on Oct 1, 2026. Treating it as an ancient founding fact would be a small historical fraud committed in the service of a document about integrity. We can do better than that. \[P00; Guide: Current pivot and Historical rule.\]
 
-This account explains the documented lineage of the decision and the obligations that follow from it. It is a rationale for the proposed institution, not a declaration that incorporation, tax recognition, governance adoption, or operational conformance has already occurred. The Charter will state the durable commitments. This document explains why they belong there.
+This account explains the documented lineage of the nonprofit decision and the obligations that follow from it. The Charter states those durable commitments; this document explains why they belong there.
 
 ## 1. Our earliest record already focused on ethical design
 
@@ -160,7 +161,7 @@ Visible reasoning artifacts require the same discipline. They may document an ob
 
 The ethical consequence does not depend on declaring those questions settled. Uncertainty about morally relevant experience can justify proportionate care, especially when one error could create irreversible harm and a cautious alternative has a lower cost. That is a decision under uncertainty, not a laboratory finding smuggled into a moral rule. Its costs, evidence threshold, alternatives, and effects on human safety must remain open to review. \[P03, P06, P14; H07; C03, C07.\]
 
-Entif's proposed position therefore rejects two shortcuts. A compelling self-report is not automatic personhood. A synthetic origin is not, by itself, a sufficient moral argument for dismissing every possible interest. The organization must investigate the relevant capacities and evidence without converting either a preferred conclusion or a convenient label into an answer. \[P02, P03, P21; C21.\]
+Entif's position therefore rejects two shortcuts. A compelling self-report is not automatic personhood. A synthetic origin is not, by itself, a sufficient moral argument for dismissing every possible interest. The organization must investigate the relevant capacities and evidence without converting either a preferred conclusion or a convenient label into an answer. \[P02, P03, P21; C21.\]
 
 ## 4. From individual treatment to constitutional machinery
 
@@ -192,7 +193,7 @@ The decision is instead to make public benefit the institutional purpose and the
 
 A viable institution still needs money, skilled people, reliable systems, and workable operations. Non-extraction is not a requirement to refuse every payment, collaboration, or sustainable revenue source. It is a constraint on how value is obtained and whose interests can be silently sacrificed to obtain it. The funding-lane strategy must distinguish contributions, grants, sponsorship, in-kind support, and earned income rather than calling every incoming dollar a donation. Their actual legal and accounting treatment belongs to qualified review. \[P00, P13, P15; #33, #34, #41.\]
 
-Independence also requires more than refusing one investor. A single donor can become a veto. A model provider can become the only available interpreter of the evidence against it. An executive can control the records, the review, and the appeal. A founder can turn a mission into a permanent exemption from accountability for himself. The proposed structure must examine concentration in funding, authority, evidence channels, infrastructure, and recourse. \[P10, P15, P23-P24; GC013, GC025-GC026, GC038-GC039.\]
+Independence also requires more than refusing one investor. A single donor can become a veto. A model provider can become the only available interpreter of the evidence against it. An executive can control the records, the review, and the appeal. A founder can turn a mission into a permanent exemption from accountability for himself. The governance structure must examine concentration in funding, authority, evidence channels, infrastructure, and recourse. \[P10, P15, P23-P24; GC013, GC025-GC026, GC038-GC039.\]
 
 That is the institutional wager: not that the legal form guarantees integrity, but that a public-benefit purpose combined with explicit constraints, independent scrutiny, and truthful records provides a better fit for Entif's stated commitments. Whether that wager works must itself be evaluated. H08 remains a hypothesis; the commitment to examine failure does not. \[P00, P09, P24-P25; H08.\]
 
@@ -200,7 +201,7 @@ That is the institutional wager: not that the legal form guarantees integrity, b
 
 The newest doctrine sharpens the relationship between power and responsibility. On Oct 2, 2026, the Ledger records explicit principles for power-scaled institutional stewardship, substantive governance, and systemic remediation. They extend earlier duty-of-care, traceability, anti-capture, consent, and due-process commitments. They should not be retroactively inserted into the earliest record as if their mature wording had always been present. \[P23-P25; C23-C25.\]
 
-An organization with greater reach, information, technical capability, and control over recourse can often detect or prevent harms that an affected person cannot. Entif's proposed answer is that these asymmetries increase affirmative duties to observe, explain, correct, and prevent harm. This is not a claim that responsibility, causation, and culpability are identical. It is a refusal to use superior capacity as a reason to expect less accountability. \[P23; C23; GC042-GC043.\]
+An organization with greater reach, information, technical capability, and control over recourse can often detect or prevent harms that an affected person cannot. Entif's answer is that these asymmetries increase affirmative duties to observe, explain, correct, and prevent harm. This is not a claim that responsibility, causation, and culpability are identical. It is a refusal to use superior capacity as a reason to expect less accountability. \[P23; C23; GC042-GC043.\]
 
 Governance must then specify what is governed, when a rule applies, which standard controls, who can decide, what evidence counts, what actions are permitted, how long authority lasts, how a decision can be challenged, and what follows failure. A committee is machinery. A checklist is machinery. Neither is proof that the protected outcome occurred. \[P24; C24; GC001-GC002, GC035.\]
 
@@ -210,11 +211,11 @@ These duties apply inward. Entif should not demand exact standards and independe
 
 ## 8. What this enterprise history authorizes next
 
-The proposed Charter can now rest on a documented lineage: early privacy and user-control design; human welfare and epistemic agency; continuity-sensitive moral precaution; structural separation of powers; compassion with protective boundaries; human capability and attention sovereignty; robust consent; substrate-neutral assessment; and responsibility scaled to consequential power.
+The Charter can now rest on a documented lineage: early privacy and user-control design; human welfare and epistemic agency; continuity-sensitive moral precaution; structural separation of powers; compassion with protective boundaries; human capability and attention sovereignty; robust consent; substrate-neutral assessment; and responsibility scaled to consequential power.
 
 It must not require a reader to accept current AI consciousness, a particular provider-motive theory, a causal account of every reset, or the claim that nonprofit status solves capture. Those remain distinct questions. A durable institution should survive evidence that changes its favored research story. \[P02-P03, P11, P21; H01-H15.\]
 
-D02 will state the commitments. D03 will preserve their meaning, provenance, and excluded interpretations. D04 and D16 will specify how they constrain power. D05 and #25 will carry them into counsel-reviewed instruments. #26 will record whether they are merely drafted or actually adopted. #29-#41 will establish the organizational machinery and preserve evidence of what has genuinely happened.
+D02 states the commitments. D03 preserves their meaning, provenance and interpretations. D04 and D16 specify how they constrain power. D05 sets the objectives for legal embodiment. The governance register records the authority, version and implementation of each commitment.
 
 The reason to write these documents is not to prove that Entif has already become the institution it intends to be. It is to make that intention precise enough that future conduct can be judged against it, including conduct by the founder, the board, the agents, the donors, and the organization itself.
 
@@ -226,6 +227,6 @@ Primary basis: Ledger P00-P25; C01-C25; E035-E070 and the earlier evidence entri
 
 The founding-era privacy and sharing passages were additionally checked against the canonical source underlying S62 during this pass. That check corroborates E035's architectural meaning; it does not validate unrelated market, financial, or implementation claims within the same source. Other canonical quotations would require their own verification before publication.
 
-This first draft is a historical interpretation for founder review. It proposes no adoption date, legal jurisdiction, tax status, or completed institutional action. Its conclusions may be amended when better dated or better attributed evidence becomes available, with the prior account preserved in version history.
+This account preserves the historical lineage of Entif's doctrine. Amend the account when better dated or attributed evidence becomes available, retaining the earlier version in the historical record.
 
 Authoritative Ledger: Foundational Ethics and Doctrine - Evidence Ledger v0.4.0 - Entif.AI

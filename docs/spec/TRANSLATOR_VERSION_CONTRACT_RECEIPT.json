@@ -1,0 +1,641 @@
+{
+  "formatVersion": 1,
+  "issue": 934,
+  "status": "proposal-candidate",
+  "inspectedBase": "33ece274f721c3616ee077295ea2a30afc28f677",
+  "witnessTree": "9699331aee59da7a3fe7769c4b9fdbcb30c69ccc",
+  "sourceSha256": {
+    "docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md": "3851486fb6ae22420fe65341c645ef5044ed5a027e86eb11c8dc5dce187d91aa",
+    "packages/rosetta-core/src/lib/rosetta-core.ts": "b4546a68644d62e3b4734a67070ec64a66aad0d84937e5fd3df5d19b40c0bcc1",
+    "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+    "packages/rosetta-cid/src/lib/rosetta-cid.ts": "1b301d7d3f5d0b2d204de993d1a840014cfa1225c88fba5fee76793e3e4fad02",
+    "packages/rosetta-schemas/src/lib/rosetta-schemas.ts": "af80ba0c487c09517a30fb1c7433077dd51c3b773ef41e48017044dcf07c94fd",
+    "packages/rosetta-schemas/src/lib/schema-catalog.ts": "d9209d27baf9250caa63db861e516940477a583971ddd0f7aeb0424ff05ef18d",
+    "pnpm-lock.yaml": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07",
+    "docs/spec/TRANSLATOR_VERSION_CONTRACT_WITNESS.mjs": "90ab9c4bb1afbe4b7a70d69bf693cb998e14a8df7360c228c9bcaa67406158bd"
+  },
+  "guardedRuntime": {
+    "node": "24.14.1",
+    "jiti": "2.4.2",
+    "guestMemoryBytes": 2147483648,
+    "archiveSha256": "f81b82daf8369fbfaea2bc6a53fcd3d79ab8a8e0398108fedfd9ab17cdc3070f",
+    "verifiedGitBlobs": 1421,
+    "guestExit": 0
+  },
+  "observations": {
+    "proposalVersion": 1,
+    "scope": "candidate applicability only; no execution or governance authority",
+    "actualCoreWitness": {
+      "versionTupleLabel": "translator.bd6449a62136",
+      "revisionCids": [
+        "cidv1-sha256-968e94f732ce69e9c82646c3903d389491ccb1a77ab1c72f8e6e28f43cd1aa93",
+        "cidv1-sha256-19fb461dc84303a2b9ea36221460a50ac3d9946ff71c4126ba2db7367087f5e2"
+      ],
+      "distinct": true,
+      "integrityVerified": true
+    },
+    "fixtureDeclarations": [
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:ab",
+        "translatorRevisionCid": "cidv1-sha256-968e94f732ce69e9c82646c3903d389491ccb1a77ab1c72f8e6e28f43cd1aa93",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v1",
+            "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v1",
+              "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-15da70522f63e937a5d40bb92ff175971f0822e9d1af4fc7dca842976c78ea30"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:alternate",
+        "translatorRevisionCid": "cidv1-sha256-19fb461dc84303a2b9ea36221460a50ac3d9946ff71c4126ba2db7367087f5e2",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v1",
+            "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v1",
+              "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-c36e6922afc7f94ad269b2dc3e3d4aa2d487aac858091e16b3b7cc3e566b78b4"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:bc",
+        "translatorRevisionCid": "cidv1-sha256-4dc37bb8bab4458105c97da605de9e60f809a3191656745dc6487b7d8a7623e0",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v3",
+            "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v3",
+              "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-7825f2bbe1866275ca8e10b6357e461c6bd14182055de802446b56b9dd8df795"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:other-bc",
+        "translatorRevisionCid": "cidv1-sha256-42c97e69fed4422b74afcc1e061fe80d07d886f2071bf10129709dd84ff9fd26",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:other-matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-ced4f253e56d9fce6eb245289ca8217f9860f4855881edd247b8f11515edf834"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v3",
+            "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:other-matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-ced4f253e56d9fce6eb245289ca8217f9860f4855881edd247b8f11515edf834"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v3",
+              "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-d875fbeccf7321f98a328544194719b965a78085c9e04584d4e3a17c1b6426f7"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:shadow-bc",
+        "translatorRevisionCid": "cidv1-sha256-7163fd9736bc32d70d38291d61b6de9ca05956414b1eeb3f36ff8772bd7f629e",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-e55a02ae8c335c3d0d99ca2808b9c1dd789bfe9d074a5ddcceb664d5ff48384c"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v3",
+            "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-e55a02ae8c335c3d0d99ca2808b9c1dd789bfe9d074a5ddcceb664d5ff48384c"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v3",
+              "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-54b42212a126ab60e2dadf3e7307699743c472281d5d920eb264a0d361c88ce6"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:ba",
+        "translatorRevisionCid": "cidv1-sha256-50989bcfca0780339e01363b0c4ee265b1f0f82d00f93ff9f3caa9af13796275",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v1",
+            "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v1",
+              "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-84d6429f9fefc00e42ac335ef68a715100518ee9381ce27c78c8e78b7430328f"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:ab",
+        "translatorRevisionCid": "cidv1-sha256-968e94f732ce69e9c82646c3903d389491ccb1a77ab1c72f8e6e28f43cd1aa93",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v1",
+            "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v1",
+              "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "deprecated",
+          "supersedes": [],
+          "supersededBy": [
+            "cidv1-sha256-bd1f3906779fdd5ac515c06d4ea503c0cc82aebe835f14a16640bfd7b7b3b6ee"
+          ]
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-689bdb36da29fcd4e2e70ae4b6a26502c537f15802bb2269021b5ffba65804a9"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:ab",
+        "translatorRevisionCid": "cidv1-sha256-bd1f3906779fdd5ac515c06d4ea503c0cc82aebe835f14a16640bfd7b7b3b6ee",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v1",
+            "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v1",
+              "stateCid": "cidv1-sha256-df4178a22e10fa0207e9ed2997a677b625b050ed5b877fed9dccfc0644950572"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection",
+          "migration_proposal"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [
+            "cidv1-sha256-968e94f732ce69e9c82646c3903d389491ccb1a77ab1c72f8e6e28f43cd1aa93"
+          ],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-9bcabeabc56dd408746473c49d78a49e5a178d1e111ee21507d48d725d16010d"
+      },
+      {
+        "proposalVersion": 1,
+        "familyRid": "fixture:translator-family:bc",
+        "translatorRevisionCid": "cidv1-sha256-4dc37bb8bab4458105c97da605de9e60f809a3191656745dc6487b7d8a7623e0",
+        "artifactFamily": "rosetta.matrix",
+        "sourceWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v2",
+            "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+          }
+        ],
+        "targetWindow": [
+          {
+            "familyRid": "fixture:matrix-family",
+            "version": "v3",
+            "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+          }
+        ],
+        "transitions": [
+          {
+            "source": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v2",
+              "stateCid": "cidv1-sha256-84059483586fbad9c3a16ce3cf28205c65379bc2c1e94aa501b5c58f4b69924c"
+            },
+            "target": {
+              "familyRid": "fixture:matrix-family",
+              "version": "v3",
+              "stateCid": "cidv1-sha256-4056333bdce0f06ccf1b1606d35b596ab1e5834df19128e14e1867bc06e70cc3"
+            }
+          }
+        ],
+        "applicationModes": [
+          "read_projection"
+        ],
+        "chainComposition": "explicit_exact_join",
+        "lifecycle": {
+          "state": "active",
+          "supersedes": [],
+          "supersededBy": []
+        },
+        "ownerEvidenceRef": "fixture:unratified-owner-observation",
+        "declarationCid": "cidv1-sha256-0fe7b5846aa471a66f7c113b1ec04dab7c052a48e2e5e716f2cc13ee97bc47b4"
+      }
+    ],
+    "cases": [
+      {
+        "id": "unique",
+        "expected": "APPLICABLE_CANDIDATE",
+        "actual": {
+          "outcome": "APPLICABLE_CANDIDATE",
+          "detail": "one eligible direct declaration in this bounded supplied catalog",
+          "selectedDeclarationCids": [
+            "cidv1-sha256-15da70522f63e937a5d40bb92ff175971f0822e9d1af4fc7dca842976c78ea30"
+          ]
+        }
+      },
+      {
+        "id": "same version label different revision",
+        "expected": "AMBIGUOUS",
+        "actual": {
+          "outcome": "AMBIGUOUS",
+          "detail": "multiple eligible declarations; no implicit selection",
+          "selectedDeclarationCids": [
+            "cidv1-sha256-15da70522f63e937a5d40bb92ff175971f0822e9d1af4fc7dca842976c78ea30",
+            "cidv1-sha256-c36e6922afc7f94ad269b2dc3e3d4aa2d487aac858091e16b3b7cc3e566b78b4"
+          ]
+        }
+      },
+      {
+        "id": "incomplete catalog",
+        "expected": "UNKNOWN",
+        "actual": {
+          "outcome": "UNKNOWN",
+          "detail": "incomplete supplied candidate catalog",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "complete no match",
+        "expected": "NO_MATCH",
+        "actual": {
+          "outcome": "NO_MATCH",
+          "detail": "no eligible direct declaration",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "pinned chain",
+        "expected": "APPLICABLE_CANDIDATE",
+        "actual": {
+          "outcome": "APPLICABLE_CANDIDATE",
+          "detail": "exact pinned chain applicable in supplied evidence",
+          "selectedDeclarationCids": [
+            "cidv1-sha256-15da70522f63e937a5d40bb92ff175971f0822e9d1af4fc7dca842976c78ea30",
+            "cidv1-sha256-7825f2bbe1866275ca8e10b6357e461c6bd14182055de802446b56b9dd8df795"
+          ]
+        }
+      },
+      {
+        "id": "cross-family same version label",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "artifact, application mode or exact source state mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "same family and version with different state CID",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "artifact, application mode or exact source state mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "wrong terminal",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "chain does not terminate in exact requested state",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "missing pinned declaration",
+        "expected": "UNKNOWN",
+        "actual": {
+          "outcome": "UNKNOWN",
+          "detail": "exact pinned declaration absent",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "deprecated no automatic successor",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "lifecycle excludes new application; no implicit successor",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "explicit active successor",
+        "expected": "APPLICABLE_CANDIDATE",
+        "actual": {
+          "outcome": "APPLICABLE_CANDIDATE",
+          "detail": "exact pinned chain applicable in supplied evidence",
+          "selectedDeclarationCids": [
+            "cidv1-sha256-9bcabeabc56dd408746473c49d78a49e5a178d1e111ee21507d48d725d16010d"
+          ]
+        }
+      },
+      {
+        "id": "application mode mismatch",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "artifact, application mode or exact source state mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "artifact family mismatch",
+        "expected": "INELIGIBLE",
+        "actual": {
+          "outcome": "INELIGIBLE",
+          "detail": "artifact, application mode or exact source state mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "cycle",
+        "expected": "UNSUPPORTED",
+        "actual": {
+          "outcome": "UNSUPPORTED",
+          "detail": "candidate bounded acyclic chain only",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "bound",
+        "expected": "UNSUPPORTED",
+        "actual": {
+          "outcome": "UNSUPPORTED",
+          "detail": "candidate chain bound exceeded",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "duplicate declaration",
+        "expected": "INVALID_EVIDENCE",
+        "actual": {
+          "outcome": "INVALID_EVIDENCE",
+          "detail": "declaration or translator binding mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "forged declaration hash",
+        "expected": "INVALID_EVIDENCE",
+        "actual": {
+          "outcome": "INVALID_EVIDENCE",
+          "detail": "declaration or translator binding mismatch",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "version window exceeds exact tile",
+        "expected": "INVALID_EVIDENCE",
+        "actual": {
+          "outcome": "INVALID_EVIDENCE",
+          "detail": "finite transition window inconsistent with exact translator tile",
+          "selectedDeclarationCids": []
+        }
+      },
+      {
+        "id": "forged translator content",
+        "expected": "INVALID_EVIDENCE",
+        "actual": {
+          "outcome": "INVALID_EVIDENCE",
+          "detail": "declaration or translator binding mismatch",
+          "selectedDeclarationCids": []
+        }
+      }
+    ],
+    "repeatAndDiscoveryPermutationEqual": true
+  }
+}

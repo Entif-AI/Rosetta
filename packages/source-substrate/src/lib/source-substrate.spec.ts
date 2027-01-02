@@ -163,3 +163,22 @@ describe('source-substrate', () => {
     expect(sourcePackage.payload.sourceRecordCid).toBe('cidv1-record-a');
   });
 });
+
+it('preserves explicit source tile mint time while retaining existing canonical identity', () => {
+  const createdAt = '2027-01-02T10:00:00.123Z';
+  const r = { sourceSystemId: 'fixture.local', recordLocalId: 'example', stableLocators: ['https://example.test/record'],
+    recordType: 'dataset', publicationStatus: 'published', metadataBlob: {} };
+  const defaultRecord = createSourceRecordTile(r);
+  const record = createSourceRecordTile(r, [], { createdAt });
+  const m = { sourceRecordCid: record.cid, manifestationId: 'fixture', manifestationKind: 'file',
+    mediaType: 'application/json', byteHashes: { sha256: 'a'.repeat(64) }, accessRequirements: [], structureProfile: 'fixture' };
+  const manifestation = createSourceManifestationTile(m, [record.cid], { createdAt });
+  const pkg = { sourceRecordCid: record.cid, packageId: 'fixture', packageKind: 'source-record-manifestations',
+    members: [manifestation.cid], profileRefs: [], lineageRole: 'record-scoped-package' as const };
+  const sourcePackage = createSourcePackageTile(pkg, [record.cid, manifestation.cid], { createdAt });
+  expect([record, manifestation, sourcePackage].map(t => t.createdAt)).toEqual([createdAt, createdAt, createdAt]);
+  expect(record.canonical).toBe(defaultRecord.canonical);
+  expect(record.cid).toBe(defaultRecord.cid);
+  expect(manifestation.cid).toBe(createSourceManifestationTile(m, [record.cid]).cid);
+  expect(sourcePackage.cid).toBe(createSourcePackageTile(pkg, [record.cid, manifestation.cid]).cid);
+});

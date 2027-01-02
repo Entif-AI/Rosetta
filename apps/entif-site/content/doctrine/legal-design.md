@@ -2,15 +2,16 @@
 {
   'id': 'D05',
   'slug': 'legal-design',
-  'title': 'Counsel-Facing Nonprofit Governance Design Brief',
+  'title': 'Nonprofit Governance and Legal Design',
   'shortTitle': 'From mission to legal design',
-  'description': 'A public overview of the governance outcomes qualified counsel would be asked to preserve in lawful instruments.',
+  'description': 'The principles for protecting Entif’s public-benefit mission through its legal and institutional structure.',
   'group': 'foundations',
   'version': '0.1.0',
-  'documentState': 'public-overview',
+  'publicationScope': 'public-overview',
   'sourceKind': 'document',
   'sourceTitle': 'D05 - Counsel-Facing Nonprofit Governance Design Brief - First Draft v0.1.0',
   'sourceDigest': '5ab2a6dc080534e6ec8535f3720d907631fbdd3eeb419785ed6d2d13abb22174',
+  'editionDate': '2026-12-19',
   'snapshotDate': '2026-10-11',
   'heroImage': 'd05-legal-design',
   'takeaway': 'The legal form must serve the mission, with its limits and unresolved questions made explicit.',
@@ -94,9 +95,7 @@
 
 ## The purpose of the legal design
 
-Entif’s proposed public-benefit structure should preserve its mission and make consequential power accountable. The counsel-facing design brief asks how those outcomes can be translated into lawful organizing instruments, bylaws, policies and agreements.
-
-This page presents the public legal-design objectives. The underlying counsel-facing brief remains an internal preparatory document; this overview does not reproduce confidential advice, negotiations, personal disclosures or protected source material.
+Entif's governance design protects its public-benefit mission and makes consequential power accountable. These objectives guide the organizing instruments, bylaws, policies and agreements through which the mission is preserved.
 
 ## Outcomes the structure should preserve
 
@@ -107,20 +106,20 @@ This page presents the public legal-design objectives. The underlying counsel-fa
 - Protection of mission-bearing assets, lawful restrictions and third-party rights.
 - Funding relationships that cannot silently buy authority over research findings or protected interests.
 
-These are proposed design outcomes. Their legal availability and the instruments that can achieve them require qualified review.
+Evaluate legal instruments against these design outcomes and resolve conflicts through qualified review.
 
-## Questions for qualified counsel
+## Legal design and review
 
-The work includes comparing relevant jurisdictions, testing amendment and emergency mechanisms, distinguishing organizing documents from board policies and contracts, and identifying conflicts between the intended design and legally available mechanisms.
+Compare applicable jurisdictions, test amendment and emergency mechanisms, distinguish organizing documents from board policies and contracts, and resolve conflicts between the design and legally available mechanisms.
 
-A useful legal package would connect each proposed mechanism to its upstream commitment, approving authority, practical implementation and residual limitations. A requirement does not disappear because a standard template omits it.
+Connect each mechanism to its upstream commitment, approving authority, implementation and limitations.
 
-## What remains to be established
+## Institutional records
 
-This overview makes no claim of incorporation, a selected legal jurisdiction, tax-exempt recognition, an appointed board or an engaged professional adviser. Those facts require their own evidence and recorded organizational acts.
+Maintain records of legal organization, tax status, governing appointments and professional engagements with the responsible authority.
 
-It is not legal advice, a filing authorization or a claim of legal privilege. The founding Charter, governance framework and Code of Ethics remain candidate drafts until adopted through an explicit recorded process.
+The Charter, Governance Constitution and Code of Ethics define the commitments that legal instruments must preserve, subject to applicable law.
 
 ## Relationship to the doctrine
 
-D01 explains the institutional rationale; D02 and D03 define the proposed commitments and their interpretation; D04 describes the governance mechanism; D06 and D16 address conduct and conformance. The legal work should preserve those outcomes without silently adopting or changing them.
+D01 explains the institutional rationale; D02 and D03 define the commitments and their interpretation; D04 establishes governance; D06 and D16 address conduct and conformance. Legal instruments must preserve these outcomes.

@@ -40,8 +40,11 @@ authorities to their own domains.
 6. Do not merge or close on behalf of the maintainer without that operation's
    authority. A PR's explicit `closureAuthority` disposition reviewed during
    human integration is a scope-specific **proposal**, not a permission grant.
-   To automate issue closure, the actual human merger must additionally post
-   an authenticated, exact-head and exact-contract approval comment on the PR.
+   For version 1, to automate issue closure the actual human merger must
+   additionally post an authenticated, exact-head and exact-contract approval
+   comment on the PR. For an eligible version 2 immutable technical contract,
+   the independently verified, recorded human integration is the acceptance
+   event; see [immutable technical closeout](IMMUTABLE_TECHNICAL_CLOSEOUT.md).
    Bot/unknown merges are held for separate authorized reconciliation.
 
 ## PR issue disposition contract
@@ -145,7 +148,7 @@ truth.
 
 ### Explicit merger approval for accepted issue closure
 
-Before merging a PR with any `accepted` issues, the _intended merger_ must
+Before merging a PR with a version 1 contract and any `accepted` issues, the _intended merger_ must
 post an authenticated PR comment containing exactly the marker printed by:
 
 ````sh
@@ -165,20 +168,22 @@ console.log(`<!-- entif-closeout-approval:v1 head=${pr.headRefOid} contract=${di
 Review the issue disposition list, relevant acceptance evidence, unresolved
 parent/Pack requirements and the exact commit before posting this comment.
 The marker alone is **not** authorization to merge. The post-merge worker
-independently checks its author against GitHub's recorded merger identity.
-Without this comment, no `accepted` issue is automatically closed. A status
-check passing does not substitute for this authorization.
+independently checks its author against GitHub's recorded merger identity and requires the exact marker (including last edit) to predate the merge.
+Under version 1, without this comment no `accepted` issue is automatically closed. A status
+check passing does not substitute for this authorization. The distinct eligible version 2
+mode uses its independently verified immutable manifest and recorded human integration,
+not a v1 marker; its existing source, parent and trusted admission gates still apply.
 
 - [`tools/github/contract-closeout.mjs`](../../../tools/github/contract-closeout.mjs)
   validates the finite issue-to-disposition crosswalk and implements an
   idempotent, bounded post-merge reconciler.
 - [`.github/workflows/pr-closeout.yml`](../../../.github/workflows/pr-closeout.yml)
-  uses `pull_request_target` but checks out and runs **only trusted default
-  branch event-SHA code**, never the PR head. Its admission job can publish only a commit status to the
-  **actual PR head**; its post-merge job gets narrowly scoped issue write
-  access. The admission check's default-branch job SHA is not the PR head.
-  Admission is serialized per PR; issue mutation is serialized per repository
-  with GitHub Actions `queue: max` to avoid losing pending closeout jobs.
+  independently validates current candidate metadata from a trusted default-branch
+  workflow run; the ordinary unprivileged PR signal does not transmit authority,
+  artifacts or executable code. Admission can publish only the actual candidate-head
+  status, and default-branch push/recovery reconciliation has separate issue-write
+  permission. See [Secure PR closeout](SECURE_PR_CLOSEOUT.md) for exact binding,
+  bounded metadata, status snapshot and deployment/recovery contracts.
 - An actual default-branch merge with an admitted contract can add a
   deterministic completion receipt, close accepted issues and add one
   `CHILD_SYNOPSIS` only to each immediate parent. Replays suppress duplicate
@@ -191,18 +196,18 @@ check passing does not substitute for this authorization.
   closers are rejected rather than silently misclassified. Existing native
   sub-issues and closed-without-receipt state block automatic parent closeout.
 - Enable **required commit status** `rosetta/contract-closeout`, supplied by
-  GitHub Actions, in repository branch protection before claiming the pre-merge
-  gate is mandatory. **Do not require the `contract-admission` job**: its
-  `pull_request_target` workflow runs on the default branch SHA rather than
-  the candidate. A YAML file alone is not a protected merge gate.
-- GitHub's default `pull_request_target` restriction for public repositories
-  is scheduled for enforcement on **November 2, 2026**. The maintainer must
-  inspect the repository/organization Actions event policy and explicitly
-  permit this carefully scoped event if the default restriction would block
-  it. Do not assume a successful run today means future activation is safe.
+  GitHub Actions, only after real default-branch positive and negative exact-head
+  receipts have been observed. Do not require the trusted job's own default-branch
+  check instead. Keep the GitHub default public-repository event policy intact.
+  The [secure event boundary](SECURE_PR_CLOSEOUT.md) governs the candidate deployment
+  and its separate human activation decision.
 - The validator proves structural obligations and idempotent operations.
   It cannot independently authenticate a human's interpretation of Pack
   semantics, prove every evidence URL's claims, or certify WCAG/release readiness.
+
+## Candidate version 2 immutable technical approval
+
+See [immutable technical closeout](IMMUTABLE_TECHNICAL_CLOSEOUT.md) (#1928). This optional new same-repository `general` technical mode binds a newly added typed manifest to the exact candidate and signed integrated commit, preserving ordinary review, current trusted status, human identity and existing issue/parent gates. The actual recorded human merge accepts those immutable technical dispositions without a separate v1 marker. Existing version 1 mutable-body declarations continue to require the exact authenticated marker; central Core-engineering and Pack/semantic approval remain on the existing path. No retroactive change to prior merged contracts is implied.
 
 ## Recovery and legacy merges
 

@@ -1,3 +1,7 @@
+// Purpose Summary: Build and verify content-addressed Core Tile envelopes.
+// Rosetta Relevance: Preserve canonical artifact identity and explicit provenance.
+// Governing References: ROCK-3001; GitHub issue #160
+
 import { canonicalizeJson, type JsonValue } from '@entif-ai/rosetta-canon';
 import { makeContentId } from '@entif-ai/rosetta-cid';
 
@@ -213,15 +217,16 @@ export function createSourceObservation(
   sourceSpans: SourceSpanRef[],
   parents: string[] = []
 ): TileEnvelope<ObservationPayload> {
-  const sourceParents = sourceSpans.flatMap((span) => [span.sourceRecordCid, span.sourceManifestationCid]);
+  const spanSnapshot = sourceSpans.map((span) => ({ ...span }));
+  const sourceParents = spanSnapshot.flatMap((span) => [span.sourceRecordCid, span.sourceManifestationCid]);
 
   return buildTile(
     'rosetta.observation',
     {
-      observationId: `observation.${makeContentId(`${source}:${signal}:${canonicalizeJson(sourceSpans as unknown as JsonValue)}`).slice(-12)}`,
+      observationId: `observation.${makeContentId(`${source}:${signal}:${canonicalizeJson(spanSnapshot as unknown as JsonValue)}`).slice(-12)}`,
       signal,
       source,
-      sourceSpans
+      sourceSpans: spanSnapshot
     },
     { parents: [...new Set([...sourceParents, ...parents])] }
   );

@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1159-text-core-postgres.json",
+  "issues": [
+    {
+      "number": 1159,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1159",
+      "sourceIssueBodySha256": "c81845e395b47528d9aa17ec5d52b8a0ca8caffabdc57adb8ac263eadd1b3d5c",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1159#issuecomment-8275052991",
+        "https://github.com/Entif-AI/Rosetta/commit/68030e6a97a21b6d4843d203b8a9adcf6d5e1269"
+      ],
+      "parent": 11,
+      "synopsis": "First local PostgreSQL17.12/pgvector1.0.0 durable Text-Core migration and actual fresh restart from signed #1194 owner integration: exact 19 Tapestry members, independently recovered original raw22 bytea and source span; actual five SQL and two preflight refusals, nearest hidden vector RLS and omitted projection unchanged; separate trusted #1194 cache state/view/six outcomes. 352/352 21, TSC production/spec, independent actual proof and review. No live authority or provider/production default."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "The completed first local PostgreSQL durable baseline does not adopt broader live authenticated composed Tapestry/rights-domain/inheritance and production authority; #11 broader acceptance remains separate."
+    }
+  ]
+}

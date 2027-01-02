@@ -77,6 +77,7 @@ This bootstrap is intentionally headless and receipts-first:
 - RRP receipts can be created, signed, bundled, and verified.
 - Source systems, records, manifestations, packages, corrections, and trust matrices are modeled as first-class artifacts.
 - The refinery turns fixture-backed source artifacts plus raw text into a canonical artifact and linked provenance receipts.
+- [Supplied-text source-record binding](docs/spec/INGRESS_SOURCE_RECORD_BINDING.md): refuse mismatched immutable record and manifestation CIDs before emitting ingress lineage.
 - The canonical cache clusters artifacts across byte, manifestation, record-family, and conceptual lanes without auto-merging the broader matches.
 - OB1, Prism, and Mission Control are projected as read-only sidecar, shadow, and operator-shell views.
 
@@ -84,13 +85,27 @@ This bootstrap is intentionally headless and receipts-first:
 
 This is not yet a production ingestion platform:
 
-- No live source adapters are fetching from DataCite, Crossref, Zenodo, or other upstream systems yet.
-- No durable database-backed cache exists yet.
+- Live source adapters for DataCite, Crossref, Zenodo and other listed scholarly providers are not yet implemented. The bounded [GitHub bearer REST acquisition adapter](packages/ingress-refinery/README.md) is implemented; host read-grant, deployment and durable custody remain separate.
+- No durable database-backed cache exists yet; local JSON-file persistence and fixture replay are implemented.
 - No evidence-derived trust scoring engine exists yet; the trust matrix is currently a formal model plus bootstrap fixture values.
 - No full SHACL or RDF execution engine is running yet; conformance is currently a lightweight required-field validator plus emitted SHACL-like shapes.
 - No real OB1 or Prism runtime integration exists yet beyond projection contracts.
 
 The honest label is: a working provenance-kernel prototype with source-aware bootstrap fixtures.
+
+## Canonical JSON conformance
+
+The [JCS-001 acceptance replay](docs/spec/JCS_CONFORMANCE_REPLAY.md) documents the historical integer-key repair, complete RFC 8785 numeric and UTF-8 octet vectors, and the focused canonicalizer/Core/CID/trace verification command.
+
+The [Pack-ID locale differential witness](docs/spec/PACK_ID_DIFFERENTIAL_CONFORMANCE.md) compares actual Core JCS and Pack-root identity over the same synthetic inputs across two locales, with reproducible commands and exact evidence.
+
+The [source-scoped closure witness](docs/spec/SOURCE_SCOPED_CLOSURE_WITNESS.md) compares missing, explicit-negative, rule-derived and scoped-closure answers against actual bounded-query absence evidence in a clean-room fixture.
+
+The [owner identity role conformance check](docs/spec/OWNER_IDENTITY_ROLE_CONFORMANCE.md) runs the existing typed and executable Tapestry/ABAC checks so verified manifest CIDs, local lookup fingerprints, structured equality, and raw byte hashes cannot be casually interchanged.
+
+## Semantic interchange research
+
+Inspect the source-qualified [research witness and fit/gap report](docs/spec/SEMANTIC_INTERCHANGE_RESEARCH.md) for comparisons among natural languages, formal proofs, program representations, and algebraic interfaces. The companion JSON includes exact source byte digests, scoped mapping contrasts and attempted judgments; the report also links actual Lean checker receipts and repeatable source-recovery and native trace-to-graph witnesses.
 
 ## Workspace Commands
 
@@ -121,7 +136,7 @@ node apps/rosetta-cli/dist/main.js inspect bootstrap-gate --scenario=pass
 node apps/rosetta-cli/dist/main.js tamper
 ```
 
-The `tamper` command changes only cloned in-memory fixture artifacts. It passes when Rosetta detects both a signature-to-CID binding mismatch and a missing receipt-bundle closure member.
+The `tamper` command changes only cloned in-memory fixture artifacts. It passes when Rosetta detects both a signature-to-CID binding mismatch and a missing receipt-bundle closure member. See the [bootstrap receipt-law proof](docs/spec/BOOTSTRAP_RECEIPT_LAW.md) for the separate step, closure and final gate outcomes; local missing-receipt and missing-closure-artifact fixtures require a blocked gate.
 
 Machine-readable variants are available for scripting and notebooks:
 
@@ -137,13 +152,14 @@ See [`apps/rosetta-cli/README.md`](apps/rosetta-cli/README.md) for the command c
 New Codex or agent sessions should start here:
 
 1. Read this `README.md`.
-2. Read `docs/handoffs/CURRENT_HANDOFF.md`.
-3. Check branch state with `git status --short --branch`.
-4. If continuing merged work, sync `main` with `git fetch origin` and `git pull --ff-only origin main`.
-5. Read the active GitHub issue/PR named in the handoff.
-6. Run the narrowest validation that matches the changed surface.
+2. Read the [architecture/status placard](docs/ARCHITECTURE.md). Use the [contributor Done Language guide](docs/workflows/agentic-development/CONTRIBUTOR_DONE_LANGUAGE.md) when describing readiness in docs, issues or PRs.
+3. Read `docs/handoffs/CURRENT_HANDOFF.md`.
+4. Check branch state with `git status --short --branch`.
+5. If continuing merged work, sync `main` with `git fetch origin` and `git pull --ff-only origin main`.
+6. Read the active GitHub issue/PR named in the handoff.
+7. Run the narrowest validation that matches the changed surface.
 
-Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its final push. If documentation changed, also run `pnpm run docs:intake` so the intake ledger stays current.
+Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its final push. For documentation changes, run the current `pnpm run docs:registry:check`, `pnpm run governance:authority`, and `pnpm run governance:semantic` checks. The historical `docs:intake` command is no longer in the current workspace.
 
 ## Handoff And Branch Protocol
 
@@ -156,6 +172,8 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - Use red/green TDD for code changes: add or update failing tests first, implement the smallest change that makes them pass, and keep those tests in the normal validation path.
 - Do not add or refine functionality without tests covering the behavior and important failure/resilience cases.
 - Keep `docs/handoffs/CURRENT_HANDOFF.md` current enough that a new account or machine can resume without rereading the whole docs corpus.
+- [Traceability-header pilot](docs/governance/TRACEABILITY_HEADERS.md): run the source-owned Nx header check and inspect explicit diagnostics before broadening coverage.
+- Use [secure contract-aware PR closeout](docs/workflows/agentic-development/SECURE_PR_CLOSEOUT.md) for the trusted status, exact recovery commands and human activation gate. See [immutable technical closeout](docs/workflows/agentic-development/IMMUTABLE_TECHNICAL_CLOSEOUT.md) for the optional v2 same-repo technical disposition candidate and exact manifest workflow.
 - Record published GitHub issue URLs and state changes in `docs/intake/github-issue-ledger.json`.
 - Use local issue drafts under `docs/intake/issue-drafts/` as the review gate before creating remote GitHub issues.
 - Do not perform large-scale Rosetta-native semantic corpus ingest until the Ingress Refinery and canonical corpus cache are ready.
@@ -165,8 +183,13 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 
 ## Repository Guide
 
-- `docs/ARCHITECTURE.md`
-  Brief layer map, current execution model, and explicit "real vs fixture-backed vs not yet" status.
+- [Bootstrap conformance report](docs/spec/BOOTSTRAP_CONFORMANCE_REPORT.md): run the four existing workspace, Pack, schema and guarded local fixture proof rows as one deterministic report (#1205).
+- [Bootstrap acceptance matrix](docs/spec/BOOTSTRAP_ACCEPTANCE_MATRIX.md): run the named current contract rows, inspect their finite behavioral thresholds and separate local, hosted and Text-Core evidence (#43).
+- [Receipt payload snapshot custody](docs/spec/RECEIPT_PAYLOAD_SNAPSHOT.md): preserves an existing receipt's canonical identity and evidence when a producer reuses typed JSON staging inputs (#1947).
+- [Receipt-bundle Tapestry snapshot integrity](docs/spec/TAPESTRY_SUBJECT_SNAPSHOT.md): unchanged content identity when caller-owned lists mutate, with focused synthetic fixture replay (#1932).
+- [DocID registry source-dependency validation](docs/spec/DOCID_SOURCE_DEPENDENCY_OCCURRENCES.md): reject duplicate source occurrences before registry projection and verify unchanged Core-suite registry (#1934).
+- [Architecture and implementation status](docs/ARCHITECTURE.md)
+  Brief layer map, current execution model, and explicit implemented / modeled / fixture-backed / deferred status.
 - `docs/governance/Genesis.md`
   Lean cross-project operating doctrine.
 - `docs/governance/genesis/README.md`
@@ -183,10 +206,12 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
   Current services, packages, and roles.
 - `docs/governance/UPSTREAM_AND_BACKUP_PLAN.md`
   Upstream authority posture and backup expectations.
-- `docs/backlog/BOOTSTRAP_EXECUTION_TRACK.md`
-  Current bootstrap delivery sequence and proof path.
+- [Bootstrap receipt law and guarded proof](docs/spec/BOOTSTRAP_RECEIPT_LAW.md)
+  Required receipt and closure evidence, exact guarded proof steps, failure reasons and replay commands.
 - `docs/packs/PACK_SUITE_INDEX.md`
   Pack inventory.
+- [Pack dependency-graph validation](docs/packs/PACK_DEPENDENCY_GRAPH.md)
+  Run the local Pack graph checks and repair reported dependency paths.
 - `docs/handoffs/2026-04-13-bootstrap-handoff.md`
   Historical bootstrap handoff record.
 - `docs/handoffs/CURRENT_HANDOFF.md`
@@ -203,41 +228,58 @@ Every stable branch should update `docs/handoffs/CURRENT_HANDOFF.md` before its 
 - `packages/rosetta-cid`
   Content hashing and CID string helpers.
 - `packages/rosetta-core`
-  Tile envelope construction and integrity verification.
-- `packages/rosetta-schemas`
-  Lightweight payload validation and conformance bundle emission.
+  Tile envelope construction and integrity verification. See the [candidate translator version contract](docs/spec/TRANSLATOR_VERSION_CONTRACT_PROPOSAL.md) and fixture-only applicability witness for #934. See also [candidate nonReplayable Conjecture justification](docs/spec/NONREPLAYABLE_CONJECTURE_CONTRACT.md) and scoped audit-fallback witness for #563.
+- `packages/rosetta-schemas` (see [candidate activation evaluation Profile and public fixtures](packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md) for #1500); see [compiled-context metadata snapshot custody](docs/spec/COMPILED_CONTEXT_METADATA_SNAPSHOT.md) for #1938.
+  Lightweight payload validation and conformance bundle emission. See [structured ABAC-label comparison parity](docs/spec/DOMAIN_REF_STRUCTURED_LABEL_PARITY.md) for the existing domain normalization and cross-consumer refusal contract. See [derived-artifact source span offset validation](docs/spec/DERIVED_ARTIFACT_SPAN_OFFSET_VALIDATION.md) for the existing derived artifact malformed-offset refusal. See [derived-artifact source span reference validation](docs/spec/DERIVED_ARTIFACT_SPAN_REFERENCE_VALIDATION.md) for the three existing reference and hash fields. See [trace normalization snapshot binding](docs/spec/TRACE_NORMALIZATION_SNAPSHOT_BINDING.md) for synthetic-only report admission regression checks.
 - `packages/rosetta-receipts`
-  Receipt creation, signing, bundle construction, and verification.
+  Receipt creation, signing, bundle construction, and verification. See the [canonical receipt-family companion](docs/spec/RECEIPT_FAMILY_CONTRACT.md) for the existing lifecycle crosswalk, six-outcome replay and public consumer handoff (#158).
 - `packages/rosetta-guard`
   Minimal parse-only policy evaluator.
 - `packages/rosetta-tapestry`
   Receipt-bundle tapestry compilation.
 - `packages/rosetta-store`
   In-memory tile store with rights checks.
-- `packages/source-substrate`
-  Source-system, record, manifestation, package, correction, and trust-matrix models.
+- `packages/source-substrate` (see [source manifestation snapshot custody](docs/spec/SOURCE_MANIFESTATION_SNAPSHOT_CUSTODY.md) for existing typed conformance)
+  Source-system, record, manifestation, package, correction, and trust-matrix models. See [TRACE-SRC disclosure admission](docs/governance/TRACE_SRC_DISCLOSURE_ADMISSION.md) for synthetic-only checks and immutable fixture custody.
 - `packages/source-registry`
   Bootstrap registry/profile fixtures for Tier 0 and Tier 1 sources.
-- `packages/ingress-refinery`
-  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts.
+- `packages/ingress-refinery` (see [source span snapshot custody](docs/spec/SOURCE_SPAN_SNAPSHOT_CUSTODY.md) for existing Observation and derived-artifact conformance); see [first composed Text-Core proof](docs/spec/TEXT_CORE_FIRST_COMPOSED_PROOF.md) and [exact Tapestry scoped preflight](docs/spec/TEXT_CORE_DOMAIN_PREFLIGHT.md); for the first local PostgreSQL/pgvector migration and disposable restart command, see [TC-007 Text-Core durable proof](docs/spec/TEXT_CORE_POSTGRES_PARITY.md)
+  Fixture-backed parse-only refinement from source artifacts plus raw text into canonical artifacts and receipts. See [whole-document UTF-8 source spans](docs/spec/INGRESS_WHOLE_TEXT_UTF8_SPANS.md) for the exact supplied-text byte extent shared across observation, derived artifacts and transform-receipt evidence (#1949).
 - `packages/canonical-cache`
-  In-memory clustering and lifecycle event retention.
+  In-memory clustering and lifecycle event retention, JSON-file and optional local SQLite cache persistence. See [dedupe proposal membership custody](docs/spec/CACHE_DEDUPE_PROPOSAL_MEMBERSHIP.md) and [first durable local cache parity](docs/spec/CANONICAL_CACHE_SQLITE_PARITY.md) for the scoped inspection and fresh-process fixture.
 - `packages/projection-adapters`
-  Read-only OB1, Prism, and Mission Control projection contracts.
+  Read-only OB1, Prism, and Mission Control projection contracts. See [TC-009 evidence-linked English accompaniment](docs/spec/TEXT_CORE_ENGLISH_ACCOMPANIMENT.md) for the local read-only source/receipt consumer and `pnpm exec nx test projection-adapters`.
 
-Each package now has its own `README.md` describing purpose, current functionality, roadmap, and known limits.
+- `packages/rosetta-pipeline`
+  Local observation-to-semantic-stage pipeline and typed run context. [VocabPack external release-anchor witness](docs/spec/VOCABPACK_RELEASE_ANCHOR_WITNESS.md) records candidate interoperability evidence for #685. See [native form-token UTF-8 source coordinates](docs/spec/FORM_TOKEN_UTF8_SOURCE_COORDINATES.md) for the existing byte contract and focused verification (#1936). See the [candidate optional Layer 4 profile and trigger contract](docs/spec/OPTIONAL_LAYER4_PROFILE_CONTRACT.md) for actual reference-runner characterization and bounded fixture posture (#932).
+- `packages/nx-governance`
+  Source-owned repository mechanics and evidence gates, separate from runtime semantic authority.
+
+Package READMEs and source entrypoints describe current scope; see the [complete architecture/status inventory](docs/ARCHITECTURE.md).
+
+For the two-family Text-Core supplied chat-turn and paper-section proof, see [TC-008 source-family intake](docs/spec/TEXT_CORE_SOURCE_FAMILIES.md) and run `pnpm exec nx test ingress-refinery`.
+
+For the existing exact scoped Tapestry consumer, see [TC-006C owner-scoped read](docs/spec/TEXT_CORE_OWNER_SCOPED_TAPESTRY.md); the trusted application supplies current owner decisions. The typed local `ScopedTapestryCacheLookup` partitions independently admitted contexts using the existing Rosetta JCS canonical-vector constructor, and preserves the typed #449 compound key as a component. `pnpm exec nx test rosetta-tapestry`, `ingress-refinery` and `projection-adapters` exercise the bounded consumer.
+
+For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_CORE_EXTERNAL_REFERENCE_CANDIDATES.md), use independently verified OEWN and Bilqis SKOS source references; local candidates are distinct, unranked and not an adopted translation or cognitive Tapestry.
 
 ## Current Apps
 
 - `apps/rosetta-cli`
   Runs the aggregate demo, guarded-bootstrap inspection, verification, and tamper-negative proof.
 - `apps/rosetta-api`
-  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces.
+  Serves `/health`, `/registry`, `/demo`, `/inspect/bootstrap-gate`, and `/schemas` as read-only bootstrap inspection surfaces. See [single-scenario fixture inspection](docs/spec/BOOTSTRAP_INSPECTION_SINGLE_SCENARIO.md) for deterministic request selection and refusal behavior.
 - `apps/rosetta-operator`
   Placeholder operator-shell surface, not the constitutional center.
+- `apps/entif-site`
+  Static public publication site, not a protocol execution surface.
 
 ## Commit Protocol
 
 - Local commits follow Conventional Commits.
 - Commit-message enforcement is wired through Husky and commitlint.
 - `nx release` is not configured yet, but the commit history is being shaped so changelog/release automation can land cleanly later.
+
+- [Draft source-reference VocabPack context](docs/spec/VOCABPACK_SOURCE_REFERENCE_CONTEXT.md): exact Pack/source evidence context for independently qualified local lexical and SKOS reference candidates.
+
+- [Conditional source-reference Frame binding research seam](docs/spec/TEXT_CORE_REFERENCE_FRAME_BINDING.md): typed source-qualified candidate roles and exact evidence spans without semantic selection.

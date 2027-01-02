@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1936-native-form-token-utf8.json",
+  "issues": [
+    {
+      "number": 1936,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1936",
+      "sourceIssueBodySha256": "c58a31d7c436d6782736069d44de3446ab71d03bc75f6e92e707bd5eb069640b",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1936#issuecomment-8228493995",
+        "https://github.com/Entif-AI/Rosetta/commit/6dd30c57e4147b072f022c9e7ce6131d5b31ff40"
+      ],
+      "parent": 341,
+      "synopsis": "Native FormLayer now emits existing UTF-8 byte coordinates for the exact observation token substring while traversing UTF-16 input. Independent byte-slice reconstruction and 31 guarded pipeline/Core fixtures verify three previously failing non-ASCII cases and ASCII compatibility. Historical identities and broader transformation semantics remain separate."
+    },
+    {
+      "number": 341,
+      "disposition": "pending_human",
+      "reason": "The broader Rosetta 2.0-to-current protocol reconciliation retains independent Layer 0–3 transformation, historical kind mapping and design/authority decisions beyond this concrete byte-coordinate implementation defect."
+    }
+  ]
+}

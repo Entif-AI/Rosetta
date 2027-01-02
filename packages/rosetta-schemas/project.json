@@ -17,6 +17,9 @@
         "default",
         "^production",
         "{workspaceRoot}/vitest.config.ts",
+        "{workspaceRoot}/docs/governance/**/*",
+        "{workspaceRoot}/docs/packs/**/*",
+        "{workspaceRoot}/packs/**/*",
         {
           "externalDependencies": [
             "vitest"

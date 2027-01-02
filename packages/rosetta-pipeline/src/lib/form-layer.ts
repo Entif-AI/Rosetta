@@ -44,7 +44,14 @@ export function runFormLayer(ctx: PipelineContext, opts: FormLayerOptions = {}):
   // ISO datetime (simplified)
   const DATETIME_RE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:?\d{2})?)?/;
 
+  // JS string slicing uses UTF-16 positions; FormToken payloads use UTF-8 bytes.
+  const encoder = new TextEncoder();
   let pos = 0;
+  let byteOffset = 0;
+  const advance = (raw: string, byteLength = encoder.encode(raw).length): void => {
+    pos += raw.length;
+    byteOffset += byteLength;
+  };
   while (pos < text.length) {
     let matched = false;
 
@@ -55,7 +62,7 @@ export function runFormLayer(ctx: PipelineContext, opts: FormLayerOptions = {}):
       const tile = createFormDatetime(raw, raw, "second", observationCid, [observationCid]);
       forms.push(tile);
       ctx.addToTrace(tile);
-      pos += raw.length;
+      advance(raw);
       continue;
     }
 
@@ -63,10 +70,11 @@ export function runFormLayer(ctx: PipelineContext, opts: FormLayerOptions = {}):
     const emojiMatch = text.slice(pos).match(EMOJI_RE);
     if (emojiMatch) {
       const raw = emojiMatch[0];
-      const tile = createFormToken(raw, pos, raw.length, "emoji", observationCid, [observationCid]);
+      const byteLength = encoder.encode(raw).length;
+      const tile = createFormToken(raw, byteOffset, byteLength, "emoji", observationCid, [observationCid]);
       forms.push(tile);
       ctx.addToTrace(tile);
-      pos += raw.length;
+      advance(raw, byteLength);
       continue;
     }
 
@@ -75,19 +83,20 @@ export function runFormLayer(ctx: PipelineContext, opts: FormLayerOptions = {}):
       const m = text.slice(pos).match(re);
       if (m) {
         const raw = m[0];
+        const byteLength = encoder.encode(raw).length;
         if (tokenType !== "whitespace") {
-          const tile = createFormToken(raw, pos, raw.length, tokenType, observationCid, [observationCid]);
+          const tile = createFormToken(raw, byteOffset, byteLength, tokenType, observationCid, [observationCid]);
           forms.push(tile);
           ctx.addToTrace(tile);
         }
-        pos += raw.length;
+        advance(raw, byteLength);
         matched = true;
         break;
       }
     }
 
     if (!matched) {
-      pos += 1;  // skip unknown char
+      advance(text.slice(pos, pos + 1));  // skip unknown char
     }
   }
 

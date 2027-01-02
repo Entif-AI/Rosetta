@@ -13,6 +13,8 @@
     "demo": "pnpm exec nx sync && pnpm exec nx build rosetta-cli && node apps/rosetta-cli/dist/main.js",
     "entif-site:dev": "pnpm exec nx run entif-site:dev",
     "graph": "pnpm exec nx graph",
+    "handoff:check": "node tools/github/check-worktree-handoff.mjs",
+    "handoff:push": "git push -u origin HEAD && pnpm run handoff:check",
     "i:frozen": "pnpm install --offline --frozen-lockfile",
     "lint": "pnpm run affected:lint",
     "lint:full": "pnpm exec nx run-many -t lint --all --parallel=3",

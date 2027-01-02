@@ -11,9 +11,8 @@
   'tags': ['ai-governance', 'provenance', 'research'],
   'projects': ['rosetta'],
   'routeTag': 'research',
-  'report': 'ETR-2026-03 (proposed)',
+  'report': 'ETR-2026-03',
   'version': '0.1',
-  'review': "Review draft \u00b7 independent external review pending",
   'evidenceCutoff': '2026-09-07',
   'manuscript': 'research-assets/after-the-inflection/after-the-inflection.md',
   'sourceRefs': ['Author-supplied publication manuscript'],
@@ -24,10 +23,10 @@
 ## Recursive Innovation, Superexponential Possibilities, Global Disruption, and the Case for Human Stability
 
 **Crates McDade | Entif.ai Research**  
-**Entif Technical Report ETR-2026-03 (proposed) | Review draft 0.1**  
+**Entif Technical Report ETR-2026-03 | v0.1**\
 **September 7, 2026 | Evidence cutoff: September 7, 2026**
 
-Narrative evidence review, conceptual analysis, and scenario-planning paper. Not a report of new experiments, a calibrated forecast, or a declaration that an agreed ASI threshold has been crossed. Independent external review remains pending.
+Narrative evidence review, conceptual analysis, and scenario-planning paper. Not a report of new experiments, a calibrated forecast, or a declaration that an agreed ASI threshold has been crossed.
 
 ## Abstract
 
@@ -153,7 +152,9 @@ This is a mechanism, not an assertion that every deployment becomes a research l
 
 A schematic accounting identity helps expose the assumptions. Let N be the number of active machine workstreams, u their utilization, q their accepted contribution rate, and v the share relevant to future capability. Then effective machine contribution to development can be organized as:
 
-$$R_M = N u q v.$$
+$$
+R_M = N u q v.
+$$
 
 The factors are defined for one workload and time interval; they are not independent, and the expression is not a measured global production function. More workstreams can reduce q if review is overloaded. A better model can reduce the human attention needed per accepted result, increase the range of relevant tasks, or do neither. A deployment boom can raise N while v remains negligible.
 
@@ -183,7 +184,9 @@ A J-shaped image can conceal several different claims. The amount of output may 
 
 For a positive, consistently measured quantity X(t), define the instantaneous proportional growth rate:
 
-$$g(t)=\frac{d\log X(t)}{dt}=\frac{\dot X(t)}{X(t)}.$$
+$$
+g(t)=\frac{d\log X(t)}{dt}=\frac{\dot X(t)}{X(t)}.
+$$
 
 Constant g produces exponential growth. For the finite-horizon analysis here, a _superexponential interval_ means that g increases over the interval: the log of the quantity has positive curvature. This is an explicit operational definition, not a claim about asymptotic behavior for all time. A worldwide index called disruption does not yet supply such a measurement. It would first need defensible units, coverage, aggregation, and a treatment of changes in quality.
 
@@ -193,13 +196,17 @@ The distinction matters because a frightening-looking curve can be drawn from ar
 
 Suppose capability, deployment scale, and utilization follow fixed-rate exponentials. Their product is:
 
-$$X(t)=X_0 e^{g_1t} e^{g_2t} e^{g_3t}=X_0 e^{(g_1+g_2+g_3)t}.$$
+$$
+X(t)=X_0 e^{g_1t} e^{g_2t} e^{g_3t}=X_0 e^{(g_1+g_2+g_3)t}.
+$$
 
 The rate is larger, but still constant. Thus a list of simultaneous improvements in chips, algorithms, memory, and adoption is not by itself evidence that the growth rate is increasing. The stronger claim requires feedback that changes the rates, sustained changes in task coverage, or another mechanism that increases proportional growth. This corrects an overextended reading of the motivating discussion without discarding its central insight. [2]
 
 A simple illustrative alternative is:
 
-$$X(t)=X_0\exp\left(g_0t+\tfrac12 at^2\right),\qquad g(t)=g_0+at.$$
+$$
+X(t)=X_0\exp\left(g_0t+\tfrac12 at^2\right),\qquad g(t)=g_0+at.
+$$
 
 For positive a, proportional growth rises. Here a is an assumed acceleration parameter, not one estimated from the available evidence. Figure 2 compares this construction with fixed-rate growth. Its horizontal axis is normalized time, deliberately not calendar years. It is a demonstration of the distinction, not a forecast of capabilities, GDP, unemployment, or social distress.
 
@@ -211,11 +218,15 @@ _Figure 2. Author calculations from X = exp(0.25t) and X = exp(0.25t + 0.06t squ
 
 A still more aggressive toy model assumes that an existing stock of capability directly increases its own growth productivity:
 
-$$\dot X=kX^{1+\beta},\qquad k>0,\ \beta>0.$$
+$$
+\dot X=kX^{1+\beta},\qquad k>0,\ \beta>0.
+$$
 
 Its solution is:
 
-$$X(t)=\left[X(0)^{-\beta}-\beta kt\right]^{-1/\beta},$$
+$$
+X(t)=\left[X(0)^{-\beta}-\beta kt\right]^{-1/\beta},
+$$
 
 while the bracket remains positive. The mathematical divergence at the bracket's zero is a property of the assumptions. It is not evidence of an actual finite-time singularity. The model omits finite energy, evaluation limits, diminishing returns, substitution, institutional constraints, and changes in what X even measures. Its use is diagnostic: a prediction of unbounded growth should reveal which missing constraint it assumes away.
 
@@ -235,7 +246,9 @@ The stronger proposition worth testing is not that every line bends upward forev
 
 Consider a sequential project in which a fraction f of baseline completion time can be accelerated by a factor s, while the remainder is unchanged. With no new overhead or changes in scope, the overall speedup is:
 
-$$S=\frac{1}{(1-f)+f/s}.$$
+$$
+S=\frac{1}{(1-f)+f/s}.
+$$
 
 If f = 0.8 and s = 10, S is approximately 3.57, not ten. Even infinite acceleration of that fraction leaves an upper bound of five. These are arithmetic consequences of a stated toy workflow, not estimates of AI's economic impact.
 
@@ -632,7 +645,9 @@ The prior governance-lag ratio compared response time with the interval between 
 
 For a narrowly defined institutional process, let B be a backlog of unresolved adaptation tasks, a the tasks arriving during an interval, and c the tasks completed to an agreed standard. A simple accounting model is:
 
-$$B_{t+1}=\max(0,B_t+a_t-c_t).$$
+$$
+B_{t+1}=\max(0,B_t+a_t-c_t).
+$$
 
 Tasks must be comparable or separately categorized; a policy amendment and a clinical consultation are not interchangeable units. The equation does not model a person's mental state, and no parameters are estimated here. Its purpose is to reveal that more change requires either more effective response capacity, fewer simultaneous commitments, or a growing backlog.
 
@@ -769,13 +784,13 @@ Four corrections are explicit. Products of fixed-rate exponentials do not alone 
 
 The paper also preserves the previous correction that runtime is not useful human-equivalent labor. Its broader use of recursive development does not convert activity measures into causal estimates. Finally, population concern is not a mental-health diagnosis, and public-health preparation is not permission to suppress opposition.
 
-## Appendix E. Authorship, AI Assistance, Interests, and Release State
+## Appendix E. Authorship, AI Assistance, Interests, and Publication
 
-Crates McDade is the named human author and retains publication authority. This draft was prepared with AI assistance in ChatGPT for source retrieval, analysis, drafting, document production, and validation. Assistance is not independent peer review. No external referee approval, cross-vendor adversarial review, new laboratory experiment, or causal population study is claimed.
+Crates McDade is the named human author and retains publication authority. This manuscript was prepared with AI assistance in ChatGPT for source retrieval, analysis, drafting, document production, and validation. This paper uses narrative evidence review and scenario analysis rather than laboratory experiments or causal population studies.
 
-The author is developing Entif and Rosetta and has an intellectual and potential commercial interest in their usefulness. Their relevance is narrowly stated and remains subject to comparative evaluation. The public package contains no protected operating mechanisms. A funding declaration and any additional interests should be confirmed by the author before submission.
+The author’s work with Entif and Rosetta entails an intellectual and potential commercial interest in their usefulness. Their relevance is narrowly stated and remains subject to comparative evaluation. The public package contains no protected operating mechanisms.
 
-ETR-2026-03 is a proposed report identifier, not an assertion that a registry assignment has occurred. Version 0.1 is a complete review draft, not a publication-approved manuscript. The companion script is an editorially locked adaptation of these draft bytes. That lock prevents silent claim drift; it does not imply that the external-review or publication gate has been passed.
+ETR-2026-03 v0.1 is the published edition. The companion script is an adaptation of this edition, with an editorial lock to prevent silent changes to its claims.
 
 ## Evidence Currency and Versioning
 

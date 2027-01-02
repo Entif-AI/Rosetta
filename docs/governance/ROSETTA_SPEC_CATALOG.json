@@ -10,12 +10,12 @@
     },
     {
       "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-      "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+      "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
       "availability": "checked-in"
     },
     {
       "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-      "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+      "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
       "availability": "checked-in"
     },
     {
@@ -922,6 +922,146 @@
       "supersessionPosture": "Only explicitly declared Profile supersession is projected."
     },
     {
+      "id": "vocabpack-bilqis-skos-reference",
+      "packId": "cidv1-sha256-fc5915836855f15ceb24b688824cdece33fd3309ff7745aa131bea4c9f9a6a90",
+      "docId": "PACK-BILQIS-SKOS-REFERENCE",
+      "namespace": "bilqis-skos-reference",
+      "title": "Bilqis SKOS source reference",
+      "family": "VocabPack",
+      "status": "draft",
+      "version": "0.0.1",
+      "compatibleCore": {
+        "min": "3.0.0",
+        "max_exclusive": "4.0.0"
+      },
+      "dependsOn": [
+        {
+          "doc_id": "PACK-SOURCE-SUBSTRATE",
+          "version_range": "^0.1.0"
+        }
+      ],
+      "owners": [
+        {
+          "name": "Entif/Rosetta maintainers",
+          "role": "editor"
+        }
+      ],
+      "sourceIssues": [],
+      "sourceIssuePosture": "not-declared-in-manifest",
+      "authorityRole": "Pack extension; does not redefine Core",
+      "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+      "source": {
+        "path": "packs/vocabpack-bilqis-skos-reference/pack.json",
+        "sha256": "0c8e6c1d5694c8c7dcfc2e2bd4c2d8df6e6a76875de22c137e80b7a2947e42ac",
+        "availability": "checked-in"
+      },
+      "profiles": [],
+      "exports": [
+        {
+          "kind": "source-evidence",
+          "id": "bilqis-skos-reference.source-evidence",
+          "path": "references/source-evidence.json",
+          "version": "0.0.1",
+          "hash": "sha256-9ae2c7d12090d765d0321b91fa12c8306abaa56fd511fa2c89dd6f1fafee2e85",
+          "source": {
+            "path": "packs/vocabpack-bilqis-skos-reference/references/source-evidence.json",
+            "sha256": "9ae2c7d12090d765d0321b91fa12c8306abaa56fd511fa2c89dd6f1fafee2e85",
+            "availability": "checked-in"
+          }
+        }
+      ],
+      "assets": {
+        "examples": [
+          {
+            "path": "packs/vocabpack-bilqis-skos-reference/examples/README.md",
+            "sha256": "e6d409c701ada6603414eb9d0a4b484215fbe0820a79674dcd1afe1d1d04ef1b",
+            "availability": "checked-in"
+          }
+        ],
+        "schema": [],
+        "shacl": [],
+        "tests": [
+          {
+            "path": "packs/vocabpack-bilqis-skos-reference/tests/README.md",
+            "sha256": "6e1f39f9d9112bc74b8dc663a79ef6932aa5b0246772c09d870896781c8abc27",
+            "availability": "checked-in"
+          }
+        ],
+        "vocab": []
+      },
+      "supersessionPosture": "Only explicitly declared Profile supersession is projected."
+    },
+    {
+      "id": "vocabpack-oewn-reference",
+      "packId": "cidv1-sha256-6bd289e36bfa164cf70edc0a58987c898a16c2dbff6989a225ad1c9ab7eb4670",
+      "docId": "PACK-OEWN-REFERENCE",
+      "namespace": "oewn-reference",
+      "title": "Open English WordNet source reference",
+      "family": "VocabPack",
+      "status": "draft",
+      "version": "0.0.1",
+      "compatibleCore": {
+        "min": "3.0.0",
+        "max_exclusive": "4.0.0"
+      },
+      "dependsOn": [
+        {
+          "doc_id": "PACK-SOURCE-SUBSTRATE",
+          "version_range": "^0.1.0"
+        }
+      ],
+      "owners": [
+        {
+          "name": "Entif/Rosetta maintainers",
+          "role": "editor"
+        }
+      ],
+      "sourceIssues": [],
+      "sourceIssuePosture": "not-declared-in-manifest",
+      "authorityRole": "Pack extension; does not redefine Core",
+      "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+      "source": {
+        "path": "packs/vocabpack-oewn-reference/pack.json",
+        "sha256": "6ec43d3940e7e651add90957e007dfa329a712031eb8b9d158b81c0e87055d48",
+        "availability": "checked-in"
+      },
+      "profiles": [],
+      "exports": [
+        {
+          "kind": "source-evidence",
+          "id": "oewn-reference.source-evidence",
+          "path": "references/source-evidence.json",
+          "version": "0.0.1",
+          "hash": "sha256-3a8193b367974de7365eef2c3b9945a61f73b50540e51133af43491d6d1bb15a",
+          "source": {
+            "path": "packs/vocabpack-oewn-reference/references/source-evidence.json",
+            "sha256": "3a8193b367974de7365eef2c3b9945a61f73b50540e51133af43491d6d1bb15a",
+            "availability": "checked-in"
+          }
+        }
+      ],
+      "assets": {
+        "examples": [
+          {
+            "path": "packs/vocabpack-oewn-reference/examples/README.md",
+            "sha256": "e6d409c701ada6603414eb9d0a4b484215fbe0820a79674dcd1afe1d1d04ef1b",
+            "availability": "checked-in"
+          }
+        ],
+        "schema": [],
+        "shacl": [],
+        "tests": [
+          {
+            "path": "packs/vocabpack-oewn-reference/tests/README.md",
+            "sha256": "6e1f39f9d9112bc74b8dc663a79ef6932aa5b0246772c09d870896781c8abc27",
+            "availability": "checked-in"
+          }
+        ],
+        "vocab": []
+      },
+      "supersessionPosture": "Only explicitly declared Profile supersession is projected."
+    },
+    {
       "id": "vocabpack-source-taxonomy",
       "packId": "cidv1-sha256-f01141ad6216e2083e4fbf08b747c50f4d82e22bef4770c7259f626609512347",
       "docId": "PACK-SOURCE-TAXONOMY",
@@ -999,6 +1139,85 @@
   ],
   "schemas": [
     {
+      "authorityTier": "memory-context-cache",
+      "boundaryKind": "owned-schema",
+      "consumerPackages": ["@entif-ai/rosetta-schemas"],
+      "docs": [
+        "packages/rosetta-schemas/docs/schema-authority-map.md",
+        "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
+        "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.schema.json"
+      ],
+      "exposureStatus": "fixture-only",
+      "family": "activation-evaluation",
+      "knownGaps": [
+        "Proposed pending human ratification. Metadata consistency does not authenticate evidence, determine rights, validate supersession chain, grant execution authority or reveal private ranking."
+      ],
+      "ownerPackage": "@entif-ai/rosetta-schemas",
+      "rfcPrdAnchors": ["docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md"],
+      "schemaId": "activation.candidate-evaluation.v1",
+      "sourceIssues": ["#1500"],
+      "sourcePrs": [],
+      "tests": [
+        "packages/rosetta-schemas/src/lib/activation-candidate-evaluation.spec.ts"
+      ],
+      "validator": "parseActivationCandidateEvaluation",
+      "coreDescent": "derived-projection",
+      "descentAuthority": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
+      "relatedCoreKinds": [
+        "rosetta.observation",
+        "rosetta.evaluation",
+        "rosetta.receipt"
+      ],
+      "availability": "fixture-only",
+      "publicAuthority": "see-owning-contract",
+      "provenance": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
+          "sha256": "07b956198d35b4d267912d3b54132b112da6f8b361a08c12f78d7e1aa69635b7",
+          "availability": "checked-in"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.md",
+          "sha256": "07b956198d35b4d267912d3b54132b112da6f8b361a08c12f78d7e1aa69635b7",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/activation-candidate-evaluation-v1.schema.json",
+          "sha256": "f15e6f01129717908e4b4f85886ed541e6a5141949f79f7e0c4177054991cf92",
+          "availability": "checked-in"
+        },
+        {
+          "path": "docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md",
+          "sha256": "3851486fb6ae22420fe65341c645ef5044ed5a027e86eb11c8dc5dce187d91aa",
+          "availability": "checked-in"
+        }
+      ],
+      "conformanceRefs": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/activation-candidate-evaluation.spec.ts",
+          "sha256": "3e87a037a7f169fa477a9ed2ce107f7b06d9aa8d7160314b2abc64efdfd3d77e",
+          "availability": "checked-in"
+        }
+      ]
+    },
+    {
       "authorityTier": "governance-admission",
       "boundaryKind": "owned-schema",
       "consumerPackages": [
@@ -1043,17 +1262,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -1065,7 +1284,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1087,7 +1306,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -1121,12 +1340,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1138,7 +1357,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1160,7 +1379,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/authority-envelope.spec.ts",
-          "sha256": "9b4aa3a9b432a9c3b1407044bd34d2faed2eba38b95caf91f7b8313953302778",
+          "sha256": "19f4c787541e8beb6c07bc4fa2d00163106262eb011e48c4352e619d91bccbf4",
           "availability": "checked-in"
         }
       ]
@@ -1204,12 +1423,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1226,7 +1445,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1288,12 +1507,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1310,7 +1529,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1376,12 +1595,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1398,7 +1617,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1466,12 +1685,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1483,7 +1702,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1510,7 +1729,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/compiled-context.spec.ts",
-          "sha256": "693c0e39a5e1f136dbaf708695587df58fcb1675391e84b57414ce405393b51a",
+          "sha256": "8d9ac52f0f814cf9c32bebc2657e3648eff38fc4b92866a1f019018afa8aa67a",
           "availability": "checked-in"
         }
       ]
@@ -1556,12 +1775,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1573,7 +1792,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1600,7 +1819,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/compiled-context.spec.ts",
-          "sha256": "693c0e39a5e1f136dbaf708695587df58fcb1675391e84b57414ce405393b51a",
+          "sha256": "8d9ac52f0f814cf9c32bebc2657e3648eff38fc4b92866a1f019018afa8aa67a",
           "availability": "checked-in"
         }
       ]
@@ -1640,12 +1859,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1662,7 +1881,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1685,6 +1904,85 @@
         {
           "path": "packs/schema-pack-evaluation-profiles/tests/README.md",
           "sha256": "aba32b37c3fbd59bcda2f2b9056788a8e0668f495d681871e8433947b972fdb3",
+          "availability": "checked-in"
+        }
+      ]
+    },
+    {
+      "authorityTier": "governance-admission",
+      "boundaryKind": "owned-schema",
+      "consumerPackages": ["@entif-ai/rosetta-schemas"],
+      "docs": [
+        "packages/rosetta-schemas/docs/schema-authority-map.md",
+        "packages/rosetta-schemas/docs/decision-record-v1.md",
+        "packages/rosetta-schemas/docs/decision-record-v1.schema.json"
+      ],
+      "exposureStatus": "fixture-only",
+      "family": "decision-evidence",
+      "knownGaps": [
+        "Proposed pending human ratification; structural conformance and declared owner observations do not authenticate authority, confer rights, or authorize effects."
+      ],
+      "ownerPackage": "@entif-ai/rosetta-schemas",
+      "rfcPrdAnchors": ["docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md"],
+      "schemaId": "decision.record.v1",
+      "sourceIssues": ["#1875"],
+      "sourcePrs": [],
+      "tests": [
+        "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts"
+      ],
+      "validator": "parseDecisionRecord",
+      "coreDescent": "governed-extension",
+      "descentAuthority": "packages/rosetta-schemas/docs/decision-record-v1.md",
+      "relatedCoreKinds": [
+        "rosetta.observation",
+        "rosetta.evaluation",
+        "rosetta.receipt"
+      ],
+      "availability": "fixture-only",
+      "publicAuthority": "see-owning-contract",
+      "provenance": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/decision-record-v1.md",
+          "sha256": "ba1e982525e916603eead026d6ee05879690f9c668b8701d01aa21a68ba80e25",
+          "availability": "checked-in"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/decision-record-v1.md",
+          "sha256": "ba1e982525e916603eead026d6ee05879690f9c668b8701d01aa21a68ba80e25",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/decision-record-v1.schema.json",
+          "sha256": "147151e98f07a43e27bbe8ae644b661586459e0899b4dbb76bd911307c9c4cbd",
+          "availability": "checked-in"
+        },
+        {
+          "path": "docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md",
+          "sha256": "3851486fb6ae22420fe65341c645ef5044ed5a027e86eb11c8dc5dce187d91aa",
+          "availability": "checked-in"
+        }
+      ],
+      "conformanceRefs": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
@@ -1728,12 +2026,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1745,7 +2043,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1807,12 +2105,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -1824,7 +2122,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -1882,17 +2180,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -1911,7 +2209,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -1947,17 +2245,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -1976,7 +2274,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2012,17 +2310,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2041,7 +2339,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2077,17 +2375,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2106,7 +2404,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2142,17 +2440,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2171,7 +2469,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2206,17 +2504,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2235,7 +2533,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2270,17 +2568,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2299,7 +2597,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2335,17 +2633,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2364,7 +2662,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2400,17 +2698,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2429,7 +2727,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2465,17 +2763,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2494,7 +2792,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2530,17 +2828,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2559,7 +2857,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2595,17 +2893,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2624,7 +2922,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2657,17 +2955,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2691,7 +2989,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2726,17 +3024,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2748,7 +3046,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -2760,7 +3058,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -2794,17 +3092,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2816,7 +3114,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -2873,17 +3171,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2895,7 +3193,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -2945,17 +3243,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -2979,7 +3277,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3013,17 +3311,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -3035,7 +3333,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -3074,17 +3372,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -3108,7 +3406,82 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
+          "availability": "checked-in"
+        }
+      ]
+    },
+    {
+      "authorityTier": "governance-admission",
+      "boundaryKind": "owned-schema",
+      "consumerPackages": ["@entif-ai/rosetta-schemas"],
+      "docs": [
+        "packages/rosetta-schemas/docs/schema-authority-map.md",
+        "packages/rosetta-schemas/docs/governance-module-v1.md",
+        "packages/rosetta-schemas/docs/governance-module-v1.schema.json"
+      ],
+      "exposureStatus": "fixture-only",
+      "family": "governance-registry",
+      "knownGaps": [
+        "Proposed pending human ratification; structural conformance and declared owner observations do not authenticate authority, confer rights, or authorize effects."
+      ],
+      "ownerPackage": "@entif-ai/rosetta-schemas",
+      "rfcPrdAnchors": ["docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md"],
+      "schemaId": "governance.module.v1",
+      "sourceIssues": ["#1876"],
+      "sourcePrs": [],
+      "tests": [
+        "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts"
+      ],
+      "validator": "parseGovernanceModule",
+      "coreDescent": "governed-extension",
+      "descentAuthority": "packages/rosetta-schemas/docs/governance-module-v1.md",
+      "relatedCoreKinds": ["rosetta.observation", "rosetta.receipt"],
+      "availability": "fixture-only",
+      "publicAuthority": "see-owning-contract",
+      "provenance": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/governance-module-v1.md",
+          "sha256": "fb71574ced549cd6739eb1b3afdd5e594bda200bd7633d9cc7f522f0059f9210",
+          "availability": "checked-in"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/governance-module-v1.md",
+          "sha256": "fb71574ced549cd6739eb1b3afdd5e594bda200bd7633d9cc7f522f0059f9210",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/governance-module-v1.schema.json",
+          "sha256": "5b511357fe73a15ff58c337433a37e04d060ddb0bcd74f792558395abfc3676c",
+          "availability": "checked-in"
+        },
+        {
+          "path": "docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md",
+          "sha256": "3851486fb6ae22420fe65341c645ef5044ed5a027e86eb11c8dc5dce187d91aa",
+          "availability": "checked-in"
+        }
+      ],
+      "conformanceRefs": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
@@ -3155,12 +3528,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3172,7 +3545,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -3244,17 +3617,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -3283,7 +3656,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         },
         {
@@ -3327,12 +3700,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3344,7 +3717,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -3404,12 +3777,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3421,7 +3794,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -3444,6 +3817,85 @@
         {
           "path": "packages/rosetta-schemas/src/lib/materialized-view.spec.ts",
           "sha256": "1433263c04842e1de8788883df16986808375f65b1bc58a23768b99e92f2b220",
+          "availability": "checked-in"
+        }
+      ]
+    },
+    {
+      "authorityTier": "governance-admission",
+      "boundaryKind": "owned-schema",
+      "consumerPackages": ["@entif-ai/rosetta-schemas"],
+      "docs": [
+        "packages/rosetta-schemas/docs/schema-authority-map.md",
+        "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
+        "packages/rosetta-schemas/docs/bounded-query-result-v1.schema.json"
+      ],
+      "exposureStatus": "fixture-only",
+      "family": "query-result",
+      "knownGaps": [
+        "Proposed pending human ratification; structural conformance and declared owner observations do not authenticate authority, confer rights, or authorize effects."
+      ],
+      "ownerPackage": "@entif-ai/rosetta-schemas",
+      "rfcPrdAnchors": ["docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md"],
+      "schemaId": "query.result.v1",
+      "sourceIssues": ["#1877"],
+      "sourcePrs": [],
+      "tests": [
+        "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts"
+      ],
+      "validator": "parseBoundedQueryResult",
+      "coreDescent": "derived-projection",
+      "descentAuthority": "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
+      "relatedCoreKinds": [
+        "rosetta.observation",
+        "rosetta.evaluation",
+        "rosetta.receipt"
+      ],
+      "availability": "fixture-only",
+      "publicAuthority": "see-owning-contract",
+      "provenance": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
+          "sha256": "793fecbb5268737d9d627a1bd8a7b6e043851971c737a2be8063085f847b8ac0",
+          "availability": "checked-in"
+        }
+      ],
+      "documentation": [
+        {
+          "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.md",
+          "sha256": "793fecbb5268737d9d627a1bd8a7b6e043851971c737a2be8063085f847b8ac0",
+          "availability": "checked-in"
+        },
+        {
+          "path": "packages/rosetta-schemas/docs/bounded-query-result-v1.schema.json",
+          "sha256": "921c48dbfdad59a1209da875539730209bdb30248d95ad536b1ab5c37819e9d6",
+          "availability": "checked-in"
+        },
+        {
+          "path": "docs/RFCs/Rosetta v3.0.0 Core Spine Specification.md",
+          "sha256": "3851486fb6ae22420fe65341c645ef5044ed5a027e86eb11c8dc5dce187d91aa",
+          "availability": "checked-in"
+        }
+      ],
+      "conformanceRefs": [
+        {
+          "path": "packages/rosetta-schemas/src/lib/governed-evidence-profiles.spec.ts",
+          "sha256": "3c199af08840dc1addd3f96b57d21c9e229ea55de91c5380222330dec989d0d5",
           "availability": "checked-in"
         }
       ]
@@ -3479,12 +3931,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3513,7 +3965,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3549,17 +4001,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -3583,7 +4035,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3616,17 +4068,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -3638,7 +4090,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -3650,7 +4102,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3686,12 +4138,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3720,7 +4172,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3756,12 +4208,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3821,12 +4273,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3855,7 +4307,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3894,12 +4346,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3928,7 +4380,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -3964,12 +4416,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -3998,7 +4450,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4031,17 +4483,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -4053,7 +4505,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -4065,7 +4517,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4104,12 +4556,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4138,7 +4590,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4174,12 +4626,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4208,7 +4660,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4244,17 +4696,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -4278,7 +4730,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4314,12 +4766,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4393,12 +4845,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4415,7 +4867,7 @@
         },
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -4432,7 +4884,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         },
         {
@@ -4471,17 +4923,17 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "docs/governance/genesis/SEMANTIC_AUDIT.md",
-          "sha256": "9bdbb1b443cf2846a5aecca02c3b309906fe80ce6ae7f8e0c826c3d09a36f285",
+          "sha256": "f978a3a4e271f19c76752c662d00e40f10abead728b58c4f41885404912186e9",
           "availability": "checked-in"
         }
       ],
@@ -4510,7 +4962,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4550,12 +5002,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4584,7 +5036,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4624,12 +5076,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4658,7 +5110,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4698,12 +5150,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4732,7 +5184,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4772,12 +5224,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4806,7 +5258,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4846,12 +5298,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4880,7 +5332,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4920,12 +5372,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -4954,7 +5406,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -4994,12 +5446,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5028,7 +5480,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5068,12 +5520,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5102,7 +5554,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5142,12 +5594,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5176,7 +5628,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5216,12 +5668,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5250,7 +5702,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5290,12 +5742,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5324,7 +5776,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5364,12 +5816,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5398,7 +5850,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5438,12 +5890,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5472,7 +5924,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5512,12 +5964,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5546,7 +5998,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5586,12 +6038,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5620,7 +6072,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/rosetta-schemas.spec.ts",
-          "sha256": "3269fdca985852baedbbdd321962dfd0e528cad8e9843a64f1f48462c46f2ccf",
+          "sha256": "04fdf616d18cff49f40d0373d1c96e62b09e4cad2a62a54107d5ea498df93261",
           "availability": "checked-in"
         }
       ]
@@ -5656,12 +6108,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5673,7 +6125,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -5734,29 +6186,29 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/docs/trace-normalization-v1.md",
-          "sha256": "7ea5aa9aa71a0301dacd564945ff7f31da3225a021050dc03a65b089c25128fd",
+          "sha256": "c3095519bf59df39c9160b4569509a9c8fac280809f3c71d0f2205d32a4b96ee",
           "availability": "checked-in"
         }
       ],
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/docs/trace-normalization-v1.md",
-          "sha256": "7ea5aa9aa71a0301dacd564945ff7f31da3225a021050dc03a65b089c25128fd",
+          "sha256": "c3095519bf59df39c9160b4569509a9c8fac280809f3c71d0f2205d32a4b96ee",
           "availability": "checked-in"
         },
         {
@@ -5768,7 +6220,7 @@
       "conformanceRefs": [
         {
           "path": "packages/rosetta-schemas/src/lib/trace-normalization.spec.ts",
-          "sha256": "f58c82bb187d9fff78ebd4fc3284cd67b0608e31bea7bbd38d421c1d6f5fb2fb",
+          "sha256": "bbdb9bba78f0d8ab053136e69a6dac046cde2b54989573b6ea30ff082e0b52fa",
           "availability": "checked-in"
         },
         {
@@ -5809,12 +6261,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5826,7 +6278,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -5881,12 +6333,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5898,7 +6350,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -5953,12 +6405,12 @@
       "provenance": [
         {
           "path": "packages/rosetta-schemas/src/lib/schema-catalog.ts",
-          "sha256": "9f0bd9635455626af090789e0b7a5d0445444c97cc72065d35b791e859c76040",
+          "sha256": "1fc94a748f0a91b69188857d1adb27ede4cdd37a408f5206155aa0471bbf5884",
           "availability": "checked-in"
         },
         {
           "path": "packages/rosetta-schemas/src/lib/core-descent.ts",
-          "sha256": "c04eb170bcc28d108400be97113e53a40c0a06ac6b68a972d805ac1e0464487e",
+          "sha256": "88ddf01a5f1fa38e94c6924533f44de5e40e6dbbadb057e1a59cec9252a2050b",
           "availability": "checked-in"
         },
         {
@@ -5970,7 +6422,7 @@
       "documentation": [
         {
           "path": "packages/rosetta-schemas/docs/schema-authority-map.md",
-          "sha256": "87b6f807ae6ea52c2d9d54bc4b63795dd8e171d96553d022fe93df912b522820",
+          "sha256": "bfd5cfd394a945f40011f41760d4e39ddae969b7a35b6d2fbd2f74042aebae24",
           "availability": "checked-in"
         },
         {
@@ -6133,6 +6585,30 @@
           "packs/stdpack-source-substrate/examples/source-registry-bootstrap.md"
         ],
         "sourceRef": "packs/stdpack-source-substrate/pack.json"
+      },
+      {
+        "identity": "PACK-BILQIS-SKOS-REFERENCE",
+        "family": "VocabPack",
+        "maturity": "draft 0.0.1",
+        "authorityRole": "Pack extension; does not redefine Core",
+        "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+        "admissionRule": "Declared manifest, exports, Core compatibility and conformance gates.",
+        "issueOwners": [],
+        "examples": [
+          "packs/vocabpack-bilqis-skos-reference/examples/README.md"
+        ],
+        "sourceRef": "packs/vocabpack-bilqis-skos-reference/pack.json"
+      },
+      {
+        "identity": "PACK-OEWN-REFERENCE",
+        "family": "VocabPack",
+        "maturity": "draft 0.0.1",
+        "authorityRole": "Pack extension; does not redefine Core",
+        "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+        "admissionRule": "Declared manifest, exports, Core compatibility and conformance gates.",
+        "issueOwners": [],
+        "examples": ["packs/vocabpack-oewn-reference/examples/README.md"],
+        "sourceRef": "packs/vocabpack-oewn-reference/pack.json"
       },
       {
         "identity": "PACK-SOURCE-TAXONOMY",

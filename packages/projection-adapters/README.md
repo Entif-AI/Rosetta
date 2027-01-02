@@ -10,6 +10,7 @@ Exposes constitutional artifacts to external sidecars and shells without giving 
 - builds Prism shadow-memory projections
 - builds Mission Control operator-shell projections
 - preserves `mutable: false` across all three projection types
+- [projects evidence-linked English accompaniment](../../docs/spec/TEXT_CORE_ENGLISH_ACCOMPANIMENT.md) over an independently admitted Text-Core source, receipt and Tapestry; fixed read-only explanations and opaque unavailable, no policy or truth authority (#1160)
 
 ## Fixture Status
 

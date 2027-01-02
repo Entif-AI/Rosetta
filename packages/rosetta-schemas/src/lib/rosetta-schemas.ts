@@ -1,6 +1,6 @@
 import { validatePromotionStatePayload } from './promotion-state.js';
 import { makeContentId } from '@entif-ai/rosetta-cid';
-import { splitSentences } from '@entif-ai/rosetta-canon';
+import { canonicalizeJson, splitSentences } from '@entif-ai/rosetta-canon';
 import type { TileEnvelope } from '@entif-ai/rosetta-core';
 
 import { isCounterfactualEvaluationProfile, validateCounterfactualEvaluation } from './counterfactual-profile.js';
@@ -917,22 +917,55 @@ function normalizeToken(value: string): string {
 }
 
 function isDomainClassification(value: string): value is DomainClassification {
-  return value in DOMAIN_CLASSIFICATION_RANK;
+  return Object.hasOwn(DOMAIN_CLASSIFICATION_RANK, value);
+}
+
+// A private compile-time role, not an additional schema or wire identifier.
+declare const domainLabelIdentityRole: unique symbol;
+type DomainLabelIdentity = string & {
+  readonly [domainLabelIdentityRole]: true;
+};
+
+/** #711 compares the structured pair; the historical delimiter text is
+ * retained only to preserve valid legacy ordering and detect lossy sets. */
+function domainLabelIdentity({ key, value }: DomainLabel): DomainLabelIdentity {
+  return canonicalizeJson([key, value]) as DomainLabelIdentity;
+}
+
+function legacyDomainLabelText({ key, value }: DomainLabel): string {
+  return `${key}=${value}`;
 }
 
 function normalizeLabels(labels: DomainRefInput['abacLabels']): DomainLabel[] {
+  if (labels !== undefined && !Array.isArray(labels) && (
+    labels === null || typeof labels !== 'object' ||
+    (Object.getPrototypeOf(labels) !== Object.prototype && Object.getPrototypeOf(labels) !== null)
+  )) {
+    throw new Error('domain_ref.abacLabels must be a structured label collection.');
+  }
   const entries = Array.isArray(labels) ? labels : Object.entries(labels ?? {}).map(([key, value]) => ({ key, value }));
-  const normalized = entries.map((label) => ({
-    key: normalizeToken(label.key),
-    value: normalizeToken(label.value)
-  }));
-  const deduped = new Map(normalized.map((label) => [`${label.key}=${label.value}`, label]));
+  const deduped = new Map<DomainLabelIdentity, DomainLabel>();
+  const legacyPairs = new Map<string, DomainLabelIdentity>();
+  for (const entry of entries) {
+    if (!entry || !requiredString(entry.key) || !requiredString(entry.value)) {
+      throw new Error('domain_ref.abacLabels entries must include key and value.');
+    }
+    const label: DomainLabel = { key: normalizeToken(entry.key), value: normalizeToken(entry.value) };
+    const identity = domainLabelIdentity(label);
+    const legacyText = legacyDomainLabelText(label);
+    const prior = legacyPairs.get(legacyText);
+    if (prior !== undefined && prior !== identity) {
+      throw new Error('domain_ref.abacLabels contain ambiguous legacy label pairs.');
+    }
+    legacyPairs.set(legacyText, identity);
+    deduped.set(identity, label);
+  }
 
-  return [...deduped.values()].sort((left, right) => {
-    const leftKey = `${left.key}=${left.value}`;
-    const rightKey = `${right.key}=${right.value}`;
-    return leftKey.localeCompare(rightKey);
-  });
+  // Preserve the historical normalized ordering for nonambiguous sets;
+  // it is not the equality key or a new public wire ordering policy.
+  return [...deduped.values()].sort((left, right) =>
+    legacyDomainLabelText(left).localeCompare(legacyDomainLabelText(right))
+  );
 }
 
 function isIsoTimestamp(value: string): boolean {
@@ -1287,6 +1320,10 @@ function validateCanonicalArtifactPayload(payload: object, errors: string[]): vo
   }
 }
 
+function isSourceSpanOffset(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
 function validateSourceSpanRefs(kind: string, sourceSpans: unknown, errors: string[]): void {
   if (!Array.isArray(sourceSpans) || sourceSpans.length === 0) {
     errors.push(`${kind} sourceSpans must include at least one span.`);
@@ -1303,6 +1340,22 @@ function validateSourceSpanRefs(kind: string, sourceSpans: unknown, errors: stri
       if (!(field in span)) {
         errors.push(`${kind} sourceSpans ${index} missing required field: ${field}`);
       }
+    }
+
+    for (const field of ['sourceRecordCid', 'sourceManifestationCid', 'textHash']) {
+      if (field in span && !requiredString(span[field] as string | undefined)) {
+        errors.push(`${kind} sourceSpans ${index} ${field} must be a non-empty string.`);
+      }
+    }
+
+    for (const field of ['startOffset', 'endOffset']) {
+      if (field in span && !isSourceSpanOffset(span[field])) {
+        errors.push(`${kind} sourceSpans ${index} ${field} must be a nonnegative safe integer.`);
+      }
+    }
+
+    if (isSourceSpanOffset(span.startOffset) && isSourceSpanOffset(span.endOffset) && span.endOffset < span.startOffset) {
+      errors.push(`${kind} sourceSpans ${index} endOffset must be greater than or equal to startOffset.`);
     }
   });
 }
@@ -1436,30 +1489,39 @@ export function normalizeDomainRef(input: DomainRefInput): DomainRef {
     throw new Error(`Unsupported domain_ref classification: ${input.classification}`);
   }
 
+  if (!requiredString(input.tenantId)) throw new Error('domain_ref.tenantId is required.');
+  const tenantId = normalizeToken(input.tenantId);
+  const vendorRoute = input.vendorRoute === undefined ? undefined : normalizeToken(input.vendorRoute);
+  canonicalizeJson([tenantId, classification, ...(vendorRoute === undefined ? [] : [vendorRoute])]);
   return {
     abacLabels: normalizeLabels(input.abacLabels),
     classification,
-    tenantId: normalizeToken(input.tenantId),
-    ...(input.vendorRoute === undefined ? {} : { vendorRoute: normalizeToken(input.vendorRoute) })
+    tenantId,
+    ...(vendorRoute === undefined ? {} : { vendorRoute })
   };
 }
 
 export function validateDomainRef(input: DomainRefInput | DomainRef): ValidationResult {
   const errors: string[] = [];
-  const tenantId = input.tenantId;
-  const classification = normalizeToken(input.classification);
+  if (!input || typeof input !== 'object' || Array.isArray(input)) {
+    return { errors: ['domain_ref must be a structured object.'], ok: false };
+  }
+  const classification = typeof input.classification === 'string' ? normalizeToken(input.classification) : '';
 
-  if (!requiredString(tenantId)) {
+  if (!requiredString(input.tenantId)) {
     errors.push('domain_ref.tenantId is required.');
   }
   if (!isDomainClassification(classification)) {
     errors.push(`domain_ref.classification must be one of: ${Object.keys(DOMAIN_CLASSIFICATION_RANK).join(', ')}.`);
   }
-
-  for (const label of normalizeLabels(input.abacLabels)) {
-    if (!requiredString(label.key) || !requiredString(label.value)) {
-      errors.push('domain_ref.abacLabels entries must include key and value.');
-      break;
+  if (input.vendorRoute !== undefined && typeof input.vendorRoute !== 'string') {
+    errors.push('domain_ref.vendorRoute must be a string when present.');
+  }
+  if (errors.length === 0) {
+    try {
+      normalizeDomainRef(input);
+    } catch (error) {
+      errors.push(error instanceof Error ? error.message : 'domain_ref has invalid canonical material.');
     }
   }
 
@@ -1660,8 +1722,15 @@ export function compareDomainRefs(
   request: DomainRefInput | DomainRef,
   options: DomainCompareOptions = {}
 ): DomainCompareResult {
-  const authorized = normalizeDomainRef(authorization);
-  const requested = normalizeDomainRef(request);
+  let authorized: DomainRef;
+  let requested: DomainRef;
+  try {
+    authorized = normalizeDomainRef(authorization);
+    requested = normalizeDomainRef(request);
+  } catch {
+    // A bridge cannot authorize an uninterpretable resource-domain tuple.
+    return { ok: false, reasons: ['CROSS_DOMAIN_REUSE_DENIED'] };
+  }
   const reasons: DomainCompareReason[] = [];
 
   if (authorized.tenantId !== requested.tenantId) {
@@ -1671,11 +1740,10 @@ export function compareDomainRefs(
     reasons.push('CLASSIFICATION_WIDENING');
   }
 
-  const authorizedLabels = new Set(authorized.abacLabels.map((label) => `${label.key}=${label.value}`));
+  const authorizedLabels = new Set<DomainLabelIdentity>(authorized.abacLabels.map(domainLabelIdentity));
   for (const label of requested.abacLabels) {
-    const labelKey = `${label.key}=${label.value}`;
-    if (!authorizedLabels.has(labelKey)) {
-      reasons.push(`ABAC_LABEL_MISSING:${labelKey}`);
+    if (!authorizedLabels.has(domainLabelIdentity(label))) {
+      reasons.push(`ABAC_LABEL_MISSING:${legacyDomainLabelText(label)}`);
     }
   }
 

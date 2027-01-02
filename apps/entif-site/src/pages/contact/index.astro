@@ -12,6 +12,7 @@ const { Content } = await render(entry);
   eyebrow={entry.data.eyebrow}
   heading={entry.data.title}
   lede={entry.data.description}
+  pageClass="contact-page"
 >
-  <div class="prose"><Content /></div>
+  <div class="prose" data-test-id="contact-body"><Content /></div>
 </ContentPageLayout>

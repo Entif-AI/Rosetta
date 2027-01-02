@@ -4,6 +4,7 @@ import { dirname } from 'node:path';
 import type { TileEnvelope } from '@entif-ai/rosetta-core';
 import type { CanonicalArtifact } from '@entif-ai/ingress-refinery';
 import type { CorrectionEvent } from '@entif-ai/source-substrate';
+import { hasCurrentScopedRead, scopedArtifactResult, type CurrentOwnerCacheRead, type ScopedCacheReadRequest } from './scoped-cache-read.js';
 
 export interface DedupeProposal {
   layer: 'byte' | 'conceptual' | 'manifestation' | 'record-family';
@@ -137,7 +138,8 @@ export class CanonicalCorpusCache {
     const next = [...(index.get(key) ?? [])];
     if (!next.includes(artifactCid)) {
       next.push(artifactCid);
-      index.set(key, next);
+      // The returned proposal list is caller-owned; keep a separate index snapshot.
+      index.set(key, [...next]);
     }
     return next;
   }
@@ -244,6 +246,12 @@ export class CanonicalCorpusCache {
 
   getLifecycleEvents(subjectCid: string): CorrectionEvent[] {
     return [...(this.lifecycleEvents.get(subjectCid) ?? [])];
+  }
+
+  /** Trusted in-memory/JSON-restored control for the same explicit owner-scoped read. */
+  readScopedArtifact(request: ScopedCacheReadRequest, current: CurrentOwnerCacheRead): TileEnvelope<CanonicalArtifact> | undefined {
+    if (!hasCurrentScopedRead(request, current)) return undefined;
+    return scopedArtifactResult(this.artifacts.get(request.artifactCid), request);
   }
 
   getCanonicalArtifactCids(): string[] {

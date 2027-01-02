@@ -1,0 +1,166 @@
+{
+  "formatVersion": 1,
+  "issue": 1598,
+  "scope": "candidate-only comparator gap witness, not normative adoption",
+  "inspectedBase": "33ece274f721c3616ee077295ea2a30afc28f677",
+  "witnessTree": "a4c972ab4193dfbfa3951a8c31840f4d6d3ce78d",
+  "sourceSha256": {
+    "tools/pack-conformance/validate-packs.mjs": "1a123c1e22fb12e34c7732a4263767e19a02bbdcc648a815582e64c69990b2ea",
+    "packages/rosetta-core/src/lib/rosetta-core.ts": "b4546a68644d62e3b4734a67070ec64a66aad0d84937e5fd3df5d19b40c0bcc1",
+    "packages/rosetta-canon/src/lib/rosetta-canon.ts": "5d2d3b1d073cc786b7be109ef47edae1f49ad23ce253f1721dbc9288f1659e87",
+    "packages/rosetta-cid/src/lib/rosetta-cid.ts": "1b301d7d3f5d0b2d204de993d1a840014cfa1225c88fba5fee76793e3e4fad02",
+    "packs/_schemas/pack-manifest.schema.json": "5c6f5d10034444bc29097795a693e0ab39bb2cb556b5384541b40920de2d8a2d",
+    "packs/rrp/test-vectors/pack-id-v1.expected.json": "42c467054cb724b6819b599943f9cd80069ddf043c9c320983510d191f6aa43d",
+    "docs/RFCs/ROCK-3111-C-RRP-Pack-Filesystem-Contract-v0.2.0.md": "9713721708ad84d9ad060a1f84c57b62da9fb8a17f654547ab72dbc5ad755983",
+    "pnpm-lock.yaml": "a16b389a4e564cb6d7387cce95cd7de9ec187c905774f56001b26036106bee07",
+    "docs/spec/PACK_ID_DIFFERENTIAL_VECTOR.json": "e2ae6f07d1c2df0f2129a4261fe2afd96cdd0801cff3c9530b5fd149200f0e13",
+    "docs/spec/PACK_ID_DIFFERENTIAL_WITNESS.mjs": "f79f3ad0f0c71a0f155ffe84efe59b041d24ffeb3b6669267a035619d87c2dd3"
+  },
+  "comparatorSha256": "16e4a72f4e0e70c03902659abc6206bf2c68753e21a642c5d7fe68915182e23d",
+  "guardedRuntime": {
+    "node": "24.14.1",
+    "icu": "78.2",
+    "guestMemoryBytes": 2147483648,
+    "archiveSha256": "75ecb6c8d77a5f83ba543ecee6e4dc0b5cdf1519ce4e31d088205923202ee5fd",
+    "verifiedGitBlobs": 1422,
+    "guestExit": 0
+  },
+  "observations": [
+    {
+      "formatVersion": 1,
+      "vector": "1598-core-pack-locale-witness-v1",
+      "runtime": {
+        "node": "v24.14.1",
+        "icu": "78.2",
+        "locale": "en-US"
+      },
+      "tile": {
+        "canonical": "{\"kind\":\"rosetta.toolcall\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"args\":{\"10\":\"ten\",\"2\":\"two\",\"a\":\"é\",\"z\":\"é\",\"ä\":\"Å\"},\"tool\":\"fixture\",\"toolCallId\":\"call-1598\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-4c981239e185e18d143f3850a810e0448824e29572a52882beaa74b8d31fe40c",
+        "integrity": true
+      },
+      "publishedPackVector": {
+        "id": "pack-id-v1-synthetic",
+        "expected": "cidv1-sha256-95fca7b3518b727fb47af60439aeab5ddeb720c04af9f44fe704a0da92530b34",
+        "verified": true
+      },
+      "pack": {
+        "manifestSha256": "030cf83dc64f9385b4a095e15ce2226b1fb28a2b1d8af5a77d468e85fc0ebe51",
+        "fileInventory": [
+          {
+            "path": "examples/ä.txt",
+            "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+            "size": 6
+          },
+          {
+            "path": "examples/z.txt",
+            "sha256": "4c8e0c0ec12989ff67bc82a6ea812393592d126d87294021b9a469bcbd286a41",
+            "size": 5
+          }
+        ],
+        "observedLocaleOrder": [
+          "examples/ä.txt",
+          "examples/z.txt"
+        ],
+        "declared": "cidv1-sha256-0a8ba4d16d0a7dc6e6871e4b668df857628cb71f67b4d4b4c7569131ba01c66d",
+        "computed": "cidv1-sha256-0a8ba4d16d0a7dc6e6871e4b668df857628cb71f67b4d4b4c7569131ba01c66d",
+        "valid": true,
+        "errorCodes": []
+      }
+    },
+    {
+      "formatVersion": 1,
+      "vector": "1598-core-pack-locale-witness-v1",
+      "runtime": {
+        "node": "v24.14.1",
+        "icu": "78.2",
+        "locale": "sv-SE"
+      },
+      "tile": {
+        "canonical": "{\"kind\":\"rosetta.toolcall\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"args\":{\"10\":\"ten\",\"2\":\"two\",\"a\":\"é\",\"z\":\"é\",\"ä\":\"Å\"},\"tool\":\"fixture\",\"toolCallId\":\"call-1598\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-4c981239e185e18d143f3850a810e0448824e29572a52882beaa74b8d31fe40c",
+        "integrity": true
+      },
+      "publishedPackVector": {
+        "id": "pack-id-v1-synthetic",
+        "expected": "cidv1-sha256-95fca7b3518b727fb47af60439aeab5ddeb720c04af9f44fe704a0da92530b34",
+        "verified": true
+      },
+      "pack": {
+        "manifestSha256": "030cf83dc64f9385b4a095e15ce2226b1fb28a2b1d8af5a77d468e85fc0ebe51",
+        "fileInventory": [
+          {
+            "path": "examples/ä.txt",
+            "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+            "size": 6
+          },
+          {
+            "path": "examples/z.txt",
+            "sha256": "4c8e0c0ec12989ff67bc82a6ea812393592d126d87294021b9a469bcbd286a41",
+            "size": 5
+          }
+        ],
+        "observedLocaleOrder": [
+          "examples/z.txt",
+          "examples/ä.txt"
+        ],
+        "declared": "cidv1-sha256-0a8ba4d16d0a7dc6e6871e4b668df857628cb71f67b4d4b4c7569131ba01c66d",
+        "computed": "cidv1-sha256-a1ab6ee826fec647c11fe73e59aaec27995d47e89a2f92b5beb504945047ec62",
+        "valid": false,
+        "errorCodes": [
+          "pack-id-mismatch"
+        ]
+      }
+    },
+    {
+      "formatVersion": 1,
+      "vector": "1598-core-pack-locale-witness-v1",
+      "runtime": {
+        "node": "v24.14.1",
+        "icu": "78.2",
+        "locale": "en-US"
+      },
+      "tile": {
+        "canonical": "{\"kind\":\"rosetta.toolcall\",\"pack\":\"rosetta.core\",\"parents\":[],\"payload\":{\"args\":{\"10\":\"ten\",\"2\":\"two\",\"a\":\"é\",\"z\":\"é\",\"ä\":\"Å\"},\"tool\":\"fixture\",\"toolCallId\":\"call-1598\"},\"version\":\"0.1.0\"}",
+        "cid": "cidv1-sha256-4c981239e185e18d143f3850a810e0448824e29572a52882beaa74b8d31fe40c",
+        "integrity": true
+      },
+      "publishedPackVector": {
+        "id": "pack-id-v1-synthetic",
+        "expected": "cidv1-sha256-95fca7b3518b727fb47af60439aeab5ddeb720c04af9f44fe704a0da92530b34",
+        "verified": true
+      },
+      "pack": {
+        "manifestSha256": "030cf83dc64f9385b4a095e15ce2226b1fb28a2b1d8af5a77d468e85fc0ebe51",
+        "fileInventory": [
+          {
+            "path": "examples/ä.txt",
+            "sha256": "b6a98d9ce9a2d9149288fa3df42d377c3e42737afdcdaf714e33c0a100b51060",
+            "size": 6
+          },
+          {
+            "path": "examples/z.txt",
+            "sha256": "4c8e0c0ec12989ff67bc82a6ea812393592d126d87294021b9a469bcbd286a41",
+            "size": 5
+          }
+        ],
+        "observedLocaleOrder": [
+          "examples/ä.txt",
+          "examples/z.txt"
+        ],
+        "declared": "cidv1-sha256-0a8ba4d16d0a7dc6e6871e4b668df857628cb71f67b4d4b4c7569131ba01c66d",
+        "computed": "cidv1-sha256-0a8ba4d16d0a7dc6e6871e4b668df857628cb71f67b4d4b4c7569131ba01c66d",
+        "valid": true,
+        "errorCodes": []
+      }
+    }
+  ],
+  "interpretation": {
+    "core": "BYTE_EQUIVALENT",
+    "pack": "PROFILE_UNDERSPECIFIED",
+    "observedPackCidDivergence": true,
+    "sameManifestSha256": "030cf83dc64f9385b4a095e15ce2226b1fb28a2b1d8af5a77d468e85fc0ebe51",
+    "repeatEqual": true,
+    "existingPackIdVectorVerified": true
+  }
+}

@@ -7,5 +7,16 @@
     "types": ["node", "vitest/globals"]
   },
   "include": ["src/**/*.ts"],
-  "exclude": ["dist", "tmp"]
+  "exclude": ["dist", "tmp"],
+  "references": [
+    {
+      "path": "../rosetta-canon/tsconfig.lib.json"
+    },
+    {
+      "path": "../rosetta-core/tsconfig.lib.json"
+    },
+    {
+      "path": "../source-substrate/tsconfig.lib.json"
+    }
+  ]
 }
