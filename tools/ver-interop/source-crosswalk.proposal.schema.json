@@ -88,11 +88,7 @@
           "const": "fixture-integrity-and-provenance-only"
         }
       },
-      "required": [
-        "receiptCid",
-        "tapestryCid",
-        "effect"
-      ]
+      "required": ["receiptCid", "tapestryCid", "effect"]
     }
   },
   "required": [
@@ -208,9 +204,7 @@
                 "const": "rosetta.toolcall"
               }
             },
-            "required": [
-              "kind"
-            ]
+            "required": ["kind"]
           },
           "then": {
             "properties": {
@@ -232,15 +226,10 @@
           "if": {
             "properties": {
               "kind": {
-                "enum": [
-                  "rosetta.receipt",
-                  "rosetta.tapestry"
-                ]
+                "enum": ["rosetta.receipt", "rosetta.tapestry"]
               }
             },
-            "required": [
-              "kind"
-            ]
+            "required": ["kind"]
           },
           "then": {
             "properties": {
@@ -271,10 +260,7 @@
           "type": "null"
         }
       },
-      "required": [
-        "label",
-        "physicalUnit"
-      ]
+      "required": ["label", "physicalUnit"]
     },
     "measurement": {
       "type": "object",
@@ -282,10 +268,7 @@
       "properties": {
         "phase": {
           "type": "string",
-          "enum": [
-            "preCalibration",
-            "postCalibration"
-          ]
+          "enum": ["preCalibration", "postCalibration"]
         },
         "observationCid": {
           "$ref": "#/$defs/cid"

@@ -30,18 +30,11 @@
         "{workspaceRoot}/packages/rosetta-tapestry/src/**/*",
         "{workspaceRoot}/packages/rosetta-schemas/src/**/*",
         {
-          "externalDependencies": [
-            "vitest",
-            "ajv"
-          ]
+          "externalDependencies": ["vitest", "ajv"]
         }
       ],
       "outputs": []
     }
   },
-  "tags": [
-    "tooling",
-    "research",
-    "interoperability"
-  ]
+  "tags": ["tooling", "research", "interoperability"]
 }
