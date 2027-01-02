@@ -1,4 +1,4 @@
-import type { TileEnvelope } from '@entif-ai/rosetta-core';
+import type { TileEnvelope } from '@entif-ai/rosetta-tile';
 
 export class RightsError extends Error {
   constructor(message: string) {

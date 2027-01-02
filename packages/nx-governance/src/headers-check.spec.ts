@@ -48,7 +48,7 @@ function fixture(files: Record<string, string>, run: (root: string) => void) {
 }
 
 describe('source-owned traceability header check', () => {
-  it('runs the actual repository policy on the exact Core pilot file', () => {
+  it('runs the actual repository policy on the exact Core and extracted Tile pilot files', () => {
     const root = process.cwd();
     const result = checkHeaders(
       root,
@@ -57,6 +57,7 @@ describe('source-owned traceability header check', () => {
     expect(result.success).toBe(true);
     expect(result.scanned).toEqual([
       'packages/rosetta-core/src/lib/rosetta-core.ts',
+      'packages/rosetta-tile/src/lib/rosetta-tile.ts',
     ]);
     expect(result.diagnostics).toEqual([]);
   });

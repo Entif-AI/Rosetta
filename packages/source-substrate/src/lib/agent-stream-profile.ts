@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import type { TileEnvelope } from '@entif-ai/rosetta-core';
+import type { TileEnvelope } from '@entif-ai/rosetta-tile';
 
 import {
   createSourceEpisodeTile,

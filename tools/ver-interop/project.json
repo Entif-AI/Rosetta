@@ -25,6 +25,7 @@
       "inputs": [
         "{projectRoot}/**/*",
         "{workspaceRoot}/packages/rosetta-core/src/**/*",
+        "{workspaceRoot}/packages/rosetta-tile/src/**/*",
         "{workspaceRoot}/packages/rosetta-receipts/src/**/*",
         "{workspaceRoot}/packages/rosetta-store/src/**/*",
         "{workspaceRoot}/packages/rosetta-tapestry/src/**/*",

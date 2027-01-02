@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1991-tile-primitives.json",
+  "issues": [
+    {
+      "number": 1991,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1991",
+      "sourceIssueBodySha256": "b6839c12847d6b767783f765b6d41d3d6bade2dde7e5d72021a40334d95fbe3e",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1991#issuecomment-8307893474",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/53302687429",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/53303788585",
+        "https://github.com/Entif-AI/Rosetta/commit/10a4c9116958e8e350a4f0b8941222197db913b1"
+      ],
+      "parent": 1989,
+      "synopsis": "First actual independent Tile primitive library extraction on signed structural gate c85fb9e7; exact historical Core typed API, canonical bodies/CIDs, defaults and errors unchanged; Core 947→844 lines still tracked debt. Six identical old/new native vectors, 24 integrity comparisons, seven prior source-witness reports byte-identical, strict production/spec TSC, 100 package/VER/lexical plus 11 header tests and all Pack bytes/identities unchanged. Actual same semantic-Core edit affected projects 25→22 and test/prerequisite tasks 40→38; three consumer direct dependencies and actual cache-input plans narrow from semantic Core to Tile, genuine Tile edit still affects all three. Owner-signed #1992 adopted exact parent tree, feature-side conflict resolutions retained exact previously reviewed extraction tree."
+    },
+    {
+      "number": 1989,
+      "disposition": "pending_human",
+      "reason": "The structural gate and first measured library decomposition are complete candidates; the deliberate further modularization and outstanding file/directory targets remain separate."
+    },
+    {
+      "number": 1990,
+      "disposition": "reference_only"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { describe, expect, it } from 'vitest';
 
-import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import { verifyTileIntegrity } from '@entif-ai/rosetta-tile';
 
 import {
   AGENT_STREAM_SOURCE_PROFILE,

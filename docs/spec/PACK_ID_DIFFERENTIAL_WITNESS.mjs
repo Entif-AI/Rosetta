@@ -16,7 +16,7 @@ assert(fixture.requestedLocales.includes(locale), `Unsupported witness locale: $
 assert(process.argv.length <= 3, 'Supply at most one declared Pack ID.');
 const externallyDeclared = process.argv[2];
 if (externallyDeclared) assert.match(externallyDeclared, /^cidv1-sha256-[0-9a-f]{64}$/u);
-const alias = Object.fromEntries(['rosetta-canon','rosetta-cid','rosetta-core'].map(name => [`@entif-ai/${name}`,path.join(root, 'packages',name,'src/index.ts')]));
+const alias = Object.fromEntries(['rosetta-canon','rosetta-cid','rosetta-core','rosetta-tile'].map(name => [`@entif-ai/${name}`,path.join(root, 'packages',name,'src/index.ts')]));
 const jiti = createJiti(import.meta.url,{alias,moduleCache:false});
 const { buildTile, verifyTileIntegrity } = await jiti.import(path.join(root,'packages/rosetta-core/src/index.ts'));
 const actualTile = buildTile(fixture.tile.kind, fixture.tile.payload, {createdAt:'2026-01-01T00:00:00.000Z'});

@@ -22,7 +22,7 @@
     "packages/projection-adapters/src/lib/graphiti-trace.ts": 439,
     "packages/projection-adapters/src/lib/text-core-english-accompaniment.spec.ts": 984,
     "packages/projection-adapters/src/lib/text-core-english-accompaniment.ts": 509,
-    "packages/rosetta-core/src/lib/rosetta-core.ts": 947,
+    "packages/rosetta-core/src/lib/rosetta-core.ts": 844,
     "packages/rosetta-guard/src/lib/rosetta-guard.spec.ts": 418,
     "packages/rosetta-guard/src/lib/rosetta-guard.ts": 795,
     "packages/rosetta-pipeline/src/lib/reference-candidate-lookup.spec.ts": 423,

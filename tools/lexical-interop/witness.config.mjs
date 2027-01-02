@@ -6,6 +6,7 @@ const alias = Object.fromEntries(
     'rosetta-canon',
     'rosetta-cid',
     'rosetta-core',
+    'rosetta-tile',
     'source-substrate',
     'rosetta-schemas',
     'rosetta-pipeline',
