@@ -1,10 +1,7 @@
 import { createHash } from 'node:crypto';
-import {
-  acquireGitHubTextThroughRefinery,
-  refineTextArtifact,
-  type CanonicalArtifact,
-} from '@entif-ai/ingress-refinery';
-import type { TileEnvelope } from '@entif-ai/rosetta-core';
+import { acquireGitHubTextThroughRefinery } from '@entif-ai/ingress-refinery';
+import { refineTextArtifact, type CanonicalArtifact } from '@entif-ai/source-refinement';
+import type { TileEnvelope } from '@entif-ai/rosetta-tile';
 import { buildCompoundCacheKey } from '@entif-ai/rosetta-schemas';
 import {
   createCorrectionEventTile,

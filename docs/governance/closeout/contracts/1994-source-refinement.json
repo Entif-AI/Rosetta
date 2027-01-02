@@ -1,0 +1,33 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1994-source-refinement.json",
+  "issues": [
+    {
+      "number": 1994,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1994",
+      "sourceIssueBodySha256": "74d440741c3e9045ad25e5cb02845a3c51eceff3a686433ef5f764950c58f8c3",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1994#issuecomment-8309680610",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/53308217345",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/53307144308",
+        "https://github.com/Entif-AI/Rosetta/commit/ae6a1e2955962cc989ca98707c820c61c3e979bd"
+      ],
+      "parent": 1989,
+      "synopsis": "Second independently buildable owner: canonical text refinement, original artifact and receipt types, trust axes and record-manifestation binding moved unchanged. Six old/new cases x five complete native envelopes/CIDs/serialization digests, six binding refusals, legacy API, 235/235 tests in 18 suites, strict production/spec and focused projection TSC, all Pack bytes and Core/catalog/registry/authority checks preserved. Actual high ingress edit: same 12 affected test projects, 28→29 total scheduled tasks (new lower build, no lower test). True lower edit reaches 13 projects/30 tasks including three direct consumers. Independent source-refinement:test is one task with exact five lower package input paths, excludes aggregate ingress and semantic Core. Signed #1993 parent adopted exact reviewed tree; regular feature merge preserved reviewed source tree byte-for-byte. No aggregate speed claim or new normative authority."
+    },
+    {
+      "number": 1989,
+      "disposition": "pending_human",
+      "reason": "Deliberate actual library modularization, aggregate cache producer-fixture partition, and outstanding source debt remain separate."
+    },
+    {
+      "number": 1991,
+      "disposition": "reference_only"
+    }
+  ]
+}

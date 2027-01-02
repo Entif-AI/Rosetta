@@ -1,5 +1,5 @@
-import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
-import type { CanonicalArtifact } from '@entif-ai/ingress-refinery';
+import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-tile';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import {
   compareDomainRefs,
   validateDomainRef,

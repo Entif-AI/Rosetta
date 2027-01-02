@@ -14,8 +14,8 @@ import { bootstrapSourceProfiles } from '@entif-ai/source-registry';
 import {
   createIngressJob,
   createParseOnlySourceEpisode,
-  refineTextArtifact,
 } from './ingress-refinery.js';
+import { refineTextArtifact } from '@entif-ai/source-refinement';
 
 export type GitHubNativeSourceKind = 'issue' | 'pull-request';
 export type GitHubLiveFetch = (

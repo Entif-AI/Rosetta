@@ -289,3 +289,5 @@ For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_
 - [Structural debt ratchet](docs/governance/STRUCTURAL_DEBT_RATCHET.md): enforce the owner-directed file/direct-directory budgets through the named Nx check and exact non-growth ledger.
 
 - [Core Tile primitive library](docs/governance/TILE_PRIMITIVE_LIBRARY.md): existing Core envelope/build/verify semantics and narrower native dependency targets.
+
+- [Source refinement library](docs/governance/SOURCE_REFINEMENT_LIBRARY.md): independently buildable existing parse-only canonical text owner, stable original ingress API, direct Nx operation.

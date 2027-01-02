@@ -16,6 +16,7 @@ const packages = [
   'rosetta-store',
   'rosetta-tapestry',
   'source-registry',
+  'source-refinement',
   'source-substrate',
 ];
 const alias = Object.fromEntries(

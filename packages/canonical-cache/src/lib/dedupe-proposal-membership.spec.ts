@@ -4,8 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
-import { refineTextArtifact } from '@entif-ai/ingress-refinery';
+import { verifyTileIntegrity } from '@entif-ai/rosetta-tile';
+import { refineTextArtifact } from '@entif-ai/source-refinement';
 import {
   createSourceManifestationTile,
   createSourceRecordTile,

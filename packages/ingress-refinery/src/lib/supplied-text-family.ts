@@ -13,9 +13,9 @@ import type {
 import {
   createIngressJob,
   createParseOnlySourceEpisode,
-  refineTextArtifact,
   type SourceEpisodeRequest,
 } from './ingress-refinery.js';
+import { refineTextArtifact } from '@entif-ai/source-refinement';
 import { buildObservationSpanArtifacts } from './source-observation-artifacts.js';
 
 export type TextCoreFamily = 'chat-transcript' | 'arxiv-paper';

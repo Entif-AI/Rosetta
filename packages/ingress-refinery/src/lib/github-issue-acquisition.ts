@@ -13,8 +13,8 @@ import { bootstrapSourceProfiles } from '@entif-ai/source-registry';
 import {
   createIngressJob,
   createParseOnlySourceEpisode,
-  refineTextArtifact,
 } from './ingress-refinery.js';
+import { refineTextArtifact } from '@entif-ai/source-refinement';
 
 export type GitHubIssueAcquisitionMode = 'fixture' | 'local';
 const MAX_ISSUE_SNAPSHOT_BYTES = 1_000_000;

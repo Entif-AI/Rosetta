@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-import type { TileEnvelope } from '@entif-ai/rosetta-core';
-import type { CanonicalArtifact } from '@entif-ai/ingress-refinery';
+import type { TileEnvelope } from '@entif-ai/rosetta-tile';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import type { CorrectionEvent } from '@entif-ai/source-substrate';
 import { hasCurrentScopedRead, scopedArtifactResult, type CurrentOwnerCacheRead, type ScopedCacheReadRequest } from './scoped-cache-read.js';
 

@@ -26,6 +26,9 @@
       "path": "../rosetta-tapestry/tsconfig.lib.json"
     },
     {
+      "path": "../source-refinement/tsconfig.lib.json"
+    },
+    {
       "path": "../source-substrate/tsconfig.lib.json"
     },
     {

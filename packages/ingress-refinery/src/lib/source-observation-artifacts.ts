@@ -9,8 +9,8 @@ import {
   createReceipt,
   digestTile,
 } from '@entif-ai/rosetta-receipts';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import type {
-  CanonicalArtifact,
   DerivedTextArtifact,
   SourceObservationArtifacts,
 } from './ingress-refinery.js';

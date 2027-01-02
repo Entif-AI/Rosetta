@@ -32,6 +32,26 @@ jobs:
 
       - name: Verify source structure via named Nx target
         run: pnpm exec nx run rosetta-governance:check-structure
+      - name: Capture actual pre-extraction source-refinement graph when introducing the owner
+        run: |
+          mkdir -p "$RUNNER_TEMP/rosetta-structure"
+          if git cat-file -e "$ROSETTA_STRUCTURE_BASE:packages/source-refinement/package.json" 2>/dev/null; then
+            echo "Source-refinement owner is already present at the exact structure base."
+          else
+            base_dir="$(mktemp -d "$RUNNER_TEMP/rosetta-refinement-base.XXXXXX")"
+            git worktree add --detach "$base_dir" "$ROSETTA_STRUCTURE_BASE"
+            trap 'git worktree remove --force "$base_dir"' EXIT
+            (
+              cd "$base_dir"
+              # Graph-only comparison at the exact reviewed base. Ordinary candidate
+              # install/test/admission above and below remain fully enabled.
+              pnpm install --frozen-lockfile --ignore-scripts --prefer-offline
+              pnpm exec nx build @entif-ai/nx-governance
+              pnpm exec nx graph --file="$RUNNER_TEMP/rosetta-structure/refinement-before-project-graph.json"
+              pnpm exec nx show projects --affected --files=packages/ingress-refinery/src/lib/ingress-refinery.ts --json > "$RUNNER_TEMP/rosetta-structure/refinement-before-high-affected-projects.json"
+              pnpm exec nx affected -t test --files=packages/ingress-refinery/src/lib/ingress-refinery.ts --graph="$RUNNER_TEMP/rosetta-structure/refinement-before-high-test-task-graph.json"
+            )
+          fi
       - name: Capture actual Nx project and semantic-Core affected baseline
         run: |
           mkdir -p "$RUNNER_TEMP/rosetta-structure"
@@ -40,6 +60,11 @@ jobs:
           pnpm exec nx affected -t test --files=packages/rosetta-core/src/lib/rosetta-core.ts --graph="$RUNNER_TEMP/rosetta-structure/semantic-core-test-task-graph.json"
           pnpm exec nx run-many -t test --projects=source-substrate,source-registry,rosetta-store --graph="$RUNNER_TEMP/rosetta-structure/foundation-test-task-graph.json"
           pnpm exec nx show projects --affected --files=packages/rosetta-tile/src/lib/rosetta-tile.ts --json > "$RUNNER_TEMP/rosetta-structure/primitive-affected-projects.json"
+          pnpm exec nx show projects --affected --files=packages/ingress-refinery/src/lib/ingress-refinery.ts --json > "$RUNNER_TEMP/rosetta-structure/refinement-after-high-affected-projects.json"
+          pnpm exec nx affected -t test --files=packages/ingress-refinery/src/lib/ingress-refinery.ts --graph="$RUNNER_TEMP/rosetta-structure/refinement-after-high-test-task-graph.json"
+          pnpm exec nx show projects --affected --files=packages/source-refinement/src/lib/source-refinement.ts --json > "$RUNNER_TEMP/rosetta-structure/refinement-low-affected-projects.json"
+          pnpm exec nx affected -t test --files=packages/source-refinement/src/lib/source-refinement.ts --graph="$RUNNER_TEMP/rosetta-structure/refinement-low-test-task-graph.json"
+          pnpm exec nx run-many -t test --projects=source-refinement --graph="$RUNNER_TEMP/rosetta-structure/refinement-owner-test-task-graph.json"
       - uses: actions/upload-artifact@v4
         with:
           name: rosetta-structure-nx-graph
