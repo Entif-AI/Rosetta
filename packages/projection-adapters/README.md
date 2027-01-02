@@ -11,6 +11,7 @@ Exposes constitutional artifacts to external sidecars and shells without giving 
 - builds Mission Control operator-shell projections
 - preserves `mutable: false` across all three projection types
 - [projects evidence-linked English accompaniment](../../docs/spec/TEXT_CORE_ENGLISH_ACCOMPANIMENT.md) over an independently admitted Text-Core source, receipt and Tapestry; fixed read-only explanations and opaque unavailable, no policy or truth authority (#1160)
+- [composes current-owner source-linked retrieval](../../docs/spec/TEXT_CORE_CURRENT_SOURCE_CONSUMER.md) through the existing scoped Tapestry and independent whole-manifestation source callbacks; returns only the existing evidence-linked view (#1982)
 
 ## Fixture Status
 

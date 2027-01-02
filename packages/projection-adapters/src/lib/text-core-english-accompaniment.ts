@@ -13,9 +13,14 @@ import {
   validatePayload,
   type PromotionStateObservationPayload,
 } from '@entif-ai/rosetta-schemas';
+import type { InMemoryTileStore } from '@entif-ai/rosetta-store';
 import {
+  readOwnerScopedReceiptBundleTapestry,
   validateReceiptBundleTapestry,
+  type CurrentTapestryOwnerRead,
+  type CurrentTapestryOwnerSnapshot,
   type ReceiptBundleTapestryPayload,
+  type ScopedTapestryReadRequest,
 } from '@entif-ai/rosetta-tapestry';
 import type {
   CanonicalArtifact,
@@ -38,6 +43,41 @@ export interface TextCoreEnglishAccompanimentInput {
   scope: string;
   rawText: string;
 }
+
+type TextCoreEvidenceInput = Omit<TextCoreEnglishAccompanimentInput, 'rawText'>;
+
+type CurrentTextCoreSelection = Pick<
+  TextCoreEnglishAccompanimentInput,
+  | 'subjectCid'
+  | 'currentPromotionStateCid'
+  | 'sourceEpisodeCid'
+  | 'transformReceiptCid'
+>;
+
+/** The trusted application resolves current promotion/source locators along
+ * with the already existing current Tapestry owner decision. */
+export interface CurrentTextCorePresentationOwnerRead
+  extends CurrentTapestryOwnerRead {
+  selection: CurrentTextCoreSelection;
+}
+
+export type ReadCurrentTextCorePresentationOwner = (
+  request: ScopedTapestryReadRequest
+) => CurrentTextCorePresentationOwnerRead | undefined;
+
+/** Local callback input for independently admitting the entire exact raw
+ * manifestation, not just the selected span or its derived Tile. */
+export interface TextCoreWholeManifestationReadRequest {
+  request: ScopedTapestryReadRequest;
+  selection: CurrentTextCoreSelection;
+  sourceSpan: SourceSpanRef;
+  policyRef: CurrentTapestryOwnerSnapshot['policyRef'];
+  wholeTextSha256: string;
+}
+
+export type ReadCurrentTextCoreWholeManifestation = (
+  request: TextCoreWholeManifestationReadRequest
+) => string | undefined;
 
 // Local read-only presentation, not a Tile kind, protocol schema, authorization or truth claim.
 export interface TextCoreEnglishSection {
@@ -125,6 +165,15 @@ function verifyExactDigests(
     seen.add(key);
   }
 }
+function copySourceSpan(span: SourceSpanRef): SourceSpanRef {
+  return {
+    startOffset: span.startOffset,
+    endOffset: span.endOffset,
+    sourceRecordCid: span.sourceRecordCid,
+    sourceManifestationCid: span.sourceManifestationCid,
+    textHash: span.textHash,
+  };
+}
 function sameSpan(a: SourceSpanRef, b: SourceSpanRef) {
   return (
     a.startOffset === b.startOffset &&
@@ -135,10 +184,7 @@ function sameSpan(a: SourceSpanRef, b: SourceSpanRef) {
   );
 }
 
-function checkPromotion(
-  input: TextCoreEnglishAccompanimentInput,
-  members: TileIndex
-) {
+function checkPromotion(input: TextCoreEvidenceInput, members: TileIndex) {
   const tapestry = tile<ReceiptBundleTapestryPayload>(
     members,
     input.tapestryCid,
@@ -250,10 +296,7 @@ function checkPromotion(
   return { receipt, tapestry, bundle, current, pass };
 }
 
-function checkSource(
-  input: TextCoreEnglishAccompanimentInput,
-  members: TileIndex
-) {
+function checkSourceBinding(input: TextCoreEvidenceInput, members: TileIndex) {
   const extract = tile<DerivedTextArtifact>(
     members,
     input.subjectCid,
@@ -290,16 +333,15 @@ function checkSource(
     input.sourceEpisodeCid,
     'source.episode'
   );
-  const raw = Buffer.from(input.rawText, 'utf8');
+  const rawHash = manifestation.payload.byteHashes.sha256;
   requireEvidence(
     record.pack === 'source-substrate' &&
       manifestation.pack === 'source-substrate' &&
       episode.pack === 'source-substrate' &&
-      raw.length > 0 &&
-      raw.length <= 1_000_000 &&
-      raw.toString('utf8') === input.rawText &&
       manifestation.payload.sourceRecordCid === record.cid &&
-      manifestation.payload.byteHashes.sha256 === sha256(raw) &&
+      typeof rawHash === 'string' &&
+      /^[0-9a-f]{64}$/u.test(rawHash) &&
+      Array.isArray(manifestation.payload.accessRequirements) &&
       manifestation.payload.accessRequirements.includes(input.scope)
   );
   requireEvidence(
@@ -307,30 +349,22 @@ function checkSource(
       ['chat-transcript', 'arxiv-paper'].includes(episode.payload.family) &&
       episode.payload.sourceRecordCid === record.cid &&
       episode.payload.sourceManifestationCid === manifestation.cid &&
+      Array.isArray(episode.payload.rightsScope) &&
       episode.payload.rightsScope.includes(input.scope) &&
       (record.payload.stableLocators.includes(episode.payload.locator) ||
         manifestation.payload.fetchableUrl === episode.payload.locator) &&
       episode.payload.rawEvidenceRefs.length === 1 &&
       episode.payload.rawEvidenceRefs[0].locator === episode.payload.locator &&
-      episode.payload.rawEvidenceRefs[0].sha256 === sha256(raw)
+      episode.payload.rawEvidenceRefs[0].sha256 === rawHash
   );
   requireEvidence(
     Number.isSafeInteger(span.startOffset) &&
       Number.isSafeInteger(span.endOffset) &&
       span.startOffset >= 0 &&
       span.endOffset > span.startOffset &&
-      span.endOffset <= raw.length
-  );
-  const selected = raw.subarray(span.startOffset, span.endOffset);
-  const signal = selected.toString('utf8');
-  const normalized = normalizePlainText(signal);
-  requireEvidence(
-    Buffer.from(signal, 'utf8').equals(selected) &&
-      sha256(selected) === span.textHash &&
-      normalized.length > 0 &&
-      (observation.payload.signal === signal ||
-        observation.payload.signal === normalized) &&
-      extract.payload.payloadText === normalized
+      span.endOffset <= 1_000_000 &&
+      typeof span.textHash === 'string' &&
+      /^[0-9a-f]{64}$/u.test(span.textHash)
   );
   const transform = tile<ReceiptPayload>(
     members,
@@ -362,8 +396,7 @@ function checkSource(
     canonical.pack === 'ingress-refinery' &&
       canonical.payload.sourceRecordCid === record.cid &&
       canonical.payload.sourceManifestationCid === manifestation.cid &&
-      canonical.payload.byteHash === sha256(raw) &&
-      canonical.payload.normalizedText === normalizePlainText(input.rawText)
+      canonical.payload.byteHash === rawHash
   );
   requireEvidence(
     [record.cid, manifestation.cid, canonical.cid].every((cid) =>
@@ -406,7 +439,152 @@ function checkSource(
     episode,
     transform,
     canonical,
-    normalized,
+    rawHash,
+    hasEpisodeBinding: episodeEvidence.length === 1,
+  };
+}
+
+/** The current indexed producer retains the raw selected unit in its
+ * Observation; reject a known mismatch before whole-manifestation access. */
+function checkIndexedUnit(source: ReturnType<typeof checkSourceBinding>) {
+  const signal = source.observation.payload.signal;
+  const extract = source.extract.payload.payloadText;
+  requireEvidence(
+    typeof signal === 'string' &&
+      typeof extract === 'string' &&
+      extract.length > 0 &&
+      typeof source.canonical.payload.normalizedText === 'string'
+  );
+  const bytes = Buffer.from(signal, 'utf8');
+  requireEvidence(
+    bytes.toString('utf8') === signal &&
+      bytes.length === source.span.endOffset - source.span.startOffset &&
+      sha256(bytes) === source.span.textHash &&
+      normalizePlainText(signal) === extract
+  );
+}
+
+function verifyRawSource(
+  rawText: string,
+  source: ReturnType<typeof checkSourceBinding>
+) {
+  const raw = Buffer.from(rawText, 'utf8');
+  requireEvidence(
+    raw.length > 0 &&
+      raw.length <= 1_000_000 &&
+      raw.toString('utf8') === rawText &&
+      sha256(raw) === source.rawHash &&
+      source.canonical.payload.normalizedText === normalizePlainText(rawText) &&
+      source.span.endOffset <= raw.length
+  );
+  const selected = raw.subarray(source.span.startOffset, source.span.endOffset);
+  const signal = selected.toString('utf8');
+  const normalized = normalizePlainText(signal);
+  requireEvidence(
+    Buffer.from(signal, 'utf8').equals(selected) &&
+      sha256(selected) === source.span.textHash &&
+      normalized.length > 0 &&
+      (source.observation.payload.signal === signal ||
+        source.observation.payload.signal === normalized) &&
+      source.extract.payload.payloadText === normalized
+  );
+  return { ...source, normalized };
+}
+
+function checkEvidence(input: TextCoreEvidenceInput) {
+  const members = indexMembers(input.admittedMembers);
+  const promotion = checkPromotion(input, members);
+  const source = checkSourceBinding(input, members);
+  // Source-related claims must be bound by the actual promotion/refusal evidence, not merely co-present.
+  requireEvidence(
+    [
+      source.span.sourceRecordCid,
+      source.span.sourceManifestationCid,
+      source.episode.cid,
+      source.observation.cid,
+      source.transform.cid,
+      source.canonical.cid,
+    ].every((cid) => promotion.bundle.evidenceCids.includes(cid))
+  );
+  return { promotion, source };
+}
+
+function projectVerifiedEvidence(
+  evidence: ReturnType<typeof checkEvidence>,
+  rawText: string
+): TextCoreEnglishAccompanimentView {
+  const { promotion } = evidence;
+  const source = verifyRawSource(rawText, evidence.source);
+  const first = splitSentences(source.normalized)[0];
+  requireEvidence(first);
+  const characters = Array.from(first);
+  const excerpt =
+    characters.slice(0, 240).join('') + (characters.length > 240 ? '…' : '');
+  const section = (
+    kind: TextCoreEnglishSection['kind'],
+    text: string,
+    uncertain: boolean,
+    refs: string[]
+  ): TextCoreEnglishSection => ({
+    kind,
+    text,
+    uncertain,
+    citation: {
+      sourceEpisodeCid: source.episode.cid,
+      sourceSpan: copySourceSpan(source.span),
+      extractCid: source.extract.cid,
+      references: [...new Set(refs)],
+    },
+  });
+  const sourceRefs = [
+    source.observation.cid,
+    source.canonical.cid,
+    source.transform.cid,
+  ];
+  const outcomeRefs = [
+    ...sourceRefs,
+    promotion.receipt.cid,
+    promotion.tapestry.cid,
+    promotion.current.cid,
+  ];
+  const sections = [
+    section(
+      'observation-summary',
+      `Source excerpt (normalized for reading): ${JSON.stringify(excerpt)}`,
+      false,
+      sourceRefs
+    ),
+    section(
+      'extract-explanation',
+      'The structured extract preserves the cited source passage after plain-text normalization. It does not replace the original source.',
+      false,
+      sourceRefs
+    ),
+    section(
+      'tapestry-intro',
+      promotion.pass
+        ? 'This working set links the promoted extract to its source and the recorded promotion receipt.'
+        : 'This working set links an attempted promotion to its source and refusal receipt; it is not a promoted result.',
+      false,
+      outcomeRefs
+    ),
+  ];
+  if (!promotion.pass)
+    sections.push(
+      section(
+        'refusal-explanation',
+        'The cited receipt records a denied promotion. It establishes no promoted result for this attempt.',
+        false,
+        outcomeRefs
+      )
+    );
+  return {
+    status: 'available',
+    language: 'en',
+    mutable: false,
+    nonAuthoritative: true,
+    subjectCid: source.extract.cid,
+    sections,
   };
 }
 
@@ -418,91 +596,101 @@ export function projectTextCoreEnglishAccompaniment(
   input: TextCoreEnglishAccompanimentInput
 ): TextCoreEnglishAccompanimentResult {
   try {
-    const members = indexMembers(input.admittedMembers);
-    const promotion = checkPromotion(input, members);
-    const source = checkSource(input, members);
-    // Source-related claims must be bound by the actual promotion/refusal evidence, not merely co-present.
-    requireEvidence(
-      [
-        source.span.sourceRecordCid,
-        source.span.sourceManifestationCid,
-        source.episode.cid,
-        source.observation.cid,
-        source.transform.cid,
-        source.canonical.cid,
-      ].every((cid) => promotion.bundle.evidenceCids.includes(cid))
-    );
-    const first = splitSentences(source.normalized)[0];
-    requireEvidence(first);
-    const characters = Array.from(first);
-    const excerpt =
-      characters.slice(0, 240).join('') + (characters.length > 240 ? '…' : '');
-    const section = (
-      kind: TextCoreEnglishSection['kind'],
-      text: string,
-      uncertain: boolean,
-      refs: string[]
-    ): TextCoreEnglishSection => ({
-      kind,
-      text,
-      uncertain,
-      citation: {
-        sourceEpisodeCid: source.episode.cid,
-        sourceSpan: { ...source.span },
-        extractCid: source.extract.cid,
-        references: [...new Set(refs)],
-      },
+    return projectVerifiedEvidence(checkEvidence(input), input.rawText);
+  } catch {
+    return unavailableQueryResponse();
+  }
+}
+
+/** Compose the existing current-owner scoped Tile read with the separately
+ * authorized whole-manifestation read for the current indexed source path.
+ * Both owner callbacks are supplied by the trusted application, not a caller.
+ * A span or derived-artifact grant never grants access to whole-source bytes. */
+export function readOwnerScopedTextCoreEnglishAccompaniment(
+  input: ScopedTapestryReadRequest,
+  readCurrentOwner: ReadCurrentTextCorePresentationOwner,
+  store: InMemoryTileStore,
+  readCurrentWholeManifestation: ReadCurrentTextCoreWholeManifestation
+): TextCoreEnglishAccompanimentResult {
+  try {
+    const request: ScopedTapestryReadRequest = structuredClone({
+      manifestCid: input.manifestCid,
+      consumerRef: input.consumerRef,
+      taskRef: input.taskRef,
+      purposeRef: input.purposeRef,
+      scope: input.scope,
+      rightsDomainRef: input.rightsDomainRef,
+      domain: input.domain,
+      policyVersion: input.policyVersion,
+      sourceBundleHash: input.sourceBundleHash,
+      semanticIntent: input.semanticIntent,
     });
-    const sourceRefs = [
-      source.observation.cid,
-      source.canonical.cid,
-      source.transform.cid,
-    ];
-    const outcomeRefs = [
-      ...sourceRefs,
-      promotion.receipt.cid,
-      promotion.tapestry.cid,
-      promotion.current.cid,
-    ];
-    const sections = [
-      section(
-        'observation-summary',
-        `Source excerpt (normalized for reading): ${JSON.stringify(excerpt)}`,
-        false,
-        sourceRefs
-      ),
-      section(
-        'extract-explanation',
-        'The structured extract preserves the cited source passage after plain-text normalization. It does not replace the original source.',
-        false,
-        sourceRefs
-      ),
-      section(
-        'tapestry-intro',
-        promotion.pass
-          ? 'This working set links the promoted extract to its source and the recorded promotion receipt.'
-          : 'This working set links an attempted promotion to its source and refusal receipt; it is not a promoted result.',
-        false,
-        outcomeRefs
-      ),
-    ];
-    if (!promotion.pass)
-      sections.push(
-        section(
-          'refusal-explanation',
-          'The cited receipt records a denied promotion. It establishes no promoted result for this attempt.',
-          false,
-          outcomeRefs
+    const ownerSelection: { current?: CurrentTextCoreSelection } = {};
+    const read = readOwnerScopedReceiptBundleTapestry(
+      request,
+      (currentRequest) => {
+        const current = structuredClone(readCurrentOwner(currentRequest));
+        if (!current?.selection) return undefined;
+        ownerSelection.current = {
+          subjectCid: current.selection.subjectCid,
+          currentPromotionStateCid: current.selection.currentPromotionStateCid,
+          sourceEpisodeCid: current.selection.sourceEpisodeCid,
+          transformReceiptCid: current.selection.transformReceiptCid,
+        };
+        if (
+          !Object.values(ownerSelection.current).every(
+            (value) => typeof value === 'string' && value.trim().length > 0
+          )
         )
-      );
-    return {
-      status: 'available',
-      language: 'en',
-      mutable: false,
-      nonAuthoritative: true,
-      subjectCid: source.extract.cid,
-      sections,
-    };
+          return undefined;
+        return {
+          snapshot: current.snapshot,
+          manifest: current.manifest,
+          receipt: current.receipt,
+        };
+      },
+      store
+    );
+    const selection = ownerSelection.current;
+    if (read.status !== 'available' || !selection)
+      return unavailableQueryResponse();
+
+    const evidence = checkEvidence({
+      ...selection,
+      admittedMembers: read.tiles,
+      tapestryCid: read.cacheLookup.identity.manifestCid,
+      scope: request.scope,
+    });
+    // This new read path is the existing independently scoped, indexed
+    // promoted source family, not the older source-complete refusal input.
+    requireEvidence(
+      evidence.promotion.pass &&
+        evidence.source.hasEpisodeBinding &&
+        Array.isArray(evidence.source.canonical.payload.rightsScopes) &&
+        evidence.source.canonical.payload.rightsScopes.includes(request.scope)
+    );
+    checkIndexedUnit(evidence.source);
+    const rawText = readCurrentWholeManifestation(
+      structuredClone({
+        request: {
+          ...request,
+          // The existing typed local identity has already validated this exact
+          // resource domain; only the admitted normalized domain is forwarded.
+          domain: {
+            ...read.cacheLookup.identity.domain,
+            abacLabels: read.cacheLookup.identity.domain.abacLabels.map(
+              (label) => ({ ...label })
+            ),
+          },
+        },
+        selection,
+        sourceSpan: copySourceSpan(evidence.source.span),
+        policyRef: read.cacheLookup.identity.policyRef,
+        wholeTextSha256: evidence.source.rawHash,
+      })
+    );
+    if (typeof rawText !== 'string') return unavailableQueryResponse();
+    return projectVerifiedEvidence(evidence, rawText);
   } catch {
     return unavailableQueryResponse();
   }

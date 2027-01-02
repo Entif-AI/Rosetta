@@ -261,6 +261,8 @@ For the two-family Text-Core supplied chat-turn and paper-section proof, see [TC
 
 For the existing exact scoped Tapestry consumer, see [TC-006C owner-scoped read](docs/spec/TEXT_CORE_OWNER_SCOPED_TAPESTRY.md); the trusted application supplies current owner decisions. The typed local `ScopedTapestryCacheLookup` partitions independently admitted contexts using the existing Rosetta JCS canonical-vector constructor, and preserves the typed #449 compound key as a component. `pnpm exec nx test rosetta-tapestry`, `ingress-refinery` and `projection-adapters` exercise the bounded consumer.
 
+The [TC-006E current-owner source-linked consumer](docs/spec/TEXT_CORE_CURRENT_SOURCE_CONSUMER.md) composes that scoped Tapestry read with independent whole-manifestation source admission and the existing evidence-linked English view. Run the documented projection-adapters checks.
+
 ## Current Apps
 
 - `apps/rosetta-cli`
