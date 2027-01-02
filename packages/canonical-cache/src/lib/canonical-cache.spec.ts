@@ -4,7 +4,8 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { buildBootstrapDemoSnapshot, refineTextArtifact } from '@entif-ai/ingress-refinery';
+import { buildBootstrapDemoSnapshot } from '@entif-ai/ingress-refinery';
+import { refineTextArtifact } from '@entif-ai/source-refinement';
 import { createCorrectionEventTile } from '@entif-ai/source-substrate';
 
 import { CanonicalCorpusCache, JsonFileCanonicalCacheBackend } from './canonical-cache.js';

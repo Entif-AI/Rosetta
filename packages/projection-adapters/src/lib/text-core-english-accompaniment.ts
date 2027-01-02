@@ -17,10 +17,8 @@ import {
   validateReceiptBundleTapestry,
   type ReceiptBundleTapestryPayload,
 } from '@entif-ai/rosetta-tapestry';
-import type {
-  CanonicalArtifact,
-  DerivedTextArtifact,
-} from '@entif-ai/ingress-refinery';
+import type { DerivedTextArtifact } from '@entif-ai/ingress-refinery';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import type {
   SourceEpisode,
   SourceManifestation,

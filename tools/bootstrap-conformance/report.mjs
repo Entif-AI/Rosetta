@@ -19,6 +19,7 @@ const modules = [
   'rosetta-tapestry',
   'source-substrate',
   'source-registry',
+  'source-refinement',
   'ingress-refinery',
 ];
 const alias = Object.fromEntries(

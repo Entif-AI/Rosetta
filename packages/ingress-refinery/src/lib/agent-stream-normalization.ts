@@ -1,4 +1,4 @@
-import type { NormalizationReceiptPayload } from './ingress-refinery.js';
+import type { NormalizationReceiptPayload } from '@entif-ai/source-refinement';
 import { canonicalizeJson, type JsonValue } from '@entif-ai/rosetta-canon';
 import { sha256Hex } from '@entif-ai/rosetta-cid';
 import { buildTile, verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';

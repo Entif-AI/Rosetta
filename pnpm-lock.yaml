@@ -323,12 +323,15 @@ importers:
       '@entif-ai/ingress-refinery':
         specifier: workspace:*
         version: link:../ingress-refinery
-      '@entif-ai/rosetta-core':
-        specifier: workspace:*
-        version: link:../rosetta-core
       '@entif-ai/rosetta-schemas':
         specifier: workspace:*
         version: link:../rosetta-schemas
+      '@entif-ai/rosetta-tile':
+        specifier: workspace:*
+        version: link:../rosetta-tile
+      '@entif-ai/source-refinement':
+        specifier: workspace:*
+        version: link:../source-refinement
       '@entif-ai/source-substrate':
         specifier: workspace:*
         version: link:../source-substrate
@@ -362,6 +365,9 @@ importers:
       '@entif-ai/rosetta-tapestry':
         specifier: workspace:*
         version: link:../rosetta-tapestry
+      '@entif-ai/source-refinement':
+        specifier: workspace:*
+        version: link:../source-refinement
       '@entif-ai/source-registry':
         specifier: workspace:*
         version: link:../source-registry
@@ -419,6 +425,9 @@ importers:
       '@entif-ai/rosetta-tapestry':
         specifier: workspace:*
         version: link:../rosetta-tapestry
+      '@entif-ai/source-refinement':
+        specifier: workspace:*
+        version: link:../source-refinement
       '@entif-ai/source-substrate':
         specifier: workspace:*
         version: link:../source-substrate
@@ -566,6 +575,24 @@ importers:
       '@entif-ai/rosetta-cid':
         specifier: workspace:*
         version: link:../rosetta-cid
+      tslib:
+        specifier: ^2.3.0
+        version: 2.8.1
+
+  packages/source-refinement:
+    dependencies:
+      '@entif-ai/rosetta-canon':
+        specifier: workspace:*
+        version: link:../rosetta-canon
+      '@entif-ai/rosetta-cid':
+        specifier: workspace:*
+        version: link:../rosetta-cid
+      '@entif-ai/rosetta-tile':
+        specifier: workspace:*
+        version: link:../rosetta-tile
+      '@entif-ai/source-substrate':
+        specifier: workspace:*
+        version: link:../source-substrate
       tslib:
         specifier: ^2.3.0
         version: 2.8.1

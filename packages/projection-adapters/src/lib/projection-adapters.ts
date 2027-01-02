@@ -1,6 +1,7 @@
 import type { TileEnvelope } from '@entif-ai/rosetta-core';
 import type { ReceiptBundle } from '@entif-ai/rosetta-receipts';
-import type { CanonicalArtifact, IngressJob } from '@entif-ai/ingress-refinery';
+import type { IngressJob } from '@entif-ai/ingress-refinery';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import type { TrustMatrix } from '@entif-ai/source-substrate';
 
 export interface Ob1SidecarProjection {

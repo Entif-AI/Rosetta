@@ -1,8 +1,8 @@
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createRequire } from 'node:module';
-import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-core';
-import type { CanonicalArtifact } from '@entif-ai/ingress-refinery';
+import { verifyTileIntegrity, type TileEnvelope } from '@entif-ai/rosetta-tile';
+import type { CanonicalArtifact } from '@entif-ai/source-refinement';
 import type {
   CanonicalCacheBackend,
   PersistedCanonicalCacheState,

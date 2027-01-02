@@ -52,6 +52,9 @@
       "path": "./packages/rosetta-tile"
     },
     {
+      "path": "./packages/source-refinement"
+    },
+    {
       "path": "./packages/source-registry"
     },
     {

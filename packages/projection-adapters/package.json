@@ -23,6 +23,7 @@
     "@entif-ai/rosetta-schemas": "workspace:*",
     "@entif-ai/rosetta-store": "workspace:*",
     "@entif-ai/rosetta-tapestry": "workspace:*",
+    "@entif-ai/source-refinement": "workspace:*",
     "@entif-ai/source-substrate": "workspace:*",
     "ajv": "8.17.1",
     "falkordb": "6.8.0",
