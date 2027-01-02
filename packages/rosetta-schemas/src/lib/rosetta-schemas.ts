@@ -920,10 +920,16 @@ function isDomainClassification(value: string): value is DomainClassification {
   return Object.hasOwn(DOMAIN_CLASSIFICATION_RANK, value);
 }
 
+// A private compile-time role, not an additional schema or wire identifier.
+declare const domainLabelIdentityRole: unique symbol;
+type DomainLabelIdentity = string & {
+  readonly [domainLabelIdentityRole]: true;
+};
+
 /** #711 compares the structured pair; the historical delimiter text is
  * retained only to preserve valid legacy ordering and detect lossy sets. */
-function domainLabelIdentity({ key, value }: DomainLabel): string {
-  return canonicalizeJson([key, value]);
+function domainLabelIdentity({ key, value }: DomainLabel): DomainLabelIdentity {
+  return canonicalizeJson([key, value]) as DomainLabelIdentity;
 }
 
 function legacyDomainLabelText({ key, value }: DomainLabel): string {
@@ -938,8 +944,8 @@ function normalizeLabels(labels: DomainRefInput['abacLabels']): DomainLabel[] {
     throw new Error('domain_ref.abacLabels must be a structured label collection.');
   }
   const entries = Array.isArray(labels) ? labels : Object.entries(labels ?? {}).map(([key, value]) => ({ key, value }));
-  const deduped = new Map<string, DomainLabel>();
-  const legacyPairs = new Map<string, string>();
+  const deduped = new Map<DomainLabelIdentity, DomainLabel>();
+  const legacyPairs = new Map<string, DomainLabelIdentity>();
   for (const entry of entries) {
     if (!entry || !requiredString(entry.key) || !requiredString(entry.value)) {
       throw new Error('domain_ref.abacLabels entries must include key and value.');
@@ -1734,7 +1740,7 @@ export function compareDomainRefs(
     reasons.push('CLASSIFICATION_WIDENING');
   }
 
-  const authorizedLabels = new Set(authorized.abacLabels.map(domainLabelIdentity));
+  const authorizedLabels = new Set<DomainLabelIdentity>(authorized.abacLabels.map(domainLabelIdentity));
   for (const label of requested.abacLabels) {
     if (!authorizedLabels.has(domainLabelIdentity(label))) {
       reasons.push(`ABAC_LABEL_MISSING:${legacyDomainLabelText(label)}`);
