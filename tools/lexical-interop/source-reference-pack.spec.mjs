@@ -3,6 +3,7 @@ import { readFile, mkdtemp, cp, writeFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import process from 'node:process';
 import { readSourceReferencePack } from './source-reference-pack.mjs';
 import { computePackId } from '../pack-conformance/validate-packs.mjs';
 const sha = (b) => createHash('sha256').update(b).digest('hex');
@@ -93,7 +94,7 @@ describe('actual draft source-reference Pack metadata, no corpus transfer', () =
 it('uses an immutable owner snapshot across asynchronous Pack and export reads', async () => {
   const a = await actualReference('oewn-reference');
   const selected = { ...a.manifest },
-    expected = structuredClone(a.expected);
+    expected = globalThis.structuredClone(a.expected);
   const pending = readSourceReferencePack(a.root, selected, expected);
   selected.pack_id = 'invalid';
   expected.pin.releaseTag = 'wrong';

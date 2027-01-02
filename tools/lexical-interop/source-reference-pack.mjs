@@ -131,7 +131,7 @@ export async function readSourceReferencePack(
       namespace: expectedPack.namespace,
       version: expectedPack.version,
     };
-    const expectedSourceSnapshot = structuredClone(expectedSource);
+    const expectedSourceSnapshot = globalThis.structuredClone(expectedSource);
     const verified = await validatePackRoot(root),
       m = verified.manifest;
     if (
@@ -169,7 +169,7 @@ export async function readSourceReferencePack(
       namespace: m.namespace,
       version: m.version,
       ...closure,
-      source: structuredClone(expectedSourceSnapshot.pin),
+      source: globalThis.structuredClone(expectedSourceSnapshot.pin),
     };
   } catch {
     return undefined;
