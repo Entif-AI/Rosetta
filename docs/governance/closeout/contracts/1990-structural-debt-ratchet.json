@@ -1,0 +1,32 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1990-structural-debt-ratchet.json",
+  "issues": [
+    {
+      "number": 1990,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1990",
+      "sourceIssueBodySha256": "4c53cd82e618720b8b7f0f69a2f60d876ce23661450e731f9f79482a5e2fc82d",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1990#issuecomment-8307708459",
+        "https://github.com/Entif-AI/Rosetta/actions/runs/53302130195",
+        "https://github.com/Entif-AI/Rosetta/commit/e0035bfcc966625658b00560beb2209962dcdfac"
+      ],
+      "parent": 1989,
+      "synopsis": "Exact owner-directed non-growth structural gate, signed initial 562-code-file/85,082-line 47-file/4-directory debt census, direct named Nx structure tests/check/update, uncached merge admission and event-base committed measurement; 11 pure plus five actual Git adapter tests, exact debt growth/reduction/refusal, independent source review and actual hosted graph 37 nodes/134 edges, 25 affected projects/40 test tasks including prerequisites. Existing debt and actual extraction remain separately open; no protocol or Pack identity change."
+    },
+    {
+      "number": 1989,
+      "disposition": "pending_human",
+      "reason": "The guard and measured graph baseline are complete; deliberate modularization campaign and count targets remain open, beginning with #1991."
+    },
+    {
+      "number": 1991,
+      "disposition": "reference_only"
+    }
+  ]
+}
