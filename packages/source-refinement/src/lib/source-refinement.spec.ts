@@ -52,6 +52,15 @@ describe('independent existing canonical text refinement owner', () => {
     };
     const result = refineTextArtifact(record, manifestation, raw, ['policy.parse-only.default'], lineage);
     const { canonicalArtifact, fetchReceipt, normalizationReceipt, evaluationReceipt, trustMatrix } = result;
+    // Historical exact native vector, not a new canonicalization or trust law.
+    expect(sha256Hex(JSON.stringify(result))).toBe('88d218f8eb21724af19f8cd3c36d0cdab0e973c969a45e45a512503911ed56cc');
+    expect(Object.fromEntries(Object.entries(result).map(([name, tile]) => [name, tile.cid]))).toEqual({
+      canonicalArtifact: 'cidv1-sha256-5012f8bc8b3bdf240f960165e9c11d2b899fa3e332209e71f021afb3f4a9a861',
+      evaluationReceipt: 'cidv1-sha256-e99e014d71a12621cec028fda1ab7495d1b5b44c99e4668b3ffd20d6596383b7',
+      fetchReceipt: 'cidv1-sha256-8c93efcedecd0ff6b7a21a1bde34cf0874ff85e9db0f8476e5563feff5b96b03',
+      normalizationReceipt: 'cidv1-sha256-5847dc0d5e4c869210c659449fdef8ad172601b804351799bdf567af5f75d44a',
+      trustMatrix: 'cidv1-sha256-4a129b7909ab94fdbd5739ce41d9ac15114eb90230be06e8b3a6ae222ec59f13',
+    });
     expect(Object.keys(result).sort()).toEqual(['canonicalArtifact', 'evaluationReceipt', 'fetchReceipt', 'normalizationReceipt', 'trustMatrix']);
     for (const tile of Object.values(result)) expect(verifyTileIntegrity<unknown>(tile).ok).toBe(true);
     expect(canonicalArtifact.kind).toBe('source.canonical_artifact');
