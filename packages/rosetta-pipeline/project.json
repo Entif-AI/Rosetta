@@ -24,9 +24,7 @@
         "cwd": "packages/rosetta-pipeline",
         "command": "tsc --build tsconfig.lib.json --emitDeclarationOnly"
       },
-      "dependsOn": [
-        "^typecheck"
-      ],
+      "dependsOn": ["^typecheck"],
       "cache": true,
       "outputs": [
         "{projectRoot}/dist/**/*.d.ts",
@@ -38,7 +36,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run packages/rosetta-pipeline/src/lib/rosetta-pipeline.spec.ts"
+        "command": "vitest run packages/rosetta-pipeline/src/lib/rosetta-pipeline.spec.ts packages/rosetta-pipeline/src/lib/reference-candidate-lookup.spec.ts"
       },
       "cache": true,
       "inputs": [
@@ -46,14 +44,10 @@
         "^production",
         "{workspaceRoot}/vitest.config.ts",
         {
-          "externalDependencies": [
-            "vitest"
-          ]
+          "externalDependencies": ["vitest"]
         }
       ],
-      "outputs": [
-        "{projectRoot}/coverage"
-      ]
+      "outputs": ["{projectRoot}/coverage"]
     }
   }
 }

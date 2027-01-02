@@ -1,12 +1,18 @@
-export { entiSkillFromFrame, observationFromToolResult } from "./lib/enti-skill.js";
-export { dedupeMemoryFacts, fingerprintMemoryFact } from "./lib/memory-facts.js";
-export { runConceptLayer } from "./lib/concept-layer.js";
-export { runEpistemeLayer } from "./lib/episteme-layer.js";
-export { runFormLayer } from "./lib/form-layer.js";
-export { runFrameLayer } from "./lib/frame-layer.js";
-export { runLexemeLayer } from "./lib/lexeme-layer.js";
-export { PipelineContext } from "./lib/pipeline-context.js";
-export { runPipeline } from "./lib/pipeline-runner.js";
+export {
+  entiSkillFromFrame,
+  observationFromToolResult,
+} from './lib/enti-skill.js';
+export {
+  dedupeMemoryFacts,
+  fingerprintMemoryFact,
+} from './lib/memory-facts.js';
+export { runConceptLayer } from './lib/concept-layer.js';
+export { runEpistemeLayer } from './lib/episteme-layer.js';
+export { runFormLayer } from './lib/form-layer.js';
+export { runFrameLayer } from './lib/frame-layer.js';
+export { runLexemeLayer } from './lib/lexeme-layer.js';
+export { PipelineContext } from './lib/pipeline-context.js';
+export { runPipeline } from './lib/pipeline-runner.js';
 export type {
   Layer0Observation,
   Layer1Forms,
@@ -15,10 +21,22 @@ export type {
   Layer4Episteme,
   PipelineOptions,
   PipelineResult,
-} from "./lib/pipeline-types.js";
+} from './lib/pipeline-types.js';
 export type {
   MemoryFact,
   MemoryFactDedupDecision,
   MemoryFactDedupResult,
   MemoryFactInput,
-} from "./lib/memory-facts.js";
+} from './lib/memory-facts.js';
+
+export { readEnglishFormReferenceCandidates } from './lib/reference-candidate-lookup.js';
+export type {
+  EnglishFormReferenceOwners,
+  EnglishFormReferenceCandidates,
+  OewnSourcePin,
+  BilqisSkosSourcePin,
+  LexicalSourceRecord,
+  OewnLexicalReferenceCandidate,
+  BilqisSkosReferenceCandidate,
+  SkosSourceRow,
+} from './lib/reference-candidate-lookup.js';
