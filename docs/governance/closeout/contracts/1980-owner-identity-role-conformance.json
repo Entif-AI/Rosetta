@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1980-owner-identity-role-conformance.json",
+  "issues": [
+    {
+      "number": 1980,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1980",
+      "sourceIssueBodySha256": "8698babd3588a2682bcde8d6948a07de8c05742a6ee909654471fe0f07cf27d0",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1980#issuecomment-8295189070",
+        "https://github.com/Entif-AI/Rosetta/commit/93e8482ff9ef1cfee06dbe1822520f0ae10526e9"
+      ]
+    },
+    {
+      "number": 1975,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1977,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 711,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 449,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 11,
+      "disposition": "reference_only"
+    }
+  ]
+}
