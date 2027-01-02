@@ -208,6 +208,18 @@
         "{workspaceRoot}/pnpm-lock.yaml",
         "{workspaceRoot}/tools/semantic-governance/governance.config.json"
       ]
+    },
+    "structure": {
+      "command": "pnpm exec nx run rosetta-governance:check-structure",
+      "owner": "docs/governance/STRUCTURAL_DEBT_RATCHET.md",
+      "inputs": [
+        "{workspaceRoot}/tools/semantic-governance/structure/**/*",
+        "{workspaceRoot}/tools/semantic-governance/project.json",
+        "{workspaceRoot}/docs/governance/STRUCTURAL_DEBT_RATCHET.md",
+        "{workspaceRoot}/**/*"
+      ],
+      "coordinator": true,
+      "stage": "merge"
     }
   },
   "catalog": {

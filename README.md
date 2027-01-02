@@ -285,3 +285,5 @@ For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_
 - [Conditional source-reference Frame binding research seam](docs/spec/TEXT_CORE_REFERENCE_FRAME_BINDING.md): typed source-qualified candidate roles and exact evidence spans without semantic selection.
 
 - [VER WP0 source-bound crosswalk review candidate](docs/spec/VER_WP0_SOURCE_CROSSWALK.md): provider-free replay preserving native trace identity, provenance, construction time and typed constructed calibration evidence.
+
+- [Structural debt ratchet](docs/governance/STRUCTURAL_DEBT_RATCHET.md): enforce the owner-directed file/direct-directory budgets through the named Nx check and exact non-growth ledger.

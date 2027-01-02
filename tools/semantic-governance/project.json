@@ -4,17 +4,81 @@
     "authority-test": {
       "executor": "nx:run-commands",
       "cache": true,
-      "inputs": ["{projectRoot}/**/*", "{workspaceRoot}/docs/**/*", "{workspaceRoot}/AGENTS.md"],
+      "inputs": [
+        "{projectRoot}/**/*",
+        "{workspaceRoot}/docs/**/*",
+        "{workspaceRoot}/AGENTS.md"
+      ],
       "outputs": [],
-      "options": { "cwd": ".", "command": "node --test tools/semantic-governance/check-authority-closure.spec.mjs" }
+      "options": {
+        "cwd": ".",
+        "command": "node --test tools/semantic-governance/check-authority-closure.spec.mjs"
+      }
     },
     "test": {
       "executor": "nx:run-commands",
-      "dependsOn": ["authority-test", { "projects": ["docid-registry"], "target": "test" }],
+      "dependsOn": [
+        "authority-test",
+        {
+          "projects": [
+            "docid-registry"
+          ],
+          "target": "test"
+        }
+      ],
       "cache": true,
-      "inputs": ["{projectRoot}/**/*", "{workspaceRoot}/packages/**/*", "{workspaceRoot}/docs/**/*", "{workspaceRoot}/packs/**/*", "{workspaceRoot}/spec-surfaces/**/*", "{workspaceRoot}/pnpm-lock.yaml"],
+      "inputs": [
+        "{projectRoot}/**/*",
+        "{workspaceRoot}/packages/**/*",
+        "{workspaceRoot}/docs/**/*",
+        "{workspaceRoot}/packs/**/*",
+        "{workspaceRoot}/spec-surfaces/**/*",
+        "{workspaceRoot}/pnpm-lock.yaml"
+      ],
       "outputs": [],
-      "options": { "cwd": ".", "command": "vitest run tools/semantic-governance/check-genesis-semantics.spec.mjs tools/semantic-governance/core-descent-audit.spec.mjs tools/semantic-governance/profile-admission.spec.mjs" }
+      "options": {
+        "cwd": ".",
+        "command": "vitest run tools/semantic-governance/check-genesis-semantics.spec.mjs tools/semantic-governance/core-descent-audit.spec.mjs tools/semantic-governance/profile-admission.spec.mjs"
+      }
+    },
+    "structure-test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/structure/**/*.mjs",
+        {
+          "runtime": "node --version"
+        },
+        {
+          "runtime": "git --version"
+        }
+      ],
+      "outputs": [],
+      "options": {
+        "cwd": ".",
+        "command": "node --test tools/semantic-governance/structure/*.spec.mjs"
+      }
+    },
+    "check-structure": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        "structure-test"
+      ],
+      "outputs": [],
+      "options": {
+        "cwd": ".",
+        "command": "node tools/semantic-governance/structure/check-structure.mjs"
+      }
+    },
+    "update-structure-debt": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "outputs": [],
+      "options": {
+        "cwd": ".",
+        "command": "node tools/semantic-governance/structure/check-structure.mjs --write"
+      }
     }
   }
 }

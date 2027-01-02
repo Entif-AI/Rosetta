@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NX_DAEMON: 'false'
+      ROSETTA_STRUCTURE_MODE: committed
+      ROSETTA_STRUCTURE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +29,21 @@ jobs:
           python-version: '3.12'
       - run: pip install 'git+https://github.com/github/spec-kit.git@de0cbd762e2d0b30f90d3ffcbe2ee9d7167f4eda'
       - run: pnpm exec nx build @entif-ai/nx-governance
+
+      - name: Verify source structure via named Nx target
+        run: pnpm exec nx run rosetta-governance:check-structure
+      - name: Capture actual Nx project and semantic-Core affected baseline
+        run: |
+          mkdir -p "$RUNNER_TEMP/rosetta-structure"
+          pnpm exec nx graph --file="$RUNNER_TEMP/rosetta-structure/project-graph.json"
+          pnpm exec nx show projects --affected --files=packages/rosetta-core/src/lib/rosetta-core.ts --json > "$RUNNER_TEMP/rosetta-structure/semantic-core-affected-projects.json"
+          pnpm exec nx affected -t test --files=packages/rosetta-core/src/lib/rosetta-core.ts --graph="$RUNNER_TEMP/rosetta-structure/semantic-core-test-task-graph.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rosetta-structure-nx-graph
+          path: ${{ runner.temp }}/rosetta-structure
+          if-no-files-found: error
+          retention-days: 14
       - run: pnpm exec nx run rosetta-core:headers-check
       - run: node --test tools/axi/*.spec.mjs packages/nx-governance/specops/*.spec.mjs
       - run: node --test tools/github/*.spec.mjs
