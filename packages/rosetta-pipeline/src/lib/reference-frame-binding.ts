@@ -104,7 +104,9 @@ const name = (value: unknown): value is string =>
   value.trim() === value &&
   [...value].every((ch) => {
     const n = ch.codePointAt(0);
-    return n !== undefined && n >= 32 && n !== 127 && !(n >= 0xd800 && n <= 0xdfff);
+    return (
+      n !== undefined && n >= 32 && n !== 127 && !(n >= 0xd800 && n <= 0xdfff)
+    );
   });
 function validTile(tile: TileEnvelope<unknown>, kind: string): void {
   requireThat(tile.kind === kind && verifyTileIntegrity(tile).ok);
@@ -115,27 +117,45 @@ function sourcePair(
 ): void {
   validTile(record, 'source.record');
   validTile(manifestation, 'source.manifestation');
-  requireThat(record.pack === 'source-substrate' &&
-    manifestation.pack === 'source-substrate' &&
-    manifestation.payload.sourceRecordCid === record.cid &&
-    has(manifestation, record.cid));
+  requireThat(
+    record.pack === 'source-substrate' &&
+      manifestation.pack === 'source-substrate' &&
+      manifestation.payload.sourceRecordCid === record.cid &&
+      has(manifestation, record.cid)
+  );
 }
 function exactSlice(bytes: Uint8Array, start: number, end: number): Uint8Array {
-  requireThat(Number.isSafeInteger(start) && Number.isSafeInteger(end) &&
-    start >= 0 && end > start && end <= bytes.length);
+  requireThat(
+    Number.isSafeInteger(start) &&
+      Number.isSafeInteger(end) &&
+      start >= 0 &&
+      end > start &&
+      end <= bytes.length
+  );
   const selected = bytes.subarray(start, end);
   decoder.decode(selected);
   return selected;
 }
 function samePin(left: OewnSourcePin, right: OewnSourcePin): boolean {
-  return left.releaseTag === right.releaseTag && left.sourceCommit === right.sourceCommit &&
-    left.archiveSha256 === right.archiveSha256;
+  return (
+    left.releaseTag === right.releaseTag &&
+    left.sourceCommit === right.sourceCommit &&
+    left.archiveSha256 === right.archiveSha256
+  );
 }
-function sameContext(left: ReferencePackContext<OewnSourcePin>, right: ReferencePackContext<OewnSourcePin>): boolean {
-  return left.pack_id === right.pack_id && left.doc_id === right.doc_id &&
-    left.namespace === right.namespace && left.version === right.version &&
+function sameContext(
+  left: ReferencePackContext<OewnSourcePin>,
+  right: ReferencePackContext<OewnSourcePin>
+): boolean {
+  return (
+    left.pack_id === right.pack_id &&
+    left.doc_id === right.doc_id &&
+    left.namespace === right.namespace &&
+    left.version === right.version &&
     left.sourceRecordCid === right.sourceRecordCid &&
-    left.sourcePackageCid === right.sourcePackageCid && samePin(left.source, right.source);
+    left.sourcePackageCid === right.sourcePackageCid &&
+    samePin(left.source, right.source)
+  );
 }
 /** Consume existing exact lexical reference lookup, not arbitrary lexId or label. */
 function lexicalBinding(
@@ -149,35 +169,65 @@ function lexicalBinding(
   validTile(form, 'rosetta.form.token');
   validTile(lexeme, 'rosetta.lexeme');
   validTile(concept, 'rosetta.concept');
-  const f = form.payload, r = reference.oewn;
-  requireThat(f.tokenType === 'word' && f.observationCid === obs.cid &&
-    has(form, obs.cid) && reference.observationCid === obs.cid &&
-    reference.formCid === form.cid &&
-    reference.sourceRange.offset === f.offset && reference.sourceRange.length === f.length &&
-    decoder.decode(exactSlice(bytes, f.offset, f.offset + f.length)) === f.surface &&
-    r.status === 'available');
-  const context = r.context, senses = lexeme.payload.senses;
-  requireThat(lexeme.payload.language === 'en' &&
-    lexeme.payload.pos === (pos === 'v' ? 'verb' : 'noun') &&
-    lexeme.payload.formCids.length === 1 && lexeme.payload.formCids[0] === form.cid &&
-    senses.length === 1 && Number.isFinite(senses[0].weight) &&
-    senses[0].weight >= 0 && senses[0].weight <= 1);
-  const matches = r.candidates.filter(candidate =>
-    candidate.sourcePos === pos && candidate.lemma === f.surface.toLowerCase() &&
-    lexeme.payload.lemma === candidate.lemma &&
-    candidate.senseKey === senses[0].lexId && candidate.synsetKey === concept.payload.xid &&
-    samePin(candidate.source, context.source));
-  requireThat(matches.length === 1 && concept.payload.rid === undefined &&
-    concept.payload.xidPack === context.pack_id && concept.payload.namespace === context.namespace &&
-    has(lexeme, form.cid, context.sourcePackageCid, packEvidence.cid) &&
-    has(concept, lexeme.cid, context.sourcePackageCid, packEvidence.cid));
+  const f = form.payload,
+    r = reference.oewn;
+  requireThat(
+    f.tokenType === 'word' &&
+      f.observationCid === obs.cid &&
+      has(form, obs.cid) &&
+      reference.observationCid === obs.cid &&
+      reference.formCid === form.cid &&
+      reference.sourceRange.offset === f.offset &&
+      reference.sourceRange.length === f.length &&
+      decoder.decode(exactSlice(bytes, f.offset, f.offset + f.length)) ===
+        f.surface &&
+      r.status === 'available'
+  );
+  const context = r.context,
+    senses = lexeme.payload.senses;
+  requireThat(
+    lexeme.payload.language === 'en' &&
+      lexeme.payload.pos === (pos === 'v' ? 'verb' : 'noun') &&
+      lexeme.payload.formCids.length === 1 &&
+      lexeme.payload.formCids[0] === form.cid &&
+      senses.length === 1 &&
+      Number.isFinite(senses[0].weight) &&
+      senses[0].weight >= 0 &&
+      senses[0].weight <= 1
+  );
+  const matches = r.candidates.filter(
+    (candidate) =>
+      candidate.sourcePos === pos &&
+      candidate.lemma === f.surface.toLowerCase() &&
+      lexeme.payload.lemma === candidate.lemma &&
+      candidate.senseKey === senses[0].lexId &&
+      candidate.synsetKey === concept.payload.xid &&
+      samePin(candidate.source, context.source)
+  );
+  requireThat(
+    matches.length === 1 &&
+      concept.payload.rid === undefined &&
+      concept.payload.xidPack === context.pack_id &&
+      concept.payload.namespace === context.namespace &&
+      has(lexeme, form.cid, context.sourcePackageCid, packEvidence.cid) &&
+      has(concept, lexeme.cid, context.sourcePackageCid, packEvidence.cid)
+  );
   const manifest: unknown = JSON.parse(packEvidence.payload.signal);
   requireThat(typeof manifest === 'object' && manifest !== null);
   const m = manifest as Record<string, unknown>;
-  requireThat(m.pack_id === context.pack_id && m.doc_id === context.doc_id &&
-    m.namespace === context.namespace && m.version === context.version &&
-    has(packEvidence, context.sourcePackageCid, context.sourceRecordCid));
-  return { candidate: matches[0], context, start: f.offset, end: f.offset + f.length };
+  requireThat(
+    m.pack_id === context.pack_id &&
+      m.doc_id === context.doc_id &&
+      m.namespace === context.namespace &&
+      m.version === context.version &&
+      has(packEvidence, context.sourcePackageCid, context.sourceRecordCid)
+  );
+  return {
+    candidate: matches[0],
+    context,
+    start: f.offset,
+    end: f.offset + f.length,
+  };
 }
 
 /** One exact authored conditional role, with unknown source cardinality retained.
@@ -200,53 +250,99 @@ export function readConditionalReferenceFrame(
     validTile(packEvidence, 'rosetta.observation');
     sourcePair(source.record, source.manifestation);
     const raw = utf8.encode(source.rawText);
-    requireThat(decoder.decode(raw) === source.rawText &&
-      source.manifestation.payload.byteHashes.sha256 === sha(raw));
+    requireThat(
+      decoder.decode(raw) === source.rawText &&
+        source.manifestation.payload.byteHashes.sha256 === sha(raw)
+    );
     const spans = observation.payload.sourceSpans;
-    requireThat(spans?.length === 1 && has(observation, source.record.cid, source.manifestation.cid));
+    requireThat(
+      spans?.length === 1 &&
+        has(observation, source.record.cid, source.manifestation.cid)
+    );
     const span = spans[0];
-    requireThat(span.sourceRecordCid === source.record.cid &&
-      span.sourceManifestationCid === source.manifestation.cid);
+    requireThat(
+      span.sourceRecordCid === source.record.cid &&
+        span.sourceManifestationCid === source.manifestation.cid
+    );
     const signal = exactSlice(raw, span.startOffset, span.endOffset);
-    requireThat(decoder.decode(signal) === observation.payload.signal &&
-      sha(signal) === span.textHash);
-    const predicate = lexicalBinding(input.predicate, observation, signal, packEvidence, 'v');
-    const filler = lexicalBinding(input.filler, observation, signal, packEvidence, 'n');
-    requireThat(sameContext(predicate.context, filler.context) &&
-      input.predicate.concept.cid !== input.filler.concept.cid);
+    requireThat(
+      decoder.decode(signal) === observation.payload.signal &&
+        sha(signal) === span.textHash
+    );
+    const predicate = lexicalBinding(
+      input.predicate,
+      observation,
+      signal,
+      packEvidence,
+      'v'
+    );
+    const filler = lexicalBinding(
+      input.filler,
+      observation,
+      signal,
+      packEvidence,
+      'n'
+    );
+    requireThat(
+      sameContext(predicate.context, filler.context) &&
+        input.predicate.concept.cid !== input.filler.concept.cid
+    );
     const range = input.fillerObservationRange;
     exactSlice(signal, range.startOffset, range.endOffset);
-    requireThat(range.startOffset <= filler.start && range.endOffset >= filler.end &&
-      (predicate.end <= range.startOffset || range.endOffset <= predicate.start) &&
-      name(input.frameType) && name(input.roleName));
+    requireThat(
+      range.startOffset <= filler.start &&
+        range.endOffset >= filler.end &&
+        (predicate.end <= range.startOffset ||
+          range.endOffset <= predicate.start) &&
+        name(input.frameType) &&
+        name(input.roleName)
+    );
     validTile(sourcePackage, 'source.package');
-    requireThat(sourcePackage.pack === 'source-substrate' &&
-      sourcePackage.payload.lineageRole === 'record-scoped-package' &&
-      sourcePackage.payload.sourceRecordCid === record.cid && manifestations.length > 0);
-    const ids = Array.from(manifestations, item => {
+    requireThat(
+      sourcePackage.pack === 'source-substrate' &&
+        sourcePackage.payload.lineageRole === 'record-scoped-package' &&
+        sourcePackage.payload.sourceRecordCid === record.cid &&
+        manifestations.length > 0
+    );
+    const ids = Array.from(manifestations, (item) => {
       sourcePair(record, item);
       return item.cid;
     });
-    requireThat(new Set(ids).size === ids.length &&
-      sourcePackage.payload.members.length === ids.length &&
-      new Set(sourcePackage.payload.members).size === ids.length &&
-      ids.every(cid => sourcePackage.payload.members.includes(cid)) &&
-      has(sourcePackage, record.cid, ...ids));
-    const entries = lookup(structuredClone(predicate.candidate), structuredClone(predicate.context));
+    requireThat(
+      new Set(ids).size === ids.length &&
+        sourcePackage.payload.members.length === ids.length &&
+        new Set(sourcePackage.payload.members).size === ids.length &&
+        ids.every((cid) => sourcePackage.payload.members.includes(cid)) &&
+        has(sourcePackage, record.cid, ...ids)
+    );
+    const entries = lookup(
+      structuredClone(predicate.candidate),
+      structuredClone(predicate.context)
+    );
     requireThat(Array.isArray(entries));
-    const matches = Array.from(structuredClone(entries)).filter(entry =>
-      entry.predicateSenseKey === predicate.candidate.senseKey &&
-      entry.predicateSynsetKey === predicate.candidate.synsetKey &&
-      entry.predicatePackId === predicate.context.pack_id && entry.frameType === input.frameType);
+    const matches = Array.from(structuredClone(entries)).filter(
+      (entry) =>
+        entry.predicateSenseKey === predicate.candidate.senseKey &&
+        entry.predicateSynsetKey === predicate.candidate.synsetKey &&
+        entry.predicatePackId === predicate.context.pack_id &&
+        entry.frameType === input.frameType
+    );
     requireThat(matches.length === 1);
     const entry = matches[0];
     validTile(entry.evidence, 'rosetta.observation');
-    requireThat(entry.sourcePackageCid === sourcePackage.cid &&
-      has(entry.evidence, sourcePackage.cid, predicate.context.sourcePackageCid) &&
-      Array.isArray(entry.roleNames) && entry.roleNames.length > 0 &&
-      Array.from(entry.roleNames).every(name) &&
-      new Set(entry.roleNames).size === entry.roleNames.length &&
-      entry.roleNames.includes(input.roleName));
+    requireThat(
+      entry.sourcePackageCid === sourcePackage.cid &&
+        has(
+          entry.evidence,
+          sourcePackage.cid,
+          predicate.context.sourcePackageCid
+        ) &&
+        Array.isArray(entry.roleNames) &&
+        entry.roleNames.length > 0 &&
+        Array.from(entry.roleNames).every(name) &&
+        new Set(entry.roleNames).size === entry.roleNames.length &&
+        entry.roleNames.includes(input.roleName)
+    );
     const ref = (start: number, end: number): SourceSpanRef => ({
       sourceRecordCid: source.record.cid,
       sourceManifestationCid: source.manifestation.cid,
@@ -257,12 +353,20 @@ export function readConditionalReferenceFrame(
     const predicateSpan = ref(predicate.start, predicate.end);
     const fillerSpan = ref(range.startOffset, range.endOffset);
     const fillerHeadSpan = ref(filler.start, filler.end);
-    const parents = [...new Set([
-      observation.cid, input.predicate.form.cid, input.filler.form.cid,
-      input.predicate.lexeme.cid, input.filler.lexeme.cid,
-      input.predicate.concept.cid, input.filler.concept.cid,
-      sourcePackage.cid, entry.evidence.cid, packEvidence.cid,
-    ])];
+    const parents = [
+      ...new Set([
+        observation.cid,
+        input.predicate.form.cid,
+        input.filler.form.cid,
+        input.predicate.lexeme.cid,
+        input.filler.lexeme.cid,
+        input.predicate.concept.cid,
+        input.filler.concept.cid,
+        sourcePackage.cid,
+        entry.evidence.cid,
+        packEvidence.cid,
+      ]),
+    ];
     const spanEvidence = createSourceObservation(
       'observed:conditional reference Frame source spans',
       observation.payload.signal,
@@ -294,14 +398,39 @@ export function readConditionalReferenceFrame(
       canonicalizeJson(decision),
       [spanEvidence.cid, ...parents]
     );
-    const role: FrameRole = { roleName: input.roleName, required: true, filledBy: [input.filler.concept.cid] };
-    const frame = createFrame(entry.frameType, [role],
-      [input.predicate.concept.cid, input.filler.concept.cid], {
-        parents: [bindingEvidence.cid, spanEvidence.cid, observation.cid, sourcePackage.cid, entry.evidence.cid, packEvidence.cid],
-      });
-    requireThat(verifyTileIntegrity(spanEvidence).ok &&
-      verifyTileIntegrity(bindingEvidence).ok && verifyTileIntegrity(frame).ok);
-    return { frame, spanEvidence, bindingEvidence, predicateSpan, fillerSpan, fillerHeadSpan };
+    const role: FrameRole = {
+      roleName: input.roleName,
+      required: true,
+      filledBy: [input.filler.concept.cid],
+    };
+    const frame = createFrame(
+      entry.frameType,
+      [role],
+      [input.predicate.concept.cid, input.filler.concept.cid],
+      {
+        parents: [
+          bindingEvidence.cid,
+          spanEvidence.cid,
+          observation.cid,
+          sourcePackage.cid,
+          entry.evidence.cid,
+          packEvidence.cid,
+        ],
+      }
+    );
+    requireThat(
+      verifyTileIntegrity(spanEvidence).ok &&
+        verifyTileIntegrity(bindingEvidence).ok &&
+        verifyTileIntegrity(frame).ok
+    );
+    return {
+      frame,
+      spanEvidence,
+      bindingEvidence,
+      predicateSpan,
+      fillerSpan,
+      fillerHeadSpan,
+    };
   } catch {
     return undefined;
   }
