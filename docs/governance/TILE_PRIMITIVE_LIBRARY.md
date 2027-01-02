@@ -18,3 +18,5 @@ pnpm exec nx run rosetta-governance:check-structure
 ```
 
 Use the same actual direct Nx graph and affected-test fixture as #1990: one changed semantic-Core implementation path; compare before/after actual project edges, affected closure and test task graph. For ordinary package test targets, `^production` inputs bind dependency production sources; the removed Core dependency excludes those higher-layer changes from the three narrowed projects. A primitive-library change remains an input to the new consumers and the backwards-compatible Core API. The graph and cache claims require actual graph evidence, rather than counting file moves.
+
+The pre-existing RRP Pack test target names explicit inputs without Core production sources. Its project file is itself included in the registered Pack identity; the candidate leaves those Pack bytes unchanged. A future owner-governed external cache-boundary correction remains separate from this extraction.

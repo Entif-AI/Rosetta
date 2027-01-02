@@ -118,4 +118,3 @@ export function verifyTileIntegrity<P>(tile: TileEnvelope<P>): TileIntegrityResu
     ok: errors.length === 0
   };
 }
-
