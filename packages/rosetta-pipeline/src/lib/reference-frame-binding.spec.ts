@@ -83,19 +83,22 @@ describe('source-owner-qualified authored conditional Frame binding', () => {
     const result = readConditionalReferenceFrame(input, owner);
     expect(result).toBeDefined();
     if (!result) throw Error('fixture');
-    const { frame, bindingEvidence } = result;
+    const { frame, spanEvidence, bindingEvidence } = result;
     expect(frame.kind).toBe('rosetta.frame');
     expect(frame.payload.frameType).toBe(input.frameType);
     expect(frame.payload.roles).toEqual([{ roleName: 'Theme', required: true, filledBy: [input.filler.concept.cid] }]);
     expect(frame.payload.conceptCids).toEqual([input.predicate.concept.cid, input.filler.concept.cid]);
     expect(frame.payload.rid).toBeUndefined();
     expect(frame.parents).toContain(bindingEvidence.cid);
-    expect(bindingEvidence.payload.sourceSpans).toEqual([
+    expect(frame.parents).toContain(spanEvidence.cid);
+    expect(bindingEvidence.parents).toContain(spanEvidence.cid);
+    expect(JSON.parse(bindingEvidence.payload.signal)).toMatchObject({ conditional: true, frameType: input.frameType, roleName: input.roleName, predicateConceptCid: input.predicate.concept.cid, fillerConceptCid: input.filler.concept.cid, spanEvidenceCid: spanEvidence.cid });
+    expect(spanEvidence.payload.sourceSpans).toEqual([
       { sourceRecordCid: input.source.record.cid, sourceManifestationCid: input.source.manifestation.cid, startOffset: 4, endOffset: 8, textHash: sha('Hold') },
       { sourceRecordCid: input.source.record.cid, sourceManifestationCid: input.source.manifestation.cid, startOffset: 9, endOffset: 15, textHash: sha('a note') },
       { sourceRecordCid: input.source.record.cid, sourceManifestationCid: input.source.manifestation.cid, startOffset: 11, endOffset: 15, textHash: sha('note') },
     ]);
-    expect(verifyTileIntegrity(frame).ok && verifyTileIntegrity(bindingEvidence).ok).toBe(true);
+    expect(verifyTileIntegrity(frame).ok && verifyTileIntegrity(spanEvidence).ok && verifyTileIntegrity(bindingEvidence).ok).toBe(true);
     expect(input).toEqual(snapshot);
     if (input.predicate.reference.oewn.status !== 'available') throw Error('fixture');
     expect(input.predicate.reference.oewn.candidates).toHaveLength(2);
@@ -121,4 +124,23 @@ describe('source-owner-qualified authored conditional Frame binding', () => {
     const revised = {...owner, lookup: () => { input.predicate.form.payload.surface = 'wrong'; owner.record.payload.recordLocalId = 'mutated'; return [entry]; }};
     expect(readConditionalReferenceFrame(input, revised)).toEqual(before);
   });
+});
+
+it('refuses valid-CID wrong native lemma with otherwise exact external candidate ancestry', () => {
+  const { input, owner } = fixture(), native = input.predicate.lexeme;
+  const lexeme = createLexeme('unrelated', native.payload.pos, native.payload.language,
+    native.payload.senses, native.payload.formCids, native.parents);
+  const old = input.predicate.concept;
+  const concept = createConcept(old.payload.label, old.payload.namespace,
+    { xid: old.payload.xid, xidPack: old.payload.xidPack, parents: old.parents.map(cid => cid === native.cid ? lexeme.cid : cid) });
+  expect(verifyTileIntegrity(lexeme).ok && verifyTileIntegrity(concept).ok).toBe(true);
+  expect(readConditionalReferenceFrame({ ...input, predicate: { ...input.predicate, lexeme, concept } }, owner)).toBeUndefined();
+});
+it('distinct expressly authored conditional source roles cannot alias the binding evidence', () => {
+  const { input, owner } = fixture();
+  const a=readConditionalReferenceFrame(input,owner), b=readConditionalReferenceFrame({...input,roleName:'Agent'},owner);
+  expect(a).toBeDefined();expect(b).toBeDefined();
+  expect(a?.spanEvidence.cid).toBe(b?.spanEvidence.cid);
+  expect(a?.bindingEvidence.cid).not.toBe(b?.bindingEvidence.cid);
+  expect(a?.frame.cid).not.toBe(b?.frame.cid);
 });

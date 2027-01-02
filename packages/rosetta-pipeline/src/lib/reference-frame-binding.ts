@@ -4,8 +4,10 @@
  * independently admitted the exact inputs before this boundary is invoked.
  */
 import { createHash } from 'node:crypto';
+import { canonicalizeJson } from '@entif-ai/rosetta-canon';
 import {
   createFrame,
+  createObservation,
   createSourceObservation,
   verifyTileIntegrity,
   type ConceptPayload,
@@ -48,7 +50,10 @@ export interface ReferenceFrameOwner {
   readonly record: TileEnvelope<SourceRecord>;
   readonly manifestations: readonly TileEnvelope<SourceManifestation>[];
   readonly sourcePackage: TileEnvelope<SourcePackage>;
-  /** Source-specific lookup, not a scorer or an authorization grant. */
+  /** Source-specific lookup must independently bind frame/role fields to the
+   * actual retained source rows. This local consumer checks exact native
+   * evidence/package lineage, not the source-specific row decoder.
+   * Not a scorer or an authorization grant. */
   lookup(
     predicate: OewnLexicalReferenceCandidate,
     context: ReferencePackContext<OewnSourcePin>
@@ -75,6 +80,7 @@ export interface ConditionalReferenceFrameInput {
 }
 export interface ConditionalReferenceFrame {
   readonly frame: TileEnvelope<FramePayload>;
+  readonly spanEvidence: TileEnvelope<ObservationPayload>;
   readonly bindingEvidence: TileEnvelope<ObservationPayload>;
   readonly predicateSpan: SourceSpanRef;
   readonly fillerSpan: SourceSpanRef;
@@ -158,6 +164,7 @@ function lexicalBinding(
     senses[0].weight >= 0 && senses[0].weight <= 1);
   const matches = r.candidates.filter(candidate =>
     candidate.sourcePos === pos && candidate.lemma === f.surface.toLowerCase() &&
+    lexeme.payload.lemma === candidate.lemma &&
     candidate.senseKey === senses[0].lexId && candidate.synsetKey === concept.payload.xid &&
     samePin(candidate.source, context.source));
   requireThat(matches.length === 1 && concept.payload.rid === undefined &&
@@ -256,19 +263,45 @@ export function readConditionalReferenceFrame(
       input.predicate.concept.cid, input.filler.concept.cid,
       sourcePackage.cid, entry.evidence.cid, packEvidence.cid,
     ])];
-    const bindingEvidence = createSourceObservation(
-      'authored:conditional reference Frame binding fixture',
+    const spanEvidence = createSourceObservation(
+      'observed:conditional reference Frame source spans',
       observation.payload.signal,
       [predicateSpan, fillerSpan, fillerHeadSpan],
       parents
     );
+    // Preserve the exact authored conditional decision separately from the
+    // documentary source span. This is an existing Observation signal, not
+    // a new semantic identity, wire record, source-role assertion, or score.
+    const decision = {
+      conditional: true,
+      frameType: entry.frameType,
+      roleName: input.roleName,
+      predicateSenseKey: predicate.candidate.senseKey,
+      predicateSynsetKey: predicate.candidate.synsetKey,
+      predicateConceptCid: input.predicate.concept.cid,
+      predicateLexemeCid: input.predicate.lexeme.cid,
+      fillerSenseKey: filler.candidate.senseKey,
+      fillerSynsetKey: filler.candidate.synsetKey,
+      fillerConceptCid: input.filler.concept.cid,
+      fillerLexemeCid: input.filler.lexeme.cid,
+      lexicalPackId: predicate.context.pack_id,
+      sourcePackageCid: sourcePackage.cid,
+      sourceEvidenceCid: entry.evidence.cid,
+      spanEvidenceCid: spanEvidence.cid,
+    };
+    const bindingEvidence = createObservation(
+      'authored:local conditional reference Frame binding fixture',
+      canonicalizeJson(decision),
+      [spanEvidence.cid, ...parents]
+    );
     const role: FrameRole = { roleName: input.roleName, required: true, filledBy: [input.filler.concept.cid] };
     const frame = createFrame(entry.frameType, [role],
       [input.predicate.concept.cid, input.filler.concept.cid], {
-        parents: [bindingEvidence.cid, observation.cid, sourcePackage.cid, entry.evidence.cid, packEvidence.cid],
+        parents: [bindingEvidence.cid, spanEvidence.cid, observation.cid, sourcePackage.cid, entry.evidence.cid, packEvidence.cid],
       });
-    requireThat(verifyTileIntegrity(bindingEvidence).ok && verifyTileIntegrity(frame).ok);
-    return { frame, bindingEvidence, predicateSpan, fillerSpan, fillerHeadSpan };
+    requireThat(verifyTileIntegrity(spanEvidence).ok &&
+      verifyTileIntegrity(bindingEvidence).ok && verifyTileIntegrity(frame).ok);
+    return { frame, spanEvidence, bindingEvidence, predicateSpan, fillerSpan, fillerHeadSpan };
   } catch {
     return undefined;
   }
