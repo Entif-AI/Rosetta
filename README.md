@@ -283,3 +283,5 @@ For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_
 - [Draft source-reference VocabPack context](docs/spec/VOCABPACK_SOURCE_REFERENCE_CONTEXT.md): exact Pack/source evidence context for independently qualified local lexical and SKOS reference candidates.
 
 - [Conditional source-reference Frame binding research seam](docs/spec/TEXT_CORE_REFERENCE_FRAME_BINDING.md): typed source-qualified candidate roles and exact evidence spans without semantic selection.
+
+- [VER WP0 source-bound crosswalk review candidate](docs/spec/VER_WP0_SOURCE_CROSSWALK.md): provider-free replay preserving native trace identity, provenance, construction time and typed constructed calibration evidence.

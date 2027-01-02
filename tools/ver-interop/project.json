@@ -19,7 +19,7 @@
       ],
       "options": {
         "cwd": ".",
-        "command": "vitest run tools/ver-interop/native-verify.spec.mjs"
+        "command": "vitest run tools/ver-interop/native-verify.spec.mjs tools/ver-interop/source-crosswalk.spec.mjs"
       },
       "cache": true,
       "inputs": [
@@ -29,10 +29,19 @@
         "{workspaceRoot}/packages/rosetta-store/src/**/*",
         "{workspaceRoot}/packages/rosetta-tapestry/src/**/*",
         "{workspaceRoot}/packages/rosetta-schemas/src/**/*",
-        { "externalDependencies": ["vitest", "ajv"] }
+        {
+          "externalDependencies": [
+            "vitest",
+            "ajv"
+          ]
+        }
       ],
       "outputs": []
     }
   },
-  "tags": ["tooling", "research", "interoperability"]
+  "tags": [
+    "tooling",
+    "research",
+    "interoperability"
+  ]
 }

@@ -87,3 +87,7 @@ unpublished VER Core algorithms or benchmarks, and claims no author
 endorsement, partnership, scientific validation, Pack certification,
 promotion, or release readiness. #1466 scientific review and #790 generic
 Pack-gate coverage remain separate downstream obligations.
+
+## WP0-A source-bound crosswalk review candidate (#1987)
+
+See [the exact source/measurement crosswalk](../../docs/spec/VER_WP0_SOURCE_CROSSWALK.md). The original witness remains immutable. Run the existing direct Nx test target, then `node tools/ver-interop/source-crosswalk.mjs` to verify the checked-in proposal, or add `--emit` to produce the exact independently reproducible candidate. This carries all original kinds and parents, literal historical construction metadata and explicit fixture-declared typed measurement/correction only; independent VER adapter adoption and scientific evaluation remain separate.
