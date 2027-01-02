@@ -1,3 +1,4 @@
+import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import { describe, expect, it } from 'vitest';
@@ -76,6 +77,8 @@ describe('VER WP0 exact source crosswalk #1987', () => {
   it.each([
     ['generic event kind fallback', (c) => { c.records[1].kind = 'observation'; }],
     ['missing record', (c) => { c.records.pop(); }],
+    ['non-tool identity supplied', (c) => { c.records[0].toolCallId = 'invented'; }],
+    ['missing tool identity', (c) => { record(c, 'preCalibrationToolCall').toolCallId = null; }],
     ['extra edge', (c) => { c.records[1].parents.push(trace.roleIndex.receipt); }],
     ['lost parent', (c) => { c.records[1].parents = []; }],
     ['wrong traversal order', (c) => { [c.records[1], c.records[2]] = [c.records[2], c.records[1]]; }],
