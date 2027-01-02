@@ -57,7 +57,23 @@ describe('specification catalog #1700', () => {
     } });
     expect(after).not.toEqual(before);
     const catalog = JSON.parse(before['docs/governance/ROSETTA_SPEC_CATALOG.json']);
-    expect(catalog.packs.map((pack) => pack.id).sort()).toEqual(['rrp', 'schema-pack-evaluation-profiles', 'stdpack-source-substrate', 'vocabpack-source-taxonomy']);
+    expect(catalog.packs.map((pack) => pack.id).sort()).toEqual([
+      'rrp',
+      'schema-pack-evaluation-profiles',
+      'stdpack-source-substrate',
+      'vocabpack-bilqis-skos-reference',
+      'vocabpack-oewn-reference',
+      'vocabpack-source-taxonomy',
+    ]);
+    for (const [id, docId] of [
+      ['vocabpack-bilqis-skos-reference', 'PACK-BILQIS-SKOS-REFERENCE'],
+      ['vocabpack-oewn-reference', 'PACK-OEWN-REFERENCE'],
+    ]) {
+      const reference = catalog.packs.find((entry) => entry.id === id);
+      expect(reference).toMatchObject({ docId, family: 'VocabPack', status: 'draft', profiles: [], assets: { vocab: [], schema: [], shacl: [] } });
+      expect(reference.exports).toHaveLength(1);
+      expect(reference.exports[0]).toMatchObject({ kind: 'source-evidence', path: 'references/source-evidence.json', source: { availability: 'checked-in' } });
+    }
     expect(catalog.schemas.find((entry) => entry.schemaId === 'source.fetch_receipt')).toMatchObject({ exposureStatus: 'fixture-only', publicAuthority: 'see-owning-contract' });
     expect(catalog.documents.find((entry) => entry.docId === 'ROCK-3002').availability).toBe('declared-only');
   });
