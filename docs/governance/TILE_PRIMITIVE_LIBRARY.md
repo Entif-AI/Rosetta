@@ -20,3 +20,19 @@ pnpm exec nx run rosetta-governance:check-structure
 Use the same actual direct Nx graph and affected-test fixture as #1990: one changed semantic-Core implementation path; compare before/after actual project edges, affected closure and test task graph. For ordinary package test targets, `^production` inputs bind dependency production sources; the removed Core dependency excludes those higher-layer changes from the three narrowed projects. A primitive-library change remains an input to the new consumers and the backwards-compatible Core API. The graph and cache claims require actual graph evidence, rather than counting file moves.
 
 The pre-existing RRP Pack test target names explicit inputs without Core production sources. Its project file is itself included in the registered Pack identity; the candidate leaves those Pack bytes unchanged. A future owner-governed external cache-boundary correction remains separate from this extraction.
+
+
+## Actual Nx dependency and cache evidence
+
+The reviewed structural gate baseline at exact 8c8f5ca0610de123e48a4c18228283261aca619d ([hosted graph](https://github.com/Entif-AI/Rosetta/actions/runs/53302687429/artifacts/18466889412)) and the extraction candidate b39dd56c685629ee182358cf0f8f85b1f17e4e48 ([hosted graph](https://github.com/Entif-AI/Rosetta/actions/runs/53303361124/artifacts/18467662910)) used the same changed semantic-Core implementation path. Actual named Nx structure and graph capture passed for both.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Declared/inferred Nx project nodes | 37 | 38 |
+| Actual project dependency edges | 134 | 138 |
+| Semantic-Core changed-path affected projects | 25 | 22 |
+| Affected test and prerequisite tasks | 40 | 38 |
+
+The three narrowed native consumers leave the semantic-Core affected set. Their direct static edges change from Core to Tile, three of their test tasks disappear from that changed-path schedule, and one primitive build prerequisite is added. Actual individual test task plans replace the Core project configuration, TS config and production glob with the corresponding Tile inputs. A change to the extracted primitive source still affects the three consumers and the compatible Core API. This is measured changed-path/cache-input scope, not a wall-clock or cache-hit rate claim.
+
+Native compatibility: six exact original-vs-extracted canonical vectors, 24 integrity comparisons, 100 package/VER/lexical tests, 11 header policy cases, strict production/spec TypeScript, seven previous source-witness reports byte-identical and all six Pack identities unchanged. [Issue-backed exact evidence and source digest references](https://github.com/Entif-AI/Rosetta/issues/1991#issuecomment-8307893474). The above candidate proof is stacked on the exact reviewed #1990 feature source; protected owner integration and reconciliation to actual signed main remain separate.
