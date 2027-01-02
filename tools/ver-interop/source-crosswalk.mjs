@@ -39,9 +39,9 @@ function eventRecord(tile, role) {
     createdAt: tile.createdAt,
     timestampBasis: 'historical-constructor-metadata',
     eventTime: null,
-    eventOccurrenceCid: isAggregate ? null : tile.cid
+    eventOccurrenceCid: isAggregate ? null : tile.cid,
+    toolCallId: tile.kind === 'rosetta.toolcall' ? tile.payload.toolCallId : null
   };
-  if (tile.kind === 'rosetta.toolcall') record.toolCallId = tile.payload.toolCallId;
   return record;
 }
 

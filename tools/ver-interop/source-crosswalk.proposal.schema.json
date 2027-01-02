@@ -178,8 +178,15 @@
           ]
         },
         "toolCallId": {
-          "type": "string",
-          "minLength": 1
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -190,7 +197,8 @@
         "createdAt",
         "timestampBasis",
         "eventTime",
-        "eventOccurrenceCid"
+        "eventOccurrenceCid",
+        "toolCallId"
       ],
       "allOf": [
         {
@@ -205,15 +213,18 @@
             ]
           },
           "then": {
-            "required": [
-              "toolCallId"
-            ]
+            "properties": {
+              "toolCallId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
           },
           "else": {
-            "not": {
-              "required": [
-                "toolCallId"
-              ]
+            "properties": {
+              "toolCallId": {
+                "type": "null"
+              }
             }
           }
         },
