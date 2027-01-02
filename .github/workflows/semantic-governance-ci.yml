@@ -38,6 +38,8 @@ jobs:
           pnpm exec nx graph --file="$RUNNER_TEMP/rosetta-structure/project-graph.json"
           pnpm exec nx show projects --affected --files=packages/rosetta-core/src/lib/rosetta-core.ts --json > "$RUNNER_TEMP/rosetta-structure/semantic-core-affected-projects.json"
           pnpm exec nx affected -t test --files=packages/rosetta-core/src/lib/rosetta-core.ts --graph="$RUNNER_TEMP/rosetta-structure/semantic-core-test-task-graph.json"
+          pnpm exec nx run-many -t test --projects=source-substrate,source-registry,rosetta-store --graph="$RUNNER_TEMP/rosetta-structure/foundation-test-task-graph.json"
+          pnpm exec nx show projects --affected --files=packages/rosetta-tile/src/lib/rosetta-tile.ts --json > "$RUNNER_TEMP/rosetta-structure/primitive-affected-projects.json"
       - uses: actions/upload-artifact@v4
         with:
           name: rosetta-structure-nx-graph
