@@ -20,9 +20,7 @@
       "dependsOn": [
         "authority-test",
         {
-          "projects": [
-            "docid-registry"
-          ],
+          "projects": ["docid-registry"],
           "target": "test"
         }
       ],
@@ -62,9 +60,7 @@
     "check-structure": {
       "executor": "nx:run-commands",
       "cache": false,
-      "dependsOn": [
-        "structure-test"
-      ],
+      "dependsOn": ["structure-test"],
       "outputs": [],
       "options": {
         "cwd": ".",
