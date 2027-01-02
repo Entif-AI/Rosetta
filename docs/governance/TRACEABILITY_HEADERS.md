@@ -6,7 +6,7 @@
 
 The existing Nx governance plugin registers a dedicated `headers-check` executor. Its [options schema](../../packages/nx-governance/src/executors/headers-check.schema.json) selects a workspace-relative policy and a text or JSON diagnostic mode. The [policy schema](../../packages/nx-governance/src/headers-check-config.schema.json) owns required/optional fields, search depth, bounded traversal, path rules, optional-field promotions, and explicit exemptions. The runtime validates this schema before any source scan; error, unknown option, ambiguous rule or uninspectable input cannot produce success. The authoring/lint/generator work in [#1217](https://github.com/Entif-AI/Rosetta/issues/1217) consumes this same policy. Baseline corpus reference truth and broader governance composition remain with [#98](https://github.com/Entif-AI/Rosetta/issues/98) and [#1062](https://github.com/Entif-AI/Rosetta/issues/1062).
 
-The initial rule covers exactly the Core identity implementation file. It requires three nonempty fields, with one optional field, each appearing at most once:
+The initial rule covered exactly the Core identity implementation file. The #1991 primitive extraction preserves that declaration on both the Core semantic implementation and the independently buildable Tile primitive source; the exact two paths are checked by the same rule. It requires three nonempty fields, with one optional field, each appearing at most once:
 
 ```ts
 // Purpose Summary: Build and verify content-addressed Core Tile envelopes.
@@ -27,10 +27,10 @@ After normal dependency setup:
 pnpm exec nx build @entif-ai/nx-governance
 pnpm exec nx run rosetta-core:headers-check
 pnpm exec nx run rosetta-core:headers-check --format=json
-pnpm exec vitest run packages/nx-governance/src/headers-check.spec.ts
+pnpm exec nx run @entif-ai/nx-governance:test
 ```
 
-The explicit pilot target is uncached and invoked from the existing Semantic governance hosted workflow after the local plugin build. A failure blocks that pilot job. No blanket header rule is added to `verify` / `verify:full` or all projects; broader blocking coverage follows owner-approved path classes, documented exemptions, and a green baseline audit. The rule only adds a comment to the existing Core implementation; it does not alter canonicalization, identity, or behavior. The package-release plan is unreleased and does not authorize a version release or publication.
+The explicit pilot target is uncached and invoked from the existing Semantic governance hosted workflow after the local plugin build. A failure blocks that pilot job. No blanket header rule is added to `verify` / `verify:full` or all projects; broader blocking coverage follows owner-approved path classes, documented exemptions, and a green baseline audit. The rule originally added a comment to the existing Core implementation; the #1991 extraction keeps the comment on the relocated primitive owner and the compatible Core source. It does not alter canonicalization, identity, or behavior. The package-release plan is unreleased and does not authorize a version release or publication.
 
 ## Acceptance evidence
 
