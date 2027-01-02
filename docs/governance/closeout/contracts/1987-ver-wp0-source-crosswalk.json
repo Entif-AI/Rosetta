@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1987-ver-wp0-source-crosswalk.json",
+  "issues": [
+    {
+      "number": 1987,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1987",
+      "sourceIssueBodySha256": "c85b50057c796667e9827071062860e3879bee956aa9df8ffc9073e166b0d791",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1987#issuecomment-8306533176",
+        "https://github.com/Entif-AI/Rosetta/commit/f8b45741860a6779dd58f9d9d1f1c16a87968d73"
+      ],
+      "parent": 1466,
+      "synopsis": "Rosetta-side WP0-A source-bound review proposal and strict replay: original four source files unchanged; all 15 native Tile kinds/CIDs/order, 17 parent edges, literal construction metadata with unavailable physical event time, exact typed declared 112/100 before, -12 correction, 100/100 after; physical unit and uncertainty unavailable. Original seven native checks and 13 tests retained, 24 new cases; two fresh byte-identical no-NIC replays, strict TSC and governance, independently approved. No partner input adoption, diagnosis, scientific validity or VER Pack acceptance; #1988 independent contract/replay and #1466 WP0-WP4 remain open."
+    },
+    {
+      "number": 1466,
+      "disposition": "pending_human",
+      "reason": "The source-side WP0-A candidate is complete for review; independent frozen adapter contract/source acceptance, actual partner replay #1988, broader WP1-WP4 science and governed Pack gates remain outstanding."
+    },
+    {
+      "number": 1461,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1988,
+      "disposition": "reference_only"
+    }
+  ]
+}

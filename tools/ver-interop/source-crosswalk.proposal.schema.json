@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Exact VER WP0 Rosetta source crosswalk review candidate, not an admitted protocol schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "rosetta-ver-wp0-crosswalk-proposal"
+    },
+    "formatVersion": {
+      "type": "string",
+      "const": "0.1.0"
+    },
+    "posture": {
+      "type": "string",
+      "const": "constructed-fixture-review-candidate"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fixtureId": {
+          "type": "string",
+          "const": "VER-ROSETTA-INTEROP-TRACE-0001"
+        },
+        "sourceCommit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "traceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "schemaSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reviewedHead": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "reviewRef": {
+          "type": "string",
+          "const": "https://github.com/Entif-AI/Rosetta/pull/1853#issuecomment-6145979308"
+        }
+      },
+      "required": [
+        "fixtureId",
+        "sourceCommit",
+        "traceSha256",
+        "schemaSha256",
+        "reviewedHead",
+        "reviewRef"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 15,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "measurements": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/measurement"
+      }
+    },
+    "correction": {
+      "$ref": "#/$defs/correction"
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "receiptCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "tapestryCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "effect": {
+          "type": "string",
+          "const": "fixture-integrity-and-provenance-only"
+        }
+      },
+      "required": ["receiptCid", "tapestryCid", "effect"]
+    }
+  },
+  "required": [
+    "format",
+    "formatVersion",
+    "posture",
+    "source",
+    "records",
+    "measurements",
+    "correction",
+    "integrity"
+  ],
+  "$defs": {
+    "cid": {
+      "type": "string",
+      "pattern": "^cidv1-sha256-[a-f0-9]{64}$"
+    },
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "run",
+            "preCalibrationAction",
+            "preCalibrationToolCall",
+            "preCalibrationObservation",
+            "preCalibrationEvaluation",
+            "calibrationAction",
+            "calibrationToolCall",
+            "calibrationObservation",
+            "calibrationEvaluation",
+            "postCalibrationAction",
+            "postCalibrationToolCall",
+            "postCalibrationObservation",
+            "postCalibrationEvaluation",
+            "receipt",
+            "tapestry"
+          ]
+        },
+        "tileCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "rosetta.run",
+            "rosetta.action",
+            "rosetta.toolcall",
+            "rosetta.observation",
+            "rosetta.evaluation",
+            "rosetta.receipt",
+            "rosetta.tapestry"
+          ]
+        },
+        "parents": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cid"
+          },
+          "uniqueItems": true
+        },
+        "createdAt": {
+          "type": "string",
+          "const": "2026-04-13T00:00:00.000Z"
+        },
+        "timestampBasis": {
+          "type": "string",
+          "const": "historical-constructor-metadata"
+        },
+        "eventTime": {
+          "type": "null"
+        },
+        "eventOccurrenceCid": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/cid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "toolCallId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "tileCid",
+        "kind",
+        "parents",
+        "createdAt",
+        "timestampBasis",
+        "eventTime",
+        "eventOccurrenceCid",
+        "toolCallId"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rosetta.toolcall"
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "toolCallId": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "toolCallId": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": ["rosetta.receipt", "rosetta.tapestry"]
+              }
+            },
+            "required": ["kind"]
+          },
+          "then": {
+            "properties": {
+              "eventOccurrenceCid": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "eventOccurrenceCid": {
+                "$ref": "#/$defs/cid"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "declaredUnit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "const": "units"
+        },
+        "physicalUnit": {
+          "type": "null"
+        }
+      },
+      "required": ["label", "physicalUnit"]
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "phase": {
+          "type": "string",
+          "enum": ["preCalibration", "postCalibration"]
+        },
+        "observationCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "toolCallCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "evaluationCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "measuredValue": {
+          "type": "number"
+        },
+        "referenceValue": {
+          "type": "number"
+        },
+        "computedDifference": {
+          "type": "number"
+        },
+        "computedAbsoluteDifference": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "$ref": "#/$defs/declaredUnit"
+        },
+        "uncertainty": {
+          "type": "null"
+        },
+        "evidenceBasis": {
+          "type": "string",
+          "const": "explicit-fixture-transcription"
+        }
+      },
+      "required": [
+        "phase",
+        "observationCid",
+        "toolCallCid",
+        "evaluationCid",
+        "measuredValue",
+        "referenceValue",
+        "computedDifference",
+        "computedAbsoluteDifference",
+        "unit",
+        "uncertainty",
+        "evidenceBasis"
+      ]
+    },
+    "correction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actionCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "toolCallCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "observationCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "evaluationCid": {
+          "$ref": "#/$defs/cid"
+        },
+        "declaredOffset": {
+          "type": "number"
+        },
+        "declaredApplication": {
+          "type": "string",
+          "const": "applied-in-constructed-fixture"
+        },
+        "unit": {
+          "$ref": "#/$defs/declaredUnit"
+        },
+        "uncertainty": {
+          "type": "null"
+        },
+        "evidenceBasis": {
+          "type": "string",
+          "const": "explicit-fixture-transcription"
+        }
+      },
+      "required": [
+        "actionCid",
+        "toolCallCid",
+        "observationCid",
+        "evaluationCid",
+        "declaredOffset",
+        "declaredApplication",
+        "unit",
+        "uncertainty",
+        "evidenceBasis"
+      ]
+    }
+  }
+}

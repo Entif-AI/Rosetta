@@ -1,0 +1,262 @@
+{
+  "format": "rosetta-ver-wp0-crosswalk-proposal",
+  "formatVersion": "0.1.0",
+  "posture": "constructed-fixture-review-candidate",
+  "source": {
+    "fixtureId": "VER-ROSETTA-INTEROP-TRACE-0001",
+    "sourceCommit": "555503eead2f532bb133e3eaffd8f4dbacdf2a7a",
+    "traceSha256": "2916e67dc5497aa875a5abdb6a67ac20e5fc1d05e6b3919ffbab31b82a4ec186",
+    "schemaSha256": "9e56ee12e8b986d0976f3da0c59cf55213cd1d79882cfec278fb08426e332e2a",
+    "reviewedHead": "c9aebd4f4ef042c2f8eef4cd8a002dfc871a6d01",
+    "reviewRef": "https://github.com/Entif-AI/Rosetta/pull/1853#issuecomment-6145979308"
+  },
+  "records": [
+    {
+      "role": "run",
+      "tileCid": "cidv1-sha256-1da376229d31deeb922698167c72f00f342a9a2cea197ff09b2dc62fc6256cb2",
+      "kind": "rosetta.run",
+      "parents": [],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-1da376229d31deeb922698167c72f00f342a9a2cea197ff09b2dc62fc6256cb2",
+      "toolCallId": null
+    },
+    {
+      "role": "preCalibrationAction",
+      "tileCid": "cidv1-sha256-4c0b751527ad75f5bcef2bac61ffa7a87ee957e94adb388ca84d7e5b225a9568",
+      "kind": "rosetta.action",
+      "parents": [
+        "cidv1-sha256-1da376229d31deeb922698167c72f00f342a9a2cea197ff09b2dc62fc6256cb2"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-4c0b751527ad75f5bcef2bac61ffa7a87ee957e94adb388ca84d7e5b225a9568",
+      "toolCallId": null
+    },
+    {
+      "role": "preCalibrationToolCall",
+      "tileCid": "cidv1-sha256-2e9139e513d548798d51a2deadce42827ae4043db60868590d303afc833c2a5f",
+      "kind": "rosetta.toolcall",
+      "parents": [
+        "cidv1-sha256-4c0b751527ad75f5bcef2bac61ffa7a87ee957e94adb388ca84d7e5b225a9568"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-2e9139e513d548798d51a2deadce42827ae4043db60868590d303afc833c2a5f",
+      "toolCallId": "tool.eb9db4baa3f1"
+    },
+    {
+      "role": "preCalibrationObservation",
+      "tileCid": "cidv1-sha256-dffd779a08c8e543eb7f04fadd7e40681b769a377d063b060fb8b0e2e69316c5",
+      "kind": "rosetta.observation",
+      "parents": [
+        "cidv1-sha256-2e9139e513d548798d51a2deadce42827ae4043db60868590d303afc833c2a5f"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-dffd779a08c8e543eb7f04fadd7e40681b769a377d063b060fb8b0e2e69316c5",
+      "toolCallId": null
+    },
+    {
+      "role": "preCalibrationEvaluation",
+      "tileCid": "cidv1-sha256-69495c10bf99ba548dfb0fe32d819a9d13f84d738b87446bace170dc0d77642f",
+      "kind": "rosetta.evaluation",
+      "parents": [
+        "cidv1-sha256-4c0b751527ad75f5bcef2bac61ffa7a87ee957e94adb388ca84d7e5b225a9568",
+        "cidv1-sha256-dffd779a08c8e543eb7f04fadd7e40681b769a377d063b060fb8b0e2e69316c5"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-69495c10bf99ba548dfb0fe32d819a9d13f84d738b87446bace170dc0d77642f",
+      "toolCallId": null
+    },
+    {
+      "role": "calibrationAction",
+      "tileCid": "cidv1-sha256-a53d73e4e0f0f28c629a71431388c2550e0ba3d172169643c4ece8266f4ef4c3",
+      "kind": "rosetta.action",
+      "parents": [
+        "cidv1-sha256-1da376229d31deeb922698167c72f00f342a9a2cea197ff09b2dc62fc6256cb2"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-a53d73e4e0f0f28c629a71431388c2550e0ba3d172169643c4ece8266f4ef4c3",
+      "toolCallId": null
+    },
+    {
+      "role": "calibrationToolCall",
+      "tileCid": "cidv1-sha256-060e0ccf8dc22d709fe556312761d8416bc3dc2089c23cf6f2509b875db7e7d9",
+      "kind": "rosetta.toolcall",
+      "parents": [
+        "cidv1-sha256-a53d73e4e0f0f28c629a71431388c2550e0ba3d172169643c4ece8266f4ef4c3"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-060e0ccf8dc22d709fe556312761d8416bc3dc2089c23cf6f2509b875db7e7d9",
+      "toolCallId": "tool.dc1d813352bc"
+    },
+    {
+      "role": "calibrationObservation",
+      "tileCid": "cidv1-sha256-19b5fd0060244687315754a4daeb976b0345fe82963fe755bf77fec64c76b6a1",
+      "kind": "rosetta.observation",
+      "parents": [
+        "cidv1-sha256-060e0ccf8dc22d709fe556312761d8416bc3dc2089c23cf6f2509b875db7e7d9"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-19b5fd0060244687315754a4daeb976b0345fe82963fe755bf77fec64c76b6a1",
+      "toolCallId": null
+    },
+    {
+      "role": "calibrationEvaluation",
+      "tileCid": "cidv1-sha256-d7d97d510bafae618ba2b837bada4acb256e8d49deb9a168af214f15946906a7",
+      "kind": "rosetta.evaluation",
+      "parents": [
+        "cidv1-sha256-19b5fd0060244687315754a4daeb976b0345fe82963fe755bf77fec64c76b6a1",
+        "cidv1-sha256-a53d73e4e0f0f28c629a71431388c2550e0ba3d172169643c4ece8266f4ef4c3"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-d7d97d510bafae618ba2b837bada4acb256e8d49deb9a168af214f15946906a7",
+      "toolCallId": null
+    },
+    {
+      "role": "postCalibrationAction",
+      "tileCid": "cidv1-sha256-a0a049e6b127d7fb4355101216221d30f31e90639ba6cd3455f4b850a91bc000",
+      "kind": "rosetta.action",
+      "parents": [
+        "cidv1-sha256-1da376229d31deeb922698167c72f00f342a9a2cea197ff09b2dc62fc6256cb2"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-a0a049e6b127d7fb4355101216221d30f31e90639ba6cd3455f4b850a91bc000",
+      "toolCallId": null
+    },
+    {
+      "role": "postCalibrationToolCall",
+      "tileCid": "cidv1-sha256-5205d3228a048857d86190c6798bab10924581a76367a4f23f456a7dd7af9df7",
+      "kind": "rosetta.toolcall",
+      "parents": [
+        "cidv1-sha256-a0a049e6b127d7fb4355101216221d30f31e90639ba6cd3455f4b850a91bc000"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-5205d3228a048857d86190c6798bab10924581a76367a4f23f456a7dd7af9df7",
+      "toolCallId": "tool.eb9db4baa3f1"
+    },
+    {
+      "role": "postCalibrationObservation",
+      "tileCid": "cidv1-sha256-4f033c9ecef31676dc1a4c8185db9b87c837c8cbaee0c11e996ea679adcbcae3",
+      "kind": "rosetta.observation",
+      "parents": [
+        "cidv1-sha256-5205d3228a048857d86190c6798bab10924581a76367a4f23f456a7dd7af9df7"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-4f033c9ecef31676dc1a4c8185db9b87c837c8cbaee0c11e996ea679adcbcae3",
+      "toolCallId": null
+    },
+    {
+      "role": "postCalibrationEvaluation",
+      "tileCid": "cidv1-sha256-1deb84462a61f612854699a4a19b71cc6c61f31ff91bb284f39667e0739347e9",
+      "kind": "rosetta.evaluation",
+      "parents": [
+        "cidv1-sha256-19b5fd0060244687315754a4daeb976b0345fe82963fe755bf77fec64c76b6a1",
+        "cidv1-sha256-4f033c9ecef31676dc1a4c8185db9b87c837c8cbaee0c11e996ea679adcbcae3",
+        "cidv1-sha256-a0a049e6b127d7fb4355101216221d30f31e90639ba6cd3455f4b850a91bc000",
+        "cidv1-sha256-dffd779a08c8e543eb7f04fadd7e40681b769a377d063b060fb8b0e2e69316c5"
+      ],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": "cidv1-sha256-1deb84462a61f612854699a4a19b71cc6c61f31ff91bb284f39667e0739347e9",
+      "toolCallId": null
+    },
+    {
+      "role": "receipt",
+      "tileCid": "cidv1-sha256-045c7a94fd613cccb51be2fe4dff7021e0696fa0bfee6ca00beab5307a067c0a",
+      "kind": "rosetta.receipt",
+      "parents": [],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": null,
+      "toolCallId": null
+    },
+    {
+      "role": "tapestry",
+      "tileCid": "cidv1-sha256-d47239cd0e8023fc32b5202a0a5935e29f708509731904f5694ad830472ef4ce",
+      "kind": "rosetta.tapestry",
+      "parents": [],
+      "createdAt": "2026-04-13T00:00:00.000Z",
+      "timestampBasis": "historical-constructor-metadata",
+      "eventTime": null,
+      "eventOccurrenceCid": null,
+      "toolCallId": null
+    }
+  ],
+  "measurements": [
+    {
+      "phase": "preCalibration",
+      "observationCid": "cidv1-sha256-dffd779a08c8e543eb7f04fadd7e40681b769a377d063b060fb8b0e2e69316c5",
+      "toolCallCid": "cidv1-sha256-2e9139e513d548798d51a2deadce42827ae4043db60868590d303afc833c2a5f",
+      "evaluationCid": "cidv1-sha256-69495c10bf99ba548dfb0fe32d819a9d13f84d738b87446bace170dc0d77642f",
+      "measuredValue": 112,
+      "referenceValue": 100,
+      "computedDifference": 12,
+      "computedAbsoluteDifference": 12,
+      "unit": {
+        "label": "units",
+        "physicalUnit": null
+      },
+      "uncertainty": null,
+      "evidenceBasis": "explicit-fixture-transcription"
+    },
+    {
+      "phase": "postCalibration",
+      "observationCid": "cidv1-sha256-4f033c9ecef31676dc1a4c8185db9b87c837c8cbaee0c11e996ea679adcbcae3",
+      "toolCallCid": "cidv1-sha256-5205d3228a048857d86190c6798bab10924581a76367a4f23f456a7dd7af9df7",
+      "evaluationCid": "cidv1-sha256-1deb84462a61f612854699a4a19b71cc6c61f31ff91bb284f39667e0739347e9",
+      "measuredValue": 100,
+      "referenceValue": 100,
+      "computedDifference": 0,
+      "computedAbsoluteDifference": 0,
+      "unit": {
+        "label": "units",
+        "physicalUnit": null
+      },
+      "uncertainty": null,
+      "evidenceBasis": "explicit-fixture-transcription"
+    }
+  ],
+  "correction": {
+    "actionCid": "cidv1-sha256-a53d73e4e0f0f28c629a71431388c2550e0ba3d172169643c4ece8266f4ef4c3",
+    "toolCallCid": "cidv1-sha256-060e0ccf8dc22d709fe556312761d8416bc3dc2089c23cf6f2509b875db7e7d9",
+    "observationCid": "cidv1-sha256-19b5fd0060244687315754a4daeb976b0345fe82963fe755bf77fec64c76b6a1",
+    "evaluationCid": "cidv1-sha256-d7d97d510bafae618ba2b837bada4acb256e8d49deb9a168af214f15946906a7",
+    "declaredOffset": -12,
+    "declaredApplication": "applied-in-constructed-fixture",
+    "unit": {
+      "label": "units",
+      "physicalUnit": null
+    },
+    "uncertainty": null,
+    "evidenceBasis": "explicit-fixture-transcription"
+  },
+  "integrity": {
+    "receiptCid": "cidv1-sha256-045c7a94fd613cccb51be2fe4dff7021e0696fa0bfee6ca00beab5307a067c0a",
+    "tapestryCid": "cidv1-sha256-d47239cd0e8023fc32b5202a0a5935e29f708509731904f5694ad830472ef4ce",
+    "effect": "fixture-integrity-and-provenance-only"
+  }
+}
