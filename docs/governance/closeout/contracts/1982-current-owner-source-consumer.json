@@ -1,0 +1,59 @@
+{
+  "version": 2,
+  "program": "general",
+  "approvalMode": "immutable-technical-merge",
+  "manifestPath": "docs/governance/closeout/contracts/1982-current-owner-source-consumer.json",
+  "issues": [
+    {
+      "number": 1982,
+      "disposition": "accepted",
+      "closureAuthority": "explicit-merge-closeout",
+      "acceptanceScope": "technical-implementation",
+      "authorityUrl": "https://github.com/Entif-AI/Rosetta/issues/1982",
+      "sourceIssueBodySha256": "cffe2e93c5361a0ee4bdc358b5710bd1ad0b68ff9896a6fb40f026ec77589d8b",
+      "evidence": [
+        "https://github.com/Entif-AI/Rosetta/issues/1982#issuecomment-8299855973",
+        "https://github.com/Entif-AI/Rosetta/commit/c3119045db1e80a0475510d9bfbfd272112dc0e5"
+      ],
+      "parent": 11,
+      "synopsis": "Production read of the existing indexed documentary source→extract promotion→receipt-bundle closure→independently admitted whole UTF-8 source→unchanged English view. Both 20-reference fixtures exact selected spans [32,81)/[25,64); raw entitlement separate, metadata/raw-unit preflight before raw callback, opaque refusal. 473/473, strict TSC, two targeted red→green cases and independent review. No semantic interpretation or cognitive Tapestry acceptance; no new wire, provider or authority."
+    },
+    {
+      "number": 11,
+      "disposition": "pending_human",
+      "reason": "This is documentary receipt-bundle retrieval, not the thought-bearing L1→L3 semantic Tapestry required by the owner. Actual release-qualified lexical, source-grounded frame/role and semantic-hypothesis substrate under #685/#1028/#1123/#1125 remains outstanding; #1068, #1056, #1490 and actual source/rights authority remain separately owned. No cognitive, release or live provider acceptance."
+    },
+    {
+      "number": 10,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 12,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1160,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1068,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1056,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1490,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1159,
+      "disposition": "reference_only"
+    },
+    {
+      "number": 1980,
+      "disposition": "reference_only"
+    }
+  ]
+}
