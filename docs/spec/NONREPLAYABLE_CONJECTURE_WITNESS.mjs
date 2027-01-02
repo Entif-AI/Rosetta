@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createJiti } from 'jiti';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const aliases=Object.fromEntries(['rosetta-canon','rosetta-cid','rosetta-core'].map(name=>['@entif-ai/'+name,path.join(root,'packages',name,'src/index.ts')]));
+const aliases=Object.fromEntries(['rosetta-canon','rosetta-cid','rosetta-core','rosetta-tile'].map(name=>['@entif-ai/'+name,path.join(root,'packages',name,'src/index.ts')]));
 const jiti=createJiti(import.meta.url,{alias:aliases,moduleCache:false});
 const {canonicalizeJson,buildCanonicalJsonVector}=await jiti.import(path.join(root,'packages/rosetta-canon/src/index.ts'));
 const {createObservation,createConcept,createConjecture,createEvaluation,verifyTileIntegrity}=await jiti.import(path.join(root,'packages/rosetta-core/src/index.ts'));

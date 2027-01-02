@@ -12,7 +12,7 @@ const schemaProjection = source('packages/rosetta-schemas/src/lib/trace-projecti
 const schemaExports = 'data:text/javascript,' + encodeURIComponent(
   'export * from ' + JSON.stringify(schemaNormalization) + ';export * from ' + JSON.stringify(schemaProjection) + ';',
 );
-const files = new Map(['rosetta-core', 'rosetta-canon', 'rosetta-cid', 'source-substrate'].map(name => [
+const files = new Map(['rosetta-core', 'rosetta-tile', 'rosetta-canon', 'rosetta-cid', 'source-substrate'].map(name => [
   '@entif-ai/' + name, source('packages/' + name + '/src/lib/' + name + '.ts'),
 ]));
 files.set('@entif-ai/rosetta-schemas', schemaExports);

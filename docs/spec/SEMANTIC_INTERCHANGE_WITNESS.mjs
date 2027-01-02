@@ -3,9 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 
-// Resolve the four public package names to their checked-in TypeScript sources.
+// Resolve the five public package names to their checked-in TypeScript sources.
 // Node 24 strips erasable TypeScript types; a package installation is not required.
-const packages = new Map(['rosetta-core', 'rosetta-canon', 'rosetta-cid', 'source-substrate'].map(name => [
+const packages = new Map(['rosetta-core', 'rosetta-tile', 'rosetta-canon', 'rosetta-cid', 'source-substrate'].map(name => [
   '@entif-ai/' + name,
   new URL('../../packages/' + name + '/src/lib/' + name + '.ts', import.meta.url).href,
 ]));
