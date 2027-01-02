@@ -53,7 +53,7 @@ describe('independent existing canonical text refinement owner', () => {
     const result = refineTextArtifact(record, manifestation, raw, ['policy.parse-only.default'], lineage);
     const { canonicalArtifact, fetchReceipt, normalizationReceipt, evaluationReceipt, trustMatrix } = result;
     expect(Object.keys(result).sort()).toEqual(['canonicalArtifact', 'evaluationReceipt', 'fetchReceipt', 'normalizationReceipt', 'trustMatrix']);
-    for (const tile of Object.values(result)) expect(verifyTileIntegrity(tile).ok).toBe(true);
+    for (const tile of Object.values(result)) expect(verifyTileIntegrity<unknown>(tile).ok).toBe(true);
     expect(canonicalArtifact.kind).toBe('source.canonical_artifact');
     expect(canonicalArtifact.pack).toBe('ingress-refinery');
     expect(canonicalArtifact.payload).toMatchObject({
