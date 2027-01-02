@@ -4,6 +4,7 @@ import { PipelineContext } from './pipeline-context.js';
 import { runFormLayer } from './form-layer.js';
 import {
   readEnglishFormReferenceCandidates,
+  readEnglishFormPackReferenceCandidates,
   type EnglishFormReferenceOwners,
   type OewnLexicalReferenceCandidate,
   type BilqisSkosReferenceCandidate,
@@ -273,5 +274,150 @@ describe('local English Form external-reference candidates', () => {
     (c.sourceRows[0] as { key: string }).key = 'changed';
     expect(result.oewn.candidates[0].entryRecord.recordKey).toBe(lemma);
     expect(result.bilqisSkos.candidates[0].sourceRows[0].key).toBe('a');
+  });
+});
+
+describe('local source-reference Pack context qualification', () => {
+  const cid = (letter: string) => 'cidv1-sha256-' + letter.repeat(64);
+  const packContexts = () => ({
+    oewn: {
+      pack_id: cid('1'),
+      doc_id: 'PACK-FIXTURE-A',
+      namespace: 'fixture-a',
+      version: '0.0.1',
+      sourceRecordCid: cid('2'),
+      sourcePackageCid: cid('3'),
+      source: oewnSource,
+    },
+    bilqisSkos: {
+      pack_id: cid('4'),
+      doc_id: 'PACK-FIXTURE-B',
+      namespace: 'fixture-b',
+      version: '0.0.1',
+      sourceRecordCid: cid('5'),
+      sourcePackageCid: cid('6'),
+      source: skosSource,
+    },
+  });
+  const packOwners = (): EnglishFormReferenceOwners => ({
+    oewn: { source: oewnSource, lookup: () => [lexical('a')] },
+    bilqisSkos: { source: skosSource, lookup: () => [concept('z')] },
+  });
+  it('retains exact distinct existing Pack and native source evidence identity, without sense selection', () => {
+    const { observation, form } = sourceForm(),
+      contexts = packContexts();
+    const result = readEnglishFormPackReferenceCandidates(
+      observation,
+      form,
+      packOwners(),
+      contexts
+    )!;
+    expect(result.oewn).toMatchObject({
+      status: 'available',
+      context: contexts.oewn,
+      candidates: [{ senseKey: 'a' }],
+    });
+    expect(result.bilqisSkos).toMatchObject({
+      status: 'available',
+      context: contexts.bilqisSkos,
+      candidates: [{ conceptIri: concept('z').conceptIri }],
+    });
+    expect(result).not.toHaveProperty('selected');
+  });
+  it('refuses stale pack source pins and ambiguous duplicate Pack identity separately from lookup availability', () => {
+    const { observation, form } = sourceForm(),
+      contexts = packContexts();
+    const wrong = {
+      ...contexts,
+      oewn: {
+        ...contexts.oewn,
+        source: { ...oewnSource, releaseTag: 'wrong' },
+      },
+    };
+    const stale = readEnglishFormPackReferenceCandidates(
+      observation,
+      form,
+      packOwners(),
+      wrong
+    )!;
+    expect(stale.oewn).toEqual({ status: 'unavailable' });
+    expect(stale.bilqisSkos.status).toBe('available');
+    const duplicate = {
+      ...contexts,
+      bilqisSkos: { ...contexts.bilqisSkos, pack_id: contexts.oewn.pack_id },
+    };
+    const crossRole = {
+      ...contexts,
+      bilqisSkos: {
+        ...contexts.bilqisSkos,
+        sourceRecordCid: contexts.oewn.pack_id,
+      },
+    };
+    expect(
+      readEnglishFormPackReferenceCandidates(
+        observation,
+        form,
+        packOwners(),
+        crossRole
+      )
+    ).toMatchObject({
+      oewn: { status: 'unavailable' },
+      bilqisSkos: { status: 'unavailable' },
+    });
+
+    expect(
+      readEnglishFormPackReferenceCandidates(
+        observation,
+        form,
+        packOwners(),
+        duplicate
+      )
+    ).toMatchObject({
+      oewn: { status: 'unavailable' },
+      bilqisSkos: { status: 'unavailable' },
+    });
+  });
+  it('refuses aliasing native evidence CID and Pack ID, and pins actual empty results', () => {
+    const { observation, form } = sourceForm(),
+      contexts = packContexts();
+    const wrong = {
+      ...contexts,
+      oewn: { ...contexts.oewn, sourcePackageCid: contexts.oewn.pack_id },
+    };
+    expect(
+      readEnglishFormPackReferenceCandidates(
+        observation,
+        form,
+        packOwners(),
+        wrong
+      )?.oewn
+    ).toEqual({ status: 'unavailable' });
+    const empty = packOwners();
+    empty.bilqisSkos.lookup = () => [];
+    expect(
+      readEnglishFormPackReferenceCandidates(observation, form, empty, contexts)
+        ?.bilqisSkos
+    ).toEqual({
+      status: 'available',
+      context: contexts.bilqisSkos,
+      candidates: [],
+    });
+  });
+  it('snapshots the second context before first owner callback can change it', () => {
+    const { observation, form } = sourceForm(),
+      contexts = packContexts(),
+      owners = packOwners();
+    owners.oewn.lookup = () => {
+      contexts.bilqisSkos.pack_id = cid('7');
+      return [lexical('a')];
+    };
+    expect(
+      readEnglishFormPackReferenceCandidates(
+        observation,
+        form,
+        owners,
+        contexts
+      )?.bilqisSkos
+    ).toMatchObject({ status: 'available', context: { pack_id: cid('4') } });
   });
 });

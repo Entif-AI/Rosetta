@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "source.record",
+    "pack": "source-substrate",
+    "parents": [],
+    "payload": {
+      "sourceSystemId": "github",
+      "recordLocalId": "globalwordnet/english-wordnet/releases/tags/2026-edition",
+      "stableLocators": [
+        "https://github.com/globalwordnet/english-wordnet/releases/tag/2026-edition"
+      ],
+      "recordType": "release",
+      "publicationStatus": "published",
+      "claimedVersion": "2026-edition",
+      "metadataBlob": {
+        "sourcePin": {
+          "archiveSha256": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597",
+          "releaseTag": "2026-edition",
+          "sourceCommit": "31eff7383c1e4e23e795047ee6ffa5299cc21155"
+        },
+        "sourceCommit": "31eff7383c1e4e23e795047ee6ffa5299cc21155",
+        "rightsReference": "https://github.com/globalwordnet/english-wordnet/blob/31eff7383c1e4e23e795047ee6ffa5299cc21155/LICENSE.md",
+        "members": [
+          {
+            "bytes": 9392609,
+            "mediaType": "application/zip",
+            "name": "english-wordnet-2026-json.zip",
+            "sha256": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597",
+            "url": "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip"
+          }
+        ]
+      }
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.record\",\"pack\":\"source-substrate\",\"parents\":[],\"payload\":{\"claimedVersion\":\"2026-edition\",\"metadataBlob\":{\"members\":[{\"bytes\":9392609,\"mediaType\":\"application/zip\",\"name\":\"english-wordnet-2026-json.zip\",\"sha256\":\"126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597\",\"url\":\"https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip\"}],\"rightsReference\":\"https://github.com/globalwordnet/english-wordnet/blob/31eff7383c1e4e23e795047ee6ffa5299cc21155/LICENSE.md\",\"sourceCommit\":\"31eff7383c1e4e23e795047ee6ffa5299cc21155\",\"sourcePin\":{\"archiveSha256\":\"126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597\",\"releaseTag\":\"2026-edition\",\"sourceCommit\":\"31eff7383c1e4e23e795047ee6ffa5299cc21155\"}},\"publicationStatus\":\"published\",\"recordLocalId\":\"globalwordnet/english-wordnet/releases/tags/2026-edition\",\"recordType\":\"release\",\"sourceSystemId\":\"github\",\"stableLocators\":[\"https://github.com/globalwordnet/english-wordnet/releases/tag/2026-edition\"]},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8",
+      "manifestationId": "english-wordnet-2026-json.zip",
+      "manifestationKind": "release-export",
+      "mediaType": "application/zip",
+      "byteHashes": {
+        "sha256": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597"
+      },
+      "accessRequirements": [
+        "https://github.com/globalwordnet/english-wordnet/blob/31eff7383c1e4e23e795047ee6ffa5299cc21155/LICENSE.md"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8\"],\"payload\":{\"accessRequirements\":[\"https://github.com/globalwordnet/english-wordnet/blob/31eff7383c1e4e23e795047ee6ffa5299cc21155/LICENSE.md\"],\"byteHashes\":{\"sha256\":\"126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597\"},\"fetchableUrl\":\"https://github.com/globalwordnet/english-wordnet/releases/download/2026-edition/english-wordnet-2026-json.zip\",\"manifestationId\":\"english-wordnet-2026-json.zip\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/zip\",\"sourceRecordCid\":\"cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-db03d65bfa05ef45e2669f34c02c8a721f62c21699fd812ab5d8e85b4a4a2289",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.package",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8",
+      "cidv1-sha256-db03d65bfa05ef45e2669f34c02c8a721f62c21699fd812ab5d8e85b4a4a2289"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8",
+      "packageId": "126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597",
+      "packageKind": "source-record-manifestations",
+      "members": [
+        "cidv1-sha256-db03d65bfa05ef45e2669f34c02c8a721f62c21699fd812ab5d8e85b4a4a2289"
+      ],
+      "profileRefs": [],
+      "lineageRole": "record-scoped-package"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.package\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8\",\"cidv1-sha256-db03d65bfa05ef45e2669f34c02c8a721f62c21699fd812ab5d8e85b4a4a2289\"],\"payload\":{\"lineageRole\":\"record-scoped-package\",\"members\":[\"cidv1-sha256-db03d65bfa05ef45e2669f34c02c8a721f62c21699fd812ab5d8e85b4a4a2289\"],\"packageId\":\"126d271824ccfb57a991bbdfdf4d73b2662bda54b461a010b1aed83eb2a04597\",\"packageKind\":\"source-record-manifestations\",\"profileRefs\":[],\"sourceRecordCid\":\"cidv1-sha256-8279b2e9002463ec49409882c947c7f3c243245a7f9d94186f18dd87092751f8\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-849fba4304cc312279db222cbcaad031e820252fee27f8f1b605f9cf9e62334f",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "kind": "source.record",
+    "pack": "source-substrate",
+    "parents": [],
+    "payload": {
+      "sourceSystemId": "github",
+      "recordLocalId": "Entif-AI/Bilqis-MLX/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7",
+      "stableLocators": [
+        "https://github.com/Entif-AI/Bilqis-MLX/tree/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7"
+      ],
+      "recordType": "release",
+      "publicationStatus": "published",
+      "claimedVersion": "58e0c281b5da18b9b7e6c803709b29eeeb0a88f16b06f48de692808e2fb88306",
+      "metadataBlob": {
+        "sourcePin": {
+          "atlasBundleId": "5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7",
+          "canonicalRdfSha256": "7a0a0cd04133be41db69ca3fe1e2f09b4efbc8c965610b75c5ac30bc0954b50e",
+          "coverageSha256": "73a249c1dfff4c9cda382808b5d0bf87c8912bb04b3ac8b805675262007c6461",
+          "semanticReleaseSha256": "58e0c281b5da18b9b7e6c803709b29eeeb0a88f16b06f48de692808e2fb88306",
+          "sourceBundleId": "f1c89c1d1bcd72695c81f8e777d0fbbdf446e92cb27132bebf1cd6873ec689ec"
+        },
+        "sourceCommit": "6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2",
+        "rightsReference": "https://github.com/Entif-AI/Bilqis-MLX/issues/127",
+        "members": [
+          {
+            "bytes": 3219992,
+            "mediaType": "application/json",
+            "name": "atlas.json",
+            "sha256": "2a90023131aafb803df618f263dff639aa1088175e2138593f4314e8ec45023d",
+            "url": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/atlas.json"
+          },
+          {
+            "bytes": 8985170,
+            "mediaType": "application/x-ndjson",
+            "name": "concepts.jsonl",
+            "sha256": "c10d456a31579d4bf2b5a917f9ffc3e4d2e95f275458fb6dc0403938e28395ab",
+            "url": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/concepts.jsonl"
+          },
+          {
+            "bytes": 10252779,
+            "mediaType": "application/x-ndjson",
+            "name": "held.jsonl",
+            "sha256": "f86f3f94f468abc153f84483bb3380a53f284bc19a2efea98a16fbb3b974fb4c",
+            "url": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/held.jsonl"
+          },
+          {
+            "bytes": 2069572,
+            "mediaType": "application/x-ndjson",
+            "name": "relations.jsonl",
+            "sha256": "ac70a12785da4cc201e543ec54c5b02530ee6bcdda57dbc05c92c676cf52c938",
+            "url": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/relations.jsonl"
+          },
+          {
+            "bytes": 887,
+            "mediaType": "application/json",
+            "name": "manifest.json",
+            "sha256": "5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7",
+            "url": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/manifest.json"
+          }
+        ]
+      }
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.record\",\"pack\":\"source-substrate\",\"parents\":[],\"payload\":{\"claimedVersion\":\"58e0c281b5da18b9b7e6c803709b29eeeb0a88f16b06f48de692808e2fb88306\",\"metadataBlob\":{\"members\":[{\"bytes\":3219992,\"mediaType\":\"application/json\",\"name\":\"atlas.json\",\"sha256\":\"2a90023131aafb803df618f263dff639aa1088175e2138593f4314e8ec45023d\",\"url\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/atlas.json\"},{\"bytes\":8985170,\"mediaType\":\"application/x-ndjson\",\"name\":\"concepts.jsonl\",\"sha256\":\"c10d456a31579d4bf2b5a917f9ffc3e4d2e95f275458fb6dc0403938e28395ab\",\"url\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/concepts.jsonl\"},{\"bytes\":10252779,\"mediaType\":\"application/x-ndjson\",\"name\":\"held.jsonl\",\"sha256\":\"f86f3f94f468abc153f84483bb3380a53f284bc19a2efea98a16fbb3b974fb4c\",\"url\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/held.jsonl\"},{\"bytes\":2069572,\"mediaType\":\"application/x-ndjson\",\"name\":\"relations.jsonl\",\"sha256\":\"ac70a12785da4cc201e543ec54c5b02530ee6bcdda57dbc05c92c676cf52c938\",\"url\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/relations.jsonl\"},{\"bytes\":887,\"mediaType\":\"application/json\",\"name\":\"manifest.json\",\"sha256\":\"5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\",\"url\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/manifest.json\"}],\"rightsReference\":\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\",\"sourceCommit\":\"6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2\",\"sourcePin\":{\"atlasBundleId\":\"5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\",\"canonicalRdfSha256\":\"7a0a0cd04133be41db69ca3fe1e2f09b4efbc8c965610b75c5ac30bc0954b50e\",\"coverageSha256\":\"73a249c1dfff4c9cda382808b5d0bf87c8912bb04b3ac8b805675262007c6461\",\"semanticReleaseSha256\":\"58e0c281b5da18b9b7e6c803709b29eeeb0a88f16b06f48de692808e2fb88306\",\"sourceBundleId\":\"f1c89c1d1bcd72695c81f8e777d0fbbdf446e92cb27132bebf1cd6873ec689ec\"}},\"publicationStatus\":\"published\",\"recordLocalId\":\"Entif-AI/Bilqis-MLX/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\",\"recordType\":\"release\",\"sourceSystemId\":\"github\",\"stableLocators\":[\"https://github.com/Entif-AI/Bilqis-MLX/tree/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\"]},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "manifestationId": "atlas.json",
+      "manifestationKind": "release-export",
+      "mediaType": "application/json",
+      "byteHashes": {
+        "sha256": "2a90023131aafb803df618f263dff639aa1088175e2138593f4314e8ec45023d"
+      },
+      "accessRequirements": [
+        "https://github.com/Entif-AI/Bilqis-MLX/issues/127"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/atlas.json"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"],\"payload\":{\"accessRequirements\":[\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\"],\"byteHashes\":{\"sha256\":\"2a90023131aafb803df618f263dff639aa1088175e2138593f4314e8ec45023d\"},\"fetchableUrl\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/atlas.json\",\"manifestationId\":\"atlas.json\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/json\",\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-fdf94a086efc60231998468b56437487bd055958efec1d197c2003b25156fc57",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "manifestationId": "concepts.jsonl",
+      "manifestationKind": "release-export",
+      "mediaType": "application/x-ndjson",
+      "byteHashes": {
+        "sha256": "c10d456a31579d4bf2b5a917f9ffc3e4d2e95f275458fb6dc0403938e28395ab"
+      },
+      "accessRequirements": [
+        "https://github.com/Entif-AI/Bilqis-MLX/issues/127"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/concepts.jsonl"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"],\"payload\":{\"accessRequirements\":[\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\"],\"byteHashes\":{\"sha256\":\"c10d456a31579d4bf2b5a917f9ffc3e4d2e95f275458fb6dc0403938e28395ab\"},\"fetchableUrl\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/concepts.jsonl\",\"manifestationId\":\"concepts.jsonl\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/x-ndjson\",\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-4bb0a8dedac8045c543fdad3b5f6ab778f8c1eff3010c8d6b82591491449cc72",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "manifestationId": "held.jsonl",
+      "manifestationKind": "release-export",
+      "mediaType": "application/x-ndjson",
+      "byteHashes": {
+        "sha256": "f86f3f94f468abc153f84483bb3380a53f284bc19a2efea98a16fbb3b974fb4c"
+      },
+      "accessRequirements": [
+        "https://github.com/Entif-AI/Bilqis-MLX/issues/127"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/held.jsonl"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"],\"payload\":{\"accessRequirements\":[\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\"],\"byteHashes\":{\"sha256\":\"f86f3f94f468abc153f84483bb3380a53f284bc19a2efea98a16fbb3b974fb4c\"},\"fetchableUrl\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/held.jsonl\",\"manifestationId\":\"held.jsonl\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/x-ndjson\",\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-86453ebb437fe30d66568e6f41b140b02b626f0e9b9ed48dbef754ad3a401661",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "manifestationId": "relations.jsonl",
+      "manifestationKind": "release-export",
+      "mediaType": "application/x-ndjson",
+      "byteHashes": {
+        "sha256": "ac70a12785da4cc201e543ec54c5b02530ee6bcdda57dbc05c92c676cf52c938"
+      },
+      "accessRequirements": [
+        "https://github.com/Entif-AI/Bilqis-MLX/issues/127"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/relations.jsonl"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"],\"payload\":{\"accessRequirements\":[\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\"],\"byteHashes\":{\"sha256\":\"ac70a12785da4cc201e543ec54c5b02530ee6bcdda57dbc05c92c676cf52c938\"},\"fetchableUrl\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/relations.jsonl\",\"manifestationId\":\"relations.jsonl\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/x-ndjson\",\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-b907d382fe185c949096f1f278c22ff5429382b75959788e31f803bfdd0f020a",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.manifestation",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "manifestationId": "manifest.json",
+      "manifestationKind": "release-export",
+      "mediaType": "application/json",
+      "byteHashes": {
+        "sha256": "5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7"
+      },
+      "accessRequirements": [
+        "https://github.com/Entif-AI/Bilqis-MLX/issues/127"
+      ],
+      "structureProfile": "source-owner-export",
+      "fetchableUrl": "https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/manifest.json"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.manifestation\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"],\"payload\":{\"accessRequirements\":[\"https://github.com/Entif-AI/Bilqis-MLX/issues/127\"],\"byteHashes\":{\"sha256\":\"5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\"},\"fetchableUrl\":\"https://github.com/Entif-AI/Bilqis-MLX/blob/6b4225acc72e3cfe63c577ee16db0e1e1a26d0c2/bilqis_mlx/bootstrap_assets/atlas/5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7/manifest.json\",\"manifestationId\":\"manifest.json\",\"manifestationKind\":\"release-export\",\"mediaType\":\"application/json\",\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"structureProfile\":\"source-owner-export\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-9b1b9bd773e4e3cb6abeb4da40e4e9d1cae26eb4e179618ec5e596e6729cfe05",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  },
+  {
+    "kind": "source.package",
+    "pack": "source-substrate",
+    "parents": [
+      "cidv1-sha256-4bb0a8dedac8045c543fdad3b5f6ab778f8c1eff3010c8d6b82591491449cc72",
+      "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "cidv1-sha256-86453ebb437fe30d66568e6f41b140b02b626f0e9b9ed48dbef754ad3a401661",
+      "cidv1-sha256-9b1b9bd773e4e3cb6abeb4da40e4e9d1cae26eb4e179618ec5e596e6729cfe05",
+      "cidv1-sha256-b907d382fe185c949096f1f278c22ff5429382b75959788e31f803bfdd0f020a",
+      "cidv1-sha256-fdf94a086efc60231998468b56437487bd055958efec1d197c2003b25156fc57"
+    ],
+    "payload": {
+      "sourceRecordCid": "cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35",
+      "packageId": "5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7",
+      "packageKind": "source-record-manifestations",
+      "members": [
+        "cidv1-sha256-4bb0a8dedac8045c543fdad3b5f6ab778f8c1eff3010c8d6b82591491449cc72",
+        "cidv1-sha256-86453ebb437fe30d66568e6f41b140b02b626f0e9b9ed48dbef754ad3a401661",
+        "cidv1-sha256-9b1b9bd773e4e3cb6abeb4da40e4e9d1cae26eb4e179618ec5e596e6729cfe05",
+        "cidv1-sha256-b907d382fe185c949096f1f278c22ff5429382b75959788e31f803bfdd0f020a",
+        "cidv1-sha256-fdf94a086efc60231998468b56437487bd055958efec1d197c2003b25156fc57"
+      ],
+      "profileRefs": [],
+      "lineageRole": "record-scoped-package"
+    },
+    "version": "0.1.0",
+    "canonical": "{\"kind\":\"source.package\",\"pack\":\"source-substrate\",\"parents\":[\"cidv1-sha256-4bb0a8dedac8045c543fdad3b5f6ab778f8c1eff3010c8d6b82591491449cc72\",\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\",\"cidv1-sha256-86453ebb437fe30d66568e6f41b140b02b626f0e9b9ed48dbef754ad3a401661\",\"cidv1-sha256-9b1b9bd773e4e3cb6abeb4da40e4e9d1cae26eb4e179618ec5e596e6729cfe05\",\"cidv1-sha256-b907d382fe185c949096f1f278c22ff5429382b75959788e31f803bfdd0f020a\",\"cidv1-sha256-fdf94a086efc60231998468b56437487bd055958efec1d197c2003b25156fc57\"],\"payload\":{\"lineageRole\":\"record-scoped-package\",\"members\":[\"cidv1-sha256-4bb0a8dedac8045c543fdad3b5f6ab778f8c1eff3010c8d6b82591491449cc72\",\"cidv1-sha256-86453ebb437fe30d66568e6f41b140b02b626f0e9b9ed48dbef754ad3a401661\",\"cidv1-sha256-9b1b9bd773e4e3cb6abeb4da40e4e9d1cae26eb4e179618ec5e596e6729cfe05\",\"cidv1-sha256-b907d382fe185c949096f1f278c22ff5429382b75959788e31f803bfdd0f020a\",\"cidv1-sha256-fdf94a086efc60231998468b56437487bd055958efec1d197c2003b25156fc57\"],\"packageId\":\"5f8fba20ecc0adebf39c3b663fdffa4f766e780915197f09d116713042a479e7\",\"packageKind\":\"source-record-manifestations\",\"profileRefs\":[],\"sourceRecordCid\":\"cidv1-sha256-61999d44ca171321899565e898fa7d1f623742d5ba6008050dc8887913871e35\"},\"version\":\"0.1.0\"}",
+    "cid": "cidv1-sha256-156d06c06fa905af8392ffa8e4403368f9c900ed78f64767facb9aa51d866d10",
+    "createdAt": "2026-04-13T00:00:00.000Z"
+  }
+]

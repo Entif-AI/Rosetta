@@ -1,0 +1,41 @@
+{
+  "$schema": "../_schemas/pack-manifest.schema.json",
+  "id": "vocabpack-oewn-reference",
+  "pack_id": "cidv1-sha256-41ed036cd34ad4d2e11e59da70f105bcceac51ff417b6bddfbbbae932fdf8070",
+  "kind": "vocabpack",
+  "category": "VocabPack",
+  "namespace": "oewn-reference",
+  "doc_id": "PACK-OEWN-REFERENCE",
+  "version": "0.0.1",
+  "status": "draft",
+  "title": "Open English WordNet source reference",
+  "name": "Open English WordNet source reference",
+  "summary": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+  "compatible_core": { "min": "3.0.0", "max_exclusive": "4.0.0" },
+  "entrypoints": {
+    "examples": ["examples/README.md"],
+    "schema": [],
+    "shacl": [],
+    "tests": ["tests/README.md"],
+    "vocab": []
+  },
+  "dependsOn": ["stdpack-source-substrate"],
+  "depends_on": [
+    { "doc_id": "PACK-SOURCE-SUBSTRATE", "version_range": "^0.1.0" }
+  ],
+  "owners": [{ "name": "Entif/Rosetta maintainers", "role": "editor" }],
+  "exports": [
+    {
+      "kind": "source-evidence",
+      "id": "oewn-reference.source-evidence",
+      "path": "references/source-evidence.json",
+      "version": "0.0.1",
+      "hash": "sha256-7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d"
+    }
+  ],
+  "profiles": [],
+  "source_of_truth": {
+    "doctrine": "Doctrine v0.2",
+    "traceability_required": true
+  }
+}

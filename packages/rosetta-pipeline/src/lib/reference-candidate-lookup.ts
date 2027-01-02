@@ -386,3 +386,153 @@ export function readEnglishFormReferenceCandidates(
     return undefined;
   }
 }
+
+/** Local context from an independently verified reference Pack owner, not a
+ * new Tile or wire representation and not a grant or semantic admission. */
+export interface ReferencePackContext<P> {
+  readonly pack_id: string;
+  readonly doc_id: string;
+  readonly namespace: string;
+  readonly version: string;
+  readonly sourceRecordCid: string;
+  readonly sourcePackageCid: string;
+  readonly source: P;
+}
+export interface EnglishFormReferencePackContexts {
+  readonly oewn: ReferencePackContext<OewnSourcePin>;
+  readonly bilqisSkos: ReferencePackContext<BilqisSkosSourcePin>;
+}
+type ContextLookup<P, C> =
+  | { readonly status: 'unavailable' }
+  | {
+      readonly status: 'available';
+      readonly context: ReferencePackContext<P>;
+      readonly candidates: readonly C[];
+    };
+export interface EnglishFormPackReferenceCandidates {
+  readonly observationCid: string;
+  readonly formCid: string;
+  readonly sourceRange: { readonly offset: number; readonly length: number };
+  readonly oewn: ContextLookup<OewnSourcePin, OewnLexicalReferenceCandidate>;
+  readonly bilqisSkos: ContextLookup<
+    BilqisSkosSourcePin,
+    BilqisSkosReferenceCandidate
+  >;
+}
+
+const contentId = (value: unknown): value is string =>
+  typeof value === 'string' &&
+  value.startsWith('cidv1-sha256-') &&
+  hex64(value.slice('cidv1-sha256-'.length));
+function snapshotContext<P>(
+  context: ReferencePackContext<P>,
+  snapshotSource: (source: P) => P
+): ReferencePackContext<P> | undefined {
+  try {
+    if (
+      !context ||
+      !contentId(context.pack_id) ||
+      !contentId(context.sourceRecordCid) ||
+      !contentId(context.sourcePackageCid) ||
+      new Set([
+        context.pack_id,
+        context.sourceRecordCid,
+        context.sourcePackageCid,
+      ]).size !== 3 ||
+      !exactText(context.doc_id) ||
+      !exactText(context.namespace) ||
+      !exactText(context.version)
+    )
+      return undefined;
+    return {
+      pack_id: context.pack_id,
+      doc_id: context.doc_id,
+      namespace: context.namespace,
+      version: context.version,
+      sourceRecordCid: context.sourceRecordCid,
+      sourcePackageCid: context.sourcePackageCid,
+      source: snapshotSource(context.source),
+    };
+  } catch {
+    return undefined;
+  }
+}
+function equalOewn(a: OewnSourcePin, b: OewnSourcePin): boolean {
+  return (
+    a.releaseTag === b.releaseTag &&
+    a.sourceCommit === b.sourceCommit &&
+    a.archiveSha256 === b.archiveSha256
+  );
+}
+function equalSkos(a: BilqisSkosSourcePin, b: BilqisSkosSourcePin): boolean {
+  return (
+    a.atlasBundleId === b.atlasBundleId &&
+    a.semanticReleaseSha256 === b.semanticReleaseSha256 &&
+    a.sourceBundleId === b.sourceBundleId &&
+    a.canonicalRdfSha256 === b.canonicalRdfSha256 &&
+    a.coverageSha256 === b.coverageSha256
+  );
+}
+function qualify<P, C>(
+  lookup: Lookup<P, C>,
+  context: ReferencePackContext<P> | undefined,
+  equal: (a: P, b: P) => boolean
+): ContextLookup<P, C> {
+  return lookup.status === 'available' &&
+    context &&
+    equal(lookup.source, context.source)
+    ? { status: 'available', context, candidates: lookup.candidates }
+    : unavailable();
+}
+
+/**
+ * Attach exact verified Pack and source-package context to actual Form reference
+ * candidates without asserting a selected meaning, fabricated prior or new
+ * native lexical identity. The caller's independently verified Pack owner
+ * must have checked actual manifest, export bytes and source Tile closure.
+ * Source owners are independently authorized for local lookup; this additional
+ * context qualification is not a new source access policy.
+ */
+export function readEnglishFormPackReferenceCandidates(
+  observation: TileEnvelope<unknown>,
+  form: TileEnvelope<unknown>,
+  owners: EnglishFormReferenceOwners,
+  contexts: EnglishFormReferencePackContexts
+): EnglishFormPackReferenceCandidates | undefined {
+  try {
+    let oewn = snapshotContext(contexts.oewn, snapshotOewnPin);
+    let bilqisSkos = snapshotContext(contexts.bilqisSkos, snapshotSkosPin);
+    if (
+      oewn &&
+      bilqisSkos &&
+      (new Set([
+        oewn.pack_id,
+        oewn.sourceRecordCid,
+        oewn.sourcePackageCid,
+        bilqisSkos.pack_id,
+        bilqisSkos.sourceRecordCid,
+        bilqisSkos.sourcePackageCid,
+      ]).size !== 6 ||
+        oewn.doc_id === bilqisSkos.doc_id ||
+        oewn.namespace === bilqisSkos.namespace)
+    ) {
+      oewn = undefined;
+      bilqisSkos = undefined;
+    }
+    const values = readEnglishFormReferenceCandidates(
+      observation,
+      form,
+      owners
+    );
+    if (!values) return undefined;
+    return {
+      observationCid: values.observationCid,
+      formCid: values.formCid,
+      sourceRange: values.sourceRange,
+      oewn: qualify(values.oewn, oewn, equalOewn),
+      bilqisSkos: qualify(values.bilqisSkos, bilqisSkos, equalSkos),
+    };
+  } catch {
+    return undefined;
+  }
+}

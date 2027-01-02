@@ -922,6 +922,146 @@
       "supersessionPosture": "Only explicitly declared Profile supersession is projected."
     },
     {
+      "id": "vocabpack-bilqis-skos-reference",
+      "packId": "cidv1-sha256-a4ccf76574b63be895c1c685e3114311e881fb83216c2eb4b949e19f2ee04cef",
+      "docId": "PACK-BILQIS-SKOS-REFERENCE",
+      "namespace": "bilqis-skos-reference",
+      "title": "Bilqis SKOS source reference",
+      "family": "VocabPack",
+      "status": "draft",
+      "version": "0.0.1",
+      "compatibleCore": {
+        "min": "3.0.0",
+        "max_exclusive": "4.0.0"
+      },
+      "dependsOn": [
+        {
+          "doc_id": "PACK-SOURCE-SUBSTRATE",
+          "version_range": "^0.1.0"
+        }
+      ],
+      "owners": [
+        {
+          "name": "Entif/Rosetta maintainers",
+          "role": "editor"
+        }
+      ],
+      "sourceIssues": [],
+      "sourceIssuePosture": "not-declared-in-manifest",
+      "authorityRole": "Pack extension; does not redefine Core",
+      "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+      "source": {
+        "path": "packs/vocabpack-bilqis-skos-reference/pack.json",
+        "sha256": "a57a71d8ccbfbce4bdaa016af804b9f1e7f813b12f86595c83e5059360627a3e",
+        "availability": "checked-in"
+      },
+      "profiles": [],
+      "exports": [
+        {
+          "kind": "source-evidence",
+          "id": "bilqis-skos-reference.source-evidence",
+          "path": "references/source-evidence.json",
+          "version": "0.0.1",
+          "hash": "sha256-addaeec987705a748ce498e959194649a805715a981dc49d8f67751ba0acf1fb",
+          "source": {
+            "path": "packs/vocabpack-bilqis-skos-reference/references/source-evidence.json",
+            "sha256": "addaeec987705a748ce498e959194649a805715a981dc49d8f67751ba0acf1fb",
+            "availability": "checked-in"
+          }
+        }
+      ],
+      "assets": {
+        "examples": [
+          {
+            "path": "packs/vocabpack-bilqis-skos-reference/examples/README.md",
+            "sha256": "e6d409c701ada6603414eb9d0a4b484215fbe0820a79674dcd1afe1d1d04ef1b",
+            "availability": "checked-in"
+          }
+        ],
+        "schema": [],
+        "shacl": [],
+        "tests": [
+          {
+            "path": "packs/vocabpack-bilqis-skos-reference/tests/README.md",
+            "sha256": "6e1f39f9d9112bc74b8dc663a79ef6932aa5b0246772c09d870896781c8abc27",
+            "availability": "checked-in"
+          }
+        ],
+        "vocab": []
+      },
+      "supersessionPosture": "Only explicitly declared Profile supersession is projected."
+    },
+    {
+      "id": "vocabpack-oewn-reference",
+      "packId": "cidv1-sha256-41ed036cd34ad4d2e11e59da70f105bcceac51ff417b6bddfbbbae932fdf8070",
+      "docId": "PACK-OEWN-REFERENCE",
+      "namespace": "oewn-reference",
+      "title": "Open English WordNet source reference",
+      "family": "VocabPack",
+      "status": "draft",
+      "version": "0.0.1",
+      "compatibleCore": {
+        "min": "3.0.0",
+        "max_exclusive": "4.0.0"
+      },
+      "dependsOn": [
+        {
+          "doc_id": "PACK-SOURCE-SUBSTRATE",
+          "version_range": "^0.1.0"
+        }
+      ],
+      "owners": [
+        {
+          "name": "Entif/Rosetta maintainers",
+          "role": "editor"
+        }
+      ],
+      "sourceIssues": [],
+      "sourceIssuePosture": "not-declared-in-manifest",
+      "authorityRole": "Pack extension; does not redefine Core",
+      "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+      "source": {
+        "path": "packs/vocabpack-oewn-reference/pack.json",
+        "sha256": "f50e8cc62ad1c9624181e27cdfab387bc450a09244932e2e6830c2c841793f1f",
+        "availability": "checked-in"
+      },
+      "profiles": [],
+      "exports": [
+        {
+          "kind": "source-evidence",
+          "id": "oewn-reference.source-evidence",
+          "path": "references/source-evidence.json",
+          "version": "0.0.1",
+          "hash": "sha256-7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d",
+          "source": {
+            "path": "packs/vocabpack-oewn-reference/references/source-evidence.json",
+            "sha256": "7f5735b149cdef9ed8b050a146bb47601eea3e67d260bc95435f8fa7504f8c3d",
+            "availability": "checked-in"
+          }
+        }
+      ],
+      "assets": {
+        "examples": [
+          {
+            "path": "packs/vocabpack-oewn-reference/examples/README.md",
+            "sha256": "e6d409c701ada6603414eb9d0a4b484215fbe0820a79674dcd1afe1d1d04ef1b",
+            "availability": "checked-in"
+          }
+        ],
+        "schema": [],
+        "shacl": [],
+        "tests": [
+          {
+            "path": "packs/vocabpack-oewn-reference/tests/README.md",
+            "sha256": "6e1f39f9d9112bc74b8dc663a79ef6932aa5b0246772c09d870896781c8abc27",
+            "availability": "checked-in"
+          }
+        ],
+        "vocab": []
+      },
+      "supersessionPosture": "Only explicitly declared Profile supersession is projected."
+    },
+    {
       "id": "vocabpack-source-taxonomy",
       "packId": "cidv1-sha256-f01141ad6216e2083e4fbf08b747c50f4d82e22bef4770c7259f626609512347",
       "docId": "PACK-SOURCE-TAXONOMY",
@@ -6445,6 +6585,30 @@
           "packs/stdpack-source-substrate/examples/source-registry-bootstrap.md"
         ],
         "sourceRef": "packs/stdpack-source-substrate/pack.json"
+      },
+      {
+        "identity": "PACK-BILQIS-SKOS-REFERENCE",
+        "family": "VocabPack",
+        "maturity": "draft 0.0.1",
+        "authorityRole": "Pack extension; does not redefine Core",
+        "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+        "admissionRule": "Declared manifest, exports, Core compatibility and conformance gates.",
+        "issueOwners": [],
+        "examples": [
+          "packs/vocabpack-bilqis-skos-reference/examples/README.md"
+        ],
+        "sourceRef": "packs/vocabpack-bilqis-skos-reference/pack.json"
+      },
+      {
+        "identity": "PACK-OEWN-REFERENCE",
+        "family": "VocabPack",
+        "maturity": "draft 0.0.1",
+        "authorityRole": "Pack extension; does not redefine Core",
+        "scope": "Reference-only source-owner evidence; no bundled vocabulary or semantic admission.",
+        "admissionRule": "Declared manifest, exports, Core compatibility and conformance gates.",
+        "issueOwners": [],
+        "examples": ["packs/vocabpack-oewn-reference/examples/README.md"],
+        "sourceRef": "packs/vocabpack-oewn-reference/pack.json"
       },
       {
         "identity": "PACK-SOURCE-TAXONOMY",
