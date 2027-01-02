@@ -49,6 +49,9 @@
       "path": "./packages/rosetta-tapestry"
     },
     {
+      "path": "./packages/rosetta-tile"
+    },
+    {
       "path": "./packages/source-registry"
     },
     {

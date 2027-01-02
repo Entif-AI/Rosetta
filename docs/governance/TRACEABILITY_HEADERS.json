@@ -11,7 +11,10 @@
   "rules": [
     {
       "id": "core-identity-pilot",
-      "globs": ["packages/rosetta-core/src/lib/rosetta-core.ts"],
+      "globs": [
+        "packages/rosetta-core/src/lib/rosetta-core.ts",
+        "packages/rosetta-tile/src/lib/rosetta-tile.ts"
+      ],
       "promoteOptionalFields": []
     }
   ],

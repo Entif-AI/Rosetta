@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { verifyTileIntegrity } from '@entif-ai/rosetta-core';
+import { verifyTileIntegrity } from '@entif-ai/rosetta-tile';
 import {
   createSourceManifestationTile,
   createSourceRecordTile,

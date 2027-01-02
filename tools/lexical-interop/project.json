@@ -5,6 +5,7 @@
   "tags": ["tooling", "validation"],
   "implicitDependencies": [
     "rosetta-core",
+    "rosetta-tile",
     "rosetta-canon",
     "rosetta-cid",
     "pack-conformance",
@@ -23,6 +24,7 @@
       "inputs": [
         "{projectRoot}/**/*",
         "{workspaceRoot}/packages/rosetta-core/**/*",
+        "{workspaceRoot}/packages/rosetta-tile/**/*",
         "{workspaceRoot}/packages/rosetta-canon/**/*",
         "{workspaceRoot}/packages/rosetta-cid/**/*",
         "{workspaceRoot}/tools/pack-conformance/**/*",

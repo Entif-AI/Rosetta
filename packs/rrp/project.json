@@ -40,6 +40,7 @@
       "inputs": [
         "{projectRoot}/**/*",
         "{workspaceRoot}/tools/pack-conformance/**/*.mjs",
+        "{workspaceRoot}/packages/rosetta-tile/src/**/*",
         "{workspaceRoot}/vitest.config.ts",
         {
           "externalDependencies": [

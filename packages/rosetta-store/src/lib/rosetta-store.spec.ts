@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildTile } from '@entif-ai/rosetta-core';
+import { buildTile } from '@entif-ai/rosetta-tile';
 
 import { InMemoryTileStore, RightsError } from './rosetta-store.js';
 

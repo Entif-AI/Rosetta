@@ -1,4 +1,4 @@
-import { buildTile, type TileEnvelope } from '@entif-ai/rosetta-core';
+import { buildTile, type TileEnvelope } from '@entif-ai/rosetta-tile';
 import type { SourceSystemProfile } from '@entif-ai/source-substrate';
 
 export interface SourceRegistryEntry {

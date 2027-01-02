@@ -1,4 +1,4 @@
-import { buildTile, type TileBuildOptions, type TileEnvelope } from '@entif-ai/rosetta-core';
+import { buildTile, type TileBuildOptions, type TileEnvelope } from '@entif-ai/rosetta-tile';
 
 export interface SourceSystemProfile {
   sourceSystemId: string;

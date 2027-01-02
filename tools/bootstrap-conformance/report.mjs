@@ -11,6 +11,7 @@ const modules = [
   'rosetta-canon',
   'rosetta-cid',
   'rosetta-core',
+  'rosetta-tile',
   'rosetta-guard',
   'rosetta-receipts',
   'rosetta-schemas',

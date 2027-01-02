@@ -18,6 +18,7 @@
   "dependencies": {
     "@entif-ai/rosetta-canon": "workspace:*",
     "@entif-ai/rosetta-cid": "workspace:*",
+    "@entif-ai/rosetta-tile": "workspace:*",
     "tslib": "^2.3.0"
   }
 }
