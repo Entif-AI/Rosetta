@@ -14,6 +14,9 @@
     },
     {
       "path": "../rosetta-core/tsconfig.lib.json"
+    },
+    {
+      "path": "../source-substrate/tsconfig.lib.json"
     }
   ]
 }

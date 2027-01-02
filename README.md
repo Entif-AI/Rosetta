@@ -281,3 +281,5 @@ For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_
 - `nx release` is not configured yet, but the commit history is being shaped so changelog/release automation can land cleanly later.
 
 - [Draft source-reference VocabPack context](docs/spec/VOCABPACK_SOURCE_REFERENCE_CONTEXT.md): exact Pack/source evidence context for independently qualified local lexical and SKOS reference candidates.
+
+- [Conditional source-reference Frame binding research seam](docs/spec/TEXT_CORE_REFERENCE_FRAME_BINDING.md): typed source-qualified candidate roles and exact evidence spans without semantic selection.
