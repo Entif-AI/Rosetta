@@ -485,6 +485,9 @@ importers:
       '@entif-ai/rosetta-core':
         specifier: workspace:*
         version: link:../rosetta-core
+      '@entif-ai/source-substrate':
+        specifier: workspace:*
+        version: link:../source-substrate
 
   packages/rosetta-receipts:
     dependencies:

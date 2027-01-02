@@ -36,7 +36,7 @@
       "executor": "nx:run-commands",
       "options": {
         "cwd": ".",
-        "command": "vitest run packages/rosetta-pipeline/src/lib/rosetta-pipeline.spec.ts packages/rosetta-pipeline/src/lib/reference-candidate-lookup.spec.ts"
+        "command": "vitest run packages/rosetta-pipeline/src/lib/rosetta-pipeline.spec.ts packages/rosetta-pipeline/src/lib/reference-candidate-lookup.spec.ts packages/rosetta-pipeline/src/lib/reference-frame-binding.spec.ts"
       },
       "cache": true,
       "inputs": [
