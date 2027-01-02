@@ -19,3 +19,27 @@ pnpm exec nx run rosetta-governance:check-structure
 ```
 
 For paired Nx proof, use the same higher-level ingress implementation path before/after, actual lower source-refinement path, and exact independent source-refinement task plan. Higher ingress code should not invalidate the separated refiner owner, while an actual refiner change must still reach real direct consumers. Exact actual graph artifacts and tests, not source relocation alone, establish the measured boundary; no wall-clock or cache-hit-rate claim.
+
+## Actual measured result
+
+The reviewed implementation tree `bac7343162c1b0334301bcf3b29898f609d9a692` was preserved
+byte-for-byte when feature-side commit `ae6a1e2955962cc989ca98707c820c61c3e979bd`
+integrated signed main `6f50a0064cbdc47acf4d17e622b6550a40eea079` (#1993), whose
+tree exactly matched the stacked parent. The [actual hosted graph artifact](https://github.com/Entif-AI/Rosetta/actions/runs/53308217345/artifacts/18470540019)
+contains the before/after and lower owner Nx project graphs, affected lists and exact task plans.
+Its baseline graph is byte-identical to the exact adopted Tile owner's [hosted graph](https://github.com/Entif-AI/Rosetta/actions/runs/53307144308/artifacts/18469422369).
+
+- Existing higher ingress change: identical 12 affected test projects; 28→29 total scheduled tasks,
+  adding a lower-owner build but not its test. The aggregate affected-test set does not shrink.
+- Actual lower source-refinement change: 13 affected projects/30 tasks, including its own test and
+  existing ingress-refinery, canonical-cache and projection-adapters consumers.
+- Standalone `source-refinement:test` is one task, with five package source input paths belonging
+  only to the refinement, canon, CID, Tile and Source Substrate owners, excluding the aggregate
+  ingress and semantic Core. Total inferred graph 38→39 projects and 138→145 edges.
+  This is a measured new independent owner boundary, not an aggregate scheduling or elapsed-time win.
+
+The [native verification receipt](https://github.com/Entif-AI/Rosetta/issues/1994#issuecomment-8309680610)
+records 235/235 tests in 18 suites, strict production/spec and focused projection TSC,
+six old/new source cases with five exact canonical envelope/CID/serialization comparisons each,
+six source binding refusals, existing episode and compatibility exports, unchanged Pack bytes,
+and existing governance/catalog/registry checks. Parent #1989 remains open.
