@@ -29,9 +29,15 @@ export type {
   MemoryFactInput,
 } from './lib/memory-facts.js';
 
-export { readEnglishFormReferenceCandidates } from './lib/reference-candidate-lookup.js';
+export {
+  readEnglishFormReferenceCandidates,
+  readEnglishFormPackReferenceCandidates,
+} from './lib/reference-candidate-lookup.js';
 export type {
   EnglishFormReferenceOwners,
+  ReferencePackContext,
+  EnglishFormReferencePackContexts,
+  EnglishFormPackReferenceCandidates,
   EnglishFormReferenceCandidates,
   OewnSourcePin,
   BilqisSkosSourcePin,

@@ -279,3 +279,5 @@ For the [source-qualified English Form reference-candidate seam](docs/spec/TEXT_
 - Local commits follow Conventional Commits.
 - Commit-message enforcement is wired through Husky and commitlint.
 - `nx release` is not configured yet, but the commit history is being shaped so changelog/release automation can land cleanly later.
+
+- [Draft source-reference VocabPack context](docs/spec/VOCABPACK_SOURCE_REFERENCE_CONTEXT.md): exact Pack/source evidence context for independently qualified local lexical and SKOS reference candidates.
